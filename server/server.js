@@ -88,6 +88,32 @@ function feedback(req, res) {
     res.writeHead(204); res.end();
   });
 }
+// Poptávka ze /poptavka/: honeypot + časová kontrola + limit na IP; řádek do /data/poptavky.jsonl a do logu (docker logs nas-web | grep poptavka).
+const POPTAVKY_FILE = process.env.POPTAVKY_FILE || (fs.existsSync("/data") ? "/data/poptavky.jsonl" : "");
+const HITS = new Map();
+function poptavka(req, res) {
+  const out = (code, o) => { res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+  const ip = String(req.headers["cf-connecting-ip"] || req.socket.remoteAddress || "");
+  const now = Date.now(), h = (HITS.get(ip) || []).filter((t) => now - t < 3600e3);
+  if (h.length >= 5) return out(429, { ok: false, error: "Příliš mnoho odeslání, zkuste to prosím později nebo napište e-mailem." });
+  let b = "";
+  req.on("data", (c) => { b += c; if (b.length > 20000) req.destroy(); });
+  req.on("end", () => {
+    let d;
+    try { d = JSON.parse(b); } catch { return out(400, { ok: false }); }
+    const str = (v, n) => String(v ?? "").trim().slice(0, n);
+    const f = { typ: (Array.isArray(d.typ) ? d.typ : []).map((x) => str(x, 40)).slice(0, 10), rozpocet: str(d.rozpocet, 40), termin: str(d.termin, 40),
+      jmeno: str(d.jmeno, 80), email: str(d.email, 120), telefon: str(d.telefon, 30), firma: str(d.firma, 120), zprava: str(d.zprava, 4000), styl: str(d.styl, 80) };
+    const age = now - Number(d.ts || 0);
+    if (str(d.website, 200) || !(age > 3000 && age < 86400e3)) return out(200, { ok: true });  // robot: tváříme se, že prošlo
+    if (!f.jmeno || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) || f.zprava.length < 5) return out(400, { ok: false, error: "Vyplňte prosím jméno, e-mail a zprávu." });
+    h.push(now); HITS.set(ip, h);
+    const row = { at: new Date().toISOString(), ...f };
+    console.log("poptavka", JSON.stringify(row));
+    if (!POPTAVKY_FILE) return out(200, { ok: true });
+    fs.appendFile(POPTAVKY_FILE, JSON.stringify(row) + "\n", (e) => e ? out(500, { ok: false }) : out(200, { ok: true }));
+  });
+}
 const redirect = (res, to, code = 301) => { res.writeHead(code, { location: to, "cache-control": "public, max-age=3600" }); res.end(); };
 
 http.createServer((req, res) => {
@@ -95,6 +121,7 @@ http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (url.pathname === "/healthz") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true, version: VERSION })); }
   if (url.pathname === "/api/feedback" && req.method === "POST") return feedback(req, res);
+  if (url.pathname === "/api/poptavka" && req.method === "POST") return poptavka(req, res);
   // motokoutek.cz: dočasná stránka „Připravujeme“ (rozhodnutí z revize 12. 11. 2026), dokud e-shop neběží
   if (host === "motokoutek.cz" || host === "www.motokoutek.cz") return send(req, res, path.join(__dirname, "motokoutek.html"));
   if (host.startsWith("www.")) return redirect(res, `https://${host.slice(4)}${req.url}`);
@@ -108,8 +135,16 @@ http.createServer((req, res) => {
       return redirect(res, to + url.search, r.files_to ? 302 : 301);
     }
   }
-  const site = routes.hosts[host] || "cz";
-  const root = path.join(DIST, site);
+  // hosts: složka, nebo seznam složek (náhled nad ostrým webem: první, která soubor má)
+  const sites = [].concat(routes.hosts[host] || "cz");
+  let root = path.join(DIST, sites[sites.length - 1]);
+  if (sites.length > 1) {
+    let rel = "/"; try { rel = decodeURIComponent(url.pathname); } catch {}
+    for (const s of sites) {
+      const r = path.join(DIST, s), c = path.normalize(path.join(r, rel));
+      if (c.startsWith(r) && fs.existsSync(c) && (fs.statSync(c).isFile() || fs.existsSync(path.join(c, "index.html")))) { root = r; break; }
+    }
+  }
   let p;
   try { p = path.normalize(path.join(root, decodeURIComponent(url.pathname))); } catch { p = root; }
   if (!p.startsWith(root)) return send(req, res, path.join(root, "404.html"), 404);

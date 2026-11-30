@@ -13,6 +13,7 @@ favicon a OG obrázek kreslí site/art.swift (jen když chybí; vynutit: python3
 import datetime, email.utils, html, urllib.parse, json, math, os, pathlib, shutil, socket, subprocess, sys, zlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "site"))
 import eco  # site/eco.py – jak spolu appky spolupracují
+import studio  # studio.py – služby studia (weby, aplikace, animace…), nový úvod; studio.LIVE = ostře, jinak jen náhled
 
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path(os.environ.get("EASYLIFE_ROOT") or HERE.parent)  # EasyLife aplikace/ (z worktree: EASYLIFE_ROOT=~/wt/vedeni-main)
@@ -292,7 +293,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.9.46"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.10.0"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -819,6 +820,9 @@ html{overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 """
 
+GFONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">')
+
 def head_script(lang, targets=None):
     """Výběr jazyka: uložená volba, jinak jazyk prohlížeče. Přesměrovává jen z české verze (targets: jazyk → adresa)."""
     js = "document.documentElement.className+=' js';"
@@ -850,7 +854,7 @@ t.addEventListener('pointerleave',function(){t.style.removeProperty('--rx');t.st
 })();
 </script>"""
 
-def page(lang, slug, title, desc, body, operator, relative=True, langs=None):
+def page(lang, slug, title, desc, body, operator, relative=True, langs=None, head="", og=None):
     """slug: None (úvod), řetězec, nebo slovník jazyk → slug; langs: jazyky, ve kterých stránka existuje."""
     langs = langs or LANGS
     here = lambda l: url(l, _sl(slug, l)) if site_of(l) == site_of(lang) else full(l, _sl(slug, l))
@@ -870,24 +874,23 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None):
 <link rel="alternate" type="application/rss+xml" title="EasyForLife – {t("news_title", lang)}" href="{full(lang, news_slug(lang))}rss.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="EasyForLife"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{full(lang, _sl(slug, lang))}">
-<meta property="og:image" content="{BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{BASE}/{og or "og.png"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="{studio.OG_LOCALE[lang]}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/{og or "og.png"}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">
-<link rel="stylesheet" href="/site.css?v={zlib.crc32(CSS.encode()):x}"></head>
+{studio.FONT_HEAD if studio.ON else GFONT}
+<link rel="stylesheet" href="/site.css?v={zlib.crc32(CSS.encode()):x}">{studio.css_link() if studio.ON else ""}{head}</head>
 <body><a class="skip" href="#main">{t("skip", lang)}</a>
 <div class="wrap"><header class="top"><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a>
-<nav class="nav"><a href="{url(lang)}#apps">{t("apps", lang)}</a><a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a><a href="{url(lang, sup(lang))}">{t("support", lang)}</a>
+<nav class="nav">{studio.nav(lang, url) if studio.ON else ""}<a href="{url(lang)}#apps">{t("apps", lang)}</a><a class="n2" href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a><a class="n2" href="{url(lang, sup(lang))}">{t("support", lang)}</a>{studio.nav_cta(lang, url) if studio.ON else ""}
 <span class="langs" aria-label="{t("lang", lang)}">{switch}</span></nav></header></div>
 <main id="main">{body}</main>
 <footer><div class="wrap row"><div><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a><p>{t("made", lang)}</p>
 <p>{t("operator", lang)}: {esc(operator[0 if lang in ("cs", "sk") else 1])}</p></div>
 <p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a></p>
 <p>{COPYRIGHT}</p></div></footer>
-{FOOT_SCRIPT}</body></html>
+{FOOT_SCRIPT}{studio.foot() if studio.ON else ""}</body></html>
 """
     # Relativní odkazy – web jde otevřít i ze složky (náhled) a z libovolného hostu.
     if relative:
@@ -1267,8 +1270,8 @@ class Site:
                 f'<div class="wrap hero-in"><p class="kicker"><span class="dot"></span>{t("count", lang).format(n=len([a for a in self.apps if not a.get("separate")]))}</p>'
                 f'<h1>{h}</h1><p class="lead">{t("lead", lang)}</p><ul class="pills">{pills}</ul>'
                 f'<a class="btn big" href="#apps">{t("cta_apps", lang)} <span>↓</span></a></div></section>'
-                + '<div class="mq-wrap">' + self.marquee(order, lang) + self.marquee(order[::-1], lang, "two") + "</div>"
-                + self.start_here(lang) +
+                + '<div class="mq-wrap">' + self.marquee(order, lang) + self.marquee(order[::-1], lang, "two") + "</div>")
+        rest = (self.start_here(lang) +
                 f'<section id="apps"><div class="wrap"><div class="sec-head rv"><h2>{t("apps", lang)}</h2><p>{t("apps_lead", lang)}</p></div>{fams}</div></section>'
                 + self.projects(lang)
                 + self.eco_section(lang)
@@ -1277,7 +1280,9 @@ class Site:
                 f'<section><div class="wrap"><div class="sec-head rv"><h2>{t("how", lang)}</h2></div><div class="stickers">{prin}</div></div></section>'
                 f'<section><div class="wrap"><div class="wall rv"><div class="wall-grid" aria-hidden="true">{wall}</div>'
                 f'<div class="wall-text"><h2>{t("wall", lang)}</h2></div></div></div></section>')
-        return page(lang, None, t("title", lang), t("lead", lang), body, self.operator)
+        if studio.ON:  # úvod studia: nový hero a služby, katalog appek jako jedna z částí
+            return studio.home(self, lang, rest, page)
+        return page(lang, None, t("title", lang), t("lead", lang), body + rest, self.operator)
 
     def support(self, lang):
         i = LANGS.index(lang)
@@ -1680,6 +1685,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                 if x["ok"] and x["platform"] == "mac" and not x.get("page"):
                     self.write(f'{pre}{dl_slug(lang)}/{x["id"]}/index.html', self.mac_page(x, lang), root)
                     urls[site_of(lang)].append((lang, self.mac_slug(x), LANGS))
+            if studio.ON:
+                urls[site_of(lang)] += studio.write_pages(self, lang, root, pre, page)
             if lang == "cs":
                 self.write("komander/index.html", self.komander(), root)
                 urls[site_of(lang)].append((lang, "komander", ["cs"]))
@@ -1719,6 +1726,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             # Aktuální verze appek pro Nastavení → Aktualizace (tools/updates/zapsat-verzi.sh je zapisuje při vydání)
             if VERSIONS.exists():
                 shutil.copy2(VERSIONS, root / "versions.json")
+            if studio.ON:
+                studio.copy_assets(root)
             if TRAVEL_FACTS.exists():  # /travel-facts.json – appky cachují, offline poslední známé + vestavěná záloha
                 shutil.copy2(TRAVEL_FACTS, root / "travel-facts.json")
             urls[site] += [base + p for p in self.privacy.values()]
@@ -1737,6 +1746,21 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             self.use(l404)
             nf = self.not_found(l404)
             self.write("404.html", page(l404, None, "404 – EasyForLife", "EasyForLife", nf, self.operator, relative=False).replace(head_script(l404, None), ""), root)
+        if not studio.LIVE:  # náhled studia: jen na testovací adrese, vrstva nad ostrým webem (server: hosts → [nahled, cz])
+            studio.ON = True
+            root, nurls = DIST / "nahled", []
+            for lang in [l for l in LANGS if site_of(l) == "cz"]:
+                self.use(lang)
+                pre = prefix(lang).lstrip("/")
+                pre = pre + "/" if pre else ""
+                self.write(f"{pre}index.html", self.home(lang), root)
+                nurls += [(lang, None, LANGS)] + studio.write_pages(self, lang, root, pre, page)
+            studio.copy_assets(root)
+            self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                       + "".join(f"<url><loc>{full(l, _sl(sl, l))}</loc></url>\n" for l, sl, _ in nurls) + "</urlset>\n", root)
+            self.write("robots.txt", "User-agent: *\nDisallow: /\n", root)
+            routes["hosts"][studio.PREVIEW_HOST] = ["nahled", "cz"]
+            studio.ON = False
         if EU_LIVE:  # staré adresy jazyků na .cz → .eu
             routes["redirects"] += [{"host": "easyforlife.cz", "prefix": f"/{l}/", "to": EU + prefix(l) + "/"} for l in LANGS if l != "cs"]
         else:  # .eu zatím bez vlastního webu → anglická verze na .cz

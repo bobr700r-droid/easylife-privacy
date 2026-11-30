@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c06c84">
+<title>Salon Vlnka – vzorový web | EasyForLife</title>
+<meta name="description" content="Smyšlený kadeřnický salon Vlnka – ukázka webu od EasyForLife.">
+<style>
+@font-face{font-family:"Bricolage";src:url(/s/fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage";src:url(/s/fonts/bricolage-grotesque-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--c:#c06c84;--c2:#9e4a63;--ink:#3a2530;--bg:#fbf4f2;--blush:#f5dde2;--peach:#fbe6d8;--muted:#7b5f6a;--serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif;--sans:"Bricolage",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c2);outline-offset:3px;border-radius:8px}
+.ef-bar{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;padding:.5rem 1rem;font-size:.78rem;background:var(--blush);color:var(--ink)}
+.ef-bar a{color:var(--c2);font-weight:600}
+.wrap{width:min(1140px,100% - 2rem);margin-inline:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0}
+.logo{font:italic 400 1.7rem var(--serif);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo svg{width:34px}
+nav{display:flex;gap:1.8rem;font-size:.92rem}
+nav a{text-decoration:none;opacity:.8}
+nav a:hover{opacity:1;color:var(--c2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.6rem;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;border:0;cursor:pointer;font:600 .95rem var(--sans);transition:transform .3s,background .3s,box-shadow .3s}
+.btn:hover{background:var(--c2);transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(158,74,99,.6)}
+.btn.soft{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--blush)}
+.btn.soft:hover{color:#fff}
+.hero{position:relative;padding:2rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.eyebrow{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--c2);font-weight:600}
+h1{font:400 clamp(3rem,6.6vw,5.6rem)/.98 var(--serif);letter-spacing:-.02em;margin:1rem 0 1.4rem}
+h1 i{color:var(--c)}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:38ch;margin-bottom:2rem}
+.acts{display:flex;gap:.8rem;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:.8rem;margin-top:2.2rem;font-size:.9rem;color:var(--muted)}
+.dots{display:flex}.dots i{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:block}
+.dots i:first-child{margin-left:0;background:linear-gradient(135deg,#e9a8b8,#c06c84)}.dots i:nth-child(2){background:linear-gradient(135deg,#f6c9a8,#d98c6a)}.dots i:nth-child(3){background:linear-gradient(135deg,#d7b6e3,#9a6fb0)}
+.visual{position:relative;aspect-ratio:1/1.05;max-width:520px;width:100%;justify-self:end}
+.blob{position:absolute;inset:4% 2% 0 8%;background:linear-gradient(150deg,#f3c7d1,#c06c84 70%);border-radius:58% 42% 50% 50%/48% 56% 44% 52%;animation:morph 12s ease-in-out infinite,appear .8s both}
+@keyframes morph{50%{border-radius:42% 58% 44% 56%/56% 42% 58% 44%}}
+@keyframes appear{from{transform:scale(.9)}}
+.visual svg.face{position:absolute;inset:0;width:100%;height:100%;animation:appear .8s .1s both}
+.wave path{animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{50%{transform:rotate(1.4deg) translateX(4px)}}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:.8rem 1rem;box-shadow:0 20px 40px -20px rgba(58,37,48,.35);font-size:.85rem;animation:float 5s ease-in-out infinite,appear .8s .3s both}
+.chip b{display:block;font:italic 1.15rem var(--serif)}
+.chip.a{left:-4%;bottom:16%}.chip.b{right:-2%;top:14%;animation-delay:-2.5s,.4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero-in>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-in>*:nth-child(2){animation-delay:.07s}.hero-in>*:nth-child(3){animation-delay:.14s}.hero-in>*:nth-child(4){animation-delay:.2s}.hero-in>*:nth-child(5){animation-delay:.26s}
+@keyframes up{from{transform:translateY(20px)}}
+section{padding:6rem 0}
+h2{font:400 clamp(2.2rem,4.4vw,3.6rem)/1.05 var(--serif);margin:.6rem 0 1rem}
+h2 i{color:var(--c)}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.sub{color:var(--muted);max-width:50ch}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.pcard{background:#fff;border-radius:28px;padding:2rem;transition:transform .4s,box-shadow .4s;position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--blush);right:-60px;top:-60px;transition:transform .6s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(158,74,99,.45)}
+.pcard:hover::before{transform:scale(1.5)}
+.pcard h3{font:italic 400 1.6rem var(--serif);position:relative;margin-bottom:1rem}
+.pcard ul{list-style:none;padding:0;position:relative}
+.pcard li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--blush);font-size:.95rem}
+.pcard li b{color:var(--c2);white-space:nowrap}
+.team{background:linear-gradient(180deg,var(--bg),var(--peach))}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem}
+.person{text-align:center}
+.person .av{aspect-ratio:3/4;border-radius:200px 200px 24px 24px;overflow:hidden;margin-bottom:1rem;transition:transform .5s,border-radius .5s}
+.person:hover .av{transform:translateY(-8px);border-radius:24px 200px 24px 200px}
+.person svg{width:100%;height:100%;display:block}
+.person h3{font:italic 400 1.35rem var(--serif)}
+.person p{font-size:.88rem;color:var(--muted)}
+.book .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.panel{background:#fff;border-radius:32px;padding:2rem;box-shadow:0 30px 70px -40px rgba(58,37,48,.45)}
+.step{margin-bottom:1.6rem}
+.step>span{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--c2);margin-bottom:.7rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{font:500 .92rem var(--sans);border:1.5px solid var(--blush);background:#fff;color:var(--ink);padding:.6rem 1rem;border-radius:14px;cursor:pointer;transition:.25s;text-align:left}
+.opt:hover{border-color:var(--c)}
+.opt[aria-pressed=true]{background:var(--c2);border-color:var(--c2);color:#fff;transform:scale(1.03)}
+.opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.opt small{display:block;font-size:.75rem;opacity:.8}
+.days .opt{text-align:center;min-width:64px}
+.days .opt b{display:block;font-size:1.2rem}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--blush);padding-top:1.3rem}
+.sum p{font-size:.95rem;color:var(--muted)}
+.sum p b{color:var(--ink)}
+.conf{display:none;text-align:center;padding:1rem 0}
+.conf.show{display:block;animation:up .6s both}
+.conf svg{width:80px;margin-bottom:1rem}
+.conf path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.info{display:grid;gap:1rem;margin-top:2rem}
+.info div{background:#fff;border-radius:18px;padding:1rem 1.2rem}
+.info b{display:block;font:italic 1.1rem var(--serif)}
+footer{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:.88rem}
+footer .logo{justify-content:center;margin-bottom:.5rem;color:var(--ink)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ nav{display:none}
+ .hero .wrap,.book .wrap{grid-template-columns:1fr}
+ .visual{justify-self:center;max-width:360px}
+ .prices{grid-template-columns:1fr}
+ .people{grid-template-columns:1fr 1fr}
+ section{padding:4rem 0}
+ .panel{padding:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.conf path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="ef-bar" role="note"><span>Ukázka webu od EasyForLife · smyšlená značka</span><a href="/webdesign/#ukazky">← Zpět na ukázky</a><a href="/poptavka/?sluzba=webdesign&amp;styl=kadernictvi">Chci podobný web</a></div>
+<header><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 14c6-10 12-10 18 0s12 10 18 0" fill="none" stroke="#c06c84" stroke-width="3.5" stroke-linecap="round"/></svg>Vlnka</a>
+ <nav aria-label="Hlavní"><a href="#cenik">Ceník</a><a href="#tym">Tým</a><a href="#rezervace">Rezervace</a></nav>
+ <a class="btn" href="#rezervace">Objednat se</a>
+</div></header>
+<main id="top">
+<section class="hero" style="padding-top:2rem"><div class="wrap">
+ <div class="hero-in">
+  <span class="eyebrow">Kadeřnický salon · střih · barva · péče</span>
+  <h1>Vlasy, které <i>se&nbsp;vlní</i> s&nbsp;vámi.</h1>
+  <p>Klidný salon s výhledem do zahrady. Konzultace ke každému střihu, šetrné barvy a čas jen pro vás.</p>
+  <div class="acts"><a class="btn" href="#rezervace">Rezervovat termín</a><a class="btn soft" href="#cenik">Ceník služeb</a></div>
+  <div class="rating"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>4 stylistky · volné termíny už zítra</span></div>
+ </div>
+ <div class="visual" aria-hidden="true">
+  <div class="blob"></div>
+  <svg class="face" viewBox="0 0 500 520">
+   <g class="wave"><path d="M170 150c-60 40-70 140-40 230 20 60 0 100-30 120h120c-30-60-30-140 0-200 20-40 40-80 30-150z" fill="#3a2530"/><path d="M330 150c60 40 76 150 40 240-20 50 10 90 40 110H290c20-60 20-140 0-200-20-40-30-90-20-150z" fill="#3a2530"/></g>
+   <ellipse cx="250" cy="240" rx="82" ry="100" fill="#f6d6c6"/>
+   <path d="M160 220c0-90 60-130 110-130 70 0 100 60 90 140-20-50-60-80-120-70-40 6-60 30-80 60z" fill="#4a2f3c"/>
+   <path d="M210 250q12-8 24 0M266 250q12-8 24 0" stroke="#3a2530" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M236 296q14 10 28 0" stroke="#9e4a63" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <circle cx="208" cy="280" r="12" fill="#f0a7b5" opacity=".6"/><circle cx="292" cy="280" r="12" fill="#f0a7b5" opacity=".6"/>
+   <path d="M216 336h68l10 80h-88z" fill="#f6d6c6"/><path d="M130 520c10-80 60-110 120-110s110 30 120 110z" fill="#fbf4f2"/>
+   <circle cx="168" cy="278" r="7" fill="#fbe6d8"/>
+  </svg>
+  <div class="chip a"><b>Balayage</b>přirozený přechod</div>
+  <div class="chip b"><b>Volno zítra</b>10:30 · 14:00</div>
+ </div>
+</div></section>
+
+<section id="cenik"><div class="wrap center">
+ <span class="eyebrow rv">Ceník</span>
+ <h2 class="rv">Krása bez <i>skrytých</i> položek</h2>
+ <p class="sub rv">Ceny jsou orientační podle délky vlasů. Přesnou cenu řekneme při konzultaci předem.</p>
+ <div class="prices" style="text-align:left">
+  <div class="pcard rv"><h3>Střih</h3><ul><li>Dámský střih a foukaná<b>od 690 Kč</b></li><li>Pánský střih<b>450 Kč</b></li><li>Dětský střih<b>290 Kč</b></li><li>Zastřižení ofiny<b>150 Kč</b></li></ul></div>
+  <div class="pcard rv"><h3>Barva</h3><ul><li>Barvení odrostů<b>od 990 Kč</b></li><li>Melír<b>od 1 390 Kč</b></li><li>Balayage<b>od 2 490 Kč</b></li><li>Tónování<b>590 Kč</b></li></ul></div>
+  <div class="pcard rv"><h3>Péče</h3><ul><li>Hloubková regenerace<b>490 Kč</b></li><li>Masáž hlavy<b>350 Kč</b></li><li>Společenský účes<b>od 890 Kč</b></li><li>Keratinové narovnání<b>od 2 990 Kč</b></li></ul></div>
+ </div>
+</div></section>
+
+<section class="team" id="tym"><div class="wrap center">
+ <span class="eyebrow rv">Tým</span>
+ <h2 class="rv">Čtyři páry <i>šikovných</i> rukou</h2>
+ <div class="people" id="people"></div>
+</div></section>
+
+<section class="book" id="rezervace"><div class="wrap">
+ <div>
+  <span class="eyebrow rv">Online rezervace</span>
+  <h2 class="rv">Vyberte si <i>chvilku</i> pro sebe</h2>
+  <p class="sub rv">Tři kroky a máte hotovo. Den předem vám pošleme připomínku.</p>
+  <div class="info">
+   <div class="rv"><b>Otevřeno</b>Út–Pá 9–19 · So 8–13</div>
+   <div class="rv"><b>Kde nás najdete</b>Smyšlená 5, Město (dvůr, 1. patro)</div>
+  </div>
+ </div>
+ <div class="panel rv" aria-live="polite">
+  <div id="flow">
+   <div class="step"><span>1 · Služba</span><div class="opts" id="svc" role="group" aria-label="Služba"></div></div>
+   <div class="step"><span>2 · Den</span><div class="opts days" id="days" role="group" aria-label="Den"></div></div>
+   <div class="step"><span>3 · Čas</span><div class="opts" id="times" role="group" aria-label="Čas"></div></div>
+   <div class="sum"><p id="sumtxt">Vyberte službu, den a čas.</p><button class="btn" id="go" disabled>Potvrdit termín</button></div>
+  </div>
+  <div class="conf" id="conf" tabindex="-1"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#f5dde2"/><path d="M24 41l11 11 21-23" fill="none" stroke="#9e4a63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="font:italic 400 2rem var(--serif)">Těšíme se na vás</h3><p id="conftxt" style="color:var(--muted);margin:.5rem 0 1.4rem"></p><button class="btn soft" id="again">Nová rezervace</button></div>
+ </div>
+</div></section>
+</main>
+<footer><a class="logo" href="#top">Vlnka</a>© 2026 Salon Vlnka – smyšlená značka · web od EasyForLife</footer>
+<script>
+document.documentElement.classList.add('js');
+const T=[["Bára","balayage a barvy",["#e9a8b8","#c06c84","#5a3542"]],["Klára","střihy a krátké vlasy",["#fbe6d8","#d98c6a","#2d1f26"]],["Ema","společenské účesy",["#e7d3ef","#9a6fb0","#8a5a3c"]],["Tereza","péče a regenerace",["#d9ece3","#6aa58a","#c99a5b"]]];
+people.innerHTML=T.map(p=>`<div class="person rv"><div class="av" style="background:linear-gradient(160deg,${p[2][0]},${p[2][1]})"><svg viewBox="0 0 150 200" aria-hidden="true"><path d="M40 90c-10 40-6 80-20 110h110c-14-30-10-70-20-110z" fill="${p[2][2]}"/><ellipse cx="75" cy="88" rx="30" ry="36" fill="#f6d6c6"/><path d="M42 86c0-34 22-50 36-50 26 0 36 22 32 52-8-20-24-28-44-24-12 4-18 12-24 22z" fill="${p[2][2]}"/><path d="M30 200c4-36 22-52 45-52s41 16 45 52z" fill="#fff" opacity=".85"/></svg></div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+const SV=[["Dámský střih",60,690],["Pánský střih",30,450],["Barvení odrostů",90,990],["Balayage",180,2490],["Regenerace",45,490]];
+const st={s:null,d:null,t:null};
+svc.innerHTML=SV.map((s,i)=>`<button class="opt" aria-pressed="false" data-i="${i}">${s[0]}<small>${s[1]} min · od ${s[2].toLocaleString('cs-CZ')} Kč</small></button>`).join('');
+const D=[];for(let i=1,n=0;n<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0||d.getDay()===1)continue;D.push(d);n++}
+days.innerHTML=D.map((d,i)=>`<button class="opt" aria-pressed="false" data-i="${i}"><small>${d.toLocaleDateString('cs-CZ',{weekday:'short'})}</small><b>${d.getDate()}.</b><small>${d.toLocaleDateString('cs-CZ',{month:'short'})}</small></button>`).join('');
+function renderTimes(){const sat=st.d!=null&&D[st.d].getDay()===6;const all=sat?["8:00","9:30","11:00","12:00"]:["9:00","10:30","12:00","13:30","15:00","16:30","18:00"];times.innerHTML=st.d==null?'<p style="color:var(--muted);font-size:.9rem">Nejprve vyberte den.</p>':all.map((t,i)=>`<button class="opt" aria-pressed="${st.t===t}" ${((st.d*3+i)%4===1)?'disabled aria-label="'+t+' obsazeno"':''} data-t="${t}">${t}</button>`).join('')}
+function sync(){[...svc.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===st.s));[...days.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===st.d));const ok=st.s!=null&&st.d!=null&&st.t;go.disabled=!ok;sumtxt.innerHTML=ok?`<b>${SV[st.s][0]}</b> · ${D[st.d].toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long'})} v <b>${st.t}</b>`:'Vyberte službu, den a čas.'}
+svc.onclick=e=>{const b=e.target.closest('.opt');if(b){st.s=+b.dataset.i;sync()}};
+days.onclick=e=>{const b=e.target.closest('.opt');if(b){st.d=+b.dataset.i;st.t=null;renderTimes();sync()}};
+times.onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){st.t=b.dataset.t;renderTimes();sync()}};
+renderTimes();
+go.onclick=()=>{conftxt.innerHTML=sumtxt.innerHTML+'<br><small>Ukázka – rezervace se nikam neodesílá.</small>';flow.hidden=true;conf.classList.add('show');conf.focus()};
+again.onclick=()=>{st.s=st.d=st.t=null;renderTimes();sync();conf.classList.remove('show');flow.hidden=false};
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+</script>
+</body>
+</html>

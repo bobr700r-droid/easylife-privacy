@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d4a3a">
+<title>Ateliér Kvádr – vzorový web | EasyForLife</title>
+<meta name="description" content="Smyšlený architektonický ateliér Kvádr – ukázka webu od EasyForLife.">
+<style>
+@font-face{font-family:"Bricolage";src:url(/s/fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage";src:url(/s/fonts/bricolage-grotesque-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--c:#3d4a3a;--ink:#161a15;--bg:#eceae4;--line:rgba(22,26,21,.14);--muted:#5d6459;--stone:#d6d3ca;--sans:"Bricolage","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+.ef-bar{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center;padding:.45rem 1rem;font:500 .74rem/1.4 var(--mono);letter-spacing:.02em;border-bottom:1px solid var(--line);color:var(--muted)}
+.ef-bar a{color:var(--ink)}
+.ef-bar .cta{font-weight:700}
+.wrap{width:min(1240px,100% - 2rem);margin-inline:auto}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc((min(1240px,100vw - 2rem))/6) 100%;background-position:center;opacity:.55}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:1.1rem}
+.logo i{width:22px;height:22px;background:var(--c);display:block;transform:rotate(45deg) scale(.8)}
+nav{display:flex;gap:2rem;font:500 .85rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
+nav a{text-decoration:none;opacity:.7;transition:opacity .2s}
+nav a:hover{opacity:1}
+.hero{padding:3vh 0 0;position:relative}
+.hero h1{font-weight:750;font-size:clamp(3.4rem,11vw,9.6rem);line-height:.84;letter-spacing:-.06em;text-transform:lowercase}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span b{display:block;font-weight:inherit;animation:rise .9s cubic-bezier(.2,.8,.1,1) both}
+.hero h1 span:nth-child(2) b{animation-delay:.08s;color:var(--c);padding-left:12vw}
+@keyframes rise{from{transform:translateY(22%)}}
+.hero-row{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:end;margin-top:2rem}
+.hero p{font-size:1.15rem;max-width:36ch;color:var(--muted);animation:fade .8s .3s both}
+.meta{display:flex;gap:2.5rem;margin-top:1.6rem;font:500 .8rem var(--mono);text-transform:uppercase;animation:fade .8s .4s both}
+.meta b{display:block;font:700 1.8rem var(--sans);letter-spacing:-.03em;text-transform:none}
+@keyframes fade{from{transform:translateY(12px)}}
+.comp{position:relative;height:clamp(220px,28vw,320px);animation:fade .9s .15s both}
+.comp svg{width:100%;height:100%}
+.comp .shade{animation:sun 9s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translateX(-30px)}}
+.coords{position:absolute;right:0;top:-1.6rem;font:500 .72rem var(--mono);color:var(--muted)}
+section{padding:7rem 0;border-top:1px solid var(--line)}
+.lbl{font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:1rem;display:block}
+h2{font-size:clamp(2.2rem,5vw,4.2rem);line-height:.95;letter-spacing:-.045em;font-weight:700;max-width:16ch}
+.filter{display:flex;gap:.3rem;margin:2.5rem 0 2rem;flex-wrap:wrap}
+.filter button{font:500 .82rem var(--mono);text-transform:uppercase;background:none;border:1px solid var(--line);padding:.55rem 1rem;cursor:pointer;color:var(--ink);transition:.25s}
+.filter button[aria-pressed=true],.filter button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.projects{display:grid;grid-template-columns:repeat(6,1fr);gap:1.4rem}
+.proj{grid-column:span 2;cursor:pointer;transition:opacity .4s,transform .4s}
+.proj.wide{grid-column:span 4}
+.proj.hide{display:none}
+.proj .pic{aspect-ratio:4/3;background:var(--stone);overflow:hidden;position:relative}
+.proj.wide .pic{aspect-ratio:16/9}
+.proj svg{width:100%;height:100%;display:block;transition:transform 1s cubic-bezier(.2,.8,.1,1)}
+.proj:hover svg{transform:scale(1.06)}
+.proj .cap{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.proj .cap b{font-weight:650}
+.proj .cap span{font:500 .78rem var(--mono);color:var(--muted)}
+.proj:focus-visible{outline-offset:6px}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.about p{font-size:1.25rem;line-height:1.5;margin-bottom:1.2rem}
+.principles{display:grid;gap:0;margin-top:1rem}
+.principles div{display:grid;grid-template-columns:4rem 1fr;padding:1.2rem 0;border-top:1px solid var(--line)}
+.principles i{font:500 .8rem var(--mono);font-style:normal;color:var(--c)}
+.contact{background:var(--c);color:#eef0ea;border:0}
+.contact h2{max-width:none;font-size:clamp(2.6rem,9vw,8rem)}
+.contact a.mail{display:inline-block;margin-top:2rem;font-size:clamp(1.3rem,3vw,2.2rem);font-weight:600;text-decoration:none;border-bottom:2px solid currentColor;transition:letter-spacing .4s}
+.contact a.mail:hover{letter-spacing:.02em}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem;font-size:.95rem}
+.cgrid .lbl{color:#b9c2b3}
+dialog{border:0;padding:0;max-width:min(900px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(22,26,21,.7);backdrop-filter:blur(4px)}
+dialog[open]{animation:fade .4s both}
+.dlg{display:grid;grid-template-columns:1.2fr 1fr}
+.dlg .pic{background:var(--stone);min-height:320px}
+.dlg .pic svg{width:100%;height:100%}
+.dlg .txt{padding:2rem}
+.dlg h3{font-size:2rem;letter-spacing:-.03em;line-height:1}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:1.4rem 0;font-size:.9rem}
+.dlg dt{font:500 .75rem var(--mono);text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.close{position:absolute;right:.8rem;top:.6rem;background:var(--ink);color:var(--bg);border:0;width:40px;height:40px;font-size:1.3rem;cursor:pointer}
+footer{padding:2rem 0;font:500 .78rem var(--mono);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.1,1)}
+.js .rv.in{opacity:1;transform:none}
+@supports (animation-timeline:view()){
+ .js .rv{opacity:1;transform:none;transition:none;animation:fade linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@media (max-width:860px){
+ nav{display:none}
+ .hero-row,.about .wrap,.dlg{grid-template-columns:1fr}
+ .projects{grid-template-columns:1fr}
+ .proj,.proj.wide{grid-column:auto}
+ .cgrid{grid-template-columns:1fr}
+ section{padding:4.5rem 0}
+ .hero h1 span:nth-child(2) b{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="ef-bar" role="note"><span>Ukázka webu od EasyForLife · smyšlená značka</span><a href="/webdesign/#ukazky">← Zpět na ukázky</a><a class="cta" href="/poptavka/?sluzba=webdesign&amp;styl=architekt">Chci podobný web →</a></div>
+<div class="wrap">
+<header>
+ <a class="logo" href="#top"><i aria-hidden="true"></i>Ateliér Kvádr</a>
+ <nav aria-label="Hlavní"><a href="#projekty">Projekty</a><a href="#atelier">Ateliér</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+<main id="top">
+<div class="hero">
+ <h1 aria-label="Prostor pro život"><span><b>prostor</b></span><span><b>pro život.</b></span></h1>
+ <div class="hero-row">
+  <div>
+   <p>Navrhujeme rodinné domy, interiéry a veřejné stavby s důrazem na světlo, poctivý materiál a místo, kde stojí.</p>
+   <div class="meta"><div><b>2009</b>založeno</div><div><b>6</b>architektů</div><div><b>Č/M</b>celá ČR</div></div>
+  </div>
+  <div class="comp" aria-hidden="true">
+   <span class="coords">49.19° N · 16.61° E</span>
+   <svg viewBox="0 0 700 400" preserveAspectRatio="xMidYMax meet">
+    <rect x="0" y="360" width="700" height="40" fill="#c9c5ba"/>
+    <rect x="80" y="120" width="300" height="240" fill="#3d4a3a"/>
+    <rect x="300" y="200" width="320" height="160" fill="#d6d3ca"/>
+    <rect x="300" y="200" width="320" height="10" fill="#161a15"/>
+    <rect x="340" y="240" width="120" height="120" fill="#161a15" opacity=".85"/>
+    <rect x="490" y="240" width="90" height="70" fill="#eceae4"/>
+    <rect x="120" y="160" width="40" height="160" fill="#eceae4" opacity=".9"/>
+    <rect x="180" y="160" width="12" height="160" fill="#eceae4" opacity=".4"/>
+    <polygon class="shade" points="380,120 470,120 380,200" fill="#161a15" opacity=".18"/>
+    <circle cx="610" cy="90" r="38" fill="none" stroke="#3d4a3a" stroke-width="2"/>
+    <line x1="40" y1="360" x2="40" y2="120" stroke="#161a15" stroke-width="1"/><line x1="34" y1="120" x2="46" y2="120" stroke="#161a15"/><text x="12" y="245" font-family="monospace" font-size="12" fill="#5d6459" transform="rotate(-90 22 245)">+8,400</text>
+   </svg>
+  </div>
+ </div>
+</div>
+
+<section id="projekty">
+ <span class="lbl rv">01 — Vybrané projekty</span>
+ <h2 class="rv">Stavby, které stárnou s&nbsp;grácií.</h2>
+ <div class="filter rv" role="group" aria-label="Filtr projektů"><button aria-pressed="true" data-f="vse">Vše</button><button aria-pressed="false" data-f="dum">Domy</button><button aria-pressed="false" data-f="interier">Interiéry</button><button aria-pressed="false" data-f="verejne">Veřejné</button></div>
+ <div class="projects" id="projects"></div>
+</section>
+
+<section class="about" id="atelier"><div class="wrap" style="width:100%">
+ <div><span class="lbl rv">02 — Ateliér</span><h2 class="rv">Méně tvarů, víc&nbsp;prostoru.</h2></div>
+ <div>
+  <p class="rv">Každý návrh začíná procházkou po pozemku a dlouhým rozhovorem. Teprve pak kreslíme.</p>
+  <div class="principles">
+   <div class="rv"><i>/a</i><span>Světlo jako hlavní materiál – orientace, okna a stíny řešíme jako první.</span></div>
+   <div class="rv"><i>/b</i><span>Poctivé materiály: beton, dřevo, vápenná omítka, kámen z okolí.</span></div>
+   <div class="rv"><i>/c</i><span>Rozpočet hlídáme od skici až po kolaudaci, bez překvapení.</span></div>
+   <div class="rv"><i>/d</i><span>Autorský dozor na stavbě je u nás samozřejmost.</span></div>
+  </div>
+ </div>
+</div></section>
+</main>
+</div>
+<section class="contact" id="kontakt"><div class="wrap">
+ <span class="lbl" style="color:#b9c2b3">03 — Kontakt</span>
+ <h2 class="rv">Pojďme kreslit.</h2>
+ <a class="mail" href="#kontakt" onclick="return false">studio@kvadr.example</a>
+ <div class="cgrid">
+  <div><span class="lbl">Ateliér</span>Smyšlená 8<br>Město 000 00</div>
+  <div><span class="lbl">Konzultace</span>Po–Čt 9–17<br>úvodní schůzka zdarma</div>
+  <div><span class="lbl">Telefon</span>+420 000 000 000</div>
+ </div>
+</div></section>
+<div class="wrap"><footer><span>© 2026 Ateliér Kvádr – smyšlená značka</span><span>Web: EasyForLife</span></footer></div>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="close" aria-label="Zavřít" onclick="dlg.close()">×</button><div class="dlg"><div class="pic" id="dpic"></div><div class="txt"><span class="lbl" id="dk"></span><h3 id="dt"></h3><dl id="dd"></dl><p id="dp"></p></div></div></dialog>
+<script>
+document.documentElement.classList.add('js');
+const S=[
+ '<rect width="400" height="300" fill="#d6d3ca"/><rect x="40" y="110" width="320" height="150" fill="#3d4a3a"/><polygon points="40,110 200,40 360,110" fill="#161a15"/><rect x="90" y="160" width="80" height="100" fill="#eceae4"/><rect x="230" y="150" width="90" height="50" fill="#eceae4" opacity=".6"/>',
+ '<rect width="400" height="300" fill="#c9c5ba"/><rect x="0" y="200" width="400" height="100" fill="#eceae4"/><rect x="60" y="80" width="120" height="160" fill="#161a15"/><circle cx="270" cy="150" r="70" fill="#3d4a3a"/><rect x="200" y="200" width="160" height="12" fill="#161a15"/>',
+ '<rect width="400" height="300" fill="#3d4a3a"/><rect x="30" y="140" width="340" height="130" fill="#d6d3ca"/><rect x="30" y="130" width="340" height="10" fill="#eceae4"/><g fill="#161a15"><rect x="60" y="170" width="20" height="100"/><rect x="120" y="170" width="20" height="100"/><rect x="180" y="170" width="20" height="100"/><rect x="240" y="170" width="20" height="100"/><rect x="300" y="170" width="20" height="100"/></g>',
+ '<rect width="400" height="300" fill="#eceae4"/><rect x="0" y="230" width="400" height="70" fill="#d6d3ca"/><rect x="80" y="70" width="70" height="160" fill="#3d4a3a"/><rect x="150" y="130" width="180" height="100" fill="#161a15"/><rect x="180" y="160" width="120" height="40" fill="#c9c5ba"/>',
+ '<rect width="400" height="300" fill="#161a15"/><rect x="40" y="40" width="200" height="220" fill="#3d4a3a"/><rect x="260" y="40" width="100" height="100" fill="#d6d3ca"/><rect x="260" y="160" width="100" height="100" fill="#eceae4" opacity=".3"/><circle cx="140" cy="150" r="40" fill="#d6d3ca"/>',
+ '<rect width="400" height="300" fill="#d6d3ca"/><polygon points="40,260 200,90 360,260" fill="#3d4a3a"/><polygon points="200,90 360,260 260,260" fill="#161a15"/><rect x="170" y="200" width="60" height="60" fill="#eceae4"/>'];
+const P=[
+ {t:"Dům pod lipou",k:"dum",r:"2025",m:"rodinný dům · 186 m²",d:"Dvougenerační dům se sedlovou střechou a kamennou podnoží zapuštěný do svahu.",w:1},
+ {t:"Knihovna Na Návsi",k:"verejne",r:"2024",m:"veřejná stavba · 640 m²",d:"Přestavba bývalé sýpky na knihovnu s čítárnou pod kruhovým světlíkem."},
+ {t:"Loft Tkalcovna",k:"interier",r:"2025",m:"interiér · 120 m²",d:"Byt v bývalé textilce. Zachovali jsme litinové sloupy a doplnili dubové vestavby."},
+ {t:"Atrium Vinohrad",k:"dum",r:"2023",m:"rodinný dům · 210 m²",d:"Přízemní dům kolem vnitřního dvora, chráněného před větrem i pohledy.",w:0},
+ {t:"Galerie Kostka",k:"verejne",r:"2022",m:"výstavní prostor · 300 m²",d:"Bílý kubus s jedním velkým oknem do parku, pro proměnné výstavy.",w:1},
+ {t:"Chata v Pasekách",k:"dum",r:"2024",m:"rekreační objekt · 64 m²",d:"Malá dřevostavba se strmou střechou a spaním v podkroví pod hvězdami."}];
+const pr=document.getElementById('projects');
+pr.innerHTML=P.map((p,i)=>`<article class="proj rv${p.w?' wide':''}" data-k="${p.k}" data-i="${i}" tabindex="0" role="button" aria-label="Detail projektu ${p.t}"><div class="pic"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[i]}</svg></div><div class="cap"><b>${p.t}</b><span>${p.r} · ${p.m.split(' · ')[0]}</span></div></article>`).join('');
+const dlg=document.getElementById('dlg');
+function open(i){const p=P[i];dpic.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[i]}</svg>`;dk.textContent='Projekt '+String(i+1).padStart(2,'0');dt.textContent=p.t;dd.innerHTML=`<dt>Rok</dt><dd>${p.r}</dd><dt>Typ</dt><dd>${p.m}</dd><dt>Stav</dt><dd>realizováno</dd>`;dp.textContent=p.d;dlg.showModal()}
+pr.addEventListener('click',e=>{const a=e.target.closest('.proj');if(a)open(+a.dataset.i)});
+pr.addEventListener('keydown',e=>{const a=e.target.closest('.proj');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+a.dataset.i)}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;pr.querySelectorAll('.proj').forEach(el=>{el.classList.toggle('hide',f!=='vse'&&el.dataset.k!==f);el.classList.toggle('wide',f==='vse'&&!!P[el.dataset.i].w)})}));
+if(!CSS.supports('animation-timeline','view()')){const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+</script>
+</body>
+</html>
