@@ -110,10 +110,37 @@ function poptavka(req, res) {
     h.push(now); HITS.set(ip, h);
     const row = { at: new Date().toISOString(), ...f };
     console.log("poptavka", JSON.stringify(row));
-    if (!POPTAVKY_FILE) return out(200, { ok: true });
-    fs.appendFile(POPTAVKY_FILE, JSON.stringify(row) + "\n", (e) => e ? out(500, { ok: false }) : out(200, { ok: true }));
+    if (!POPTAVKY_FILE) { hubQueue(row); return out(200, { ok: true }); }
+    fs.appendFile(POPTAVKY_FILE, JSON.stringify(row) + "\n", (e) => { if (e) return out(500, { ok: false }); hubQueue(row); out(200, { ok: true }); });
   });
 }
+// Oznámení o poptávce přes Mainhub (POST /api/notify, podpis v1 klíčem HUB_SSO_SECRET = HUB_APP_SECRET_WEB v hubu, use 'notify').
+// Neodeslané čekají v HUB_PENDING_FILE a zkouší se znovu každých 5 min (hub nedostupný → poptávka se neztratí).
+const HUB_PENDING_FILE = process.env.HUB_PENDING_FILE || (POPTAVKY_FILE ? path.join(path.dirname(POPTAVKY_FILE), "poptavky-hub.json") : "");
+let hubPending = (() => { try { return JSON.parse(fs.readFileSync(HUB_PENDING_FILE, "utf8")); } catch { return []; } })(), hubBusy = false;
+const hubSave = () => { if (HUB_PENDING_FILE) try { fs.writeFileSync(HUB_PENDING_FILE, JSON.stringify(hubPending)); } catch (e) { console.error("poptavka hub uložení", e.message); } };
+function hubToken(email) {
+  const now = Math.floor(Date.now() / 1000);
+  const p = Buffer.from(JSON.stringify({ iss: "web", aud: "mainhub", use: "notify", email, jti: crypto.randomUUID(), iat: now, exp: now + 60 })).toString("base64url");
+  return `v1.${p}.${crypto.createHmac("sha256", process.env.HUB_SSO_SECRET).update(`v1.${p}`).digest("base64url")}`;
+}
+async function hubSend(r) {
+  const res = await fetch(`${(process.env.HUB_URL || "https://hub.luksafoto.cz").replace(/\/$/, "")}/api/notify`, { method: "POST", signal: AbortSignal.timeout(10000),
+    headers: { authorization: `Bearer ${hubToken(process.env.HUB_USER_EMAIL)}`, "x-hub-app": "web", "content-type": "application/json", "user-agent": `EasyForLife-web/${VERSION}` },
+    body: JSON.stringify({ event: "new_inquiry", priority: "high", dedupeKey: `poptavka-${r.at}-${r.email}`,
+      title: `Nová poptávka: ${r.jmeno}${r.firma ? ` (${r.firma})` : ""}`,
+      body: [r.typ.join(", ") || "typ neuveden", r.rozpocet && `rozpočet ${r.rozpocet}`, r.termin && `termín ${r.termin}`, r.email, r.telefon].filter(Boolean).join(" · ") + ` — ${r.zprava.slice(0, 600)}` }) });
+  if (!res.ok) throw new Error(`hub ${res.status}`);
+}
+async function hubFlush() {
+  if (hubBusy || !hubPending.length || !process.env.HUB_SSO_SECRET || !process.env.HUB_USER_EMAIL) return;
+  hubBusy = true;
+  try { while (hubPending.length) { await hubSend(hubPending[0]); hubPending.shift(); hubSave(); } }
+  catch (e) { console.error("poptavka → Mainhub, zkusím znovu za 5 min:", String(e.message).slice(0, 120)); }
+  finally { hubBusy = false; }
+}
+function hubQueue(row) { hubPending.push(row); hubSave(); hubFlush(); }
+setInterval(hubFlush, Number(process.env.HUB_RETRY_MS) || 5 * 60e3).unref(); hubFlush();
 const redirect = (res, to, code = 301) => { res.writeHead(code, { location: to, "cache-control": "public, max-age=3600" }); res.end(); };
 
 http.createServer((req, res) => {
