@@ -115,6 +115,7 @@ H = {
     "nav_demo": ["Ukázky", "Work", "Ukážky", "Arbeiten", "Trabajos", "Realizacje"],
     "nav_price": ["Ceník", "Pricing", "Cenník", "Preise", "Precios", "Cennik"],
     "nav_apps": ["Appky", "Apps", "Appky", "Apps", "Apps", "Aplikacje"],
+    "nav_dl": ["Ke stažení", "Download", "Na stiahnutie", "Download", "Descargas", "Do pobrania"],
     "cta": ["Poptávka", "Get in touch", "Dopyt", "Anfrage", "Contacto", "Zapytanie"],
     "cta_long": ["Napsat poptávku", "Tell us about your project", "Napísať dopyt", "Anfrage senden", "Cuéntanos tu proyecto", "Napisz zapytanie"],
     "title": ["EasyForLife – weby, e-shopy, aplikace a animace", "EasyForLife – websites, apps and animation", "EasyForLife – weby, e-shopy, aplikácie a animácie",

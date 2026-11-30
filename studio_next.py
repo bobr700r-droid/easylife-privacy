@@ -32,6 +32,7 @@ def nav(lang, url):
     if cs:
         items.append((tl("nav_price", lang), "/cenik/"))
     items.append((tl("nav_apps", lang), "/appky/" if cs else f"{h}#apps"))
+    items.append((tl("nav_dl", lang), url(lang, "ke-stazeni" if lang in ("cs", "sk") else "download")))
     return "".join(f'<a href="{u}">{esc(n)}</a>' for n, u in items)
 
 def ask_url(lang, sluzba=""):

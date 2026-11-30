@@ -10,7 +10,7 @@ tady se jen odkazují. Obsah detailů appek je v site/apps/<id>.json (popis, fun
 webu ve slovníku T. Ikony se kopírují z <App>/…/AppIcon.appiconset do docs/icons/ (sips + cwebp),
 favicon a OG obrázek kreslí site/art.swift (jen když chybí; vynutit: python3 build.py --art).
 """
-import datetime, email.utils, html, urllib.parse, json, math, os, pathlib, shutil, socket, subprocess, sys, zlib
+import datetime, email.utils, hashlib, html, urllib.parse, json, math, os, pathlib, shutil, socket, subprocess, sys, zlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "site"))
 import eco  # site/eco.py – jak spolu appky spolupracují
 import studio  # studio.py – služby studia (weby, aplikace, animace…), nový úvod; studio.LIVE = ostře, jinak jen náhled
@@ -241,12 +241,12 @@ T = {
   "open_web": ['Otevřít web', 'Open web app', 'Otvoriť web', 'Web-App öffnen', 'Abrir la web', 'Otwórz w przeglądarce'],
   "platforms": ['Platformy', 'Platforms', 'Platformy', 'Plattformen', 'Plataformas', 'Platformy'],
   "dl_title": ["Ke stažení", "Download", "Na stiahnutie", "Download", "Descargas", "Do pobrania"],
-  "dl_lead": ["Aplikace pro Mac a Windows, které nejsou v App Storu ani v TestFlightu. Stáhneš je přímo odsud – podepsané, ověřené a s automatickými aktualizacemi.",
-              "Apps for Mac and Windows that aren’t on the App Store or TestFlight. Download them right here – signed, verified and with automatic updates.",
-              "Aplikácie pre Mac a Windows, ktoré nie sú v App Store ani v TestFlighte. Stiahneš ich priamo odtiaľto – podpísané, overené a s automatickými aktualizáciami.",
-              "Apps für Mac und Windows, die es nicht im App Store oder bei TestFlight gibt. Lade sie direkt hier – signiert, geprüft und mit automatischen Updates.",
-              "Apps para Mac y Windows que no están en la App Store ni en TestFlight. Descárgalas aquí mismo: firmadas, verificadas y con actualizaciones automáticas.",
-              "Aplikacje na Maca i Windows, których nie ma w App Store ani w TestFlight. Pobierzesz je tutaj – podpisane, sprawdzone i z automatycznymi aktualizacjami."],
+  "dl_lead": ["Aplikace pro Windows a Mac, které nejsou v App Storu ani v TestFlightu. Stáhnete je přímo odsud – zdarma, s kontrolním součtem SHA-256 a automatickými aktualizacemi.",
+              "Apps for Windows and Mac that aren’t on the App Store or TestFlight. Download them right here – free, with a SHA-256 checksum and automatic updates.",
+              "Aplikácie pre Windows a Mac, ktoré nie sú v App Store ani v TestFlighte. Stiahnete ich priamo odtiaľto – zadarmo, s kontrolným súčtom SHA-256 a automatickými aktualizáciami.",
+              "Apps für Windows und Mac, die es nicht im App Store oder bei TestFlight gibt. Lade sie direkt hier – kostenlos, mit SHA-256-Prüfsumme und automatischen Updates.",
+              "Apps para Windows y Mac que no están en la App Store ni en TestFlight. Descárgalas aquí mismo: gratis, con suma SHA-256 y actualizaciones automáticas.",
+              "Aplikacje na Windows i Maca, których nie ma w App Store ani w TestFlight. Pobierzesz je tutaj – za darmo, z sumą SHA-256 i automatycznymi aktualizacjami."],
   "dl_count": ["Staženo {n}×", "Downloaded {n}×", "Stiahnuté {n}×", "{n}× heruntergeladen", "Descargada {n} veces", "Pobrano {n}×"],
   "mac_get": ["Stáhnout pro Mac", "Download for Mac", "Stiahnuť pre Mac", "Für den Mac laden", "Descargar para Mac", "Pobierz na Maca"],
   "mac_busy": ["Stahování začalo…", "Download started…", "Sťahovanie začalo…", "Download gestartet…", "Descarga iniciada…", "Pobieranie rozpoczęte…"],
@@ -283,7 +283,37 @@ T = {
               "Beta-Apps (TestFlight für iPhone, iPad und Mac, Google Play für Android) sind nicht öffentlich. Schreib uns eine E-Mail mit der Bitte um eine Testeinladung – nenne die App und die E-Mail deiner Apple-ID oder deines Google-Kontos.",
               "Las apps en beta (TestFlight para iPhone, iPad y Mac, Google Play para Android) no son públicas. Escríbenos pidiendo una invitación: indica la app y el correo de tu Apple ID o cuenta de Google.",
               "Aplikacje w fazie beta (TestFlight na iPhone’a, iPada i Maca, Google Play na Androida) nie są publiczne. Napisz do nas e-mail z prośbą o zaproszenie – podaj nazwę aplikacji i e-mail swojego Apple ID lub konta Google."],
-  "dl_beta_btn": ["Požádat o testování", "Ask for a test invite", "Požiadať o testovanie", "Testeinladung anfragen", "Pedir una invitación", "Poproś o zaproszenie"]
+  "dl_beta_btn": ["Požádat o testování", "Ask for a test invite", "Požiadať o testovanie", "Testeinladung anfragen", "Pedir una invitación", "Poproś o zaproszenie"],
+  "dl_sys": ["Systém", "System", "Systém", "System", "Sistema", "System"],
+  "dl_ver": ["Verze", "Version", "Verzia", "Version", "Versión", "Wersja"],
+  "dl_size": ["Velikost", "Size", "Veľkosť", "Größe", "Tamaño", "Rozmiar"],
+  "dl_copy": ["Kopírovat", "Copy", "Kopírovať", "Kopieren", "Copiar", "Kopiuj"],
+  "dl_copied": ["Zkopírováno", "Copied", "Skopírované", "Kopiert", "Copiado", "Skopiowano"],
+  "dl_how": ["Jak nainstalovat", "How to install", "Ako nainštalovať", "So installierst du", "Cómo instalar", "Jak zainstalować"],
+  "dl_k": ["Mimo App Store a TestFlight", "Outside the App Store and TestFlight", "Mimo App Store a TestFlight", "Außerhalb von App Store und TestFlight", "Fuera de la App Store y TestFlight", "Poza App Store i TestFlight"],
+  "dl_win_steps": [["Stáhněte instalačku .exe a spusťte ji.", "Pokud Windows ukáže „Systém Windows ochránil váš počítač“ (SmartScreen), klikněte na Další informace → Přesto spustit. Instalačka zatím nemá placený certifikát, kontrolní součet SHA-256 výše ověří, že soubor je pravý.", "Nové verze si appka stáhne a nainstaluje sama."],
+                   ["Download the .exe installer and run it.", "If Windows shows “Windows protected your PC” (SmartScreen), click More info → Run anyway. The installer isn’t signed with a paid certificate yet – the SHA-256 checksum above confirms the file is genuine.", "The app downloads and installs new versions itself."],
+                   ["Stiahnite inštalačku .exe a spustite ju.", "Ak Windows ukáže „Systém Windows ochránil váš počítač“ (SmartScreen), kliknite na Ďalšie informácie → Spustiť aj tak. Kontrolný súčet SHA-256 vyššie overí, že súbor je pravý.", "Nové verzie si aplikácia stiahne a nainštaluje sama."],
+                   ["Lade den .exe-Installer und starte ihn.", "Zeigt Windows „Der Computer wurde durch Windows geschützt“ (SmartScreen), klicke auf Weitere Informationen → Trotzdem ausführen. Die SHA-256-Prüfsumme oben bestätigt, dass die Datei echt ist.", "Neue Versionen lädt und installiert die App selbst."],
+                   ["Descarga el instalador .exe y ejecútalo.", "Si Windows muestra «Windows protegió su PC» (SmartScreen), pulsa Más información → Ejecutar de todas formas. La suma SHA-256 de arriba confirma que el archivo es auténtico.", "La app descarga e instala sola las nuevas versiones."],
+                   ["Pobierz instalator .exe i uruchom go.", "Jeśli Windows pokaże „System Windows ochronił ten komputer” (SmartScreen), kliknij Więcej informacji → Uruchom mimo to. Suma SHA-256 powyżej potwierdza, że plik jest oryginalny.", "Nowe wersje aplikacja pobierze i zainstaluje sama."]],
+  "dl_gk": ["Instalačky pro Mac jsou podepsané (Developer ID) a ověřené Applem, macOS je otevře bez varování. Kdyby přesto Gatekeeper spuštění zastavil, otevřete Nastavení systému → Soukromí a zabezpečení → Přesto otevřít.",
+            "Mac installers are signed (Developer ID) and notarised by Apple, so macOS opens them without warnings. If Gatekeeper still blocks the app, open System Settings → Privacy & Security → Open Anyway.",
+            "Inštalačky pre Mac sú podpísané (Developer ID) a overené Applom, macOS ich otvorí bez varovania. Ak by Gatekeeper spustenie zastavil, otvorte Nastavenia systému → Súkromie a bezpečnosť → Napriek tomu otvoriť.",
+            "Mac-Installer sind signiert (Developer ID) und von Apple notarisiert, macOS öffnet sie ohne Warnung. Blockiert Gatekeeper trotzdem, öffne Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen.",
+            "Los instaladores para Mac están firmados (Developer ID) y notarizados por Apple, macOS los abre sin avisos. Si Gatekeeper aun así lo bloquea, abre Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
+            "Instalatory na Maca są podpisane (Developer ID) i notaryzowane przez Apple, macOS otworzy je bez ostrzeżeń. Jeśli Gatekeeper mimo to zablokuje, otwórz Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to."],
+  "sup_k": ["Podpora", "Support", "Podpora", "Unterstützung", "Apoyo", "Wsparcie"],
+  "sup_t": ["Podpořte vývoj", "Support development", "Podporte vývoj", "Entwicklung unterstützen", "Apoya el desarrollo", "Wesprzyj rozwój"],
+  "sup_p": ["Appky ke stažení jsou zdarma a dělám je ve volném čase. Jestli vám pomáhají, budu moc rád za jakoukoli podporu – naskenujte QR kód v aplikaci své banky (QR Platba), účet se vyplní sám a částku si zvolíte.",
+            "The downloadable apps are free and I build them in my spare time. If they help you, any support is very welcome – scan the QR code in your Czech banking app (QR Platba) or send a transfer to the IBAN below.",
+            "Aplikácie na stiahnutie sú zadarmo a robím ich vo voľnom čase. Ak vám pomáhajú, budem rád za akúkoľvek podporu – naskenujte QR kód v aplikácii svojej banky alebo pošlite platbu na IBAN nižšie.",
+            "Die Apps zum Herunterladen sind kostenlos und entstehen in meiner Freizeit. Wenn sie dir helfen, freue ich mich über jede Unterstützung – per QR-Code in einer tschechischen Banking-App oder per Überweisung an die IBAN unten.",
+            "Las apps descargables son gratuitas y las hago en mi tiempo libre. Si te ayudan, cualquier apoyo es bienvenido: escanea el código QR en una app bancaria checa o haz una transferencia al IBAN de abajo.",
+            "Aplikacje do pobrania są darmowe i tworzę je w wolnym czasie. Jeśli ci pomagają, każde wsparcie mile widziane – zeskanuj kod QR w czeskiej aplikacji bankowej lub wyślij przelew na IBAN poniżej."],
+  "sup_acc": ["Účet (IBAN)", "Account (IBAN)", "Účet (IBAN)", "Konto (IBAN)", "Cuenta (IBAN)", "Konto (IBAN)"],
+  "sup_to": ["Příjemce", "Recipient", "Príjemca", "Empfänger", "Beneficiario", "Odbiorca"],
+  "sup_thx": ["Díky!", "Thank you!", "Ďakujem!", "Danke!", "¡Gracias!", "Dziękuję!"],
 }
 
 def t(key, lang):
@@ -296,7 +326,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.13.1"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.14.0"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -478,9 +508,11 @@ def gh_release(repo, asset, upd):
     last = max(rel, key=lambda r: r["published_at"] or "")
     out["version"] = last["tag_name"].lstrip("v")
     out["date"] = (last["published_at"] or "")[:10]
-    size = next((x["size"] for x in last["assets"] if x["name"] == asset), None)
-    if size:
-        out["size"] = size
+    x = next((x for x in last["assets"] if x["name"] == asset), None)
+    if x:
+        out["size"] = x["size"]
+        if (x.get("digest") or "").startswith("sha256:"):
+            out["sha256"] = x["digest"][7:]
     return out
 
 # Počítadlo stažení: obnoví čísla z GitHub API v prohlížeči (cache 1 h v localStorage, limit API 60/h na IP)
@@ -497,6 +529,11 @@ d=d.map(function(x){return{assets:x.assets.map(function(a){return{name:a.name,do
 MAC_SCRIPT = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-busy]');if(!a||a.getAttribute('aria-busy'))return;
 var s=a.querySelector('small'),o=s.textContent;s.textContent=a.dataset.busy;a.setAttribute('aria-busy','true');
 setTimeout(function(){s.textContent=o;a.removeAttribute('aria-busy')},4000)});</script>"""
+
+SUPPORT_IBAN = "CZ24 0800 0000 0020 3178 5073"  # = QR Platba v Herně (renderer/support-qr.svg → site/studio-next/podpora-qr.svg)
+COPY_SCRIPT = """<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-copy]');if(!b)return;
+var o=b.textContent;var done=function(){b.textContent=b.dataset.done;b.classList.add('on');setTimeout(function(){b.textContent=o;b.classList.remove('on')},1800)};
+if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).then(done,function(){});});</script>"""
 
 def dl_slug(lang):
     """Ke stažení: /ke-stazeni/ (cs, sk), jinak /download/."""
@@ -1347,7 +1384,8 @@ class Site:
                     dmg = KOMANDER / f"Komander-{ver}.dmg"
                     a["ok"] = bool(ver and dmg.exists())
                     if a["ok"]:
-                        a.update(version=ver, size=dmg.stat().st_size, min="15.0", arch="universal", href=f"/komander/{dmg.name}", icon="/komander/icon.png")
+                        a.update(version=ver, size=dmg.stat().st_size, min="15.0", arch="universal", href=f"/komander/{dmg.name}", icon="/komander/icon.png",
+                                 sha256=hashlib.sha256(dmg.read_bytes()).hexdigest())
                     continue
                 a["asset"] = f'{a["file"]}.{a.get("ext", "dmg")}'
                 a["href"] = f'https://github.com/bobr700r-droid/{a["repo"]}/releases/latest/download/{a["asset"]}'
@@ -1411,47 +1449,58 @@ class Site:
             return [f'Windows {a["min"]}+', a.get("arch", "x64"), mb(a["size"])]
         return [f'macOS {a["min"].removesuffix(".0")}+', t("dl_uni" if a.get("arch") == "universal" else "dl_arm", lang), mb(a["size"])]
 
+    def support_block(self, lang):
+        """Podpořte vývoj: stejná QR Platba jako v Herně (/s/podpora-qr.svg) + IBAN."""
+        return (f'<section class="x-sec x-sup" id="podpora"><div class="wrap x-sup-g"><div><p class="x-k">{t("sup_k", lang)}</p>'
+                f'<h2>{t("sup_t", lang)}</h2><p class="x-lead">{t("sup_p", lang)}</p>'
+                f'<dl class="x-dl"><div><dt>{t("sup_acc", lang)}</dt><dd>{SUPPORT_IBAN}</dd></div><div><dt>{t("sup_to", lang)}</dt><dd>Lukáš Ochrana</dd></div></dl>'
+                f'<p class="x-note">{t("sup_thx", lang)}</p></div>'
+                f'<figure class="x-qr rv"><img src="{self.on_cz("/s/podpora-qr.svg", lang)}" alt="QR Platba" width="260" height="260"><figcaption>QR Platba</figcaption></figure></div></section>')
+
     def downloads(self, lang):
-        """Ke stažení: appky mimo App Store a TestFlight ze site/downloads.json (Mac a Windows)."""
+        """Ke stažení (vzhled 1.14): appky mimo App Store a TestFlight ze site/downloads.json – Windows, pak Mac; SHA-256 z GitHubu, podpora QR."""
         tx = lambda m: m.get(lang) or m.get("cs" if lang == "sk" else "en") or m.get("en", "")
+        ol = lambda xs: "<ol>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ol>"
         def card(a, k):
-            if not a["ok"]:
-                return ""
-            facts = " · ".join(esc(x) for x in self.dl_facts(a, lang))
-            cnt = self.dl_count(a, lang)
-            req = f'<p class="dl-req">{t("dl_req", lang)}: {esc(tx(a["req"]))}</p>' if a.get("req") else ""
-            upd = f'<p class="dl-upd">{icon("check")}<span>{t("dl_upd", lang)}</span></p>' if a.get("updates") else ""
-            ss = f'<p class="dl-req">{esc(tx(a["smartscreen"]))}</p>' if a.get("smartscreen") else ""
+            facts = self.dl_facts(a, lang)
+            date = datetime.date.fromisoformat(a["date"]).strftime("%-d. %-m. %Y" if lang != "en" else "%-d %b %Y") if a.get("date") else ""
+            rows = [(t("dl_sys", lang), " · ".join(facts[:2])), (t("dl_ver", lang), a["version"] + (f" ({date})" if date else "")), (t("dl_size", lang), facts[2])]
+            if a.get("req"):
+                rows.append((t("dl_req", lang), tx(a["req"])))
+            dl = "".join(f"<div><dt>{esc(h)}</dt><dd>{esc(v)}</dd></div>" for h, v in rows)
+            if a.get("sha256"):
+                dl += (f'<div class="x-sha"><dt>SHA-256</dt><dd><code>{esc(a["sha256"])}</code>'
+                       f'<button type="button" class="x-copy" data-copy="{esc(a["sha256"])}" data-done="{t("dl_copied", lang)}">{t("dl_copy", lang)}</button></dd></div>')
+            cnt = self.dl_count(a, lang, "x-cnt")
             more = ""
             if a.get("page"):
                 pl = a.get("pageLangs") or LANGS
-                href = url(lang, a["page"].strip("/")) if lang in pl else full(pl[0], a["page"].strip("/"))
-                more = f'<a class="ghost" href="{href}">{t("dl_more", lang)}</a>'
+                more = f'<a class="x-link" href="{url(lang, a["page"].strip("/")) if lang in pl else full(pl[0], a["page"].strip("/"))}">{t("dl_more", lang)}</a>'
             elif a["platform"] == "mac":
-                more = f'<a class="ghost" href="{url(lang, self.mac_slug(a)[lang])}">{t("dl_more", lang)}</a>'
-            get = self.mac_btns(a, lang) if a["platform"] == "mac" else f'<a class="btn" href="{esc(a["href"])}" download>{t("dl_btn", lang)} <span>↓</span></a>'
-            return (f'<article class="dl-card rv" style="--rd:{k * 60}ms"><div class="dl-head"><img src="{self.on_cz(a["icon"], lang)}" alt="" width="72" height="72" loading="lazy">'
-                    f'<div><h3>{esc(a["name"])}</h3><p class="dl-ver">{esc(a["version"])}</p></div></div>'
-                    f'<p class="dl-desc">{esc(tx(a["desc"]))}</p>{req}<p class="dl-facts">{facts}{" · " + cnt if cnt else ""}</p>{upd}{ss}'
-                    f'<div class="dl-act">{get}{more}</div></article>')
-        apps = self.dl_apps()
-        mac = "".join(card(a, k) for k, a in enumerate(x for x in apps if x["platform"] == "mac"))
-        win = "".join(card(a, k) for k, a in enumerate(x for x in apps if x["platform"] == "windows"))
-        if not win:
-            win = (f'<article class="dl-card soon rv"><div class="dl-head"><div><h3>{t("dl_win_soon", lang)}</h3></div></div>'
-                   f'<p class="dl-desc">{t("dl_win_lead", lang)}</p></article>')
-        steps = "".join(f"<li>{esc(x)}</li>" for x in T["dl_steps"][LANGS.index(lang)])
+                more = f'<a class="x-link" href="{url(lang, self.mac_slug(a)[lang])}">{t("dl_more", lang)}</a>'
+            ap = a.get("apple") or ""
+            alt = f'<a class="x-link" href="{esc(ap)}" rel="noopener">{"TestFlight" if "testflight" in ap else "App Store"}</a>' if ap else ""
+            steps = T["dl_win_steps"][LANGS.index(lang)] if a["platform"] == "windows" else T["dl_steps"][LANGS.index(lang)][:3 if a.get("updates") else 2]
+            return (f'<article class="x-get rv" style="--rd:{k * 50}ms" id="{a["id"]}"><img class="x-get-i" src="{self.on_cz(a["icon"], lang)}" alt="" width="88" height="88" loading="lazy">'
+                    f'<div class="x-get-b"><p class="x-k">{"Windows" if a["platform"] == "windows" else "macOS"}{" · " + cnt if cnt else ""}</p><h3>{esc(a["name"])}</h3>'
+                    f'<p class="x-get-d">{esc(tx(a["desc"]))}</p><dl class="x-get-f">{dl}</dl>'
+                    f'<p class="x-act"><a class="x-btn" href="{esc(self.on_cz(a["href"], lang))}" download data-busy="{esc(t("mac_busy", lang))}">'
+                    f'<small>{t("dl_btn", lang)} {esc(a["version"])}</small> <span aria-hidden="true">↓</span></a>{alt}{more}</p>'
+                    f'<details class="x-how"><summary>{t("dl_how", lang)}</summary>{ol(steps)}</details></div></article>')
+        apps = [a for a in self.dl_apps() if a["ok"]]
+        grp = lambda h, xs: (f'<div class="x-grp"><div class="x-grp-h"><h2>{h}</h2></div><div class="x-gets">{"".join(card(a, k) for k, a in enumerate(xs))}</div></div>') if xs else ""
+        win, mac = [a for a in apps if a["platform"] == "windows"], [a for a in apps if a["platform"] == "mac"]
         mail = f"mailto:{CONTACT}?subject=EasyForLife%20%E2%80%93%20testov%C3%A1n%C3%AD"
-        body = (f'<section class="page-top"><div class="blobs"><i></i><i></i><i></i></div><div class="wrap"><div class="detail">'
-                f'<h1>{t("dl_title", lang)}</h1><p class="lead">{t("dl_lead", lang)}</p></div></div></section>'
-                f'<div class="wrap"><h2 class="sub rv">Windows</h2><div class="dl-grid">{win}</div>'
-                f'<h2 class="sub rv">Mac</h2><div class="dl-grid">{mac}</div>'
-                f'<p class="note">{icon("shield")}<span>{t("dl_sign", lang)}</span></p>'
-                f'<div class="detail"><h2 class="sub rv">{t("dl_install", lang)}</h2><ol>{steps}</ol></div>'
-                f'<div class="dl-beta rv"><h2>{t("dl_beta_t", lang)}</h2><p>{t("dl_beta", lang)}</p>'
-                f'<p class="actions"><a class="btn big" href="{mail}">{t("dl_beta_btn", lang)} <span>→</span></a><a class="ghost" href="{mail}">{CONTACT}</a></p></div></div>'
-                + DL_SCRIPT + MAC_SCRIPT)
-        return page(lang, {l: dl_slug(l) for l in LANGS}, f'{t("dl_title", lang)} – Mac {"a" if lang in ("cs", "sk") else "&"} Windows | EasyForLife',
+        body = (f'<section class="x-top"><div class="wrap"><p class="x-k">{t("dl_k", lang)}</p><h1>{t("dl_title", lang)}</h1><p class="x-lead">{t("dl_lead", lang)}</p>'
+                f'<p class="x-act">{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
+                f'<a class="x-link" href="#podpora">{t("sup_t", lang)}</a></p></div></section>'
+                f'<section class="x-sec x-tight"><div class="wrap">{grp("Windows", win)}{grp("Mac", mac)}'
+                f'<p class="x-note">{t("dl_gk", lang)}</p></div></section>'
+                + self.support_block(lang)
+                + f'<section class="x-sec"><div class="wrap x-split"><div class="x-head"><h2>{t("dl_beta_t", lang)}</h2></div><div><p class="x-lead">{t("dl_beta", lang)}</p>'
+                  f'<p class="x-act"><a class="x-btn" href="{mail}">{t("dl_beta_btn", lang)} <span aria-hidden="true">→</span></a><a class="x-link" href="{mail}">{CONTACT}</a></p></div></div></section>'
+                + DL_SCRIPT + MAC_SCRIPT + COPY_SCRIPT)
+        return page(lang, {l: dl_slug(l) for l in LANGS}, f'{t("dl_title", lang)} – Windows {"a" if lang in ("cs", "sk") else "&"} Mac | EasyForLife',
                     t("dl_lead", lang), body, self.operator)
 
     def herna(self, sub=None):
@@ -1504,7 +1553,7 @@ class Site:
                 f'<li>Nové verze si Herna stáhne a nainstaluje sama (lze vypnout v Nastavení → Systém).</li></ol>'
                 f'<p class="note">{icon("shield")}<span><a href="/herna/podminky/">Podmínky užití</a> · <a href="/herna/soukromi/">Zásady ochrany soukromí</a> · '
                 f'Autor: Lukáš Ochrana · {esc(COPYRIGHT)}</span></p>'
-                f'<p class="note"><span>{esc(legal["disclaimer"])}</span></p></div></div>' + DL_SCRIPT)
+                f'<p class="note"><span>{esc(legal["disclaimer"])}</span></p></div></div>' + self.support_block(lang) + DL_SCRIPT)
         return page(lang, "herna", "Herna – konzolový launcher pro Windows | EasyForLife", a["desc"]["cs"], body, self.operator, langs=["cs"])
 
     def terms(self, lang):

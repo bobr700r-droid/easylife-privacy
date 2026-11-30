@@ -154,9 +154,9 @@
     "cs"
    ],
    "updates": "vlastni",
-   "version": "1.8.8",
-   "date": "2026-10-29",
-   "size": 83145864,
+   "version": "1.12.0",
+   "date": "2026-11-12",
+   "size": 83207576,
    "min": "10",
    "arch": "x64",
    "desc": {
@@ -170,6 +170,24 @@
    "smartscreen": {
     "cs": "Pokud Windows zobrazí upozornění, klikni na Další informace → Přesto spustit.",
     "en": "If Windows shows a warning, click More info → Run anyway."
+   }
+  },
+  {
+   "id": "dosahwindows",
+   "name": "Dosah pro Windows",
+   "platform": "windows",
+   "repo": "dosah-windows-releases",
+   "file": "Dosah-setup",
+   "ext": "exe",
+   "updatePrefix": "Dosah-update-",
+   "updates": "vlastni",
+   "waitRelease": true,
+   "version": "0.2.0",
+   "min": "10",
+   "arch": "x64",
+   "desc": {
+    "cs": "Dosah přímo na počítači s Windows: vzdálené ovládání a naučené postupy (recepty) z appky Dosah, bez instalace dalších programů.",
+    "en": "Dosah right on your Windows PC: remote control and learned routines (recipes) from the Dosah app, with nothing else to install."
    }
   },
   {
