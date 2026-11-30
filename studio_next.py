@@ -8,7 +8,7 @@ from studio import esc, ico, ld, crumbs, faq_ld, ORG, CZ, MAIL, LANGS, OG_LOCALE
 
 HERE = pathlib.Path(__file__).parent
 SRC = HERE / "site" / "studio-next"
-LIVE = os.environ.get("EFL_NEXT", "0") == "1"
+LIVE = os.environ.get("EFL_NEXT", "1") == "1"  # schváleno uživatelem 30. 11.
 ON = LIVE
 FULL_NAV = True  # web.py: menu celé odsud (bez starých odkazů Aplikace/Ke stažení/Podpora)
 _REST = {}
