@@ -6,7 +6,7 @@ import studio_text as X
 
 HERE = pathlib.Path(__file__).parent
 SRC = HERE / "site" / "studio"
-LIVE = os.environ.get("EFL_STUDIO", "0") == "1"  # po schválení uživatelem: výchozí "1"
+LIVE = os.environ.get("EFL_STUDIO", "1") == "1"  # schváleno uživatelem 30. 11.
 ON = LIVE
 PREVIEW_HOST = "test-web.easyforlife.cz"
 MAIL = "info@easyforlife.eu"
