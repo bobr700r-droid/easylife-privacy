@@ -14,6 +14,9 @@ import datetime, email.utils, html, urllib.parse, json, math, os, pathlib, shuti
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "site"))
 import eco  # site/eco.py – jak spolu appky spolupracují
 import studio  # studio.py – služby studia (weby, aplikace, animace…), nový úvod; studio.LIVE = ostře, jinak jen náhled
+import studio_next  # studio_next.py – web 1.12.0; LIVE → nahradí studio, jinak jen náhled na test-web
+if studio_next.LIVE:
+    studio = studio_next
 
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path(os.environ.get("EASYLIFE_ROOT") or HERE.parent)  # EasyLife aplikace/ (z worktree: EASYLIFE_ROOT=~/wt/vedeni-main)
@@ -293,7 +296,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.11.1"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.12.0"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -883,7 +886,7 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
 <link rel="stylesheet" href="/site.css?v={zlib.crc32(CSS.encode()):x}">{studio.css_link() if studio.ON else ""}{head}</head>
 <body><a class="skip" href="#main">{t("skip", lang)}</a>
 <div class="wrap"><header class="top"><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a>
-<nav class="nav">{studio.nav(lang, url) if studio.ON else ""}<a href="{url(lang)}#apps">{t("apps", lang)}</a><a class="n2" href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a><a class="n2" href="{url(lang, sup(lang))}">{t("support", lang)}</a>{studio.nav_cta(lang, url) if studio.ON else ""}
+<nav class="nav">{studio.nav(lang, url) if studio.ON else ""}{"" if studio.ON and getattr(studio, "FULL_NAV", False) else f'<a href="{url(lang)}#apps">{t("apps", lang)}</a><a class="n2" href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a><a class="n2" href="{url(lang, sup(lang))}">{t("support", lang)}</a>'}{studio.nav_cta(lang, url) if studio.ON else ""}
 <span class="langs" aria-label="{t("lang", lang)}">{switch}</span></nav></header></div>
 <main id="main">{body}</main>
 <footer><div class="wrap row"><div><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a><p>{t("made", lang)}</p>
@@ -1660,6 +1663,7 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
         p.write_text(text, encoding="utf-8")
 
     def build(self, force_art=False):
+        global studio
         # obrázky a styl do docs/ (sdílené), odtud se kopírují do obou webů
         self.apps, self.by_id = self.all_apps, {a["id"]: a for a in self.all_apps}
         self.copy_icons()
@@ -1746,7 +1750,10 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             self.use(l404)
             nf = self.not_found(l404)
             self.write("404.html", page(l404, None, "404 – EasyForLife", "EasyForLife", nf, self.operator, relative=False).replace(head_script(l404, None), ""), root)
-        if not studio.LIVE:  # náhled studia: jen na testovací adrese, vrstva nad ostrým webem (server: hosts → [nahled, cz])
+        live = studio
+        prev = studio if not studio.LIVE else (studio_next if studio is not studio_next else None)
+        if prev:  # náhled: jen na testovací adrese, vrstva nad ostrým webem (server: hosts → [nahled, cz])
+            studio = prev
             studio.ON = True
             root, nurls = DIST / "nahled", []
             for lang in [l for l in LANGS if site_of(l) == "cz"]:
@@ -1755,12 +1762,18 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                 pre = pre + "/" if pre else ""
                 self.write(f"{pre}index.html", self.home(lang), root)
                 nurls += [(lang, None, LANGS)] + studio.write_pages(self, lang, root, pre, page)
+                if lang == "cs":  # ať se z náhledu neproklikne do staré hlavičky
+                    for a in self.apps:
+                        self.write(f"{pre}{a['id']}/index.html", self.detail(a, lang), root)
+                    self.write(f"{pre}{sup(lang)}/index.html", self.support(lang), root)
+                    self.write(f"{pre}{dl_slug(lang)}/index.html", self.downloads(lang), root)
             studio.copy_assets(root)
             self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                        + "".join(f"<url><loc>{full(l, _sl(sl, l))}</loc></url>\n" for l, sl, _ in nurls) + "</urlset>\n", root)
             self.write("robots.txt", "User-agent: *\nDisallow: /\n", root)
             routes["hosts"][studio.PREVIEW_HOST] = ["nahled", "cz"]
             studio.ON = False
+            studio = live
         if EU_LIVE:  # staré adresy jazyků na .cz → .eu
             routes["redirects"] += [{"host": "easyforlife.cz", "prefix": f"/{l}/", "to": EU + prefix(l) + "/"} for l in LANGS if l != "cs"]
         else:  # .eu zatím bez vlastního webu → anglická verze na .cz

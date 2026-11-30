@@ -1,0 +1,17 @@
+Písma použitá v ukázce RASTR (self-hosted, woff2, subsety latin + latin-ext)
+
+1) Archivo (variabilní, osy wght 100–900 a wdth 62–125)
+   Autor: Omnibus-Type (Héctor Gatti), The Archivo Project Authors
+   Licence: SIL Open Font License 1.1
+   Licence: https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt
+   Zdroj souborů: https://cdn.jsdelivr.net/fontsource/fonts/archivo:vf@latest/latin-wdth-normal.woff2
+                  https://cdn.jsdelivr.net/fontsource/fonts/archivo:vf@latest/latin-ext-wdth-normal.woff2
+
+2) JetBrains Mono (řez 400)
+   Autor: JetBrains (Philipp Nurullin, Konstantin Bulenkov), The JetBrains Mono Project Authors
+   Licence: SIL Open Font License 1.1
+   Licence: https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/OFL.txt
+   Zdroj souborů: https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-400-normal.woff2
+                  https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-ext-400-normal.woff2
+
+Licence SIL OFL 1.1: https://openfontlicense.org/

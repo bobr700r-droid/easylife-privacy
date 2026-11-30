@@ -1,0 +1,17 @@
+Písma použitá ve vzorovém webu „Propadlo“ (ukázka studia EasyForLife)
+
+1) Unbounded (řez 500, subsety latin a latin-ext)
+   Autor: NaN (Unbounded Project Authors, https://github.com/googlefonts/unbounded)
+   Licence: SIL Open Font License, Version 1.1
+   Zdroj souborů: https://cdn.jsdelivr.net/fontsource/fonts/unbounded@latest/latin-500-normal.woff2
+                  https://cdn.jsdelivr.net/fontsource/fonts/unbounded@latest/latin-ext-500-normal.woff2
+   Ověření licence: https://github.com/google/fonts/tree/main/ofl/unbounded
+
+2) Manrope (variabilní, osa wght 200–800, subsety latin a latin-ext)
+   Autor: Mikhail Sharanda (The Manrope Project Authors, https://github.com/sharanda/manrope)
+   Licence: SIL Open Font License, Version 1.1
+   Zdroj souborů: https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-wght-normal.woff2
+                  https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-ext-wght-normal.woff2
+   Ověření licence: https://github.com/google/fonts/tree/main/ofl/manrope
+
+Plný text licence SIL OFL 1.1: https://openfontlicense.org/open-font-license-official-text/

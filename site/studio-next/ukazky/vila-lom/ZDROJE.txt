@@ -1,0 +1,15 @@
+Fotografie – Unsplash (https://unsplash.com/license)
+Licence Unsplash: bezplatné použití i komerčně, bez nutnosti souhlasu, uvedení autora se nevyžaduje (uvádíme ho).
+Nesmí se prodávat bez podstatné úpravy ani skládat do služby konkurující Unsplash.
+U všech fotek ověřeno 30. 11. 2026, že jde o „Free to use under the Unsplash License“ (ne Unsplash+).
+Staženo z https://images.unsplash.com/photo-<id>?w=2000&q=80&fm=jpg, oříznuto, převedeno na AVIF + WebP (2 šířky).
+
+img/lom-*      Jan Hrdlicka – https://unsplash.com/photos/a-large-rock-formation-sitting-on-top-of-a-lush-green-hillside-DlCI6lZiHzo – Unsplash License (pískovcové skály, Saské Švýcarsko)
+img/mlha-*     Elijah Cobb – https://unsplash.com/photos/misty-forest-cliffside-with-evergreen-trees-and-fog-3v2xBsm30K8 – Unsplash License
+img/stezka-*   benjamin lehman – https://unsplash.com/photos/brown-wooden-stairs-between-brown-rock-formation-during-daytime-5PdK8xO8uLY – Unsplash License
+img/interier-* Szobota Zsuzsi – https://unsplash.com/photos/modern-interior-with-wooden-slatted-walls-and-seating-areas-Vh-PU2TLZHE – Unsplash License
+img/sauna-*    Clay Banks – https://unsplash.com/photos/wooden-sauna-interior-with-forest-view-xrjx6nX3Mp4 – Unsplash License
+img/snidane-*  Brooke Cagle – https://unsplash.com/photos/brown-bread-on-white-textile-0RUlEosIP8Y – Unsplash License
+
+Plánky apartmánů a vrstevnicová mapa: vlastní SVG (kreslené ručně / generované v app.js).
+Písma: viz LICENSE-fonts.txt.

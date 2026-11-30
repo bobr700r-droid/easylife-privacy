@@ -1,0 +1,13 @@
+Písma použitá ve vzorovém webu Bujarka (EasyForLife):
+
+1) Bagel Fat One
+   Autor: The Bagel Fat Project Authors (JAMO Typeface), https://github.com/JAMO-TYPEFACE/BagelFat
+   Licence: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+   Zdroj licence: https://github.com/google/fonts/tree/main/ofl/bagelfatone
+   Soubory woff2 (latin, latin-ext): https://cdn.jsdelivr.net/fontsource/fonts/bagel-fat-one@latest/
+
+2) Rubik (variabilní, wght 300–900)
+   Autor: The Rubik Project Authors (Hubert & Fischer, Meir Sadan, Cyreal), https://github.com/googlefonts/rubik
+   Licence: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+   Zdroj licence: https://github.com/google/fonts/tree/main/ofl/rubik
+   Soubory woff2 (latin, latin-ext): https://cdn.jsdelivr.net/fontsource/fonts/rubik:vf@latest/

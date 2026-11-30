@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RASTR – vzorový web | EasyForLife</title>
+<meta name="description" content="Smyšlená risografická tiskárna a dílna zinů RASTR z Ostravy – ukázka webu od EasyForLife.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/ukazky/rastr/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ukazky/rastr/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%23ff48b0'/%3E%3C/svg%3E">
+<script src="/ukazky/rastr/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<div class="studio" role="note">
+  <span>Ukázka studia EasyForLife · smyšlená značka</span>
+  <a href="/ukazky/">← Všechny ukázky</a>
+  <a href="/poptavka/?sluzba=webdesign&amp;styl=rastr">Chci podobný web</a>
+</div>
+
+<header class="bar">
+  <a class="logo" href="#manifest" aria-label="RASTR – na začátek"><span class="logo__dot" aria-hidden="true"></span>RASTR</a>
+  <p class="bar__count"><span class="lbl">Vytištěno od 2019</span> <span class="count" id="count" aria-hidden="true">1 284 551</span><span class="sr">přes milion dvě stě tisíc listů</span></p>
+  <p class="bar__loc lbl">49.8293 N / 18.2626 E</p>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="rejstrik">Menu <span aria-hidden="true">[+]</span></button>
+</header>
+
+<nav class="rail" aria-label="Sekce">
+  <ol>
+    <li><a href="#manifest" data-sec="manifest">[01] Manifest</a></li>
+    <li><a href="#barvy" data-sec="barvy">[02] Barvy</a></li>
+    <li><a href="#cenik" data-sec="cenik">[03] Ceník</a></li>
+    <li><a href="#zakazky" data-sec="zakazky">[04] Zakázky</a></li>
+    <li><a href="#dilna" data-sec="dilna">[05] Dílna</a></li>
+    <li><a href="#kontakt" data-sec="kontakt">[06] Kontakt</a></li>
+  </ol>
+</nav>
+
+<div class="index" id="rejstrik" hidden>
+  <div class="index__head">
+    <p class="lbl">Rejstřík / 6 sekcí / 1 stroj</p>
+    <button class="menu-btn menu-btn--close" id="menuClose">Zavřít <span aria-hidden="true">[×]</span></button>
+  </div>
+  <nav aria-label="Rejstřík">
+    <ol class="index__list">
+      <li><a href="#manifest"><span class="n">[01]</span><span class="t">Manifest</span><span class="d">proč risograf</span></a></li>
+      <li><a href="#barvy"><span class="n">[02]</span><span class="t">Barvy</span><span class="d">7 bubnů v šuplíku</span></a></li>
+      <li><a href="#cenik"><span class="n">[03]</span><span class="t">Ceník</span><span class="d">A5 / A4 / A3</span></a></li>
+      <li><a href="#zakazky"><span class="n">[04]</span><span class="t">Zakázky</span><span class="d">kapely, galerie, festivaly</span></a></li>
+      <li><a href="#dilna"><span class="n">[05]</span><span class="t">Dílna</span><span class="d">každý čtvrtek 16–21</span></a></li>
+      <li><a href="#kontakt"><span class="n">[06]</span><span class="t">Kontakt</span><span class="d">Novoveská 18</span></a></li>
+    </ol>
+  </nav>
+</div>
+
+<main id="obsah">
+
+<!-- [01] -->
+<section class="sec hero" id="manifest" aria-labelledby="h-manifest">
+  <div class="sec__tag"><span>[01]</span><span>Manifest</span><span>Ostrava – Mariánské Hory</span></div>
+  <div class="hero__stage">
+    <canvas class="hero__dots" id="dots" aria-hidden="true"></canvas>
+    <h1 class="mega reg" id="h-manifest" data-t="RASTR">RASTR</h1>
+  </div>
+  <div class="hero__grid">
+    <p class="hero__claim">Risografická tiskárna a&nbsp;dílna zinů. Tiskneme plakáty, obaly, zíny a&nbsp;vstupenky barvou, která svítí i&nbsp;pod zářivkou ve zkušebně.</p>
+    <ol class="manifest">
+      <li><span class="lbl">§1</span> Každá barva je jeden průchod strojem. Soutisk nikdy nesedí na milimetr. To není chyba, to je podpis.</li>
+      <li><span class="lbl">§2</span> Sójový inkoust, recyklovaný papír, žádné tonery. Stroj spotřebuje míň proudu než rychlovarná konvice.</li>
+      <li><span class="lbl">§3</span> Od 50 kusů se vyplatí víc než digitál. Pod 20 kusů vás pošleme do dílny, ať si to vytisknete sami.</li>
+    </ol>
+    <dl class="specs">
+      <div><dt>Stroj</dt><dd>Riso MZ 970, rok 2011</dd></div>
+      <div><dt>Max. formát</dt><dd>A3, 297 × 420 mm</dd></div>
+      <div><dt>Rozlišení</dt><dd>600 dpi, rastr 53 lpi</dd></div>
+      <div><dt>Rychlost</dt><dd>až 130 listů / min</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- [02] -->
+<section class="sec" id="barvy" aria-labelledby="h-barvy">
+  <div class="sec__tag"><span>[02]</span><span>Barvy</span><span>7 bubnů / výměna 4 min</span></div>
+  <h2 class="big reg" id="h-barvy" data-t="Sedm barev">Sedm barev</h2>
+  <ul class="inks">
+    <li style="--ink-c:#ff48b0"><span class="sw" aria-hidden="true"></span><span class="nm">Fluo růžová</span><span class="code lbl">RISO 0.FL.PNK</span><span class="use">Náš podpis. Pod UV svítí jako výstražná vesta.</span></li>
+    <li style="--ink-c:#0078bf"><span class="sw" aria-hidden="true"></span><span class="nm">Modrá</span><span class="code lbl">RISO 1.MED.BLU</span><span class="use">Nejlepší soutisk s&nbsp;růžovou – vznikne fialová.</span></li>
+    <li style="--ink-c:#ffe800"><span class="sw" aria-hidden="true"></span><span class="nm">Žlutá</span><span class="code lbl">RISO 2.YEL</span><span class="use">Sama skoro mizí, pod jinou barvou zázrak.</span></li>
+    <li style="--ink-c:#ff665e"><span class="sw" aria-hidden="true"></span><span class="nm">Fluo oranžová</span><span class="code lbl">RISO 3.FL.ORG</span><span class="use">Festivalové pásky, vstupenky, poutače.</span></li>
+    <li style="--ink-c:#00a95c"><span class="sw" aria-hidden="true"></span><span class="nm">Zelená</span><span class="code lbl">RISO 4.GRN</span><span class="use">Herbáře, mapy, zíny o&nbsp;Beskydech.</span></li>
+    <li style="--ink-c:#3d5588"><span class="sw" aria-hidden="true"></span><span class="nm">Federal Blue</span><span class="code lbl">RISO 5.FED.BLU</span><span class="use">Tmavá místo černé, když chcete víc hloubky.</span></li>
+    <li style="--ink-c:#111"><span class="sw" aria-hidden="true"></span><span class="nm">Černá</span><span class="code lbl">RISO 6.BLK</span><span class="use">Text, linky, nic navíc.</span></li>
+    <li class="extra"><span class="nm">+ 31 odstínů</span><span class="use">Zlatá, fluo zelená, teal… buben si půjčíme z Brna. Příplatek 600 Kč za zakázku, termín +5 dnů.</span></li>
+  </ul>
+  <div class="who">
+    <p class="lbl">[02.1] Pro koho tiskneme</p>
+    <ul>
+      <li><b>Kapely</b> – plakáty na turné, obaly kazet a&nbsp;7", texty písní do bookletu.</li>
+      <li><b>Galerie</b> – pozvánky, katalogy výstav, číslované edice tisků.</li>
+      <li><b>Festivaly</b> – programy, mapky areálu, pásky, samolepky na stage.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- [03] -->
+<section class="sec" id="cenik" aria-labelledby="h-cenik">
+  <div class="sec__tag"><span>[03]</span><span>Ceník</span><span>platí od 1. 9. 2026, bez DPH</span></div>
+  <h2 class="big reg" id="h-cenik" data-t="Kolik to stojí">Kolik to stojí</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Ceník tisku podle formátu a nákladu">
+  <table class="price">
+    <caption class="lbl">Jedna barva, papír Munken Print 120 g v ceně. Každá další barva = cena v řádku „+ barva“.</caption>
+    <thead>
+      <tr><th scope="col">Formát</th><th scope="col">50 ks</th><th scope="col">100 ks</th><th scope="col">300 ks</th><th scope="col">500 ks</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">A5 <span class="lbl">148 × 210</span></th><td>165 Kč<small>+ barva 135</small></td><td>240 Kč<small>+ barva 180</small></td><td>540 Kč<small>+ barva 360</small></td><td>840 Kč<small>+ barva 540</small></td></tr>
+      <tr><th scope="row">A4 <span class="lbl">210 × 297</span></th><td>220 Kč<small>+ barva 160</small></td><td>350 Kč<small>+ barva 230</small></td><td>870 Kč<small>+ barva 510</small></td><td>1 390 Kč<small>+ barva 790</small></td></tr>
+      <tr><th scope="row">A3 <span class="lbl">297 × 420</span></th><td>390 Kč<small>+ barva 270</small></td><td>640 Kč<small>+ barva 400</small></td><td>1 640 Kč<small>+ barva 920</small></td><td>2 640 Kč<small>+ barva 1 440</small></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <form class="calc" id="calc" aria-labelledby="calc-h">
+    <p class="lbl" id="calc-h">[03.1] Spočítejte si to sami</p>
+    <fieldset>
+      <legend>Formát</legend>
+      <label><input type="radio" name="f" value="A5"><span>A5</span></label>
+      <label><input type="radio" name="f" value="A4" checked><span>A4</span></label>
+      <label><input type="radio" name="f" value="A3"><span>A3</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Barvy</legend>
+      <label><input type="radio" name="c" value="1"><span>1</span></label>
+      <label><input type="radio" name="c" value="2" checked><span>2</span></label>
+      <label><input type="radio" name="c" value="3"><span>3</span></label>
+      <label><input type="radio" name="c" value="4"><span>4</span></label>
+    </fieldset>
+    <div class="calc__qty">
+      <label for="qty">Náklad (20–2000 ks)</label>
+      <input id="qty" name="q" type="number" min="20" max="2000" step="10" value="150" inputmode="numeric">
+    </div>
+    <output class="calc__out" for="qty" id="calcOut" aria-live="polite">
+      <span class="calc__sum" id="calcSum">780 Kč</span>
+      <span class="lbl" id="calcPer">5,20 Kč / kus · hotovo do 3 pracovních dnů</span>
+    </output>
+  </form>
+  <ul class="notes lbl">
+    <li>Master (matrice) na každou barvu je v ceně. Minimální náklad 20 ks.</li>
+    <li>Papír na přání: Munken 300 g +40 %, barevné Gmund Colors +60 %.</li>
+    <li>Data v PDF, každá barva zvlášť ve stupních šedi. Pomůžeme rozdělit – 250 Kč/hod.</li>
+    <li>Ořez, sešití skobou a skládání: 0,80 Kč za kus a operaci.</li>
+  </ul>
+</section>
+
+<!-- [04] -->
+<section class="sec" id="zakazky" aria-labelledby="h-zakazky">
+  <div class="sec__tag"><span>[04]</span><span>Zakázky</span><span>výběr 2025–2026</span></div>
+  <h2 class="big reg" id="h-zakazky" data-t="Z bubnu">Z&nbsp;bubnu</h2>
+  <p class="lead">Šest zakázek, šest různých soutisků. Plakáty níže se kreslí znovu při každém načtení – stejně jako na stroji žádný výtisk nevyjde dvakrát stejně.</p>
+  <div class="posters" id="posters">
+    <figure class="poster" data-seed="11" data-a="#ff48b0" data-b="#0078bf" data-title="DRTIČ" data-sub="turné jaro 2027" data-kind="circles">
+      <div class="poster__art" role="img" aria-label="Plakát kapely Drtič: růžové a modré kruhy přes sebe s nápisem DRTIČ"></div>
+      <figcaption><span class="lbl">[04.1]</span> Kapela Drtič – turné <span class="lbl">A3 · 2 barvy · 300 ks</span></figcaption>
+    </figure>
+    <figure class="poster" data-seed="42" data-a="#ff48b0" data-b="#111" data-title="NA ŠACHTĚ" data-sub="galerie · 12. 2.–30. 3." data-kind="stripes">
+      <div class="poster__art" role="img" aria-label="Pozvánka galerie Na Šachtě: černé pruhy přes růžový rastr"></div>
+      <figcaption><span class="lbl">[04.2]</span> Galerie Na Šachtě – pozvánka <span class="lbl">A5 · 2 barvy · 500 ks</span></figcaption>
+    </figure>
+    <figure class="poster" data-seed="7" data-a="#ffe800" data-b="#ff48b0" data-title="HALDA" data-sub="fest · 7.–9. 8. 2026" data-kind="halftone">
+      <div class="poster__art" role="img" aria-label="Program festivalu Halda: růžový tečkový rastr přes žlutou plochu"></div>
+      <figcaption><span class="lbl">[04.3]</span> Festival Halda – program <span class="lbl">A4 · 2 barvy · 2 000 ks</span></figcaption>
+    </figure>
+    <figure class="poster" data-seed="93" data-a="#0078bf" data-b="#ff48b0" data-title="KAZETA 04" data-sub="Šumy z Vítkovic" data-kind="blocks">
+      <div class="poster__art" role="img" aria-label="Obal kazety Šumy z Vítkovic: modré a růžové bloky v mřížce"></div>
+      <figcaption><span class="lbl">[04.4]</span> Šumy z Vítkovic – obal kazety <span class="lbl">A5 · 2 barvy · 100 ks</span></figcaption>
+    </figure>
+    <figure class="poster" data-seed="5" data-a="#ff48b0" data-b="#00a95c" data-title="ZIN #07" data-sub="Haldy a sídliště" data-kind="waves">
+      <div class="poster__art" role="img" aria-label="Obálka zinu číslo 7: zelené a růžové vlny"></div>
+      <figcaption><span class="lbl">[04.5]</span> RASTR zin #07 – obálka <span class="lbl">A5 · 2 barvy · 150 ks</span></figcaption>
+    </figure>
+    <figure class="poster" data-seed="64" data-a="#ff665e" data-b="#3d5588" data-title="KINO DUBEN" data-sub="letní promítání" data-kind="circles">
+      <div class="poster__art" role="img" aria-label="Plakát Kino Duben: oranžové kruhy přes tmavě modrou"></div>
+      <figcaption><span class="lbl">[04.6]</span> Kino Duben – letní promítání <span class="lbl">A3 · 2 barvy · 120 ks</span></figcaption>
+    </figure>
+  </div>
+  <button class="btn" id="reprint" type="button">Přetisknout všechno <span aria-hidden="true">[↻]</span></button>
+</section>
+
+<!-- [05] -->
+<section class="sec" id="dilna" aria-labelledby="h-dilna">
+  <div class="sec__tag"><span>[05]</span><span>Otevřená dílna</span><span>čtvrtky 16:00–21:00</span></div>
+  <h2 class="big reg" id="h-dilna" data-t="Čtvrtek">Čtvrtek</h2>
+  <div class="dilna">
+    <div class="dilna__info">
+      <p class="lead">Přijďte s&nbsp;nápadem nebo s&nbsp;prázdnou. Ukážeme, jak rozdělit obrázek na barvy, vypálíte si master a&nbsp;odnesete si vlastní výtisky.</p>
+      <dl class="specs specs--col">
+        <div><dt>Vstup</dt><dd>150 Kč / večer</dd></div>
+        <div><dt>Master</dt><dd>90 Kč za barvu</dd></div>
+        <div><dt>Papír</dt><dd>2 Kč / list A4</dd></div>
+        <div><dt>Kapacita</dt><dd>8 lidí u stroje</dd></div>
+      </dl>
+    </div>
+    <ol class="dates" aria-label="Termíny dílny">
+      <li><time datetime="2026-12-03">03.12.</time><span class="dt">Dvoubarevný soutisk: růžová + modrá</span><span class="lbl free">volno 3 / 8</span><a class="btn btn--s" href="mailto:dilna@rastr-ostrava.cz?subject=D%C3%ADlna%203.%2012.">Rezervovat</a></li>
+      <li><time datetime="2026-12-10">10.12.</time><span class="dt">Zin za večer: 8 stran A6, skoba</span><span class="lbl free">volno 1 / 8</span><a class="btn btn--s" href="mailto:dilna@rastr-ostrava.cz?subject=D%C3%ADlna%2010.%2012.">Rezervovat</a></li>
+      <li><time datetime="2026-12-17">17.12.</time><span class="dt">Přáníčka a balicí papír</span><span class="lbl full">plno – náhradníci</span><a class="btn btn--s" href="mailto:dilna@rastr-ostrava.cz?subject=N%C3%A1hradn%C3%ADk%2017.%2012.">Náhradník</a></li>
+      <li class="off"><time datetime="2026-12-24">24.12.</time><span class="dt">Zavřeno – Štědrý den</span><span class="lbl">—</span><span></span></li>
+      <li class="off"><time datetime="2026-12-31">31.12.</time><span class="dt">Zavřeno – čistíme bubny</span><span class="lbl">—</span><span></span></li>
+      <li><time datetime="2027-01-07">07.01.</time><span class="dt">Volná dílna, vlastní projekty</span><span class="lbl free">volno 8 / 8</span><a class="btn btn--s" href="mailto:dilna@rastr-ostrava.cz?subject=D%C3%ADlna%207.%201.">Rezervovat</a></li>
+      <li><time datetime="2027-01-14">14.01.</time><span class="dt">Rastr a fotky: jak na půltóny</span><span class="lbl free">volno 6 / 8</span><a class="btn btn--s" href="mailto:dilna@rastr-ostrava.cz?subject=D%C3%ADlna%2014.%201.">Rezervovat</a></li>
+    </ol>
+  </div>
+  <div class="ziny" id="ziny">
+    <p class="lbl">[05.1] Vlastní zíny</p>
+    <ul>
+      <li><span>#05 Tramvaj č. 2</span><span class="lbl">24 str. · 3 barvy · 120 Kč</span></li>
+      <li><span>#06 Zkušebny</span><span class="lbl">32 str. · 2 barvy · 150 Kč</span></li>
+      <li><span>#07 Haldy a sídliště</span><span class="lbl">28 str. · 2 barvy · 140 Kč</span></li>
+    </ul>
+    <a class="arrow-link" href="mailto:ziny@rastr-ostrava.cz?subject=Z%C3%ADny">Zíny prodáváme v dílně a poštou – napište si <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- [06] -->
+<section class="sec" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="sec__tag"><span>[06]</span><span>Kontakt</span><span>dvůr, zadní vchod, 2. dveře vlevo</span></div>
+  <h2 class="big reg" id="h-kontakt" data-t="Novoveská 18">Novoveská 18</h2>
+  <div class="contact">
+    <div class="contact__map">
+      <svg viewBox="0 0 600 420" role="img" aria-labelledby="map-t" class="map">
+        <title id="map-t">Stylizovaná mapa: RASTR na Novoveské 18, dvě minuty od tramvajové zastávky Mariánské náměstí</title>
+        <defs>
+          <pattern id="mgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1"/></pattern>
+          <pattern id="mdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#ff48b0"/></pattern>
+        </defs>
+        <rect width="600" height="420" fill="url(#mgrid)"/>
+        <g fill="none" stroke="currentColor" stroke-width="10">
+          <path d="M0 240H600"/>
+          <path d="M210 0V420"/>
+          <path d="M0 90L600 150" stroke-width="6"/>
+          <path d="M420 0L470 420" stroke-width="6"/>
+        </g>
+        <path d="M0 240H600" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>
+        <rect x="90" y="270" width="90" height="120" fill="url(#mdots)"/>
+        <text x="96" y="404" class="mt">park</text>
+        <rect x="240" y="168" width="60" height="54" fill="#ff48b0"/>
+        <rect x="240" y="168" width="60" height="54" fill="none" stroke="currentColor" stroke-width="3" transform="translate(5 5)"/>
+        <text x="312" y="190" class="mt mt--b">RASTR</text>
+        <text x="312" y="208" class="mt">Novoveská 18</text>
+        <circle cx="210" cy="240" r="12" fill="#fff" stroke="currentColor" stroke-width="4"/>
+        <text x="176" y="270" class="mt" text-anchor="end">tram 2 / 4 / 8</text>
+        <text x="10" y="232" class="mt">NOVOVESKÁ</text>
+        <text x="218" y="40" class="mt">PŘEMYSLOVCŮ</text>
+        <text x="20" y="84" class="mt">ZEYEROVA</text>
+        <text x="476" y="300" class="mt">MUGLINOVSKÁ</text>
+        <text x="520" y="30" class="mt">S ↑</text>
+      </svg>
+    </div>
+    <div class="contact__info">
+      <dl class="specs specs--col">
+        <div><dt>Adresa</dt><dd>Novoveská 18, 709 00 Ostrava – Mariánské Hory</dd></div>
+        <div><dt>Zakázky</dt><dd><a href="mailto:tisk@rastr-ostrava.cz">tisk@rastr-ostrava.cz</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+420596112048">+420 596 112 048</a></dd></div>
+        <div><dt>Otevřeno</dt><dd>Po–St 10–18, Čt 10–21 (dílna), Pá 10–14</dd></div>
+        <div><dt>Data</dt><dd>PDF do 200 MB přes úschovnu, odkaz do mailu</dd></div>
+      </dl>
+      <p class="sign">Tiskne Bára Kuchařová a&nbsp;Ondra Mlčoch. Kávu vaří stroj, který vydrží víc než ten tiskový.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="lbl">© 2026 RASTR – smyšlená značka</span>
+  <span class="lbl">Písma: Archivo, JetBrains Mono (OFL 1.1)</span>
+  <a class="lbl" href="#manifest">Nahoru [↑]</a>
+</footer>
+</body>
+</html>

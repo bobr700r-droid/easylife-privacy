@@ -1,0 +1,15 @@
+Písma použitá ve vzorovém webu Vila Lom (self-hosted, woff2 z Fontsource)
+
+1) Cormorant Garamond – řez 300 normal (latin, latin-ext) a 300 italic (latin)
+   Autor: Christian Thalmann (Catharsis Fonts), Copyright 2015 the Cormorant Project Authors
+   Licence: SIL Open Font License 1.1 (OFL) – ověřeno: google/fonts, složka ofl/cormorantgaramond (METADATA.pb: license "OFL")
+   Zdroj: https://cdn.jsdelivr.net/fontsource/fonts/cormorant-garamond@latest/
+   Projekt: https://github.com/CatharsisFonts/Cormorant
+
+2) Jost – variabilní (wght), normal (latin, latin-ext)
+   Autor: Owen Earl (indestructible type*), Copyright 2020 The Jost Project Authors
+   Licence: SIL Open Font License 1.1 (OFL) – ověřeno: google/fonts, složka ofl/jost (METADATA.pb: license "OFL")
+   Zdroj: https://cdn.jsdelivr.net/fontsource/fonts/jost:vf@latest/
+   Projekt: https://github.com/indestructible-type/Jost
+
+Plné znění licence: https://openfontlicense.org/open-font-license-official-text/

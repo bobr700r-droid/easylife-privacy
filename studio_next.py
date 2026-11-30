@@ -1,0 +1,279 @@
+"""Web 1.12.0: učesaný úvod a služby (Co děláme → Ukázky → Ceník → Poptávka, appky zvlášť), 5 nových vzorových webů, ceník na jednom místě.
+LIVE = False → ostrý web zůstává na studio.py, tato verze jen jako náhled na studio.PREVIEW_HOST (dist/nahled).
+Naostro: EFL_NEXT=1 (nebo LIVE = True) – web.py pak místo studio použije tento modul."""
+import os, pathlib, re, shutil, zlib
+import studio as S
+import studio_next_text as X
+from studio import esc, ico, ld, crumbs, faq_ld, ORG, CZ, MAIL, LANGS, OG_LOCALE, FONT_HEAD, PREVIEW_HOST  # noqa: F401
+
+HERE = pathlib.Path(__file__).parent
+SRC = HERE / "site" / "studio-next"
+LIVE = os.environ.get("EFL_NEXT", "0") == "1"
+ON = LIVE
+FULL_NAV = True  # web.py: menu celé odsud (bez starých odkazů Aplikace/Ke stažení/Podpora)
+_REST = {}
+
+def _v(p):
+    return f"{zlib.crc32(p.read_bytes()):x}"
+
+def css_link():
+    return f'<link rel="stylesheet" href="/s/next.css?v={_v(SRC / "next.css")}">'
+
+def foot():
+    return f'<script src="/s/studio.js?v={_v(S.SRC / "studio.js")}" defer></script>'
+
+def tl(key, lang):
+    return X.H[key][LANGS.index(lang)]
+
+def nav(lang, url):
+    cs = lang == "cs"
+    h = url(lang)
+    items = [(tl("nav", lang), f"{h}#sluzby"), (tl("nav_demo", lang), "/ukazky/" if cs else f"{h}#ukazky")]
+    if cs:
+        items.append((tl("nav_price", lang), "/cenik/"))
+    items.append((tl("nav_apps", lang), "/appky/" if cs else f"{h}#apps"))
+    return "".join(f'<a href="{u}">{esc(n)}</a>' for n, u in items)
+
+def ask_url(lang, sluzba=""):
+    return S.ask_url(lang, sluzba)
+
+def nav_cta(lang, url):
+    return f'<a class="x-btn sm nav-cta" href="{ask_url(lang)}">{esc(tl("cta", lang))}</a>'
+
+def copy_assets(root):
+    """Staré /s/ (nástroje, písma, studio.js) + nové soubory přes ně; nové ukázky → /ukazky/<slug>/."""
+    S.copy_assets(root)
+    shutil.copytree(SRC, root / "s", dirs_exist_ok=True, ignore=shutil.ignore_patterns("ukazky", "*.md", ".DS_Store"))
+    shutil.copytree(SRC / "ukazky", root / "ukazky", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.md", ".DS_Store"))
+
+AR = ico("arrow", "si ar")
+
+def btn(label, href, cls=""):
+    return f'<a class="x-btn {cls}" href="{href}">{label} {AR}</a>'
+
+def pic(name, alt, w=960, h=675, lazy=True):
+    l = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    return (f'<picture><source srcset="/s/img/{name}.avif" type="image/avif"><img src="/s/img/{name}.webp" alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
+
+def mark(text, hl):
+    """Nadpis s ručně podtrženou částí (SVG tah)."""
+    a, _, b = text.partition(hl)
+    if not _:
+        return esc(text)
+    return (f'{esc(a)}<span class="x-hl">{esc(hl)}<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">'
+            f'<path d="M3 13C60 5 120 4 180 7s90 5 114 2"/></svg></span>{esc(b)}').replace("e-shop", '<span class="nw">e-shop</span>')
+
+def head(k, h, p="", sid=""):
+    return (f'<header class="x-head rv"{f" id={sid}" if sid else ""}><p class="x-k">{k}</p><h2>{h}</h2>{f"<p>{p}</p>" if p else ""}</header>')
+
+def svc_price(sid):
+    return f'web {X.START["webdesign"]} · e-shop {X.START["eshop"]}' if sid == "webdesign" else X.START[sid]
+
+def nb(t):
+    return re.sub(r"(\d) (\d)", "\\1\u00a0\\2", esc(t))
+
+def packages(keys, sid):
+    out = ""
+    for key in keys:
+        for k, p in enumerate(X.PRICES[key]):
+            li = "".join(f"<li>{nb(x)}</li>" for x in p["inc"])
+            out += (f'<article class="x-pkg rv" style="--rd:{k * 60}ms"><div class="x-pkg-h"><h3>{esc(p["name"])}</h3><p class="x-amt">{nb(p["price"])}</p>'
+                    f'<p class="x-term">{esc(p["term"])}</p></div><ul>{li}</ul><p class="x-extra"><b>Navíc:</b> {nb(p["extra"])}</p>'
+                    f'<a class="x-link" href="{ask_url("cs", sid)}">Chci nabídku {AR}</a></article>')
+    return f'<div class="x-pkgs">{out}</div>'
+
+def fixed_box():
+    items = "".join(f'<div><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for t, p in X.FIXED)
+    return f'<aside class="x-fixed rv" id="pevna-cena"><h2>Co znamená pevná cena</h2><div class="x-fixed-g">{items}</div></aside>'
+
+def steps():
+    return '<ol class="x-steps">' + "".join(f'<li class="rv" style="--rd:{k * 70}ms"><b>{k + 1}</b><h3>{esc(t)}</h3><p>{esc(p)}</p></li>' for k, (t, p) in enumerate(X.STEPS)) + "</ol>"
+
+def demo_card(d, k, big=False):
+    kind = "E-shop" if d["shop"] else "Web"
+    return (f'<a class="x-demo{" big" if big else ""} rv" style="--c:{d["c"]};--rd:{k % 3 * 70}ms" href="/ukazky/{d["id"]}/">'
+            f'<span class="x-shot">{pic("demo-" + d["id"], f"{kind} {d["name"]}: {d["style"]}")}</span>'
+            f'<span class="x-demo-t"><small>{k + 1:02d} · {esc(d["style"])}</small><b>{esc(d["name"])}</b><em>{kind} · {esc(d["kind"])}</em>'
+            + (f'<span>{esc(d["text"])}</span>' if big else "") + '</span></a>')
+
+def demos(big=False):
+    return f'<div class="x-demos{" big" if big else ""}">' + "".join(demo_card(d, k, big) for k, d in enumerate(X.DEMOS)) + "</div>"
+
+def faq(items):
+    return ('<section class="x-sec"><div class="wrap x-split">' + head("Otázky", "Časté otázky")
+            + '<div class="x-faq">' + "".join(f'<details class="rv"><summary>{esc(q)}<i></i></summary><p>{esc(a)}</p></details>' for q, a in items) + "</div></div></section>")
+
+def band(sid=""):
+    return (f'<section class="x-band"><div class="wrap"><h2>{esc(X.H["band_h"][0])}</h2><p>{esc(X.H["band_p"][0])}</p>'
+            f'<p class="x-act">{btn(X.H["cta_long"][0], ask_url("cs", sid), "inv")}<a class="x-link inv" href="mailto:{MAIL}">{MAIL}</a></p></div></section>')
+
+def top(k, h1, lead, sid="", hl=""):
+    return (f'<section class="x-top"><div class="wrap"><p class="x-k">{k}</p><h1>{mark(h1, hl) if hl else esc(h1)}</h1><p class="x-lead">{esc(lead)}</p>'
+            + (f'<p class="x-act">{btn("Napsat poptávku", ask_url("cs", sid))}<a class="x-link" href="/cenik/#{sid}">Ceník</a></p>' if sid else "") + "</div></section>")
+
+# ---------- interaktivní ukázky (převzaté z 1.11) ----------
+def _toy(kind):
+    if kind == "animace":
+        return ('<div class="t-anim"><div class="t-stage"><canvas id="an-c" width="960" height="540" role="img" aria-label="Náhled animace"></canvas></div>'
+                '<div class="t-ctl"><label class="wide">Váš text<input id="an-text" maxlength="40" value="Vaše značka" autocomplete="off"></label>'
+                '<fieldset class="wide"><legend>Styl animace</legend><div class="cfg-row" id="an-styles">'
+                + "".join(f'<button type="button" data-v="{i}"{" aria-pressed=true" if k == 0 else ""}>{n}</button>' for k, (i, n) in enumerate(X.ANIM_STYLES))
+                + '</div></fieldset><label>Pozadí<input type="color" id="an-bg" value="#151412"></label><label>Text<input type="color" id="an-fg" value="#f3efe6"></label>'
+                '<label>Akcent<input type="color" id="an-ac" value="#e4572e"></label><label>Tempo<input type="range" id="an-speed" min="0.5" max="2" step="0.1" value="1"></label>'
+                '<div class="t-btns wide"><button type="button" class="s-btn sm" id="an-play">Přehrát znovu</button><button type="button" class="s-btn sm line" id="an-rec">Stáhnout video</button>'
+                '<button type="button" class="s-btn sm line" id="an-png">Stáhnout obrázek</button><button type="button" class="s-btn sm line" id="an-link">Zkopírovat odkaz</button></div>'
+                '<p class="t-msg wide" id="an-msg" role="status" aria-live="polite"></p></div></div>', "anim.js", "Napište název firmy, zvolte styl a barvy. Animace se vykreslí ve vašem prohlížeči.")
+    if kind == "3d":
+        return ('<div class="t-3d"><div class="t-stage"><canvas id="p3-gl" width="960" height="600" role="img" aria-label="3D model z půdorysu, tažením otáčejte"></canvas>'
+                '<p class="t-hint">Tažením otáčejte · kolečkem nebo dvěma prsty přibližujte</p></div>'
+                '<div class="t-ctl"><fieldset class="wide"><legend>Ukázkový půdorys</legend><div class="cfg-row" id="p3-presets">'
+                + "".join(f'<button type="button" data-v="{i}"{" aria-pressed=true" if k == 0 else ""}>{n}</button>' for k, (i, n) in enumerate(X.PLAN_PRESETS))
+                + '</div></fieldset><div class="wide t-2d"><canvas id="p3-2d" width="480" height="360" aria-label="Půdorys: tažením nakreslíte novou zeď"></canvas>'
+                '<p class="t-hint">Půdorys: tažením přidáte zeď</p></div>'
+                '<label>Výška stěn<input type="range" id="p3-h" min="1" max="3.2" step="0.1" value="2.6"></label><label>Barva stěn<input type="color" id="p3-col" value="#e9e4d8"></label>'
+                '<label class="wide">Vlastní půdorys jako podklad (zůstane jen ve vašem prohlížeči)<input type="file" id="p3-file" accept="image/*"></label>'
+                '<div class="t-btns wide"><button type="button" class="s-btn sm line" id="p3-undo">Zpět o zeď</button><button type="button" class="s-btn sm line" id="p3-clear">Smazat zdi</button>'
+                '<button type="button" class="s-btn sm line" id="p3-spin">Otáčet</button></div><p class="t-msg wide" id="p3-msg" role="status" aria-live="polite"></p></div></div>',
+                "plan3d.js", "Vyberte půdorys nebo nakreslete vlastní zdi. Skutečná zakázka má i okna, dveře, materiály a nábytek.")
+    if kind == "data":
+        return ('<div class="t-dash" id="dash"><div class="d-top"><div class="cfg-row" id="d-period" role="group" aria-label="Období">'
+                '<button type="button" data-v="12" aria-pressed="true">12 měsíců</button><button type="button" data-v="6">6 měsíců</button><button type="button" data-v="3">Čtvrtletí</button></div>'
+                '<div class="cfg-row" id="d-unit" role="group" aria-label="Středisko"><button type="button" data-v="all" aria-pressed="true">Celá firma</button><button type="button" data-v="eshop">E-shop</button><button type="button" data-v="shop">Prodejna</button></div></div>'
+                '<div class="d-kpis" id="d-kpis"></div><div class="d-grid"><div class="d-card wide"><h3>Obrat, náklady a zisk po měsících</h3><div id="d-main" class="d-chart"></div></div>'
+                '<div class="d-card"><h3>Kam tečou peníze</h3><div id="d-flow"></div></div><div class="d-card"><h3>Cash flow</h3><div id="d-cash" class="d-chart"></div></div>'
+                '<div class="d-card"><h3>Co se prodává</h3><div id="d-top"></div></div><div class="d-card"><h3>Co leží na skladě</h3><div id="d-dead"></div></div>'
+                '<div class="d-card wide"><h3>Sklad: hodnota a obrátka podle kategorií</h3><div id="d-stock"></div></div></div>'
+                '<p class="t-hint">Smyšlená čísla smyšlené firmy.</p></div>', "dash.js", "Přepněte období nebo středisko a najeďte na grafy.")
+    return None
+
+def tool(kind):
+    t = _toy(kind)
+    if not t:
+        return ""
+    inner, script, lead = t
+    return (f'<section class="x-sec x-toolsec" id="ukazka"><div class="wrap">{head("Vyzkoušejte", "Zkuste si to hned", lead)}'
+            f'<div class="s-tool rv" data-lazy="/s/{script}?v={_v(S.SRC / script)}">{inner}</div></div></section>')
+
+# ---------- stránky ----------
+def p_service(site, s):
+    sid = s["id"]
+    h1, lead, feats, qa = X.SVC[sid]
+    n = [x["id"] for x in X.SERVICES].index(sid) + 1
+    dl = "".join(f'<div class="rv"><dt>{esc(t)}</dt><dd>{esc(p)}</dd></div>' for t, p in feats)
+    keys = ["webdesign", "eshop"] if sid == "webdesign" else [sid]
+    extra = ""
+    if sid == "webdesign":
+        extra = f'<section class="x-sec x-alt" id="ukazky"><div class="wrap">{head("Ukázky", X.H["demo_h"][0], X.H["demo_p"][0])}{demos()}</div></section>'
+    if sid == "aplikace":
+        shots = "".join(f'<figure class="rv"><img src="/shots/{a}/{m}.webp" alt="{esc(alt)}" width="460" height="996" loading="lazy" decoding="async"><figcaption>{esc(alt)}</figcaption></figure>'
+                        for a, m, alt in S.X.APP_SHOTS)
+        extra = f'<section class="x-sec x-alt"><div class="wrap">{head("Z naší dílny", "Obrazovky z našich aplikací", "Stejné díly použijeme i ve vaší aplikaci.")}<div class="x-shots">{shots}</div><p class="x-more"><a class="x-link" href="/appky/">Všechny naše appky</a></p></div></section>'
+    body = (top(f"{n:02d} / 06 · {s['name']}", h1, lead, sid)
+            + f'<section class="x-sec"><div class="wrap x-split">{head("V ceně", "Co dostanete")}<dl class="x-dl">{dl}</dl></div></section>'
+            + tool(sid) + extra
+            + f'<section class="x-sec" id="cenik"><div class="wrap">{head("Ceník", "Kolik to stojí", f"Ceny jsou orientační spodní hranice. Přesnou pevnou cenu dostanete v nabídce. {X.VAT}")}'
+            + packages(keys, sid) + '<p class="x-more"><a class="x-link" href="/cenik/#pevna-cena">Co znamená pevná cena</a></p></div></section>'
+            + faq(qa) + band(sid))
+    offers = [{"@type": "Offer", "name": p["name"], "priceCurrency": "CZK", "url": f'{CZ}/{s["slug"]}/',
+               **({"priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "CZK", "minPrice": int(m.group().replace(" ", ""))}} if (m := re.search(r"\d[\d ]*\d", p["price"])) else {})}
+              for k in keys for p in X.PRICES[k]]
+    schema = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "url": f'{CZ}/{s["slug"]}/',
+              "provider": ORG, "areaServed": "CZ", "offers": offers}
+    return body, [schema, faq_ld(qa)]
+
+def p_ukazky(site, s):
+    refs = "".join(
+        f'<article class="x-ref rv"><a class="x-ref-img" href="{u}" rel="noopener">{S.pic("ref-" + i, "Náhled webu " + n, 1200, 750)}</a>'
+        f'<div><p class="x-k">{esc(k)}</p><h3>{esc(n)}</h3><p>{esc(p)}</p><a class="x-link" href="{u}" rel="noopener">{esc(u.split("//")[1].strip("/"))} {AR}</a></div></article>'
+        for i, n, k, u, c, p, pts in X.REFS)
+    body = (top("Ukázky", "Pět stylů, žádná šablona.",
+                "Nahoře pět vzorových webů pro smyšlené značky. Každý stojí na jiném písmu, barvách, navigaci a pohybu. Dole projekty, které skutečně běží.", "", "žádná šablona.")
+            + f'<section class="x-sec"><div class="wrap">{demos(True)}<p class="x-note">Vzorové weby: značky, texty i čísla jsou smyšlené. E-shopy mají funkční košík, objednávka se nikam neodesílá.</p></div></section>'
+            + f'<section class="x-sec x-alt" id="reference"><div class="wrap">{head("Reference", "Projekty, které běží", "Navrhli jsme je, naprogramovali a sami je provozujeme.")}<div class="x-refs">{refs}</div></div></section>'
+            + band("webdesign"))
+    return body, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": s["title"], "url": f"{CZ}/ukazky/", "publisher": ORG}]
+
+def p_cenik(site, s):
+    jump = "".join(f'<a href="#{x["id"]}">{esc(X.SVC_T[x["id"]][0][0])}</a>' for x in X.SERVICES)
+    groups = ""
+    for x in X.SERVICES:
+        keys = ["webdesign", "eshop"] if x["id"] == "webdesign" else [x["id"]]
+        groups += (f'<section class="x-grp" id="{x["id"]}" style="--c:{x["c"]}"><header class="x-grp-h rv"><h2>{esc(X.SVC_T[x["id"]][0][0])}</h2>'
+                   f'<a class="x-link" href="/{x["slug"]}/">Co přesně děláme</a></header>{packages(keys, x["id"])}</section>')
+    care = "".join(f'<tr><th scope="row">{esc(n)}</th><td class="x-amt">{esc(p)}<small>/měs.</small></td><td>{esc(", ".join(i))}</td></tr>' for n, p, i in X.CARE)
+    body = (top("Ceník", "Všechny ceny na jednom místě.",
+                "Částky jsou spodní hranice balíčků. Přesnou pevnou cenu za váš rozsah dostanete v nabídce do dvou pracovních dnů. " + X.VAT, "", "na jednom místě.")
+            + f'<div class="wrap"><nav class="x-jump" aria-label="Služby v ceníku">{jump}<a href="#pevna-cena">Pevná cena</a><a href="#provoz">Provoz</a></nav></div>'
+            + f'<section class="x-sec x-tight"><div class="wrap">{fixed_box()}</div></section>'
+            + f'<section class="x-sec x-tight"><div class="wrap">{groups}</div></section>'
+            + f'<section class="x-sec x-alt" id="provoz"><div class="wrap">{head("Po spuštění", "Provoz a péče", "Hosting, zálohy, aktualizace a čas na úpravy. U webů doporučený, u aplikací a portálů prvních 12 měsíců povinný.")}'
+            f'<table class="x-care rv"><thead><tr><th scope="col">Tarif</th><th scope="col">Cena</th><th scope="col">Co obsahuje</th></tr></thead><tbody>{care}</tbody></table>'
+            f'<p class="x-note">Práce nad dohodnutý rozsah: pevnou nabídkou, drobnosti {X.HOUR}. Vždy až po vašem souhlasu.</p></div></section>'
+            + f'<section class="x-sec"><div class="wrap">{head("Postup", X.H["how_h"][0])}{steps()}</div></section>'
+            + band())
+    return body, [{"@context": "https://schema.org", "@type": "WebPage", "name": s["title"], "url": f"{CZ}/cenik/", "publisher": ORG}]
+
+def p_appky(site, s):
+    n = len([a for a in site.apps if not a.get("separate")])
+    body = (top(X.H["apps_k"][0].format(n=n), "Appky, které sami používáme.", X.H["apps_p"][0], "", "sami používáme.")
+            + '<div class="wrap"><p class="x-act"><a class="x-link" href="/ke-stazeni/">Ke stažení</a><a class="x-link" href="/podpora/">Podpora</a></p></div>'
+            + _REST.get("cs", ""))
+    return body, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": s["title"], "url": f"{CZ}/appky/", "publisher": ORG}]
+
+def p_poptavka(site, s):
+    body, schema = S.p_poptavka(site, s)
+    return body.replace('class="s-top"', 'class="s-top x-top"'), schema
+
+PAGES = {"ukazky": p_ukazky, "cenik": p_cenik, "appky": p_appky, "poptavka": p_poptavka}
+
+def write_pages(site, lang, root, pre, page):
+    if lang != "cs":
+        return []
+    out = []
+    for s in X.PAGES:
+        body, schema = PAGES.get(s["id"], p_service)(site, s)
+        schema.append(crumbs((s["name"], f'/{s["slug"]}/')))
+        c = next((x["c"] for x in X.SERVICES if x["id"] == s["id"]), "#e4572e")
+        tools = s["id"] in ("animace", "3d", "data")
+        doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"],
+                   head=ld(*schema) + (f'<link rel="stylesheet" href="/s/tools.css?v={_v(S.SRC / "tools.css")}">' if tools else ""))
+        site.write(f'{s["slug"]}/index.html', doc, root)
+        out.append((lang, s["slug"], ["cs"]))
+    # stará adresa /reference/ → /ukazky/#reference
+    t = "/ukazky/#reference"
+    site.write("reference/index.html", f'<!doctype html><meta charset="utf-8"><title>EasyForLife</title><link rel="canonical" href="{CZ}/ukazky/">'
+                                       f'<meta http-equiv="refresh" content="0;url={t}"><a href="{t}">{t}</a>\n', root)
+    return out
+
+def home(site, lang, rest, page):
+    T = lambda k: tl(k, lang)
+    i, cs = LANGS.index(lang), lang == "cs"
+    n = len([a for a in site.apps if not a.get("separate")])
+    rows = "".join(
+        f'<li class="rv" style="--c:{s["c"]};--rd:{k * 50}ms"><a href="/{s["slug"]}/"{"" if cs else " hreflang=cs"}><span class="x-n">{k + 1:02d}</span>'
+        f'<b>{esc(X.SVC_T[s["id"]][i][0])}</b><span class="x-d">{esc(X.SVC_T[s["id"]][i][1])}</span>'
+        f'<span class="x-p">{esc(svc_price(s["id"])) if cs else ""}</span>{AR}</a></li>' for k, s in enumerate(X.SERVICES))
+    stack = "".join(f'<a class="x-card c{k}" href="/ukazky/{d["id"]}/" style="--c:{d["c"]}" tabindex="-1" aria-hidden="true">{pic("demo-" + d["id"], "", lazy=k > 0)}</a>'
+                    for k, d in enumerate(X.DEMOS[:3]))
+    how = (f'<section class="x-sec x-alt"><div class="wrap">{head("Postup", X.H["how_h"][0])}{steps()}{fixed_box()}'
+           f'<p class="x-more">{btn("Celý ceník", "/cenik/")}</p></div></section>') if cs else ""
+    apps = (f'<section class="x-sec x-apps" id="apps"><div class="wrap x-split">{head(esc(T("apps_k").format(n=n)), esc(T("apps_h")), esc(T("apps_p")))}'
+            f'<div class="x-icons rv">' + "".join(f'<a href="/{a["id"]}/" title="{esc(a["name"])}">{site.app_icon(a, 72)}</a>' for a in [a for a in site.all_apps if site.has_icon(a) and not a.get("separate")][:15])
+            + f'</div><p class="x-more">{btn("Všechny appky", "/appky/")}</p></div></section>') if cs else rest
+    _REST[lang] = rest
+    body = (f'<div class="studio nx"><section class="x-hero"><div class="wrap x-hero-g"><div class="x-hero-t"><p class="x-k">{esc(T("kick"))}</p>'
+            f'<h1>{mark(T("h1"), T("h1_hl"))}</h1><p class="x-lead">{esc(T("lead"))}</p>'
+            f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang))}<a class="x-link" href="#ukazky">{esc(T("nav_demo"))}</a></p></div>'
+            f'<div class="x-stack">{stack}</div></div></section>'
+            f'<section class="x-sec" id="sluzby"><div class="wrap">{head("01", esc(T("svc_h")))}<ol class="x-idx">{rows}</ol>'
+            + ("" if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
+            + f'<section class="x-sec x-ink" id="ukazky"><div class="wrap">{head("02", esc(T("demo_h")), esc(T("demo_p")))}</div><div class="x-rail">{demos()}</div>'
+            + (f'<div class="wrap"><p class="x-more"><a class="x-link inv" href="/ukazky/">Všechny ukázky a reference</a></p></div>' if cs else "") + "</section>"
+            + how + "</div>" + (f'<div class="studio nx">{apps}</div>' if cs else rest)
+            + f'<div class="studio nx"><section class="x-band"><div class="wrap"><h2>{esc(T("band_h"))}</h2><p>{esc(T("band_p"))}</p>'
+            f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "inv")}<a class="x-link inv" href="mailto:{MAIL}">{MAIL}</a></p></div></section></div>')
+    cat = {"@type": "OfferCatalog", "name": "Služby EasyForLife", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": X.SVC_T[s["id"]][0][0], "url": f'{CZ}/{s["slug"]}/'}} for s in X.SERVICES]}
+    schema = [{"@context": "https://schema.org", **ORG, "@type": ["Organization", "ProfessionalService"], "description": X.H["desc"][0], "hasOfferCatalog": cat},
+              {"@context": "https://schema.org", "@type": "WebSite", "name": "EasyForLife", "url": CZ + "/", "inLanguage": LANGS, "publisher": {"@id": CZ + "/#org"}}]
+    return page(lang, None, T("title"), T("desc"), body, site.operator, head=ld(*schema) if cs else "")
