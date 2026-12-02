@@ -181,7 +181,6 @@
    "ext": "exe",
    "updatePrefix": "Dosah-update-",
    "updates": "vlastni",
-   "waitRelease": true,
    "version": "0.2.1",
    "min": "10",
    "arch": "x64",
