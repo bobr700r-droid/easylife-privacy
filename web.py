@@ -31,6 +31,7 @@ DIST = HERE / "dist"
 DOWNLOADS = HERE / "site" / "downloads.json"  # Ke stažení: appky mimo App Store a TestFlight (soubory v GitHub Releases, viz _info)
 HERNA_LEGAL = HERE / "site" / "legal" / "herna.json"  # podmínky a zásady Herny beze změn z konzole-launcher/renderer/legal.js
 DL_ICONS = HERE / "site" / "downloads" / "icons"  # ikony appek ke stažení (256 px PNG) → /dl/<id>.png
+CIFERNIKAR = HERE / "site" / "downloads" / "cifernikar"  # Ciferníkář: náhledy hotových ciferníků → easyforlife.cz/cifernikar/nahledy/
 KOMANDER = HERE / "site" / "downloads" / "komander"  # Komandér pro Mac mimo App Store: .dmg, .zip a appcast.xml z Komander/tools/release.sh
 
 def _eu_live():
@@ -326,7 +327,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.14.2"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.14.3"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -1391,6 +1392,8 @@ class Site:
                 a["href"] = f'https://github.com/bobr700r-droid/{a["repo"]}/releases/latest/download/{a["asset"]}'
                 a["icon"] = f'/dl/{a["id"]}.png'
                 live = gh_release(a["repo"], a["asset"], a.get("updatePrefix") or f'{a["file"]}.zip')
+                if a.get("ownVersion"):  # sdílené vydání (Ciferníkář Mac + Windows): verze z downloads.json, ne z tagu
+                    live.pop("version", None)
                 a.update(live)
                 a["ok"] = "size" in live or not a.get("waitRelease")  # waitRelease: bez souboru v posledním vydání se appka neukáže (žádný mrtvý odkaz)
             self._dl = d["apps"]
@@ -1456,6 +1459,64 @@ class Site:
                 f'<dl class="x-dl"><div><dt>{t("sup_acc", lang)}</dt><dd>{SUPPORT_IBAN}</dd></div><div><dt>{t("sup_to", lang)}</dt><dd>Lukáš Ochrana</dd></div></dl>'
                 f'<p class="x-note">{t("sup_thx", lang)}</p></div>'
                 f'<figure class="x-qr rv"><img src="{self.on_cz("/s/podpora-qr.svg", lang)}" alt="QR Platba" width="260" height="260"><figcaption>QR Platba</figcaption></figure></div></section>')
+
+    CIF_FACES = [("manufaktura", "Manufaktura", "Luxusní analog – guilloché, aplikované indexy, okénko data a rezerva chodu."),
+                 ("hreben", "Hřeben", "Outdoor a taktický – vrstevnice, kompasová růžice, slunce, Měsíc a výška."),
+                 ("puls", "Puls", "Moderní datový – oblouky, škály, minigraf a odvážné barvy na černé."),
+                 ("dvojcas", "Dvojčas", "Obří hodiny nad minutami, čtyři kruhová pole a týden."),
+                 ("kokpit", "Kokpit", "Přístrojová deska letadla – luneta, budíky a graf tepu."),
+                 ("chronograf", "Chronograf", "Sportovní analog se třemi subdialy, tachymetrem, kompasem nebo 24 h."),
+                 ("tepna", "Tepna", "Graf tepu za 6 hodin v barvách zón přes celou šířku."),
+                 ("segment", "Segment", "Retro LCD – sedmisegmentové číslice i s duchy."),
+                 ("zavod", "Závod", "Otáčkoměr, karbon a palivoměr místo baterie."),
+                 ("linka", "Linka", "Vlasové obří číslice a linka uběhlého dne."),
+                 ("mesic", "Měsíc", "Procedurální Měsíc ve 30 fázích, hvězdy a astro údaje."),
+                 ("bauhaus", "Bauhaus", "Geometrické tvary, které ukazují data."),
+                 ("pilot", "Pilot", "Flieger s druhým pásmem (GMT) a 24h lunetou."),
+                 ("potapec", "Potápěč", "Diver s keramickou lunetou."),
+                 ("pixel", "Pixel", "8bit krajina, která se mění podle denní doby a počasí."),
+                 ("dovolenkar", "Dovolenkář", "Západ nad mořem, den dovolené, čas doma, UV a kurz."),
+                 ("cestovatel", "Cestovatel", "Mapa světa ve dne a v noci, čas doma s rozdílem a kurz.")]
+    CIF_MODELS = [("fenix9pro51mm", "fēnix 9 Pro 51 mm"), ("fenix8pro47mm", "fēnix 8 Pro 47 / 51 mm, MicroLED, quatix 8 Pro"),
+                  ("fenix847mm", "fēnix 8 47 / 51 mm (AMOLED), tactix 8, quatix 8"), ("fenix843mm", "fēnix 8 43 mm")]
+
+    def cifernikar_extra(self):
+        """Ciferníkář (jen česky): Windows instalačka, hotové ciferníky .prg po modelech (garmin-ciferniky-releases) s náhledy a návodem."""
+        win = next((x for x in self.dl_apps() if x["id"] == "cifernikar-win" and x["ok"]), None)
+        gh = "https://github.com/bobr700r-droid"
+        out = '<h2 class="sub rv">Ke stažení</h2>'
+        mac = next((x for x in self.dl_apps() if x["id"] == "cifernikar" and x["ok"]), None)
+        if mac:
+            out += (f'<p><b>Mac</b> – {" · ".join(esc(x) for x in self.dl_facts(mac, "cs"))}. Podepsáno a notarizováno Applem, nové verze si stáhne sama '
+                    f'(menu Ciferníkář → Zkontrolovat aktualizace…).</p>')
+        if win:
+            arm = f'{gh}/{win["repo"]}/releases/latest/download/Cifernikar-Setup-arm64.exe'
+            out += (f'<p><b>Windows</b> – Windows {esc(win["min"])} nebo 11 · {" · ".join(esc(x) for x in self.dl_facts(win, "cs")[1:])} · verze {esc(win["version"])}</p>'
+                    f'<p class="actions"><a class="btn" href="{esc(win["href"])}" download>Stáhnout pro Windows (x64) <span>↓</span></a>'
+                    f'<a class="ghost" href="{esc(arm)}" download>Windows na ARM (arm64)</a></p>'
+                    f'<p class="note">{icon("shield")}<span>{esc(win["smartscreen"]["cs"])}</span></p>')
+        faces = "".join(f'<figure class="rv" style="margin:0;text-align:center;--rd:{k * 40}ms"><img src="/cifernikar/nahledy/{i}.jpg" alt="Ciferník {esc(n)}" width="180" height="180" '
+                        f'loading="lazy" style="width:100%;height:auto;border-radius:50%;box-shadow:0 10px 24px rgb(0 0 0/.25)"><figcaption><b>{esc(n)}</b><br>'
+                        f'<small>{esc(d)}</small></figcaption></figure>' for k, (i, n, d) in enumerate(self.CIF_FACES))
+        zips = "".join(f'<li><a href="{gh}/garmin-ciferniky-releases/releases/latest/download/Ciferniky-{m}.zip" download><b>Ciferniky-{m}.zip</b></a> – {esc(lbl)}</li>'
+                       for m, lbl in self.CIF_MODELS)
+        out += ('<h2 class="sub rv">Hotové ciferníky pro fēnix 8 a fēnix 9 Pro</h2>'
+                '<p>17 prémiových ciferníků pro AMOLED hodinky Garmin. Stáhněte balíček pro svůj model – ciferníky (.prg) rovnou nahrajete do hodinek, '
+                'Ciferníkář k tomu není potřeba. V aplikaci je najdete v Soubor → Hotové ciferníky, kde si vyberete i barevný motiv.</p>'
+                f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin:18px 0 26px">{faces}</div>'
+                f'<ul>{zips}</ul>'
+                '<h2 class="sub rv">Jak ciferník nahrát do hodinek</h2><ol>'
+                '<li>Rozbalte ZIP pro svůj model a připojte hodinky kabelem USB.</li>'
+                '<li>Windows: hodinky se ukážou v Průzkumníku souborů. Mac: fēnix 8/9 se připojují přes MTP – použijte OpenMTP nebo Android File Transfer (Garmin Express zavřete).</li>'
+                '<li>Soubory .prg zkopírujte do složky GARMIN/APPS a hodinky odpojte.</li>'
+                '<li>V hodinkách podržte MENU (nebo ciferník) → Ciferník a vyberte nový. Motiv a volby nastavíte přímo v hodinkách.</li></ol>'
+                f'<p class="note">{icon("check")}<span>Ciferníky nahrané kabelem nemají nastavení v aplikaci Garmin Connect – to mají jen ciferníky z obchodu Connect IQ. '
+                'Návod je i v každém ZIPu (NAVOD.txt).</span></p>'
+                '<h2 class="sub rv">Požadavky</h2><ul>'
+                '<li>Mac s macOS 14 nebo novějším, nebo Windows 10/11.</li>'
+                '<li>Pro export .prg a nahrání do hodinek: Garmin Connect IQ SDK (instaluje se přes SDK Manager z developer.garmin.com) a Java (JDK 17 nebo novější).</li>'
+                '<li>Mac a hodinky fēnix 6 a novější: nástroj libmtp (v Terminálu brew install libmtp).</li></ul>')
+        return f'<div class="desc rv">{out}</div>'
 
     def downloads(self, lang):
         """Ke stažení (vzhled 1.14): appky mimo App Store a TestFlight ze site/downloads.json – Windows, pak Mac; SHA-256 z GitHubu, podpora QR."""
@@ -1680,6 +1741,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                 f'<h1>{esc(a["name"])}</h1><p class="tag">{esc(a["tagline"][lang])}</p><div class="actions">{self.web_btn(a, lang)}{self.status(a, lang)}{self.sep_chip(a, lang)}{self.account(a, lang)}{web}</div>{self.stores(a, lang)}{mac}{plats}</div>'
                 f'<div class="hero-icon">{self.app_icon(a, 300).replace(" loading=\"lazy\"", "")}</div></div></div></section>')
         body += f'<div class="wrap" style="--c:{c}"><article class="detail"><div class="desc rv">{desc}</div>'
+        if a["id"] == "cifernikar":
+            body += self.cifernikar_extra()
         if feats:
             body += f'<h2 class="sub rv">{t("features", lang)}</h2><ul class="features">' + "".join(
                 f'<li class="rv" style="--rd:{k * 70}ms">{esc(x)}</li>' for k, x in enumerate(feats)) + "</ul>"
@@ -1695,7 +1758,7 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
         body += f'<p class="note">{note}</p>' + self.separate_note(a, lang)
         if not a.get("separate"):
             body += self.newsletter(lang, a, android="iOS" in pl)
-        if not a.get("store"):
+        if not a.get("store") and not s.get("released"):  # released: vydané mimo obchody (Ke stažení), bez „brzy vydáme“
             tf = s.get("status") == "testflight"
             ask = f' <a href="mailto:{CONTACT}?subject={esc(a["name"])}%20%E2%80%93%20testov%C3%A1n%C3%AD">{CONTACT}</a>' if tf else ""
             body += f'<p class="note">{icon("check")}<span>{t("tf_note" if tf else "dev_note", lang)}{ask}</span></p>'
@@ -1772,6 +1835,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                     shutil.copytree(self.out / d, root / d)
             if DL_ICONS.exists():  # ikony appek ke stažení → /dl/<id>.png
                 shutil.copytree(DL_ICONS, root / "dl", dirs_exist_ok=True)
+            if site == "cz" and CIFERNIKAR.exists():  # náhledy hotových ciferníků → easyforlife.cz/cifernikar/nahledy/
+                shutil.copytree(CIFERNIKAR, root / "cifernikar", dirs_exist_ok=True)
             if site == "cz" and KOMANDER.exists():  # .dmg, .zip, appcast.xml, ikona → easyforlife.cz/komander/
                 shutil.copytree(KOMANDER, root / "komander", dirs_exist_ok=True)
             # Živý katalog pro appky (stahují si ho, aby nová propojení fungovala bez nového buildu)

@@ -440,6 +440,60 @@
     "cs": "Měření času na zakázkách – start a stop jedním klikem, záznamy a přehled odpracovaných hodin.",
     "en": "Time tracking for jobs – start and stop with one click, entries and a summary of hours worked."
    }
+  },
+  {
+   "id": "cifernikar",
+   "name": "Ciferníkář",
+   "platform": "mac",
+   "repo": "cifernikar-releases",
+   "file": "Cifernikar",
+   "page": "/cifernikar/",
+   "pageLangs": [
+    "cs"
+   ],
+   "updates": "sparkle",
+   "version": "0.5.1",
+   "size": 27266466,
+   "min": "14.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 17 hotových prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+    "en": "A visual watch face editor for Garmin watches – 17 ready-made premium faces, .prg export and upload to the watch over USB."
+   },
+   "req": {
+    "cs": "Pro export: Garmin Connect IQ SDK a Java",
+    "en": "For export: Garmin Connect IQ SDK and Java"
+   }
+  },
+  {
+   "id": "cifernikar-win",
+   "name": "Ciferníkář",
+   "platform": "windows",
+   "repo": "cifernikar-releases",
+   "file": "Cifernikar-Setup-x64",
+   "ext": "exe",
+   "updatePrefix": "Cifernikar-Setup-x64",
+   "page": "/cifernikar/",
+   "pageLangs": [
+    "cs"
+   ],
+   "version": "0.5.0",
+   "size": 143789614,
+   "min": "10",
+   "arch": "x64",
+   "desc": {
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 17 hotových prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+    "en": "A visual watch face editor for Garmin watches – 17 ready-made premium faces, .prg export and upload to the watch over USB."
+   },
+   "req": {
+    "cs": "Pro export: Garmin Connect IQ SDK a Java",
+    "en": "For export: Garmin Connect IQ SDK and Java"
+   },
+   "smartscreen": {
+    "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
+    "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
+   },
+   "ownVersion": true
   }
  ]
 }
