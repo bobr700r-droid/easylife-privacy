@@ -327,7 +327,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.14.4"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.14.5"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -1460,7 +1460,8 @@ class Site:
                 f'<p class="x-note">{t("sup_thx", lang)}</p></div>'
                 f'<figure class="x-qr rv"><img src="{self.on_cz("/s/podpora-qr.svg", lang)}" alt="QR Platba" width="260" height="260"><figcaption>QR Platba</figcaption></figure></div></section>')
 
-    CIF_FACES = [("manufaktura", "Manufaktura", "Luxusní analog – guilloché, aplikované indexy, okénko data a rezerva chodu."),
+    CIF_FACES = [("vrchol", "Vrchol", "Vlajkový – velký čas se sekundovou kometou, hřeben hor a všechna data: tep, počasí, teplota zápěstí, výška, setmění."),
+                 ("manufaktura", "Manufaktura", "Luxusní analog – guilloché, aplikované indexy, okénko data a rezerva chodu."),
                  ("hreben", "Hřeben", "Outdoor a taktický – vrstevnice, kompasová růžice, slunce, Měsíc a výška."),
                  ("puls", "Puls", "Moderní datový – oblouky, škály, minigraf a odvážné barvy na černé."),
                  ("dvojcas", "Dvojčas", "Obří hodiny nad minutami, čtyři kruhová pole a týden."),
@@ -1476,7 +1477,9 @@ class Site:
                  ("potapec", "Potápěč", "Diver s keramickou lunetou."),
                  ("pixel", "Pixel", "8bit krajina, která se mění podle denní doby a počasí."),
                  ("dovolenkar", "Dovolenkář", "Západ nad mořem, den dovolené, čas doma, UV a kurz."),
-                 ("cestovatel", "Cestovatel", "Mapa světa ve dne a v noci, čas doma s rozdílem a kurz.")]
+                 ("cestovatel", "Cestovatel", "Mapa světa ve dne a v noci, čas doma s rozdílem a kurz."),
+                 ("monitor", "Monitor", "Pozitivní retro LCD – segmentové číslice s duchy, řada ikon, tři řádky dat a kontrolky."),
+                 ("prechod", "Přechod", "Obří hodiny nad minutami s barevným přechodem, kroužky s ikonami a oblouk sekund.")]
     CIF_MODELS = [("fenix9pro51mm", "fēnix 9 Pro 51 mm"), ("fenix8pro47mm", "fēnix 8 Pro 47 / 51 mm, MicroLED, quatix 8 Pro"),
                   ("fenix847mm", "fēnix 8 47 / 51 mm (AMOLED), tactix 8, quatix 8"), ("fenix843mm", "fēnix 8 43 mm")]
 
@@ -1501,15 +1504,15 @@ class Site:
         zips = "".join(f'<li><a href="{gh}/garmin-ciferniky-releases/releases/latest/download/Ciferniky-{m}.zip" download><b>Ciferniky-{m}.zip</b></a> – {esc(lbl)}</li>'
                        for m, lbl in self.CIF_MODELS)
         out += ('<h2 class="sub rv">Hotové ciferníky pro fēnix 8 a fēnix 9 Pro</h2>'
-                '<p>17 prémiových ciferníků pro AMOLED hodinky Garmin. Stáhněte balíček pro svůj model – ciferníky (.prg) rovnou nahrajete do hodinek, '
-                'Ciferníkář k tomu není potřeba. V aplikaci je najdete v Soubor → Hotové ciferníky, kde si vyberete i barevný motiv.</p>'
+                '<p>20 prémiových ciferníků pro AMOLED hodinky Garmin. Stáhněte balíček pro svůj model – ciferníky (.prg) rovnou nahrajete do hodinek, '
+                'Ciferníkář k tomu není potřeba. V aplikaci je najdete v Soubor → Hotové ciferníky, kde si vyberete barevný motiv a v sekci Přizpůsobit i datová pole a další volby.</p>'
                 f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin:18px 0 26px">{faces}</div>'
                 f'<ul>{zips}</ul>'
                 '<h2 class="sub rv">Jak ciferník nahrát do hodinek</h2><ol>'
                 '<li>Rozbalte ZIP pro svůj model a připojte hodinky kabelem USB.</li>'
                 '<li>Windows: hodinky se ukážou v Průzkumníku souborů. Mac: fēnix 8/9 se připojují přes MTP – použijte OpenMTP nebo Android File Transfer (Garmin Express zavřete).</li>'
                 '<li>Soubory .prg zkopírujte do složky GARMIN/APPS a hodinky odpojte.</li>'
-                '<li>V hodinkách podržte MENU (nebo ciferník) → Ciferník a vyberte nový. Motiv a volby nastavíte přímo v hodinkách.</li></ol>'
+                '<li>V hodinkách podržte MENU (nebo ciferník) → Ciferník a vyberte nový. Motiv a volby nastavíte přímo v hodinkách: dlouhým stiskem → Ciferník → Přizpůsobit.</li></ol>'
                 f'<p class="note">{icon("check")}<span>Ciferníky nahrané kabelem nemají nastavení v aplikaci Garmin Connect – to mají jen ciferníky z obchodu Connect IQ. '
                 'Návod je i v každém ZIPu (NAVOD.txt).</span></p>'
                 '<h2 class="sub rv">Požadavky</h2><ul>'

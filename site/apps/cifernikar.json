@@ -6,13 +6,13 @@
  "description": {
   "cs": [
    "Ciferníkář je vizuální editor ciferníků pro hodinky Garmin (Connect IQ). Ciferník poskládáte myší z hotových prvků – čas, ručičky, oblouky, grafy, ikony a údaje z hodinek – a uvidíte ho přesně tak, jak bude vypadat na displeji.",
-   "Hotový ciferník Ciferníkář sám zkompiluje do souboru .prg a nahraje ho do hodinek připojených kabelem. K dispozici je i 17 ručně navržených prémiových ciferníků pro AMOLED fēnix 8 a fēnix 9 Pro, každý v šesti barevných motivech."
+   "Hotový ciferník Ciferníkář sám zkompiluje do souboru .prg a nahraje ho do hodinek připojených kabelem. K dispozici je i 20 ručně navržených prémiových ciferníků pro AMOLED fēnix 8 a fēnix 9 Pro, každý v šesti barevných motivech a s volbami, které si přizpůsobíte ještě před nahráním."
   ]
  },
  "features": {
   "cs": [
    "Editor tažením myší s náhledem jako na hodinkách",
-   "17 hotových prémiových ciferníků v šesti motivech",
+   "20 hotových prémiových ciferníků v šesti motivech, s přizpůsobením voleb",
    "Šablony, barevné motivy a fotka na pozadí",
    "Kontrola čitelnosti, paměti a úsporného režimu AMOLED",
    "Export .prg a nahrání do hodinek kabelem",

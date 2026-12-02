@@ -453,13 +453,13 @@
     "cs"
    ],
    "updates": "sparkle",
-   "version": "0.5.1",
-   "size": 27266466,
+   "version": "0.6.0",
+   "size": 30556028,
    "min": "14.0",
    "arch": "universal",
    "desc": {
-    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 17 hotových prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
-    "en": "A visual watch face editor for Garmin watches – 17 ready-made premium faces, .prg export and upload to the watch over USB."
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+    "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
    },
    "req": {
     "cs": "Pro export: Garmin Connect IQ SDK a Java",
@@ -478,13 +478,13 @@
    "pageLangs": [
     "cs"
    ],
-   "version": "0.5.0",
-   "size": 143789614,
+   "version": "0.6.0",
+   "size": 146819544,
    "min": "10",
    "arch": "x64",
    "desc": {
-    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 17 hotových prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
-    "en": "A visual watch face editor for Garmin watches – 17 ready-made premium faces, .prg export and upload to the watch over USB."
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+    "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
    },
    "req": {
     "cs": "Pro export: Garmin Connect IQ SDK a Java",
