@@ -501,6 +501,14 @@ def gh_release(repo, asset, upd):
         except Exception as e:
             print("web: GitHub API", repo, e)
             _GH[repo] = []
+        # Seznam vydání bez přihlášení GitHub drží v cache i desítky minut (2. 12. nové vydání chybělo) → doplnit /releases/latest
+        try:
+            lreq = urllib.request.Request(f"https://api.github.com/repos/bobr700r-droid/{repo}/releases/latest", headers=dict(req.header_items()))
+            lat = json.load(urllib.request.urlopen(lreq, timeout=15))
+            if _GH[repo] and lat.get("tag_name") and all(r.get("id") != lat.get("id") for r in _GH[repo]):
+                _GH[repo] = [lat] + _GH[repo]
+        except Exception as e:
+            print("web: GitHub API latest", repo, e)
     rel = [r for r in _GH[repo] if not r.get("draft") and not r.get("prerelease")]
     if not rel:
         return {}
