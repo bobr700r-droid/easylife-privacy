@@ -1461,6 +1461,22 @@ APPS = [
        ("Kontrola nové verze stahuje jen veřejný seznam verzí z GitHubu (bobr700r-droid/okenar-releases); neposílá žádné údaje o tobě.",
         "Update checks only download the public version list from GitHub (bobr700r-droid/okenar-releases); no data about you is sent.")),
     ]),
+  dict(slug="pruzkumnik", name="Průzkumník", mark="▤", color="#1E6FD9",
+    tagline=("Správce souborů pro Mac ve stylu Windows 11.",
+             "File manager for Mac in the style of Windows 11."),
+    summary=("Průzkumník nesbírá žádná osobní data a nic neodesílá autorovi ani třetím stranám. Soubory jen zobrazuje a spravuje přímo v tvém Macu; nemá účet, reklamy ani analytiku.",
+             "Průzkumník collects no personal data and sends nothing to the author or third parties. It only shows and manages files right on your Mac; no account, ads or analytics."),
+    sections=[
+      (("Přístup k souborům", "File access"),
+       ("Verze z webu může s tvým svolením použít Plný přístup k disku, aby otevřela i chráněné složky; verze z TestFlightu vidí jen složky, které jí sám povolíš. Obsah souborů nikam neodesílá – náhledy a hledání (Spotlight) běží jen v Macu.",
+        "The web version can use Full Disk Access with your permission to open protected folders too; the TestFlight version only sees folders you allow. File contents are never uploaded – previews and search (Spotlight) run on your Mac only.")),
+      (("Síťové disky", "Network drives"),
+       ("Adresy uložených serverů (NAS, SMB) zůstávají v nastavení appky, hesla jen v Klíčence macOS. Připojuje se jen k serverům, které zadáš.",
+        "Saved server addresses (NAS, SMB) stay in the app's settings, passwords only in the macOS Keychain. It connects only to servers you enter.")),
+      (("Aktualizace", "Updates"),
+       ("Kontrola nové verze stahuje jen veřejný seznam verzí z GitHubu (bobr700r-droid/pruzkumnik-releases) nebo z easyforlife.cz; neposílá žádné údaje o tobě.",
+        "Update checks only download the public version list from GitHub (bobr700r-droid/pruzkumnik-releases) or easyforlife.cz; no data about you is sent.")),
+    ]),
 ]
 
 EXTERNAL = []

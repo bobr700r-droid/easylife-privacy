@@ -394,6 +394,22 @@
    }
   },
   {
+   "id": "pruzkumnik",
+   "name": "Průzkumník",
+   "platform": "mac",
+   "repo": "pruzkumnik-releases",
+   "file": "Pruzkumnik",
+   "updates": "sparkle",
+   "version": "0.1.3",
+   "size": 0,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Správce souborů ve stylu Windows 11: záložky, dvojpanel, adresní řádek, ⌘X/⌘V přesun, fronta kopírování, NAS, hromadné přejmenování a Plný přístup k disku.",
+    "en": "Windows 11–style file manager: tabs, dual pane, address bar, ⌘X/⌘V move, copy queue, NAS, batch rename and Full Disk Access."
+   }
+  },
+  {
    "id": "navodnik",
    "name": "Návodník",
    "platform": "mac",

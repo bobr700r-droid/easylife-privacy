@@ -1,0 +1,67 @@
+{
+ "status": "live",
+ "description": {
+  "cs": [
+   "Průzkumník je správce souborů pro Mac ve stylu Windows 11: záložky, dvojpanel, adresní řádek s klikací cestou, ⌘X a ⌘V jako ve Windows, kopírování ve frontě s pauzou a kolize „nahradit / přeskočit / ponechat obě“.",
+   "K tomu hromadné přejmenování, ZIP, náhledový panel, hledání přes Spotlight, připojení NASu (SMB) s heslem v Klíčence a velikosti složek na pozadí. Vše běží jen v tvém Macu."
+  ],
+  "en": [
+   "Průzkumník is a Windows 11–style file manager for the Mac: tabs, dual pane, an address bar with a clickable path, ⌘X and ⌘V like on Windows, queued copying with pause and “replace / skip / keep both” conflicts.",
+   "Plus batch rename, ZIP, a preview pane, Spotlight search, NAS (SMB) connections with the password in the Keychain and folder sizes in the background. Everything runs on your Mac only."
+  ],
+  "sk": [
+   "Prieskumník je správca súborov pre Mac v štýle Windows 11: záložky, dvojpanel, adresný riadok s klikateľnou cestou, ⌘X a ⌘V ako vo Windows, kopírovanie vo fronte s pauzou a kolízie „nahradiť / preskočiť / ponechať obe“.",
+   "K tomu hromadné premenovanie, ZIP, náhľadový panel, hľadanie cez Spotlight, pripojenie NASu (SMB) s heslom v Kľúčenke a veľkosti priečinkov na pozadí. Všetko beží len v tvojom Macu."
+  ],
+  "de": [
+   "Průzkumník ist ein Dateimanager für den Mac im Stil von Windows 11: Tabs, zwei Fenster, Adressleiste mit anklickbarem Pfad, ⌘X und ⌘V wie unter Windows, Kopieren in der Warteschlange mit Pause und Konflikte „ersetzen / überspringen / beide behalten“.",
+   "Dazu Stapelumbenennung, ZIP, Vorschaubereich, Spotlight-Suche, NAS-Verbindungen (SMB) mit Passwort im Schlüsselbund und Ordnergrößen im Hintergrund. Alles läuft nur auf deinem Mac."
+  ],
+  "es": [
+   "Průzkumník es un gestor de archivos para Mac al estilo de Windows 11: pestañas, doble panel, barra de direcciones con ruta clicable, ⌘X y ⌘V como en Windows, copia en cola con pausa y conflictos «reemplazar / omitir / conservar ambos».",
+   "Además, cambio de nombre por lotes, ZIP, panel de vista previa, búsqueda con Spotlight, conexión a NAS (SMB) con la contraseña en el Llavero y tamaños de carpetas en segundo plano. Todo funciona solo en tu Mac."
+  ],
+  "pl": [
+   "Průzkumník to menedżer plików na Maca w stylu Windows 11: karty, dwa panele, pasek adresu z klikalną ścieżką, ⌘X i ⌘V jak w Windows, kopiowanie w kolejce z pauzą i konflikty „zastąp / pomiń / zachowaj oba”.",
+   "Do tego zmiana nazw wielu plików, ZIP, panel podglądu, wyszukiwanie przez Spotlight, połączenie z NAS (SMB) z hasłem w pęku kluczy i rozmiary folderów w tle. Wszystko działa tylko na twoim Macu."
+  ]
+ },
+ "features": {
+  "cs": [
+   "Záložky, dvojpanel a adresní řádek",
+   "⌘X / ⌘V a fronta kopírování",
+   "NAS, hledání, hromadné přejmenování",
+   "Ke stažení pro Mac i na TestFlightu"
+  ],
+  "en": [
+   "Tabs, dual pane and address bar",
+   "⌘X / ⌘V and a copy queue",
+   "NAS, search, batch rename",
+   "Download for Mac, also on TestFlight"
+  ],
+  "sk": [
+   "Záložky, dvojpanel a adresný riadok",
+   "⌘X / ⌘V a fronta kopírovania",
+   "NAS, hľadanie, hromadné premenovanie",
+   "Na stiahnutie pre Mac aj na TestFlighte"
+  ],
+  "de": [
+   "Tabs, zwei Fenster und Adressleiste",
+   "⌘X / ⌘V und Kopier-Warteschlange",
+   "NAS, Suche, Stapelumbenennung",
+   "Download für Mac, auch über TestFlight"
+  ],
+  "es": [
+   "Pestañas, doble panel y barra de direcciones",
+   "⌘X / ⌘V y cola de copia",
+   "NAS, búsqueda, cambio de nombre por lotes",
+   "Descarga para Mac, también en TestFlight"
+  ],
+  "pl": [
+   "Karty, dwa panele i pasek adresu",
+   "⌘X / ⌘V i kolejka kopiowania",
+   "NAS, wyszukiwanie, zmiana nazw wielu plików",
+   "Do pobrania na Maca, także w TestFlight"
+  ]
+ }
+}
