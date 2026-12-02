@@ -22,8 +22,8 @@
    "repo": "fotoarchiv-releases",
    "file": "FotoArchiv",
    "updates": "sparkle",
-   "version": "0.9.6",
-   "size": 9704275,
+   "version": "0.10.0",
+   "size": 10352971,
    "min": "15.0",
    "arch": "universal",
    "desc": {
@@ -76,8 +76,8 @@
    "repo": "hudebnicek-releases",
    "file": "Hudebnicek",
    "updates": "sparkle",
-   "version": "0.2.8",
-   "size": 9559195,
+   "version": "0.4.2",
+   "size": 10049803,
    "min": "15.0",
    "arch": "universal",
    "desc": {
@@ -96,10 +96,10 @@
    "repo": "nas-kino-releases",
    "file": "NASKino",
    "updates": "sparkle",
-   "version": "1.12.2",
-   "size": 51601412,
+   "version": "1.13.11",
+   "size": 55485728,
    "min": "15.0",
-   "arch": "arm64",
+   "arch": "universal",
    "desc": {
     "cs": "Knihovna filmů a seriálů na NASu – třídění do žánrů, plakáty a přehrávání; na Apple TV pak vše uvidíte jako v kině.",
     "en": "A film and series library on your NAS – sort into genres, add posters and play; then watch it all on Apple TV like a cinema."
@@ -182,13 +182,14 @@
    "updatePrefix": "Dosah-update-",
    "updates": "vlastni",
    "waitRelease": true,
-   "version": "0.2.0",
+   "version": "0.2.1",
    "min": "10",
    "arch": "x64",
    "desc": {
     "cs": "Dosah přímo na počítači s Windows: vzdálené ovládání a naučené postupy (recepty) z appky Dosah, bez instalace dalších programů.",
     "en": "Dosah right on your Windows PC: remote control and learned routines (recipes) from the Dosah app, with nothing else to install."
-   }
+   },
+   "size": 1465394
   },
   {
    "id": "strizna",
@@ -231,8 +232,8 @@
    "repo": "spoust-releases",
    "file": "Spoust",
    "updates": "sparkle",
-   "version": "0.1.1",
-   "size": 4935580,
+   "version": "0.7.1",
+   "size": 6317810,
    "min": "15.0",
    "arch": "universal",
    "desc": {
