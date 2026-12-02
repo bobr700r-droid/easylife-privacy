@@ -1,0 +1,67 @@
+{
+ "status": "live",
+ "description": {
+  "cs": [
+   "Okenář přináší na Mac to, co lidem z Windows a Linuxu chybí: přichytávání oken k okrajům a do zón, Alt+Tab po oknech s náhledy, zavření appky červeným tlačítkem a historii schránky.",
+   "Navíc spouštěč s kalkulačkou, text z obrazovky, kapátko barev, Print Screen a Ctrl jako ⌘ na klávesnici z Windows. Každou funkci zapneš zvlášť a všechno zůstává jen v tvém Macu."
+  ],
+  "en": [
+   "Okenář brings to the Mac what Windows and Linux users miss: snapping windows to edges and zones, Alt+Tab between windows with previews, quitting an app with the red button and clipboard history.",
+   "Plus a launcher with a calculator, text from the screen, a colour picker, Print Screen and Ctrl as ⌘ on Windows keyboards. Every feature can be switched on separately and everything stays on your Mac."
+  ],
+  "sk": [
+   "Okenár prináša na Mac to, čo ľuďom z Windows a Linuxu chýba: prichytávanie okien k okrajom a do zón, Alt+Tab medzi oknami s náhľadmi, zatvorenie appky červeným tlačidlom a históriu schránky.",
+   "Navyše spúšťač s kalkulačkou, text z obrazovky, kvapkadlo farieb, Print Screen a Ctrl ako ⌘ na klávesnici z Windows. Každú funkciu zapneš zvlášť a všetko zostáva len v tvojom Macu."
+  ],
+  "de": [
+   "Okenář bringt auf den Mac, was Windows- und Linux-Nutzern fehlt: Fenster an Ränder und Zonen andocken, Alt+Tab zwischen Fenstern mit Vorschau, App mit dem roten Knopf beenden und einen Zwischenablage-Verlauf.",
+   "Dazu ein Starter mit Rechner, Text vom Bildschirm, Farbpipette, Druck-Taste und Strg als ⌘ auf Windows-Tastaturen. Jede Funktion lässt sich einzeln einschalten, alles bleibt auf deinem Mac."
+  ],
+  "es": [
+   "Okenář trae al Mac lo que echan de menos los usuarios de Windows y Linux: ajustar ventanas a bordes y zonas, Alt+Tab entre ventanas con vistas previas, cerrar la app con el botón rojo e historial del portapapeles.",
+   "Además, un lanzador con calculadora, texto de la pantalla, cuentagotas de color, Impr Pant y Ctrl como ⌘ en teclados de Windows. Cada función se activa por separado y todo se queda en tu Mac."
+  ],
+  "pl": [
+   "Okenář daje Macowi to, czego brakuje użytkownikom Windows i Linuksa: przyciąganie okien do krawędzi i stref, Alt+Tab między oknami z podglądem, zamykanie aplikacji czerwonym przyciskiem i historię schowka.",
+   "Do tego program uruchamiający z kalkulatorem, tekst z ekranu, pipeta kolorów, Print Screen i Ctrl jako ⌘ na klawiaturach z Windows. Każdą funkcję włączysz osobno, a wszystko zostaje na twoim Macu."
+  ]
+ },
+ "features": {
+  "cs": [
+   "Přichytávání oken, zóny a rozložení",
+   "⌥⇥ po oknech, náhledy v Docku",
+   "Historie schránky, spouštěč, OCR",
+   "Ke stažení pro Mac"
+  ],
+  "en": [
+   "Window snapping, zones and layouts",
+   "⌥⇥ between windows, Dock previews",
+   "Clipboard history, launcher, OCR",
+   "Download for Mac"
+  ],
+  "sk": [
+   "Prichytávanie okien, zóny a rozloženia",
+   "⌥⇥ medzi oknami, náhľady v Docku",
+   "História schránky, spúšťač, OCR",
+   "Na stiahnutie pre Mac"
+  ],
+  "de": [
+   "Fenster andocken, Zonen und Layouts",
+   "⌥⇥ zwischen Fenstern, Dock-Vorschau",
+   "Zwischenablage-Verlauf, Starter, OCR",
+   "Download für Mac"
+  ],
+  "es": [
+   "Ajuste de ventanas, zonas y diseños",
+   "⌥⇥ entre ventanas, vistas en el Dock",
+   "Historial del portapapeles, lanzador, OCR",
+   "Descarga para Mac"
+  ],
+  "pl": [
+   "Przyciąganie okien, strefy i układy",
+   "⌥⇥ między oknami, podgląd w Docku",
+   "Historia schowka, launcher, OCR",
+   "Do pobrania na Maca"
+  ]
+ }
+}

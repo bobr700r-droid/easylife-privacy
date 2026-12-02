@@ -378,6 +378,22 @@
    }
   },
   {
+   "id": "okenar",
+   "name": "Okenář",
+   "platform": "mac",
+   "repo": "okenar-releases",
+   "file": "Okenar",
+   "updates": "sparkle",
+   "version": "1.1.0",
+   "size": 5083482,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Přichytávání oken a zóny, ⌥⇥ po oknech s náhledy, zavření appky červeným tlačítkem, historie schránky, spouštěč, Print Screen a Ctrl jako ⌘ – Windows a Linux zvyky na Macu.",
+    "en": "Window snapping and zones, ⌥⇥ between windows with previews, quit with the red button, clipboard history, launcher, Print Screen and Ctrl as ⌘ – Windows and Linux habits on the Mac."
+   }
+  },
+  {
    "id": "navodnik",
    "name": "Návodník",
    "platform": "mac",
