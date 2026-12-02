@@ -1445,6 +1445,22 @@ APPS = [
        ("Smazáním aplikace zmizí všechna její data ze zařízení.",
         "Deleting the app removes all its data from the device.")),
     ]),
+  dict(slug="okenar", name="Okenář", mark="▣", color="#4F66FF",
+    tagline=("Okna, klávesy a schránka na Macu jako ve Windows a Linuxu.",
+             "Windows, keys and clipboard on the Mac the way Windows and Linux do it."),
+    summary=("Okenář nesbírá žádná osobní data a nic neodesílá autorovi ani třetím stranám. Vše, co potřebuje (historie schránky, nastavení, seznam zavřených oken), zůstává jen v tvém Macu; nemá účet, reklamy ani analytiku.",
+             "Okenář collects no personal data and sends nothing to the author or third parties. Everything it needs (clipboard history, settings, list of closed windows) stays on your Mac only; no account, ads or analytics."),
+    sections=[
+      (("Oprávnění macOS", "macOS permissions"),
+       ("Zpřístupnění a Monitorování vstupu appka používá k přesouvání oken, globálním zkratkám, kolečku myši a čtení menu aktivní appky. Stisky kláves nikam neukládá ani neodesílá – reaguje jen na své zkratky. Záznam obrazovky slouží jen k náhledům oken, snímkům obrazovky klávesou Print Screen a k rozpoznání textu z vybrané oblasti; obraz se zpracuje v Macu a nikam se neposílá.",
+        "Accessibility and Input Monitoring are used to move windows, for global shortcuts, the mouse wheel and reading the active app's menu. Keystrokes are never stored or sent – the app only reacts to its own shortcuts. Screen Recording is used only for window previews, Print Screen screenshots and recognising text in a selected area; images are processed on your Mac and never uploaded.")),
+      (("Historie schránky", "Clipboard history"),
+       ("Zkopírovaný text, obrázky a cesty k souborům se ukládají do složky Okenáře v knihovně tvého uživatele. Obsah označený správci hesel jako tajný se neukládá. Historii smažeš v Nastavení → Schránka.",
+        "Copied text, images and file paths are stored in Okenář's folder in your user Library. Content marked as secret by password managers is never stored. Delete the history in Settings → Clipboard.")),
+      (("Aktualizace", "Updates"),
+       ("Kontrola nové verze stahuje jen veřejný seznam verzí z GitHubu (bobr700r-droid/okenar-releases); neposílá žádné údaje o tobě.",
+        "Update checks only download the public version list from GitHub (bobr700r-droid/okenar-releases); no data about you is sent.")),
+    ]),
 ]
 
 EXTERNAL = []
