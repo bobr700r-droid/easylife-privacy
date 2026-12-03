@@ -327,7 +327,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.14.8"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.14.9"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -1871,6 +1871,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                        + "".join(entry(u) for u in urls[site]) + "</urlset>\n", root)
             self.write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", root)
+            if site == "cz" and (HERE / "site" / "llms.txt").exists():  # souhrn pro AI vyhledávače (llmstxt.org)
+                shutil.copy2(HERE / "site" / "llms.txt", root / "llms.txt")
             l404 = "cs" if site == "cz" else "en"
             self.use(l404)
             nf = self.not_found(l404)
