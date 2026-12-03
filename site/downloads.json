@@ -1,499 +1,141 @@
 {
- "_info": "Stránka Ke stažení (/ke-stazeni/, /en/download/): appky mimo App Store a TestFlight. Soubory jsou v GitHub Releases veřejných rep bobr700r-droid/<repo> (stálý odkaz releases/latest/download/<file>.dmg); version/size/min/arch zapisuje tools/mac-instalacka/sparkle-vydani.sh (repo easylife-vedeni). Komandér má vlastní stránku /komander/ a appcast na webu (Komander/tools/release.sh). platform: mac | windows; updates: sparkle | vlastni; ext: přípona souboru (výchozí dmg, pro Windows např. exe nebo zip); u Windows min = verze Windows (\"10\"), arch x64 | arm64. Počítadlo stažení a aktuální verzi/velikost bere build z GitHub API (releases repa; installer = <file>.<ext>, aktualizace = updatePrefix nebo <file>.zip); pageLangs = jazyky, ve kterých existuje stránka page (jinak odkaz na českou). waitRelease: true = appka se na webu ukáže, až bude <file>.<ext> v posledním vydání repa (scripts/vydat-mac-dmg.py). apple: veřejný odkaz na App Store nebo TestFlight (druhé tlačítko u Mac appky; bez něj se neukáže). privacy: slug zásad z build.py, když se liší od id. Mac appka bez page dostane stránku /ke-stazeni/<id>/.",
- "apps": [
-  {
-   "id": "komander",
-   "name": "Komandér",
-   "platform": "mac",
-   "page": "/komander/",
-   "updates": "sparkle",
-   "desc": {
-    "cs": "Dvoupanelový správce souborů – rychlý jako Total Commander, s frontou kopírování, F-klávesami a rychlým mazáním přímo na NASu.",
-    "en": "A dual-pane file manager – as fast as Total Commander, with a copy queue, F-keys and fast deletes right on your NAS."
-   },
-   "pageLangs": [
-    "cs"
-   ]
-  },
-  {
-   "id": "fotoarchiv",
-   "name": "FotoArchiv",
-   "platform": "mac",
-   "repo": "fotoarchiv-releases",
-   "file": "FotoArchiv",
-   "updates": "sparkle",
-   "version": "0.10.0",
-   "size": 10352971,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Pořádek ve fotkách napříč iCloud Fotkami, Google Diskem, Google Fotkami a NASem – najde duplicity a kopie, aniž by stahoval originály.",
-    "en": "Tidy photos across iCloud Photos, Google Drive, Google Photos and your NAS – finds duplicates and copies without downloading originals."
-   },
-   "page": "/fotouklid/"
-  },
-  {
-   "id": "fotovyber",
-   "name": "FotoVýběr",
-   "platform": "mac",
-   "repo": "fotovyber-releases",
-   "file": "FotoVyber",
-   "updates": "sparkle",
-   "version": "0.20.2",
-   "size": 26946259,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Výběr fotek s pomocí AI a srovnání vyvážení bílé a expozice přímo v Lightroom Classic. Vše běží lokálně v Macu.",
-    "en": "AI-assisted photo culling plus white balance and exposure matching right inside Lightroom Classic. Everything runs locally on your Mac."
-   },
-   "req": {
-    "cs": "Lightroom Classic",
-    "en": "Lightroom Classic"
-   }
-  },
-  {
-   "id": "navidesk",
-   "name": "NaviDesk",
-   "platform": "mac",
-   "repo": "navidesk-mac-releases",
-   "file": "NaviDesk",
-   "page": "/navidesk/",
-   "updates": "vlastni",
-   "version": "2026.10.21.6",
-   "size": 109568199,
-   "min": "13.0",
-   "arch": "arm64",
-   "desc": {
-    "cs": "Plánovač motorkářských tras na velký monitor – offline mapy, noclehy, roadbook a odeslání trasy do Navigace v iPhonu.",
-    "en": "A motorbike route planner for the big screen – offline maps, overnight stops, a roadbook and sending the route to Navigace on iPhone."
-   }
-  },
-  {
-   "id": "hudebnicek",
-   "name": "Hudebníček",
-   "platform": "mac",
-   "repo": "hudebnicek-releases",
-   "file": "Hudebnicek",
-   "updates": "sparkle",
-   "version": "0.4.2",
-   "size": 10049803,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Přehrávač hudby z vlastního NASu – import alb, přehled „Co mi chybí“ a převod playlistů mezi hudebními službami.",
-    "en": "A music player for your own NAS – album import, a “What am I missing” list and playlist transfer between music services."
-   },
-   "req": {
-    "cs": "NAS se serverem Navidrome",
-    "en": "A NAS running Navidrome"
-   }
-  },
-  {
-   "id": "naskino",
-   "name": "NAS Kino",
-   "platform": "mac",
-   "repo": "nas-kino-releases",
-   "file": "NASKino",
-   "updates": "sparkle",
-   "version": "1.13.11",
-   "size": 55485728,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Knihovna filmů a seriálů na NASu – třídění do žánrů, plakáty a přehrávání; na Apple TV pak vše uvidíte jako v kině.",
-    "en": "A film and series library on your NAS – sort into genres, add posters and play; then watch it all on Apple TV like a cinema."
-   },
-   "req": {
-    "cs": "NAS se sdílenou složkou (SMB)",
-    "en": "A NAS with a shared folder (SMB)"
-   }
-  },
-  {
-   "id": "apppad",
-   "name": "AppPad",
-   "platform": "mac",
-   "repo": "apppad-releases",
-   "file": "AppPad",
-   "updates": "sparkle",
-   "version": "1.5.0",
-   "size": 5065615,
-   "min": "14.0",
-   "arch": "arm64",
-   "desc": {
-    "cs": "Mřížka všech aplikací na celou obrazovku jako dřívější Launchpad – složky, skrývání appek a instalačky na jednom místě.",
-    "en": "A full-screen grid of all your apps like the old Launchpad – folders, hidden apps and installers in one place."
-   }
-  },
-  {
-   "id": "kalendarhub",
-   "name": "Kalendář Hub",
-   "platform": "mac",
-   "repo": "kalendar-hub-releases",
-   "file": "KalendarHub",
-   "updates": "sparkle",
-   "version": "1.7.2",
-   "size": 5263791,
-   "min": "15.0",
-   "arch": "arm64",
-   "desc": {
-    "cs": "Kalendář, Připomínky a Poznámky propojené podle kategorií – kolize, plánování dovolené podle svátků a rychlé zadání větou.",
-    "en": "Calendar, Reminders and Notes linked by category – clashes, holiday planning around public holidays and quick entry in plain words."
-   }
-  },
-  {
-   "id": "herna",
-   "name": "Herna",
-   "platform": "windows",
-   "repo": "herna-releases",
-   "file": "Herna-setup",
-   "ext": "exe",
-   "updatePrefix": "Herna-update-",
-   "page": "/herna/",
-   "pageLangs": [
-    "cs"
-   ],
-   "updates": "vlastni",
-   "version": "1.12.0",
-   "date": "2026-11-12",
-   "size": 83207576,
-   "min": "10",
-   "arch": "x64",
-   "desc": {
-    "cs": "Konzolový launcher pro Windows: všechny hry ze Steamu, Epicu a Xboxu na jednom místě, ovládané herním ovladačem.",
-    "en": "A console-style launcher for Windows: all your Steam, Epic and Xbox games in one place, controlled with a gamepad."
-   },
-   "req": {
-    "cs": "Windows 10/11 64bit, doporučený ovladač Xbox nebo PlayStation",
-    "en": "Windows 10/11 64-bit, an Xbox or PlayStation controller recommended"
-   },
-   "smartscreen": {
-    "cs": "Pokud Windows zobrazí upozornění, klikni na Další informace → Přesto spustit.",
-    "en": "If Windows shows a warning, click More info → Run anyway."
-   }
-  },
-  {
-   "id": "dosahwindows",
-   "name": "Dosah pro Windows",
-   "platform": "windows",
-   "repo": "dosah-windows-releases",
-   "file": "Dosah-setup",
-   "ext": "exe",
-   "updatePrefix": "Dosah-update-",
-   "updates": "vlastni",
-   "version": "0.2.1",
-   "min": "10",
-   "arch": "x64",
-   "desc": {
-    "cs": "Dosah přímo na počítači s Windows: vzdálené ovládání a naučené postupy (recepty) z appky Dosah, bez instalace dalších programů.",
-    "en": "Dosah right on your Windows PC: remote control and learned routines (recipes) from the Dosah app, with nothing else to install."
-   },
-   "size": 1465394
-  },
-  {
-   "id": "strizna",
-   "name": "Střižna",
-   "platform": "mac",
-   "repo": "strizna-releases",
-   "file": "Strizna",
-   "updates": "sparkle",
-   "version": "0.15.0",
-   "size": 26887889,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Střih a barvení videa s AI: magnetická časová osa, střih na hudbu, barvy z log/RAW, záběry 360° a ovládání z Claude Code.",
-    "en": "AI video editing and grading: magnetic timeline, cut to music, log/RAW color, 360° footage and Claude Code control."
-   },
-   "privacy": "strizna"
-  },
-  {
-   "id": "dosahhostitel",
-   "name": "Dosah hostitel",
-   "platform": "mac",
-   "repo": "dosah-releases",
-   "file": "DosahHostitel",
-   "updates": "sparkle",
-   "version": "0.7.1",
-   "size": 4496679,
-   "min": "14.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Hostitel vzdálené plochy Dosah – bezpečné ovládání tohoto Macu z iPhonu, iPadu i jiného Macu.",
-    "en": "Dosah remote desktop host – securely control this Mac from iPhone, iPad or another Mac."
-   },
-   "privacy": "dosah"
-  },
-  {
-   "id": "spoust",
-   "name": "Spoušť",
-   "platform": "mac",
-   "repo": "spoust-releases",
-   "file": "Spoust",
-   "updates": "sparkle",
-   "version": "0.7.1",
-   "size": 6317810,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Dálkové ovládání a tethering Sony A7 IV, A7R V a FX3: spoušť, záznam, zoom, USB tethering a ovládání z Claude Code.",
-    "en": "Remote control and tethering for Sony A7 IV, A7R V and FX3: shutter, recording, zoom, USB tethering and Claude Code control."
-   }
-  },
-  {
-   "id": "animator",
-   "name": "Animátor",
-   "platform": "mac",
-   "repo": "animator-releases",
-   "file": "Animator",
-   "waitRelease": true,
-   "version": "0.2.2",
-   "size": 7820047,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Pohybová grafika pro Mac: šablony, klíčové snímky a 3D. Projekty zůstávají ve tvém Macu.",
-    "en": "Motion graphics for Mac: templates, keyframes and 3D. Your projects stay on your Mac.",
-    "sk": "Pohybová grafika pre Mac: šablóny, kľúčové snímky a 3D. Projekty zostávajú v tvojom Macu.",
-    "de": "Motion Graphics für den Mac: Vorlagen, Keyframes und 3D. Deine Projekte bleiben auf deinem Mac.",
-    "es": "Gráficos en movimiento para Mac: plantillas, fotogramas clave y 3D. Tus proyectos se quedan en tu Mac.",
-    "pl": "Grafika ruchoma na Maca: szablony, klatki kluczowe i 3D. Projekty zostają na Twoim Macu."
-   }
-  },
-  {
-   "id": "podkres",
-   "name": "Podkres",
-   "platform": "mac",
-   "repo": "podkres-releases",
-   "file": "Podkres",
-   "waitRelease": true,
-   "version": "0.9.1",
-   "size": 42700378,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Hudba pod videa podle zadání – skončí přesně s videem a ztiší se pod řečí. Skládá přímo v Macu.",
-    "en": "Background music for videos from a prompt – ends exactly with the video and ducks under speech. Composed right on your Mac.",
-    "sk": "Hudba pod videá podľa zadania – skončí presne s videom a stíši sa pod rečou. Skladá priamo v Macu.",
-    "de": "Hintergrundmusik für Videos nach deiner Vorgabe – endet genau mit dem Video und wird unter Sprache leiser. Komponiert direkt auf dem Mac.",
-    "es": "Música de fondo para vídeos a partir de una descripción: termina justo con el vídeo y baja bajo la voz. Se compone en tu Mac.",
-    "pl": "Muzyka do filmów na podstawie opisu – kończy się dokładnie z filmem i cichnie pod mową. Powstaje na Twoim Macu."
-   }
-  },
-  {
-   "id": "plakatnik",
-   "name": "Plakátník",
-   "platform": "mac",
-   "repo": "plakatnik-releases",
-   "file": "Plakatnik",
-   "waitRelease": true,
-   "version": "0.10.0",
-   "size": 16807455,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Grafický editor plakátů, pozvánek a příspěvků do sítí. Návrhy zůstávají u tebe.",
-    "en": "A graphic editor for posters, invitations and social posts. Your designs stay with you.",
-    "sk": "Grafický editor plagátov, pozvánok a príspevkov na siete. Návrhy zostávajú u teba.",
-    "de": "Grafikeditor für Plakate, Einladungen und Social-Media-Beiträge. Deine Entwürfe bleiben bei dir.",
-    "es": "Editor gráfico de carteles, invitaciones y publicaciones para redes. Tus diseños se quedan contigo.",
-    "pl": "Edytor graficzny plakatów, zaproszeń i postów do mediów społecznościowych. Projekty zostają u Ciebie."
-   }
-  },
-  {
-   "id": "tiskarnik",
-   "name": "Tiskárník",
-   "platform": "mac",
-   "repo": "tiskarnik-releases",
-   "file": "Tiskarnik",
-   "waitRelease": true,
-   "version": "0.5.0",
-   "size": 8297166,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "3D modely pro tisk: Skadis, Gridfinity, krabičky a štítky – z parametrů, textu i obrázku.",
-    "en": "3D models for printing: Skadis, Gridfinity, boxes and labels – from parameters, text or an image.",
-    "sk": "3D modely na tlač: Skadis, Gridfinity, krabičky a štítky – z parametrov, textu aj obrázka.",
-    "de": "3D-Modelle für den Druck: Skadis, Gridfinity, Boxen und Etiketten – aus Parametern, Text oder Bild.",
-    "es": "Modelos 3D para imprimir: Skadis, Gridfinity, cajas y etiquetas, a partir de parámetros, texto o una imagen.",
-    "pl": "Modele 3D do druku: Skadis, Gridfinity, pudełka i etykiety – z parametrów, tekstu lub obrazu."
-   }
-  },
-  {
-   "id": "kanclik",
-   "name": "Kanclík",
-   "platform": "mac",
-   "repo": "kanclik-releases",
-   "file": "Kanclik",
-   "waitRelease": true,
-   "version": "0.8.5",
-   "size": 17550271,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Dokumenty, tabulky, prezentace a PDF v jedné appce – s pomocí Claude.",
-    "en": "Documents, spreadsheets, presentations and PDF in one app – with help from Claude.",
-    "sk": "Dokumenty, tabuľky, prezentácie a PDF v jednej aplikácii – s pomocou Claude.",
-    "de": "Dokumente, Tabellen, Präsentationen und PDF in einer App – mit Hilfe von Claude.",
-    "es": "Documentos, hojas de cálculo, presentaciones y PDF en una sola app, con la ayuda de Claude.",
-    "pl": "Dokumenty, arkusze, prezentacje i PDF w jednej aplikacji – z pomocą Claude."
-   },
-   "privacy": "kancl"
-  },
-  {
-   "id": "dosah",
-   "name": "Dosah",
-   "platform": "mac",
-   "repo": "dosah-mac-releases",
-   "file": "Dosah",
-   "waitRelease": true,
-   "version": "0.7.1",
-   "size": 9009570,
-   "min": "14.0",
-   "arch": "arm64",
-   "desc": {
-    "cs": "Vzdálená plocha s AI asistentem pro tvoje vlastní počítače. Na ovládaném Macu spusť Dosah hostitel.",
-    "en": "Remote desktop with an AI assistant for your own computers. Run Dosah hostitel on the Mac you want to control.",
-    "sk": "Vzdialená plocha s AI asistentom pre tvoje vlastné počítače. Na ovládanom Macu spusti Dosah hostitel.",
-    "de": "Remote-Desktop mit KI-Assistent für deine eigenen Computer. Auf dem gesteuerten Mac läuft Dosah hostitel.",
-    "es": "Escritorio remoto con asistente de IA para tus propios ordenadores. En el Mac que quieras controlar, abre Dosah hostitel.",
-    "pl": "Pulpit zdalny z asystentem AI dla Twoich własnych komputerów. Na sterowanym Macu uruchom Dosah hostitel."
-   }
-  },
-  {
-   "id": "stahovacek",
-   "name": "Stahováček",
-   "platform": "mac",
-   "repo": "stahovacek-releases",
-   "file": "Stahovacek",
-   "updates": "sparkle",
-   "version": "1.1.0",
-   "size": 4383344,
-   "min": "15.0",
-   "arch": "arm64",
-   "desc": {
-    "cs": "Fronta odkazů na videa ke stažení – vlastní videa z více účtů, libovolné weby přes yt-dlp, titulky, výběr kvality a odběry kanálů.",
-    "en": "A download queue for video links – your own videos from several accounts, any site via yt-dlp, subtitles, quality choice and channel subscriptions."
-   }
-  },
-  {
-   "id": "okenar",
-   "name": "Okenář",
-   "platform": "mac",
-   "repo": "okenar-releases",
-   "file": "Okenar",
-   "updates": "sparkle",
-   "version": "1.1.0",
-   "size": 5083482,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Přichytávání oken a zóny, ⌥⇥ po oknech s náhledy, zavření appky červeným tlačítkem, historie schránky, spouštěč, Print Screen a Ctrl jako ⌘ – Windows a Linux zvyky na Macu.",
-    "en": "Window snapping and zones, ⌥⇥ between windows with previews, quit with the red button, clipboard history, launcher, Print Screen and Ctrl as ⌘ – Windows and Linux habits on the Mac."
-   }
-  },
-  {
-   "id": "pruzkumnik",
-   "name": "Průzkumník",
-   "platform": "mac",
-   "repo": "pruzkumnik-releases",
-   "file": "Pruzkumnik",
-   "updates": "sparkle",
-   "version": "0.1.3",
-   "size": 4919946,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Správce souborů ve stylu Windows 11: záložky, dvojpanel, adresní řádek, ⌘X/⌘V přesun, fronta kopírování, NAS, hromadné přejmenování a Plný přístup k disku.",
-    "en": "Windows 11–style file manager: tabs, dual pane, address bar, ⌘X/⌘V move, copy queue, NAS, batch rename and Full Disk Access."
-   }
-  },
-  {
-   "id": "navodnik",
-   "name": "Návodník",
-   "platform": "mac",
-   "repo": "navodnik-releases",
-   "file": "Navodnik",
-   "updates": "sparkle",
-   "version": "0.4.0",
-   "size": 7661143,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Nahraje postup na obrazovce a sám z něj udělá návod s kroky, zvýrazněnými kliky a skrytými citlivými údaji – export do PDF, HTML, Wordu i videa.",
-    "en": "Records what you do on screen and turns it into a step-by-step guide with highlighted clicks and hidden sensitive data – export to PDF, HTML, Word or video."
-   }
-  },
-  {
-   "id": "casomira",
-   "name": "Časomíra",
-   "platform": "mac",
-   "repo": "casomira-releases",
-   "file": "Casomira",
-   "updates": "sparkle",
-   "version": "2.0.0",
-   "size": 8353813,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Měření času na zakázkách – start a stop jedním klikem, záznamy a přehled odpracovaných hodin.",
-    "en": "Time tracking for jobs – start and stop with one click, entries and a summary of hours worked."
-   }
-  },
-  {
-   "id": "cifernikar",
-   "name": "Ciferníkář",
-   "platform": "mac",
-   "repo": "cifernikar-releases",
-   "file": "Cifernikar",
-   "page": "/cifernikar/",
-   "pageLangs": [
-    "cs"
-   ],
-   "updates": "sparkle",
-   "version": "0.6.4",
-   "size": 33596749,
-   "min": "14.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
-    "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
-   },
-   "req": {
-    "cs": "Pro export: Garmin Connect IQ SDK a Java",
-    "en": "For export: Garmin Connect IQ SDK and Java"
-   }
-  },
-  {
-   "id": "cifernikar-win",
-   "name": "Ciferníkář",
-   "platform": "windows",
-   "repo": "cifernikar-releases",
-   "file": "Cifernikar-Setup-x64",
-   "ext": "exe",
-   "updatePrefix": "Cifernikar-Setup-x64",
-   "page": "/cifernikar/",
-   "pageLangs": [
-    "cs"
-   ],
-   "version": "0.6.0",
-   "size": 146819544,
-   "min": "10",
-   "arch": "x64",
-   "desc": {
-    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
-    "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
-   },
-   "req": {
-    "cs": "Pro export: Garmin Connect IQ SDK a Java",
-    "en": "For export: Garmin Connect IQ SDK and Java"
-   },
-   "smartscreen": {
-    "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
-    "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
-   },
-   "ownVersion": true
-  }
- ]
+  "_info": "Stránka Ke stažení (/ke-stazeni/, /en/download/): appky mimo App Store a TestFlight. Soubory jsou v GitHub Releases veřejných rep bobr700r-droid/<repo> (stálý odkaz releases/latest/download/<file>.dmg); version/size/min/arch zapisuje tools/mac-instalacka/sparkle-vydani.sh (repo easylife-vedeni). Komandér má vlastní stránku /komander/ a appcast na webu (Komander/tools/release.sh). platform: mac | windows; updates: sparkle | vlastni; ext: přípona souboru (výchozí dmg, pro Windows např. exe nebo zip); u Windows min = verze Windows (\"10\"), arch x64 | arm64. Počítadlo stažení a aktuální verzi/velikost bere build z GitHub API (releases repa; installer = <file>.<ext>, aktualizace = updatePrefix nebo <file>.zip); pageLangs = jazyky, ve kterých existuje stránka page (jinak odkaz na českou). waitRelease: true = appka se na webu ukáže, až bude <file>.<ext> v posledním vydání repa (scripts/vydat-mac-dmg.py). apple: veřejný odkaz na App Store nebo TestFlight (druhé tlačítko u Mac appky; bez něj se neukáže). privacy: slug zásad z build.py, když se liší od id. Mac appka bez page dostane stránku /ke-stazeni/<id>/.",
+  "apps": [
+    {
+      "id": "herna",
+      "name": "Herna",
+      "platform": "windows",
+      "repo": "herna-releases",
+      "file": "Herna-setup",
+      "ext": "exe",
+      "updatePrefix": "Herna-update-",
+      "page": "/herna/",
+      "pageLangs": [
+        "cs"
+      ],
+      "updates": "vlastni",
+      "version": "1.12.0",
+      "date": "2026-11-12",
+      "size": 83207576,
+      "min": "10",
+      "arch": "x64",
+      "desc": {
+        "cs": "Konzolový launcher pro Windows: všechny hry ze Steamu, Epicu a Xboxu na jednom místě, ovládané herním ovladačem.",
+        "en": "A console-style launcher for Windows: all your Steam, Epic and Xbox games in one place, controlled with a gamepad."
+      },
+      "req": {
+        "cs": "Windows 10/11 64bit, doporučený ovladač Xbox nebo PlayStation",
+        "en": "Windows 10/11 64-bit, an Xbox or PlayStation controller recommended"
+      },
+      "smartscreen": {
+        "cs": "Pokud Windows zobrazí upozornění, klikni na Další informace → Přesto spustit.",
+        "en": "If Windows shows a warning, click More info → Run anyway."
+      }
+    },
+    {
+      "id": "dosahwindows",
+      "name": "Dosah pro Windows",
+      "platform": "windows",
+      "repo": "dosah-windows-releases",
+      "file": "Dosah-setup",
+      "ext": "exe",
+      "updatePrefix": "Dosah-update-",
+      "updates": "vlastni",
+      "version": "0.2.1",
+      "min": "10",
+      "arch": "x64",
+      "desc": {
+        "cs": "Dosah přímo na počítači s Windows: vzdálené ovládání a naučené postupy (recepty) z appky Dosah, bez instalace dalších programů.",
+        "en": "Dosah right on your Windows PC: remote control and learned routines (recipes) from the Dosah app, with nothing else to install."
+      },
+      "size": 1465394
+    },
+    {
+      "id": "dosahhostitel",
+      "name": "Dosah hostitel",
+      "platform": "mac",
+      "repo": "dosah-releases",
+      "file": "DosahHostitel",
+      "updates": "sparkle",
+      "version": "0.7.1",
+      "size": 4496679,
+      "min": "14.0",
+      "arch": "universal",
+      "desc": {
+        "cs": "Hostitel vzdálené plochy Dosah – bezpečné ovládání tohoto Macu z iPhonu, iPadu i jiného Macu.",
+        "en": "Dosah remote desktop host – securely control this Mac from iPhone, iPad or another Mac."
+      },
+      "privacy": "dosah"
+    },
+    {
+      "id": "okenar",
+      "name": "Okenář",
+      "platform": "mac",
+      "repo": "okenar-releases",
+      "file": "Okenar",
+      "updates": "sparkle",
+      "version": "1.1.0",
+      "size": 5083482,
+      "min": "15.0",
+      "arch": "universal",
+      "desc": {
+        "cs": "Přichytávání oken a zóny, ⌥⇥ po oknech s náhledy, zavření appky červeným tlačítkem, historie schránky, spouštěč, Print Screen a Ctrl jako ⌘ – Windows a Linux zvyky na Macu.",
+        "en": "Window snapping and zones, ⌥⇥ between windows with previews, quit with the red button, clipboard history, launcher, Print Screen and Ctrl as ⌘ – Windows and Linux habits on the Mac."
+      }
+    },
+    {
+      "id": "cifernikar",
+      "name": "Ciferníkář",
+      "platform": "mac",
+      "repo": "cifernikar-releases",
+      "file": "Cifernikar",
+      "page": "/cifernikar/",
+      "pageLangs": [
+        "cs"
+      ],
+      "updates": "sparkle",
+      "version": "0.6.4",
+      "size": 33596749,
+      "min": "14.0",
+      "arch": "universal",
+      "desc": {
+        "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+        "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
+      },
+      "req": {
+        "cs": "Pro export: Garmin Connect IQ SDK a Java",
+        "en": "For export: Garmin Connect IQ SDK and Java"
+      }
+    },
+    {
+      "id": "cifernikar-win",
+      "name": "Ciferníkář",
+      "platform": "windows",
+      "repo": "cifernikar-releases",
+      "file": "Cifernikar-Setup-x64",
+      "ext": "exe",
+      "updatePrefix": "Cifernikar-Setup-x64",
+      "page": "/cifernikar/",
+      "pageLangs": [
+        "cs"
+      ],
+      "version": "0.6.6",
+      "size": 149129569,
+      "min": "10",
+      "arch": "x64",
+      "desc": {
+        "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+        "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
+      },
+      "req": {
+        "cs": "Pro export: Garmin Connect IQ SDK a Java",
+        "en": "For export: Garmin Connect IQ SDK and Java"
+      },
+      "smartscreen": {
+        "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
+        "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
+      },
+      "ownVersion": true
+    }
+  ]
 }
