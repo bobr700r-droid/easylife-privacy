@@ -47,10 +47,13 @@ function send(req, res, file, status = 200) {
   res.writeHead(status, headers);
   res.end(req.method === "HEAD" ? undefined : body);
 }
-// Malé servery za cestou (bez nové domény): easyforlife.cz/darecky/… → Dárečky (oslavy) – kontejner nas-darecky na NASu.
-const UPSTREAMS = { "/darecky": process.env.DARECKY_URL || "http://nas-darecky:8080" };
+// Malé servery za cestou (bez nové domény): easyforlife.cz/darecky/… → Dárečky (oslavy) – kontejner nas-darecky na NASu;
+// easyforlife.cz/3d/… → Prostor (3D prohlídky z půdorysu, nahrávání GLB ≤ 60 MB, AI detekce) – kontejner nas-prostor.
+// Prefix sedí jen na „/3d“ a „/3d/…“ (ne /3d-pudorysy/), cesta jde dál beze změny.
+const UPSTREAMS = { "/darecky": process.env.DARECKY_URL || "http://nas-darecky:8080", "/3d": process.env.PROSTOR_URL || "http://nas-prostor:8080" };
+const UPSTREAM_TIMEOUT = { "/3d": 120000 }; // nečinnost spojení (ms); velké GLB z mobilu, AI detekce posílá mezery každých 10 s
 const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "upgrade", "proxy-connection", "te", "trailer", "host"]);
-function proxy(req, res, upstream) {
+function proxy(req, res, upstream, timeout = 30000) {
   const target = new URL(req.url, upstream);
   const headers = {};
   for (const [k, v] of Object.entries(req.headers)) if (!HOP.has(k) && !k.startsWith("fly-") && !k.startsWith("x-efl-")) headers[k] = v;
@@ -58,7 +61,7 @@ function proxy(req, res, upstream) {
   // IP návštěvníka pro limity Dárečků: cf-connecting-ip od Cloudflare tunelu (klient ji nepodvrhne), jinak socket
   headers["x-efl-client-ip"] = req.headers["cf-connecting-ip"] || req.socket.remoteAddress || "";
   if (process.env.PROXY_SECRET) headers["x-efl-proxy"] = process.env.PROXY_SECRET;
-  const up = (target.protocol === "http:" ? http : https).request(target, { method: req.method, headers, timeout: 30000 }, (r) => {
+  const up = (target.protocol === "http:" ? http : https).request(target, { method: req.method, headers, timeout }, (r) => {
     const out = {};
     for (const [k, v] of Object.entries(r.headers)) if (!HOP.has(k)) out[k] = v;
     res.writeHead(r.statusCode, out);
@@ -153,7 +156,7 @@ http.createServer((req, res) => {
   if (host === "motokoutek.cz" || host === "www.motokoutek.cz") return send(req, res, path.join(__dirname, "motokoutek.html"));
   if (host.startsWith("www.")) return redirect(res, `https://${host.slice(4)}${req.url}`);
   for (const [prefix, upstream] of Object.entries(UPSTREAMS)) {
-    if (url.pathname === prefix || url.pathname.startsWith(prefix + "/")) return proxy(req, res, upstream);
+    if (url.pathname === prefix || url.pathname.startsWith(prefix + "/")) return proxy(req, res, upstream, UPSTREAM_TIMEOUT[prefix]);
   }
   for (const r of routes.redirects) {
     if (r.host === host && url.pathname.startsWith(r.prefix)) {
