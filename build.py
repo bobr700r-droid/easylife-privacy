@@ -1477,6 +1477,25 @@ APPS = [
        ("Kontrola nové verze stahuje jen veřejný seznam verzí z GitHubu (bobr700r-droid/pruzkumnik-releases) nebo z easyforlife.cz; neposílá žádné údaje o tobě.",
         "Update checks only download the public version list from GitHub (bobr700r-droid/pruzkumnik-releases) or easyforlife.cz; no data about you is sent.")),
     ]),
+  dict(slug="prostor", name="Prostor", mark="◫", color="#F0761F",
+    tagline=("3D model a prohlídka z půdorysu pro realitní kanceláře.",
+             "A 3D model and virtual tour from a floor plan for real estate agencies."),
+    summary=("Prostor nesbírá osobní data, nemá reklamy ani analytiku. Projekty (půdorysy, modely, adresy nemovitostí a údaje o klientech) zůstávají v tvém zařízení a v tvém soukromém iCloudu; autor k nim nemá přístup. Na server EasyForLife jde jen to, co sám odešleš: obrázek půdorysu ke zpřesnění pomocí AI a 3D model, když vytvoříš odkaz na prohlídku.",
+             "Prostor collects no personal data and has no ads or analytics. Projects (floor plans, models, property addresses and client details) stay on your device and in your private iCloud; the author has no access to them. Only what you send yourself goes to the EasyForLife server: a floor plan image for AI refinement and the 3D model when you create a tour link."),
+    sections=[
+      (("Zpřesnění pomocí AI", "AI refinement"),
+       ("Když je v Nastavení zapnuté „Zpřesnit pomocí AI“, appka pošle zmenšený obrázek půdorysu na server EasyForLife (easyforlife.cz) a ten ho předá službě Claude od společnosti Anthropic k rozpoznání stěn, oken, dveří a názvů místností. Obrázek se na serveru neukládá; Anthropic data z API podle svých zásad nepoužívá k učení modelů. Bez AI rozpozná appka půdorys jen v zařízení. Funkci kdykoli vypneš v Nastavení.",
+        "When “Refine with AI” is on in Settings, the app sends a downscaled floor plan image to the EasyForLife server (easyforlife.cz), which passes it to Anthropic's Claude to recognise walls, windows, doors and room names. The image is not stored on the server; per its policy Anthropic does not use API data to train models. Without AI the floor plan is recognised on your device only. Turn it off any time in Settings.")),
+      (("Odkaz na 3D prohlídku", "3D tour link"),
+       ("Při vytvoření odkazu se na server EasyForLife nahraje 3D model (GLB), název projektu a půdorys pro minimapu. Prohlídku na adrese easyforlife.cz/3d/… uvidí každý, kdo zná odkaz. Adresa nemovitosti ani údaje o klientovi se nenahrávají, pokud je sám nevložíš do názvu. Odkaz kdykoli aktualizuješ nebo smažeš v appce – model se pak ze serveru odstraní. Server si pro ochranu před zneužitím pamatuje jen anonymní počty nahrání (otisk náhodného ID instalace a IP adresy) po dobu jednoho dne.",
+        "Creating a link uploads the 3D model (GLB), the project name and the floor plan for the minimap to the EasyForLife server. Anyone with the link can view the tour at easyforlife.cz/3d/…. The property address and client details are not uploaded unless you put them in the name. Update or delete the link any time in the app – the model is then removed from the server. To prevent abuse the server only keeps anonymous upload counts (a hash of a random install ID and the IP address) for one day.")),
+      (("iCloud a soubory", "iCloud and files"),
+       ("Projekty se synchronizují přes tvůj soukromý iCloud (CloudKit). Exporty (PNG, USDZ, GLB, soubor .prostor) ukládáš, kam sám zvolíš. Klíč k úpravám sdíleného odkazu je uložený v iCloud Klíčence. Kamera a LiDAR (sken místnosti) se používají jen v zařízení.",
+        "Projects sync through your private iCloud (CloudKit). Exports (PNG, USDZ, GLB, .prostor file) go wherever you choose. The key for editing a shared link is kept in iCloud Keychain. The camera and LiDAR (room scan) are used on-device only.")),
+      (("Windows", "Windows"),
+       ("Verze pro Windows ukládá projekty jako soubory .prostor ve tvém počítači; síťové funkce (AI, odkaz na prohlídku) fungují stejně jako výše.",
+        "The Windows version stores projects as .prostor files on your computer; network features (AI, tour link) work as described above.")),
+    ]),
 ]
 
 EXTERNAL = []
