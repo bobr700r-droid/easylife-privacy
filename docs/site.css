@@ -257,3 +257,24 @@ html{overflow-x:hidden}
 .tile .app-icon{width:52px;height:52px}.tile h3{font-size:1.1rem}.tile p{font-size:.86rem}
 .stickers{grid-template-columns:1fr}.nav>a{padding:6px 8px;font-size:.84rem}.marquee{margin-bottom:56px}.marquee.two{margin-top:-80px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.pay-logos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pay-logos img{height:26px;width:auto;background:#fff;border:1px solid var(--line,#ddd);border-radius:6px;padding:3px 6px;box-sizing:content-box}
+.pay-logos a{display:inline-flex}
+.pay-box{max-width:44rem}.pay-form fieldset{border:0;padding:0;margin:18px 0 10px}.pay-form legend{font-weight:700;margin-bottom:8px}
+.pay-amts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pay-amt input{position:absolute;opacity:0;pointer-events:none}
+.pay-amt span{display:inline-block;padding:10px 18px;border:1.5px solid var(--line,#ccc);border-radius:999px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.pay-amt span:hover{transform:translateY(-1px)}.pay-amt input:focus-visible+span{outline:2px solid currentColor;outline-offset:2px}
+.pay-amt input:checked+span{background:var(--ink,#111);color:var(--bg,#fff);border-color:var(--ink,#111)}
+.pay-own-in input{width:7.5em;padding:9px 12px;border:1.5px solid var(--line,#ccc);border-radius:10px;font:inherit;background:transparent;color:inherit}
+.pay-own-in input:disabled{opacity:.45}
+.pay-field{display:grid;gap:6px;font-weight:700;margin:14px 0;max-width:26rem}
+.pay-field input{padding:11px 13px;border:1.5px solid var(--line,#ccc);border-radius:10px;font:inherit;font-weight:400;background:transparent;color:inherit}
+.pay-agree{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;margin:10px 0}.pay-agree input{margin-top:4px;width:18px;height:18px;flex:none}
+.pay-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pay-test{display:inline-block;padding:6px 12px;border-radius:8px;background:#fff4d6;color:#6b4e00;font-weight:700;font-size:.9rem}
+.pay-msg{min-height:1.4em;margin:6px 0 0;font-weight:600;transition:color .2s}.pay-msg.bad{color:#c0392b}
+.x-pay.off .pay-form fieldset,.x-pay.off .pay-field,.x-pay.off .pay-agree{opacity:.5;pointer-events:none}
+.x-btn.busy{opacity:.7;cursor:progress}.x-btn:disabled{opacity:.55;cursor:not-allowed}
+footer .pay-logos{margin-top:8px}

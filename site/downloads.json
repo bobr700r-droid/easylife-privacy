@@ -89,13 +89,30 @@
    "repo": "okenar-releases",
    "file": "Okenar",
    "updates": "sparkle",
-   "version": "1.1.0",
-   "size": 5083482,
+   "version": "1.1.1",
+   "size": 5090143,
    "min": "15.0",
    "arch": "universal",
    "desc": {
     "cs": "Přichytávání oken a zóny, ⌥⇥ po oknech s náhledy, zavření appky červeným tlačítkem, historie schránky, spouštěč, Print Screen a Ctrl jako ⌘ – Windows a Linux zvyky na Macu.",
     "en": "Window snapping and zones, ⌥⇥ between windows with previews, quit with the red button, clipboard history, launcher, Print Screen and Ctrl as ⌘ – Windows and Linux habits on the Mac."
+   }
+  },
+  {
+   "id": "smesovac",
+   "name": "Směšovač",
+   "platform": "mac",
+   "repo": "smesovac-releases",
+   "file": "Smesovac",
+   "updates": "sparkle",
+   "version": "1.0.0",
+   "size": 4573530,
+   "min": "15.0",
+   "arch": "universal",
+   "waitRelease": true,
+   "desc": {
+    "cs": "Hlasitost každé appky zvlášť jako ve Windows: posuvník 0–150 %, ztlumit, sólo, vlastní výstup (sluchátka/reproduktory) pro každou appku, zkratky pro aktivní appku. Jen ikona v liště, bez ovladače.",
+    "en": "Volume for every app separately, like on Windows: 0–150 % slider, mute, solo, its own output (headphones/speakers) per app, shortcuts for the active app. Menu bar only, no driver."
    }
   },
   {
