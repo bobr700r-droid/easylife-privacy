@@ -3,8 +3,8 @@ import html, pathlib
 
 OUT = pathlib.Path(__file__).parent / "docs"
 UPDATED = ("13. října 2026", "October 13, 2026")
-OPERATOR = ("Lukáš Ochrana, IČ 76420515, Rápošov 9, 284 01 Kutná Hora",
-            "Lukáš Ochrana, Company ID 76420515, Rápošov 9, 284 01 Kutná Hora, Czech Republic")
+OPERATOR = ("Lukáš Ochrana, IČ 76420515, Rápošov 9, 284 01 Zbraslavice",
+            "Lukáš Ochrana, Company ID 76420515, Rápošov 9, 284 01 Zbraslavice, Czech Republic")
 
 APPS = [
   dict(slug="easyforlife", name="EasyForLife Hub", mark="▦", color="#4f46e5",
