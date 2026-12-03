@@ -202,6 +202,22 @@
    }
   },
   {
+   "id": "pruzkumnik",
+   "name": "Průzkumník",
+   "platform": "mac",
+   "repo": "pruzkumnik-releases",
+   "file": "Pruzkumnik",
+   "updates": "sparkle",
+   "version": "0.2.0",
+   "size": 4972506,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac – otevírá složky místo Finderu (dvojklik na Ploše, Dock). Správce souborů ve stylu Windows 11: záložky, dvojpanel, adresní řádek, ⌘X/⌘V přesun, fronta kopírování, NAS. Verze z TestFlightu Finder nenahradí.",
+    "en": "Full Mac version – opens folders instead of Finder (double-click on the Desktop, Dock). Windows 11–style file manager: tabs, dual pane, address bar, ⌘X/⌘V move, copy queue, NAS. The TestFlight version can't replace Finder."
+   }
+  },
+  {
    "id": "prostor",
    "name": "Prostor",
    "platform": "windows",
