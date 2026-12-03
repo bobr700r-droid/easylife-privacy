@@ -1540,7 +1540,7 @@ SCRIPT = """<script>
 (function(){var b=document.querySelectorAll('.lang button'),a=document.querySelectorAll('[data-lang]');
 function show(l){a.forEach(function(e){e.hidden=e.dataset.lang!==l});b.forEach(function(e){e.setAttribute('aria-pressed',String(e.dataset.for===l))});document.documentElement.lang=l}
 b.forEach(function(e){e.addEventListener('click',function(){show(e.dataset.for)})});
-var n=(navigator.language||'cs').toLowerCase();var h=location.hash;show(h.indexOf('#en')===0?'en':h==='#cs'||h==='#newsletter'?'cs':(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en');var t=h.length>3&&document.getElementById(h.slice(1));if(t)t.scrollIntoView()})();
+var n=(navigator.language||'cs').toLowerCase();var h=location.hash;show(h.indexOf('#en')===0?'en':h==='#cs'||h==='#newsletter'||h==='#platby'?'cs':(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en');var t=h.length>3&&document.getElementById(h.slice(1));if(t)t.scrollIntoView()})();
 </script>"""
 
 def page(title, inner, color="#0b7d70", mark="E", brand="EasyForLife", home="index.html"):
@@ -1577,6 +1577,15 @@ NEWSLETTER = [
      "You can unsubscribe at any time via the “Unsubscribe” link in every e-mail (your mail app’s unsubscribe button works too) or by writing to info@luksafoto.cz. Unsubscribing deletes your address from the list."),
 ]
 
+# Platba kartou na easyforlife.cz (Podpora vývoje, služby) přes Comgate – web.py / platby.py, server/server.js.
+PAYMENTS = [
+    ("Platby kartou", "Card payments"),
+    ("Při platbě kartou na easyforlife.cz (např. Podpora vývoje aplikací EasyForLife nebo služby na zakázku) je správcem {op}. Zpracováváme e-mail, částku, datum, číslo a stav platby, a to za účelem uzavření a plnění smlouvy (čl. 6 odst. 1 písm. b GDPR) a vedení účetnictví (čl. 6 odst. 1 písm. c GDPR). Údaje uchováváme po dobu stanovenou účetními a daňovými předpisy (zpravidla 10 let), e-mail používáme jen pro potvrzení a vyřízení platby, nikdy pro reklamu.",
+     "When you pay by card on easyforlife.cz (e.g. Support for EasyForLife app development or custom services), the controller is {op}. We process your e-mail, the amount, date, payment number and status to conclude and perform the contract (Art. 6(1)(b) GDPR) and for accounting (Art. 6(1)(c) GDPR). We keep the data for the period required by accounting and tax law (usually 10 years) and use the e-mail only to confirm and handle the payment, never for advertising."),
+    ("Platbu zpracovává platební brána Comgate, a.s., Gočárova třída 1754/48b, 500 02 Hradec Králové, IČ 27924505 – licencovaná platební instituce pod dohledem České národní banky, která je pro údaje o platbě samostatným správcem. Údaje o kartě zadáváš přímo na stránce brány; my je nevidíme ani neukládáme. Bližší informace: <a href=\"https://www.comgate.cz/cz/ochrana-osobnich-udaju\">comgate.cz</a>. Platební stránka nepoužívá naše cookies ani sledování. Svá práva (přístup, oprava, výmaz, námitka, stížnost u ÚOOÚ) uplatníš na info@luksafoto.cz nebo +420 776 883 331.",
+     "Payments are processed by the payment gateway Comgate, a.s., Gočárova třída 1754/48b, 500 02 Hradec Králové, Czechia, Company ID 27924505 – a licensed payment institution supervised by the Czech National Bank, acting as an independent controller for payment data. You enter card details directly on the gateway page; we never see or store them. More: <a href=\"https://www.comgate.cz/cz/ochrana-osobnich-udaju\">comgate.cz</a>. Our payment page uses no cookies or tracking. Exercise your rights (access, correction, erasure, objection, complaint to the Czech DPA) at info@luksafoto.cz or +420 776 883 331."),
+]
+
 def index():
     parts = []
     for i, lang in enumerate(("cs", "en")):
@@ -1584,7 +1593,8 @@ def index():
         items += "".join(f'<li><a href="{u}"><span class="mark" style="background:#555">K</span><span><b>{n}</b><small>{("Zásady na webu aplikace","Policy on the app’s website")[i]}</small></span></a></li>' for n, u in EXTERNAL)
         parts.append(f'<article data-lang="{lang}"{" hidden" if lang=="en" else ""}><h1>{("Ochrana soukromí","Privacy")[i]}</h1>'
                      f'<p class="meta">{("Zásady ochrany soukromí aplikací EasyForLife.","Privacy policies of the EasyForLife apps.")[i]}</p><ul class="apps">{items}</ul>'
-                     f'<h2 id="{("newsletter", "en-newsletter")[i]}">{NEWSLETTER[0][i]}</h2>' + "".join(f"<p>{x[i].format(op=OPERATOR[i])}</p>" for x in NEWSLETTER[1:]) + '</article>')
+                     f'<h2 id="{("newsletter", "en-newsletter")[i]}">{NEWSLETTER[0][i]}</h2>' + "".join(f"<p>{x[i].format(op=OPERATOR[i])}</p>" for x in NEWSLETTER[1:])
+                     + f'<h2 id="{("platby", "en-platby")[i]}">{PAYMENTS[0][i]}</h2>' + "".join(f"<p>{x[i].format(op=OPERATOR[i])}</p>" for x in PAYMENTS[1:]) + '</article>')
     return page("EasyForLife – soukromí", "".join(parts))
 
 OUT.mkdir(exist_ok=True)

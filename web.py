@@ -14,6 +14,7 @@ import datetime, email.utils, hashlib, html, urllib.parse, json, math, os, pathl
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "site"))
 import eco  # site/eco.py – jak spolu appky spolupracují
 import studio  # studio.py – služby studia (weby, aplikace, animace…), nový úvod; studio.LIVE = ostře, jinak jen náhled
+import platby  # platby.py – platba kartou (Comgate), obchodní podmínky, reklamační řád
 import studio_next  # studio_next.py – web 1.12.0; LIVE → nahradí studio, jinak jen náhled na test-web
 if studio_next.LIVE:
     studio = studio_next
@@ -327,7 +328,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.14.15"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.14.16"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -868,6 +869,7 @@ html{overflow-x:hidden}
 .stickers{grid-template-columns:1fr}.nav>a{padding:6px 8px;font-size:.84rem}.marquee{margin-bottom:56px}.marquee.two{margin-top:-80px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 """
+CSS += platby.CSS
 
 GFONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">')
@@ -936,7 +938,8 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
 <span class="langs" aria-label="{t("lang", lang)}">{switch}</span></nav></header></div>
 <main id="main">{body}</main>
 <footer><div class="wrap row"><div><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a><p>{t("made", lang)}</p>
-<p>{t("operator", lang)}: {esc(operator[0 if lang in ("cs", "sk") else 1])}</p></div>
+<p>{t("operator", lang)}: {esc(operator[0 if lang in ("cs", "sk") else 1])}</p>
+{platby.footer_extra(lang, lambda s: url("cs", s) if site_of(lang) == site_of("cs") else full("cs", s))}</div>
 <p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a></p>
 <p>{COPYRIGHT}</p></div></footer>
 {FOOT_SCRIPT}{studio.foot() if studio.ON else ""}</body></html>
@@ -1343,7 +1346,7 @@ class Site:
                 f'<p class="note">{icon("check")}<span>{t("support_hint", lang)}</span></p></div></div></section>'
                 f'<div class="wrap"><div class="detail"><h2 class="sub">{t("faq_title", lang)}</h2>{faq}'
                 f'<p class="note">{icon("shield")}<span><a href="/soukromi.html{"" if lang in ("cs", "sk") else "#en"}">{t("policy", lang)}</a></span></p>'
-                f'{self.feedback(lang, "support")}</div></div>')
+                f'{self.feedback(lang, "support")}</div></div>' + (self.support_block(lang) if lang == "cs" else ""))
         return page(lang, {l: sup(l) for l in LANGS}, f'{t("support_title", lang)} | EasyForLife', t("support_lead", lang), body, self.operator)
 
     def komander(self):
@@ -1466,7 +1469,8 @@ class Site:
                 f'<h2>{t("sup_t", lang)}</h2><p class="x-lead">{t("sup_p", lang)}</p>'
                 f'<dl class="x-dl"><div><dt>{t("sup_acc", lang)}</dt><dd>{SUPPORT_IBAN}</dd></div><div><dt>{t("sup_to", lang)}</dt><dd>Lukáš Ochrana</dd></div></dl>'
                 f'<p class="x-note">{t("sup_thx", lang)}</p></div>'
-                f'<figure class="x-qr rv"><img src="{self.on_cz("/s/podpora-qr.svg", lang)}" alt="QR Platba" width="260" height="260"><figcaption>QR Platba</figcaption></figure></div></section>')
+                f'<figure class="x-qr rv"><img src="{self.on_cz("/s/podpora-qr.svg", lang)}" alt="QR Platba" width="260" height="260"><figcaption>QR Platba</figcaption></figure></div></section>'
+                + (platby.card_block() if lang == "cs" else ""))
 
     CIF_FACES = [("vrchol", "Vrchol", "Vlajkový – velký čas se sekundovou kometou, hřeben hor a všechna data: tep, počasí, teplota zápěstí, výška, setmění."),
                  ("manufaktura", "Manufaktura", "Luxusní analog – guilloché, aplikované indexy, okénko data a rezerva chodu."),
@@ -1565,7 +1569,7 @@ class Site:
         mail = f"mailto:{CONTACT}?subject=EasyForLife%20%E2%80%93%20testov%C3%A1n%C3%AD"
         body = (f'<section class="x-top"><div class="wrap"><p class="x-k">{t("dl_k", lang)}</p><h1>{t("dl_title", lang)}</h1><p class="x-lead">{t("dl_lead", lang)}</p>'
                 f'<p class="x-act">{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
-                f'<a class="x-link" href="#podpora">{t("sup_t", lang)}</a></p></div></section>'
+                f'<a class="x-link" href="#podpora">{t("sup_t", lang)}</a>{'<a class="x-link" href="#karta">Podpořit kartou</a>' if lang == "cs" else ""}</p></div></section>'
                 f'<section class="x-sec x-tight"><div class="wrap">{grp("Windows", win)}{grp("Mac", mac)}'
                 f'<p class="x-note">{t("dl_gk", lang)}</p></div></section>'
                 + self.support_block(lang)
@@ -1815,6 +1819,12 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             if studio.ON:
                 urls[site_of(lang)] += studio.write_pages(self, lang, root, pre, page)
             if lang == "cs":
+                for slug in platby.LEGAL:  # obchodní podmínky, reklamační řád, dodací a platební podmínky (jen česky)
+                    b, ti, le = platby.legal_body(slug, None)
+                    self.write(f"{slug}/index.html", page(lang, slug, f"{ti} | EasyForLife", le, b, self.operator, langs=["cs"]), root)
+                    urls[site_of(lang)].append((lang, slug, ["cs"]))
+                self.write("platba/index.html", page(lang, "platba", "Stav platby | EasyForLife", "Výsledek platby kartou.", platby.thanks_body(),
+                                                     self.operator, langs=["cs"], head='<meta name="robots" content="noindex">'), root)
                 self.write("komander/index.html", self.komander(), root)
                 urls[site_of(lang)].append((lang, "komander", ["cs"]))
                 for sub in (None, "podminky", "soukromi"):  # Herna (Windows): /herna/, /herna/podminky/, /herna/soukromi/

@@ -128,9 +128,10 @@ function hubToken(email) {
   return `v1.${p}.${crypto.createHmac("sha256", process.env.HUB_SSO_SECRET).update(`v1.${p}`).digest("base64url")}`;
 }
 async function hubSend(r) {
+  const msg = r.notify || null;
   const res = await fetch(`${(process.env.HUB_URL || "https://hub.luksafoto.cz").replace(/\/$/, "")}/api/notify`, { method: "POST", signal: AbortSignal.timeout(10000),
     headers: { authorization: `Bearer ${hubToken(process.env.HUB_USER_EMAIL)}`, "x-hub-app": "web", "content-type": "application/json", "user-agent": `EasyForLife-web/${VERSION}` },
-    body: JSON.stringify({ event: "new_inquiry", priority: "high", dedupeKey: `poptavka-${r.at}-${r.email}`,
+    body: JSON.stringify(msg || { event: "new_inquiry", priority: "high", dedupeKey: `poptavka-${r.at}-${r.email}`,
       title: `Nová poptávka: ${r.jmeno}${r.firma ? ` (${r.firma})` : ""}`,
       body: [r.typ.join(", ") || "typ neuveden", r.rozpocet && `rozpočet ${r.rozpocet}`, r.termin && `termín ${r.termin}`, r.email, r.telefon].filter(Boolean).join(" · ") + ` — ${r.zprava.slice(0, 600)}` }) });
   if (!res.ok) throw new Error(`hub ${res.status}`);
@@ -144,6 +145,97 @@ async function hubFlush() {
 }
 function hubQueue(row) { hubPending.push(row); hubSave(); hubFlush(); }
 setInterval(hubFlush, Number(process.env.HUB_RETRY_MS) || 5 * 60e3).unref(); hubFlush();
+// Platba kartou přes Comgate (API v1.0, https://apidoc.comgate.cz/): „Podpora vývoje aplikací EasyForLife“ = nákup digitální služby.
+// Klíče COMGATE_MERCHANT + COMGATE_SECRET v secrets web (bez nich je platba vypnutá), COMGATE_TEST=false až pro ostrý provoz.
+// Stav plateb v /data/platby.json (svazek NASu); push od Comgate stav vždy ověří dotazem /status.
+const CG_API = (process.env.COMGATE_API || "https://payments.comgate.cz/v1.0").replace(/\/$/, "");
+const CG_ON = () => Boolean(process.env.COMGATE_MERCHANT && process.env.COMGATE_SECRET);
+const CG_TEST = () => !/^(0|false|no|ne)$/i.test(process.env.COMGATE_TEST || "true");
+const PUBLIC_URL = (process.env.PUBLIC_URL || "https://easyforlife.cz").replace(/\/$/, "");
+const PLATBY_FILE = process.env.PLATBY_FILE || (fs.existsSync("/data") ? "/data/platby.json" : "");
+let platby = (() => { try { return JSON.parse(fs.readFileSync(PLATBY_FILE, "utf8")); } catch { return {}; } })();
+const platbySave = () => { if (!PLATBY_FILE) return; try { fs.writeFileSync(PLATBY_FILE + ".tmp", JSON.stringify(platby, null, 1)); fs.renameSync(PLATBY_FILE + ".tmp", PLATBY_FILE); } catch (e) { console.error("platba uložení", e.message); } };
+const PAY_HITS = new Map(), CHECKED = new Map();
+const json = (res, code, o) => { res.writeHead(code, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); res.end(JSON.stringify(o)); };
+async function cg(op, params) {
+  const body = new URLSearchParams({ merchant: process.env.COMGATE_MERCHANT, secret: process.env.COMGATE_SECRET, ...params });
+  const r = await fetch(`${CG_API}/${op}`, { method: "POST", body, signal: AbortSignal.timeout(15000),
+    headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": `EasyForLife-web/${VERSION}` } });
+  return Object.fromEntries(new URLSearchParams(await r.text()));
+}
+// Ověří stav u Comgate a zapíše ho (idempotentně); vrací záznam nebo null.
+async function cgSync(transId) {
+  const s = await cg("status", { transId });
+  if (s.code !== "0") throw new Error(`status ${s.code} ${s.message || ""}`.trim());
+  const rec = platby[s.refId];
+  if (!rec || rec.transId !== transId) { console.log("platba neznámá", JSON.stringify({ transId, refId: s.refId, status: s.status })); return null; }
+  if (String(rec.price) !== String(s.price) || s.curr !== "CZK") { console.error("platba nesedí částka", JSON.stringify({ refId: rec.refId, price: s.price, curr: s.curr })); return rec; }
+  if (rec.status !== s.status && rec.status !== "PAID") {
+    rec.status = s.status; rec.updated = new Date().toISOString();
+    if (s.status === "PAID") {
+      rec.paidAt = rec.updated;
+      if (process.env.HUB_SSO_SECRET && process.env.HUB_USER_EMAIL) hubQueue({ notify: { event: "payment_received", priority: "normal", dedupeKey: `platba-${rec.refId}`,
+        title: `Platba kartou: ${rec.price / 100} Kč${rec.test ? " (test)" : ""}`, body: `Podpora vývoje · ${rec.email} · ${rec.refId}` } });
+    }
+    platbySave();
+    console.log("platba", JSON.stringify({ refId: rec.refId, transId, status: rec.status, price: rec.price, test: rec.test }));
+  }
+  return rec;
+}
+function platbaZalozit(req, res) {
+  if (!CG_ON()) return json(res, 503, { ok: false, error: "Platba kartou zatím není k dispozici. Podpořit můžete převodem přes QR Platbu." });
+  const ip = String(req.headers["cf-connecting-ip"] || req.socket.remoteAddress || "");
+  const now = Date.now(), h = (PAY_HITS.get(ip) || []).filter((t) => now - t < 3600e3);
+  if (h.length >= 8) return json(res, 429, { ok: false, error: "Příliš mnoho pokusů, zkuste to prosím za chvíli." });
+  let b = "";
+  req.on("data", (c) => { b += c; if (b.length > 4000) req.destroy(); });
+  req.on("end", async () => {
+    let d; try { d = JSON.parse(b); } catch { return json(res, 400, { ok: false, error: "Neplatný požadavek." }); }
+    const age = now - Number(d.ts || 0);
+    if (String(d.website || "") || !(age > 2000 && age < 86400e3)) return json(res, 400, { ok: false, error: "Odeslání se nezdařilo, načtěte prosím stránku znovu." });
+    const kc = Math.round(Number(d.amount));
+    const email = String(d.email || "").trim().slice(0, 120);
+    if (!(kc >= 50 && kc <= 20000)) return json(res, 400, { ok: false, error: "Zadejte částku od 50 do 20 000 Kč." });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(res, 400, { ok: false, error: "Vyplňte prosím platný e-mail." });
+    if (d.agree !== true) return json(res, 400, { ok: false, error: "Pro platbu je potřeba souhlas s obchodními podmínkami." });
+    h.push(now); PAY_HITS.set(ip, h);
+    const refId = `EFL${new Date().toISOString().slice(0, 10).replace(/-/g, "")}${crypto.randomBytes(4).toString("hex")}`;
+    const back = (st) => `${PUBLIC_URL}/platba/?stav=${st}&refId=\${refId}&id=\${id}`;
+    try {
+      const r = await cg("create", { test: CG_TEST() ? "true" : "false", price: String(kc * 100), curr: "CZK", label: "Podpora vývoje", refId,
+        method: "ALL", email, lang: "cs", country: "CZ", prepareOnly: "true", url_paid: back("ok"), url_cancelled: back("zruseno"), url_pending: back("ceka") });
+      if (r.code !== "0" || !r.transId || !r.redirect) { console.error("platba založení", r.code, r.message); return json(res, 502, { ok: false, error: "Platební bránu se nepodařilo spustit, zkuste to prosím později." }); }
+      platby[refId] = { refId, transId: r.transId, price: kc * 100, email, status: "PENDING", test: CG_TEST(), created: new Date().toISOString() };
+      platbySave();
+      console.log("platba založena", JSON.stringify({ refId, transId: r.transId, price: kc * 100, test: CG_TEST() }));
+      json(res, 200, { ok: true, redirect: r.redirect });
+    } catch (e) { console.error("platba založení", e.message); json(res, 502, { ok: false, error: "Platební brána neodpovídá, zkuste to prosím později." }); }
+  });
+}
+// Push (notifikace) od Comgate: stav vždy ověřit dotazem /status, idempotentně, odpověď vždy 200.
+function platbaPush(req, res) {
+  let b = "";
+  req.on("data", (c) => { b += c; if (b.length > 20000) req.destroy(); });
+  req.on("end", async () => {
+    const ok = () => { if (!res.headersSent) { res.writeHead(200, { "content-type": "text/plain" }); res.end("code=0&message=OK"); } };
+    const p = new URLSearchParams(b), transId = String(p.get("transId") || "").slice(0, 40);
+    if (!transId || !CG_ON() || (p.get("merchant") && p.get("merchant") !== process.env.COMGATE_MERCHANT)) { console.log("platba push ignorován", transId || "-"); return ok(); }
+    try { await cgSync(transId); } catch (e) { console.error("platba push", transId, e.message); }
+    ok();
+  });
+}
+// Stav pro web: bez refId jen zapnuto/test; s refId stav platby (nedokončenou ověří u Comgate, max 1× za 10 s).
+async function platbaStav(req, res, url) {
+  const refId = String(url.searchParams.get("refId") || "").slice(0, 40);
+  if (!refId) return json(res, 200, { enabled: CG_ON(), test: CG_TEST() });
+  let rec = platby[refId];
+  if (!rec) return json(res, 404, { ok: false });
+  if (rec.status !== "PAID" && rec.status !== "CANCELLED" && CG_ON() && Date.now() - (CHECKED.get(refId) || 0) > 10e3) {
+    CHECKED.set(refId, Date.now());
+    try { rec = (await cgSync(rec.transId)) || rec; } catch (e) { console.error("platba stav", refId, e.message); }
+  }
+  json(res, 200, { ok: true, status: rec.status, price: rec.price / 100, test: rec.test });
+}
 const redirect = (res, to, code = 301) => { res.writeHead(code, { location: to, "cache-control": "public, max-age=3600" }); res.end(); };
 
 http.createServer((req, res) => {
@@ -152,6 +244,9 @@ http.createServer((req, res) => {
   if (url.pathname === "/healthz") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true, version: VERSION })); }
   if (url.pathname === "/api/feedback" && req.method === "POST") return feedback(req, res);
   if (url.pathname === "/api/poptavka" && req.method === "POST") return poptavka(req, res);
+  if (url.pathname === "/api/platba" && req.method === "POST") return platbaZalozit(req, res);
+  if (url.pathname === "/api/platba/stav" && req.method === "GET") return platbaStav(req, res, url);
+  if (url.pathname === "/platba/comgate" && req.method === "POST") return platbaPush(req, res);
   // motokoutek.cz: dočasná stránka „Připravujeme“ (rozhodnutí z revize 12. 11. 2026), dokud e-shop neběží
   if (host === "motokoutek.cz" || host === "www.motokoutek.cz") return send(req, res, path.join(__dirname, "motokoutek.html"));
   if (host.startsWith("www.")) return redirect(res, `https://${host.slice(4)}${req.url}`);
