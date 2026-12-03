@@ -167,6 +167,44 @@
     "cs": "Kalendář, Připomínky a Poznámky propojené podle kategorií – kolize, plánování dovolené podle svátků a rychlé zadání větou.",
     "en": "Calendar, Reminders and Notes linked by category – clashes, holiday planning around public holidays and quick entry in plain words."
    }
+  },
+  {
+   "id": "casomira",
+   "name": "Časomíra",
+   "platform": "mac",
+   "repo": "casomira-releases",
+   "file": "Casomira",
+   "updates": "sparkle",
+   "version": "2.0.0",
+   "size": 8353813,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac: měří čas na zakázkách podle appek, oken i dokumentů (přes Přístupnost), start a stop jedním klikem, záznamy a přehled hodin. Verze z TestFlightu měří jen podle appek.",
+    "en": "Full Mac version: tracks time on jobs by app, window and document (via Accessibility), start and stop with one click, entries and a summary of hours. The TestFlight version tracks by app only."
+   }
+  },
+  {
+   "id": "prostor",
+   "name": "Prostor",
+   "platform": "windows",
+   "repo": "prostor-releases",
+   "file": "Prostor-Setup",
+   "ext": "exe",
+   "version": "0.1.1",
+   "size": 250378192,
+   "min": "10",
+   "arch": "x64",
+   "desc": {
+    "cs": "3D model a virtuální prohlídka z půdorysu pro realitní kanceláře – nahraj půdorys, získej 3D model a odkaz na prohlídku.",
+    "en": "A 3D model and virtual tour from a floor plan for real estate agencies – upload a floor plan, get a 3D model and a tour link."
+   },
+   "smartscreen": {
+    "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
+    "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
+   },
+   "privacy": "prostor",
+   "ownVersion": true
   }
  ]
 }
