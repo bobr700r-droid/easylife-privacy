@@ -167,22 +167,6 @@
     "cs": "Kalendář, Připomínky a Poznámky propojené podle kategorií – kolize, plánování dovolené podle svátků a rychlé zadání větou.",
     "en": "Calendar, Reminders and Notes linked by category – clashes, holiday planning around public holidays and quick entry in plain words."
    }
-  },
-  {
-   "id": "casomira",
-   "name": "Časomíra",
-   "platform": "mac",
-   "repo": "casomira-releases",
-   "file": "Casomira",
-   "updates": "sparkle",
-   "version": "2.0.0",
-   "size": 8353813,
-   "min": "15.0",
-   "arch": "universal",
-   "desc": {
-    "cs": "Měření času na zakázkách – start a stop jedním klikem, záznamy a přehled odpracovaných hodin.",
-    "en": "Time tracking for jobs – start and stop with one click, entries and a summary of hours worked."
-   }
   }
  ]
 }
