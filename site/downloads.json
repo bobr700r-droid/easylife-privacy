@@ -1,156 +1,188 @@
 {
-  "_info": "Stránka Ke stažení (/ke-stazeni/, /en/download/): appky mimo App Store a TestFlight. Soubory jsou v GitHub Releases veřejných rep bobr700r-droid/<repo> (stálý odkaz releases/latest/download/<file>.dmg); version/size/min/arch zapisuje tools/mac-instalacka/sparkle-vydani.sh (repo easylife-vedeni). Komandér má vlastní stránku /komander/ a appcast na webu (Komander/tools/release.sh). platform: mac | windows; updates: sparkle | vlastni; ext: přípona souboru (výchozí dmg, pro Windows např. exe nebo zip); u Windows min = verze Windows (\"10\"), arch x64 | arm64. Počítadlo stažení a aktuální verzi/velikost bere build z GitHub API (releases repa; installer = <file>.<ext>, aktualizace = updatePrefix nebo <file>.zip); pageLangs = jazyky, ve kterých existuje stránka page (jinak odkaz na českou). waitRelease: true = appka se na webu ukáže, až bude <file>.<ext> v posledním vydání repa (scripts/vydat-mac-dmg.py). apple: veřejný odkaz na App Store nebo TestFlight (druhé tlačítko u Mac appky; bez něj se neukáže). privacy: slug zásad z build.py, když se liší od id. Mac appka bez page dostane stránku /ke-stazeni/<id>/.",
-  "apps": [
-    {
-      "id": "komander",
-      "name": "Komandér",
-      "platform": "mac",
-      "page": "/komander/",
-      "updates": "sparkle",
-      "desc": {
-        "cs": "Dvoupanelový správce souborů – rychlý jako Total Commander, s frontou kopírování, F-klávesami a rychlým mazáním přímo na NASu.",
-        "en": "A dual-pane file manager – as fast as Total Commander, with a copy queue, F-keys and fast deletes right on your NAS."
-      },
-      "pageLangs": [
-        "cs"
-      ],
-      "hidden": true
-    },
-    {
-      "id": "herna",
-      "name": "Herna",
-      "platform": "windows",
-      "repo": "herna-releases",
-      "file": "Herna-setup",
-      "ext": "exe",
-      "updatePrefix": "Herna-update-",
-      "page": "/herna/",
-      "pageLangs": [
-        "cs"
-      ],
-      "updates": "vlastni",
-      "version": "1.12.0",
-      "date": "2026-11-12",
-      "size": 83207576,
-      "min": "10",
-      "arch": "x64",
-      "desc": {
-        "cs": "Konzolový launcher pro Windows: všechny hry ze Steamu, Epicu a Xboxu na jednom místě, ovládané herním ovladačem.",
-        "en": "A console-style launcher for Windows: all your Steam, Epic and Xbox games in one place, controlled with a gamepad."
-      },
-      "req": {
-        "cs": "Windows 10/11 64bit, doporučený ovladač Xbox nebo PlayStation",
-        "en": "Windows 10/11 64-bit, an Xbox or PlayStation controller recommended"
-      },
-      "smartscreen": {
-        "cs": "Pokud Windows zobrazí upozornění, klikni na Další informace → Přesto spustit.",
-        "en": "If Windows shows a warning, click More info → Run anyway."
-      }
-    },
-    {
-      "id": "dosahwindows",
-      "name": "Dosah pro Windows",
-      "platform": "windows",
-      "repo": "dosah-windows-releases",
-      "file": "Dosah-setup",
-      "ext": "exe",
-      "updatePrefix": "Dosah-update-",
-      "updates": "vlastni",
-      "version": "0.2.1",
-      "min": "10",
-      "arch": "x64",
-      "desc": {
-        "cs": "Dosah přímo na počítači s Windows: vzdálené ovládání a naučené postupy (recepty) z appky Dosah, bez instalace dalších programů.",
-        "en": "Dosah right on your Windows PC: remote control and learned routines (recipes) from the Dosah app, with nothing else to install."
-      },
-      "size": 1465394
-    },
-    {
-      "id": "dosahhostitel",
-      "name": "Dosah hostitel",
-      "platform": "mac",
-      "repo": "dosah-releases",
-      "file": "DosahHostitel",
-      "updates": "sparkle",
-      "version": "0.7.1",
-      "size": 4496679,
-      "min": "14.0",
-      "arch": "universal",
-      "desc": {
-        "cs": "Hostitel vzdálené plochy Dosah – bezpečné ovládání tohoto Macu z iPhonu, iPadu i jiného Macu.",
-        "en": "Dosah remote desktop host – securely control this Mac from iPhone, iPad or another Mac."
-      },
-      "privacy": "dosah"
-    },
-    {
-      "id": "okenar",
-      "name": "Okenář",
-      "platform": "mac",
-      "repo": "okenar-releases",
-      "file": "Okenar",
-      "updates": "sparkle",
-      "version": "1.1.0",
-      "size": 5083482,
-      "min": "15.0",
-      "arch": "universal",
-      "desc": {
-        "cs": "Přichytávání oken a zóny, ⌥⇥ po oknech s náhledy, zavření appky červeným tlačítkem, historie schránky, spouštěč, Print Screen a Ctrl jako ⌘ – Windows a Linux zvyky na Macu.",
-        "en": "Window snapping and zones, ⌥⇥ between windows with previews, quit with the red button, clipboard history, launcher, Print Screen and Ctrl as ⌘ – Windows and Linux habits on the Mac."
-      }
-    },
-    {
-      "id": "cifernikar",
-      "name": "Ciferníkář",
-      "platform": "mac",
-      "repo": "cifernikar-releases",
-      "file": "Cifernikar",
-      "page": "/cifernikar/",
-      "pageLangs": [
-        "cs"
-      ],
-      "updates": "sparkle",
-      "version": "0.6.4",
-      "size": 33596749,
-      "min": "14.0",
-      "arch": "universal",
-      "desc": {
-        "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
-        "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
-      },
-      "req": {
-        "cs": "Pro export: Garmin Connect IQ SDK a Java",
-        "en": "For export: Garmin Connect IQ SDK and Java"
-      }
-    },
-    {
-      "id": "cifernikar-win",
-      "name": "Ciferníkář",
-      "platform": "windows",
-      "repo": "cifernikar-releases",
-      "file": "Cifernikar-Setup-x64",
-      "ext": "exe",
-      "updatePrefix": "Cifernikar-Setup-x64",
-      "page": "/cifernikar/",
-      "pageLangs": [
-        "cs"
-      ],
-      "version": "0.6.6",
-      "size": 149129569,
-      "min": "10",
-      "arch": "x64",
-      "desc": {
-        "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
-        "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
-      },
-      "req": {
-        "cs": "Pro export: Garmin Connect IQ SDK a Java",
-        "en": "For export: Garmin Connect IQ SDK and Java"
-      },
-      "smartscreen": {
-        "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
-        "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
-      },
-      "ownVersion": true
-    }
-  ]
+ "_info": "Stránka Ke stažení (/ke-stazeni/, /en/download/): appky mimo App Store a TestFlight. Soubory jsou v GitHub Releases veřejných rep bobr700r-droid/<repo> (stálý odkaz releases/latest/download/<file>.dmg); version/size/min/arch zapisuje tools/mac-instalacka/sparkle-vydani.sh (repo easylife-vedeni). Komandér má vlastní stránku /komander/ a appcast na webu (Komander/tools/release.sh). platform: mac | windows; updates: sparkle | vlastni; ext: přípona souboru (výchozí dmg, pro Windows např. exe nebo zip); u Windows min = verze Windows (\"10\"), arch x64 | arm64. Počítadlo stažení a aktuální verzi/velikost bere build z GitHub API (releases repa; installer = <file>.<ext>, aktualizace = updatePrefix nebo <file>.zip); pageLangs = jazyky, ve kterých existuje stránka page (jinak odkaz na českou). waitRelease: true = appka se na webu ukáže, až bude <file>.<ext> v posledním vydání repa (scripts/vydat-mac-dmg.py). apple: veřejný odkaz na App Store nebo TestFlight (druhé tlačítko u Mac appky; bez něj se neukáže). privacy: slug zásad z build.py, když se liší od id. Mac appka bez page dostane stránku /ke-stazeni/<id>/.",
+ "apps": [
+  {
+   "id": "komander",
+   "name": "Komandér",
+   "platform": "mac",
+   "page": "/komander/",
+   "updates": "sparkle",
+   "desc": {
+    "cs": "Dvoupanelový správce souborů – rychlý jako Total Commander, s frontou kopírování, F-klávesami a rychlým mazáním přímo na NASu.",
+    "en": "A dual-pane file manager – as fast as Total Commander, with a copy queue, F-keys and fast deletes right on your NAS."
+   },
+   "pageLangs": [
+    "cs"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "herna",
+   "name": "Herna",
+   "platform": "windows",
+   "repo": "herna-releases",
+   "file": "Herna-setup",
+   "ext": "exe",
+   "updatePrefix": "Herna-update-",
+   "page": "/herna/",
+   "pageLangs": [
+    "cs"
+   ],
+   "updates": "vlastni",
+   "version": "1.12.0",
+   "date": "2026-11-12",
+   "size": 83207576,
+   "min": "10",
+   "arch": "x64",
+   "desc": {
+    "cs": "Konzolový launcher pro Windows: všechny hry ze Steamu, Epicu a Xboxu na jednom místě, ovládané herním ovladačem.",
+    "en": "A console-style launcher for Windows: all your Steam, Epic and Xbox games in one place, controlled with a gamepad."
+   },
+   "req": {
+    "cs": "Windows 10/11 64bit, doporučený ovladač Xbox nebo PlayStation",
+    "en": "Windows 10/11 64-bit, an Xbox or PlayStation controller recommended"
+   },
+   "smartscreen": {
+    "cs": "Pokud Windows zobrazí upozornění, klikni na Další informace → Přesto spustit.",
+    "en": "If Windows shows a warning, click More info → Run anyway."
+   }
+  },
+  {
+   "id": "dosahwindows",
+   "name": "Dosah pro Windows",
+   "platform": "windows",
+   "repo": "dosah-windows-releases",
+   "file": "Dosah-setup",
+   "ext": "exe",
+   "updatePrefix": "Dosah-update-",
+   "updates": "vlastni",
+   "version": "0.2.1",
+   "min": "10",
+   "arch": "x64",
+   "desc": {
+    "cs": "Dosah přímo na počítači s Windows: vzdálené ovládání a naučené postupy (recepty) z appky Dosah, bez instalace dalších programů.",
+    "en": "Dosah right on your Windows PC: remote control and learned routines (recipes) from the Dosah app, with nothing else to install."
+   },
+   "size": 1465394
+  },
+  {
+   "id": "dosahhostitel",
+   "name": "Dosah hostitel",
+   "platform": "mac",
+   "repo": "dosah-releases",
+   "file": "DosahHostitel",
+   "updates": "sparkle",
+   "version": "0.7.1",
+   "size": 4496679,
+   "min": "14.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Hostitel vzdálené plochy Dosah – bezpečné ovládání tohoto Macu z iPhonu, iPadu i jiného Macu.",
+    "en": "Dosah remote desktop host – securely control this Mac from iPhone, iPad or another Mac."
+   },
+   "privacy": "dosah"
+  },
+  {
+   "id": "okenar",
+   "name": "Okenář",
+   "platform": "mac",
+   "repo": "okenar-releases",
+   "file": "Okenar",
+   "updates": "sparkle",
+   "version": "1.1.0",
+   "size": 5083482,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Přichytávání oken a zóny, ⌥⇥ po oknech s náhledy, zavření appky červeným tlačítkem, historie schránky, spouštěč, Print Screen a Ctrl jako ⌘ – Windows a Linux zvyky na Macu.",
+    "en": "Window snapping and zones, ⌥⇥ between windows with previews, quit with the red button, clipboard history, launcher, Print Screen and Ctrl as ⌘ – Windows and Linux habits on the Mac."
+   }
+  },
+  {
+   "id": "cifernikar",
+   "name": "Ciferníkář",
+   "platform": "mac",
+   "repo": "cifernikar-releases",
+   "file": "Cifernikar",
+   "page": "/cifernikar/",
+   "pageLangs": [
+    "cs"
+   ],
+   "updates": "sparkle",
+   "version": "0.6.4",
+   "size": 33596749,
+   "min": "14.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+    "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
+   },
+   "req": {
+    "cs": "Pro export: Garmin Connect IQ SDK a Java",
+    "en": "For export: Garmin Connect IQ SDK and Java"
+   }
+  },
+  {
+   "id": "cifernikar-win",
+   "name": "Ciferníkář",
+   "platform": "windows",
+   "repo": "cifernikar-releases",
+   "file": "Cifernikar-Setup-x64",
+   "ext": "exe",
+   "updatePrefix": "Cifernikar-Setup-x64",
+   "page": "/cifernikar/",
+   "pageLangs": [
+    "cs"
+   ],
+   "version": "0.6.6",
+   "size": 149129569,
+   "min": "10",
+   "arch": "x64",
+   "desc": {
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin – 20 hotových přizpůsobitelných prémiových ciferníků, export .prg a nahrání do hodinek kabelem.",
+    "en": "A visual watch face editor for Garmin watches – 20 customisable ready-made premium faces, .prg export and upload to the watch over USB."
+   },
+   "req": {
+    "cs": "Pro export: Garmin Connect IQ SDK a Java",
+    "en": "For export: Garmin Connect IQ SDK and Java"
+   },
+   "smartscreen": {
+    "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
+    "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
+   },
+   "ownVersion": true
+  },
+  {
+   "id": "kalendarhub",
+   "name": "Kalendář Hub",
+   "platform": "mac",
+   "repo": "kalendar-hub-releases",
+   "file": "KalendarHub",
+   "updates": "sparkle",
+   "version": "1.7.2",
+   "size": 5263791,
+   "min": "15.0",
+   "arch": "arm64",
+   "desc": {
+    "cs": "Kalendář, Připomínky a Poznámky propojené podle kategorií – kolize, plánování dovolené podle svátků a rychlé zadání větou.",
+    "en": "Calendar, Reminders and Notes linked by category – clashes, holiday planning around public holidays and quick entry in plain words."
+   }
+  },
+  {
+   "id": "casomira",
+   "name": "Časomíra",
+   "platform": "mac",
+   "repo": "casomira-releases",
+   "file": "Casomira",
+   "updates": "sparkle",
+   "version": "2.0.0",
+   "size": 8353813,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Měření času na zakázkách – start a stop jedním klikem, záznamy a přehled odpracovaných hodin.",
+    "en": "Time tracking for jobs – start and stop with one click, entries and a summary of hours worked."
+   }
+  }
+ ]
 }
