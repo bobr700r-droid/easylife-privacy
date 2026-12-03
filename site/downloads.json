@@ -2,6 +2,21 @@
   "_info": "Stránka Ke stažení (/ke-stazeni/, /en/download/): appky mimo App Store a TestFlight. Soubory jsou v GitHub Releases veřejných rep bobr700r-droid/<repo> (stálý odkaz releases/latest/download/<file>.dmg); version/size/min/arch zapisuje tools/mac-instalacka/sparkle-vydani.sh (repo easylife-vedeni). Komandér má vlastní stránku /komander/ a appcast na webu (Komander/tools/release.sh). platform: mac | windows; updates: sparkle | vlastni; ext: přípona souboru (výchozí dmg, pro Windows např. exe nebo zip); u Windows min = verze Windows (\"10\"), arch x64 | arm64. Počítadlo stažení a aktuální verzi/velikost bere build z GitHub API (releases repa; installer = <file>.<ext>, aktualizace = updatePrefix nebo <file>.zip); pageLangs = jazyky, ve kterých existuje stránka page (jinak odkaz na českou). waitRelease: true = appka se na webu ukáže, až bude <file>.<ext> v posledním vydání repa (scripts/vydat-mac-dmg.py). apple: veřejný odkaz na App Store nebo TestFlight (druhé tlačítko u Mac appky; bez něj se neukáže). privacy: slug zásad z build.py, když se liší od id. Mac appka bez page dostane stránku /ke-stazeni/<id>/.",
   "apps": [
     {
+      "id": "komander",
+      "name": "Komandér",
+      "platform": "mac",
+      "page": "/komander/",
+      "updates": "sparkle",
+      "desc": {
+        "cs": "Dvoupanelový správce souborů – rychlý jako Total Commander, s frontou kopírování, F-klávesami a rychlým mazáním přímo na NASu.",
+        "en": "A dual-pane file manager – as fast as Total Commander, with a copy queue, F-keys and fast deletes right on your NAS."
+      },
+      "pageLangs": [
+        "cs"
+      ],
+      "hidden": true
+    },
+    {
       "id": "herna",
       "name": "Herna",
       "platform": "windows",

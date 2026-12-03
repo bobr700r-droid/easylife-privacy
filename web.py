@@ -1559,7 +1559,7 @@ class Site:
                     f'<p class="x-act"><a class="x-btn" href="{esc(self.on_cz(a["href"], lang))}" download data-busy="{esc(t("mac_busy", lang))}">'
                     f'<small>{t("dl_btn", lang)} {esc(a["version"])}</small> <span aria-hidden="true">↓</span></a>{alt}{more}</p>'
                     f'<details class="x-how"><summary>{t("dl_how", lang)}</summary>{ol(steps)}</details></div></article>')
-        apps = [a for a in self.dl_apps() if a["ok"]]
+        apps = [a for a in self.dl_apps() if a["ok"] and not a.get("hidden")]
         grp = lambda h, xs: (f'<div class="x-grp"><div class="x-grp-h"><h2>{h}</h2></div><div class="x-gets">{"".join(card(a, k) for k, a in enumerate(xs))}</div></div>') if xs else ""
         win, mac = [a for a in apps if a["platform"] == "windows"], [a for a in apps if a["platform"] == "mac"]
         mail = f"mailto:{CONTACT}?subject=EasyForLife%20%E2%80%93%20testov%C3%A1n%C3%AD"
