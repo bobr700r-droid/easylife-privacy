@@ -1,0 +1,15 @@
+Písma použitá ve vzorovém webu Lízanda (EasyForLife):
+
+1) Fredoka (variabilní, wght 300–700)
+   Autor: The Fredoka Project Authors (Milena Brandão, Hafontia), https://github.com/hafontia-zz/Fredoka
+   Licence: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+   Zdroj licence: https://github.com/google/fonts/tree/main/ofl/fredoka
+   Soubory woff2 (latin, latin-ext): Google Fonts, https://fonts.gstatic.com/s/fredoka/v17/
+
+2) Nunito (variabilní, wght 200–1000)
+   Autor: The Nunito Project Authors (Vernon Adams, Cyreal, Jacques Le Bailly), https://github.com/googlefonts/nunito
+   Licence: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+   Zdroj licence: https://github.com/google/fonts/tree/main/ofl/nunito
+   Soubory woff2 (latin, latin-ext): Google Fonts, https://fonts.gstatic.com/s/nunito/v32/
+
+Písma jsou uložena lokálně a nenačítají se z cizích serverů.

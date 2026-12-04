@@ -175,6 +175,8 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
          text="Velké fotografie, hodně vzduchu a pomalý pohyb. Rezervace sama spočítá noci, snídaně i poplatek obci."),
     dict(id="bujarka", name="Bujarka", kind="Semínkárna z Hané", style="Hravá ilustrace", shop=True, c="#c62e22",
          text="Kreslená zelenina sleduje kurzor očima a semínko v košíku vyklíčí. E-shop s kalendářem výsevu a dopravou zdarma nad 500 Kč."),
+    dict(id="lizanda", name="Lízanda", kind="Zmrzlinárna, Kroměříž", style="Barevné bloky", shop=False, c="#ff5fa2",
+         text="Velké kulaté písmo, sytě barevné bloky a pohyb na pružinkách. Kornout si návštěvník složí sám a cena se počítá při každém kopečku."),
 ]
 
 # ---------- stránky ----------
@@ -191,8 +193,8 @@ PAGES = [
          desc="Audit dat za 2 490 Kč, přehled (dashboard) od 9 900 Kč. Obrat, náklady, cash flow a sklad na jedné obrazovce. Interaktivní ukázka."),
     dict(id="automatizace", slug="automatizace", name="Automatizace", title="Automatizace a AI pro firmy – EasyForLife",
          desc="Jeden automatický postup od 4 900 Kč: objednávky, faktury, e-maily a přepisování mezi programy. Propojení více systémů po auditu."),
-    dict(id="ukazky", slug="ukazky", name="Ukázky", title="Ukázky: naše projekty a pět vzorových webů – EasyForLife",
-         desc="Skutečné projekty studia EasyForLife a pět vzorových webů v pěti různých stylech: brutalismus, časopis, 3D, klidný luxus a hravá ilustrace."),
+    dict(id="ukazky", slug="ukazky", name="Ukázky", title="Ukázky: naše projekty a šest vzorových webů – EasyForLife",
+         desc="Skutečné projekty studia EasyForLife a šest vzorových webů v šesti různých stylech: brutalismus, časopis, 3D, klidný luxus, hravá ilustrace a barevné bloky."),
     dict(id="cenik", slug="cenik", name="Ceník", title="Ceník a jak spolupracujeme – EasyForLife",
          desc="Všechny ceny na jednom místě: weby od 7 900 Kč, e-shopy od 39 000 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
     dict(id="appky", slug="appky", name="Appky", title="Aplikace EasyForLife pro iPhone, iPad a Mac",
