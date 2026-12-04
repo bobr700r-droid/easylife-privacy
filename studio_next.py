@@ -172,7 +172,7 @@ def p_service(site, s):
     body = (top(f"{n:02d} / 06 · {s['name']}", h1, lead, sid)
             + f'<section class="x-sec"><div class="wrap x-split">{head("V ceně", "Co dostanete")}<dl class="x-dl">{dl}</dl></div></section>'
             + tool(sid) + extra
-            + f'<section class="x-sec" id="cenik"><div class="wrap">{head("Ceník", "Kolik to stojí", f"Ceny jsou orientační spodní hranice. Přesnou pevnou cenu dostanete v nabídce. {X.VAT}")}'
+            + f'<section class="x-sec" id="cenik"><div class="wrap">{head("Ceník", "Kolik to stojí", f"Ceny jsou orientační spodní hranice. {X.AI_NOTE} Přesnou pevnou cenu dostanete v nabídce. {X.VAT}")}'
             + packages(keys, sid) + '<p class="x-more"><a class="x-link" href="/cenik/#pevna-cena">Co znamená pevná cena</a></p></div></section>'
             + faq(qa) + band(sid))
     offers = [{"@type": "Offer", "name": p["name"], "priceCurrency": "CZK", "url": f'{CZ}/{s["slug"]}/',
@@ -203,7 +203,7 @@ def p_cenik(site, s):
                    f'<a class="x-link" href="/{x["slug"]}/">Co přesně děláme</a></header>{packages(keys, x["id"])}</section>')
     care = "".join(f'<tr><th scope="row">{esc(n)}</th><td class="x-amt">{esc(p)}<small>/měs.</small></td><td>{esc(", ".join(i))}</td></tr>' for n, p, i in X.CARE)
     body = (top("Ceník", "Všechny ceny na jednom místě.",
-                "Částky jsou spodní hranice balíčků. Přesnou pevnou cenu za váš rozsah dostanete v nabídce do dvou pracovních dnů. " + X.VAT, "", "na jednom místě.")
+                "Částky jsou spodní hranice balíčků. " + X.AI_NOTE + " Přesnou pevnou cenu za váš rozsah dostanete v nabídce do dvou pracovních dnů. " + X.VAT, "", "na jednom místě.")
             + f'<div class="wrap"><nav class="x-jump" aria-label="Služby v ceníku">{jump}<a href="#pevna-cena">Pevná cena</a><a href="#provoz">Provoz</a></nav></div>'
             + f'<section class="x-sec x-tight"><div class="wrap">{fixed_box()}</div></section>'
             + f'<section class="x-sec x-tight"><div class="wrap">{groups}</div></section>'

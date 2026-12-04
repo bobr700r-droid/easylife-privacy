@@ -2,47 +2,48 @@
 from studio_text import CARE, F_TYPES, F_BUDGET, F_TERM, ANIM_STYLES, PLAN_PRESETS, REFS  # noqa: F401
 
 VAT = "Ceny jsou konečné, nejsme plátci DPH."
-HOUR = "990 Kč/h"
+HOUR = "790 Kč/h"
+AI_NOTE = "Díky vývoji s pomocí AI jsou balíčky hotové rychleji a levněji než dřív."
 
 # ---------- CENÍK (jediné místo s cenami) ----------
 # balíček: name, price, term, inc = co je v ceně, extra = co stojí navíc
 PRICES = {
     "webdesign": [
-        dict(name="Web – prezentace", price="od 12 900 Kč", term="5 pracovních dnů od dodání podkladů",
+        dict(name="Web – prezentace", price="od 7 900 Kč", term="3–5 pracovních dnů od dodání podkladů",
              inc=["1–5 stran", "grafika navržená pro vaši firmu, žádná koupená šablona", "mobil, tablet i počítač", "kontaktní formulář", "základní SEO a měření rychlosti", "1 kolo připomínek"],
              extra="Texty, fotky a další jazyky. Provoz od 490 Kč/měs."),
-        dict(name="Firemní web", price="od 24 900 Kč", term="2–3 týdny",
+        dict(name="Firemní web", price="od 14 900 Kč", term="1–2 týdny",
              inc=["5–15 stran", "správa novinek a textů bez programátora", "poptávkový nebo rezervační formulář", "návštěvnost bez cookie lišty", "2 kola připomínek"],
              extra="Texty, fotky, další jazyky. Provoz od 490 Kč/měs."),
     ],
     "eshop": [
-        dict(name="E-shop na míru", price="od 69 000 Kč", term="obvykle 5–8 týdnů",
+        dict(name="E-shop na míru", price="od 39 000 Kč", term="obvykle 3–5 týdnů",
              inc=["vlastní e-shop, který stavíme sami: bez tarifu platformy a bez procent z obratu", "katalog s filtry podle parametrů", "import produktů z feedu dodavatele", "napojení platební brány a dopravců podle vaší volby", "fakturace a údaje firem z ARES", "správa objednávek i z iPhonu", "2 kola připomínek"],
              extra="Grafika na míru, texty a fotky produktů podle nabídky. Provoz od 1 990 Kč/měs. (server, zálohy, aktualizace, podpora)."),
-        dict(name="E-shop s napojeními", price="individuálně, od 119 000 Kč", term="podle nabídky",
+        dict(name="E-shop s napojeními", price="individuálně, od 69 000 Kč", term="podle nabídky",
              inc=["feedy více dodavatelů, ceny a sklad se aktualizují samy", "hlídání cen konkurence", "výběr zboží podle vlastní logiky, např. díly podle modelu motorky", "pokladna a vlastní fakturace", "správa e-shopu z vlastní aplikace pro iPhone"],
              extra="Rozsah a cenu určí nabídka. Provoz 1 990–2 990 Kč/měs."),
     ],
     "aplikace": [
-        dict(name="Aplikace – první verze (MVP)", price="od 49 900 Kč", term="obvykle 3–5 týdnů",
+        dict(name="Aplikace – první verze (MVP)", price="od 19 900 Kč", term="obvykle 2–3 týdny",
              inc=["do 5 obrazovek", "jedna platforma: iPhone, nebo Android", "data v zařízení nebo jednoduché úložiště", "návrh vzhledu", "testovací verze přes TestFlight", "měsíc oprav po předání"],
              extra="Server, přihlášení a další platformy patří do plnohodnotné aplikace."),
-        dict(name="Plnohodnotná aplikace", price="od 129 000 Kč", term="obvykle 6–10 týdnů",
+        dict(name="Plnohodnotná aplikace", price="od 49 000 Kč", term="obvykle 4–6 týdnů",
              inc=["server, účty a synchronizace, nebo víc platforem (iPhone, iPad, Mac, Android)", "oznámení a widgety", "publikace v App Storu a Google Play", "měsíc oprav po předání"],
              extra="Provoz 1 990–4 990 Kč/měs. (aktualizace na nové systémy, server, podpora)."),
     ],
     "animace": [
-        dict(name="Animace loga", price="od 6 900 Kč", term="do 1 týdne",
+        dict(name="Animace loga", price="od 3 900 Kč", term="do 1 týdne",
              inc=["5–10 sekund", "video MP4 a verze s průhledným pozadím", "2 kola úprav"],
              extra="Hudba a zvukové efekty podle nabídky."),
-        dict(name="Vysvětlující video", price="od 29 900 Kč", term="2–4 týdny",
+        dict(name="Vysvětlující video", price="od 14 900 Kč", term="1–2 týdny",
              inc=["30–60 sekund", "scénář podle vašich podkladů", "vektorová animace a hudba", "2 kola úprav", "formáty pro web a sociální sítě"],
              extra="Namluvený komentář se platí zvlášť."),
     ],
     "3d": [
-        dict(name="Místnost", price="od 3 900 Kč", term="do 3 pracovních dnů",
+        dict(name="Místnost", price="od 2 900 Kč", term="do 3 pracovních dnů",
              inc=["3D model jedné místnosti", "2 pohledy ve 4K", "1 kolo úprav"], extra="Zařízení nábytkem podle nabídky."),
-        dict(name="Byt", price="od 14 900 Kč", term="obvykle do týdne",
+        dict(name="Byt", price="od 7 900 Kč", term="obvykle do týdne",
              inc=["model celého bytu", "pohled do každé místnosti", "1 kolo úprav"],
              extra="Prohlídka na web, exteriér a dům podle nabídky."),
     ],
@@ -50,12 +51,12 @@ PRICES = {
         dict(name="Audit dat", price="2 490 Kč", term="2 hodiny",
              inc=["soupis zdrojů dat a jejich stavu", "návrh ukazatelů pro vaši firmu", "doporučený postup"],
              extra="Při objednávce přehledu se částka odečte."),
-        dict(name="Přehled (dashboard)", price="od 19 900 Kč", term="obvykle 2–3 týdny",
+        dict(name="Přehled (dashboard)", price="od 9 900 Kč", term="obvykle 1–2 týdny",
              inc=["jeden přehled nad 1–2 zdroji dat", "data se obnovují sama", "počítač i telefon", "hodina zaškolení"],
              extra="Další zdroje a pohledy podle nabídky."),
     ],
     "automatizace": [
-        dict(name="Jeden automatický postup", price="od 9 900 Kč", term="obvykle do 2 týdnů",
+        dict(name="Jeden automatický postup", price="od 4 900 Kč", term="obvykle do týdne",
              inc=["jeden tok, např. objednávka → faktura → e-mail zákazníkovi", "zkušební běh vedle vaší práce", "měsíc ladění"],
              extra="Provoz od 490 Kč/měs. podle počtu postupů."),
         dict(name="Propojení 2–3 systémů", price="individuálně", term="podle nabídky",
@@ -179,21 +180,21 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
 # ---------- stránky ----------
 PAGES = [
     dict(id="webdesign", slug="webdesign", name="Weby a e-shopy", title="Tvorba webů a e-shopů – EasyForLife",
-         desc="Weby a e-shopy s vlastní grafikou. Prezentace od 12 900 Kč, firemní web od 24 900 Kč, vlastní e-shop na míru od 69 000 Kč. Pevná cena a termín předem."),
+         desc="Weby a e-shopy s vlastní grafikou. Prezentace od 7 900 Kč, firemní web od 14 900 Kč, vlastní e-shop na míru od 39 000 Kč. Pevná cena a termín předem."),
     dict(id="aplikace", slug="aplikace", name="Aplikace", title="Vývoj aplikací pro iPhone, iPad, Mac a Android – EasyForLife",
-         desc="Aplikace pro iPhone, iPad, Mac a Android. První verze (MVP) od 49 900 Kč, plnohodnotná aplikace od 129 000 Kč. Ukázky z našich vlastních aplikací."),
+         desc="Aplikace pro iPhone, iPad, Mac a Android. První verze (MVP) od 19 900 Kč, plnohodnotná aplikace od 49 000 Kč. Ukázky z našich vlastních aplikací."),
     dict(id="animace", slug="animace", name="Animace", title="Animace loga a vysvětlující videa – EasyForLife",
-         desc="Animace loga od 6 900 Kč, vysvětlující video 30–60 s od 29 900 Kč. Vyzkoušejte si animaci s vlastním textem přímo na stránce."),
+         desc="Animace loga od 3 900 Kč, vysvětlující video 30–60 s od 14 900 Kč. Vyzkoušejte si animaci s vlastním textem přímo na stránce."),
     dict(id="3d", slug="3d-pudorysy", name="3D z půdorysu", title="3D model a vizualizace z půdorysu – EasyForLife",
-         desc="3D vizualizace z půdorysu: místnost od 3 900 Kč, celý byt od 14 900 Kč. Vyzkoušejte si 3D ukázku přímo v prohlížeči."),
+         desc="3D vizualizace z půdorysu: místnost od 2 900 Kč, celý byt od 7 900 Kč. Vyzkoušejte si 3D ukázku přímo v prohlížeči."),
     dict(id="data", slug="firemni-data", name="Firemní data", title="Firemní přehledy: obrat, náklady, cash flow a sklad – EasyForLife",
-         desc="Audit dat za 2 490 Kč, přehled (dashboard) od 19 900 Kč. Obrat, náklady, cash flow a sklad na jedné obrazovce. Interaktivní ukázka."),
+         desc="Audit dat za 2 490 Kč, přehled (dashboard) od 9 900 Kč. Obrat, náklady, cash flow a sklad na jedné obrazovce. Interaktivní ukázka."),
     dict(id="automatizace", slug="automatizace", name="Automatizace", title="Automatizace a AI pro firmy – EasyForLife",
-         desc="Jeden automatický postup od 9 900 Kč: objednávky, faktury, e-maily a přepisování mezi programy. Propojení více systémů po auditu."),
+         desc="Jeden automatický postup od 4 900 Kč: objednávky, faktury, e-maily a přepisování mezi programy. Propojení více systémů po auditu."),
     dict(id="ukazky", slug="ukazky", name="Ukázky", title="Ukázky: naše projekty a pět vzorových webů – EasyForLife",
          desc="Skutečné projekty studia EasyForLife a pět vzorových webů v pěti různých stylech: brutalismus, časopis, 3D, klidný luxus a hravá ilustrace."),
     dict(id="cenik", slug="cenik", name="Ceník", title="Ceník a jak spolupracujeme – EasyForLife",
-         desc="Všechny ceny na jednom místě: weby od 12 900 Kč, e-shopy od 69 000 Kč, aplikace od 49 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
+         desc="Všechny ceny na jednom místě: weby od 7 900 Kč, e-shopy od 39 000 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
     dict(id="appky", slug="appky", name="Appky", title="Aplikace EasyForLife pro iPhone, iPad a Mac",
          desc="Vlastní aplikace EasyForLife pro každý den: rozpočet, cesty, recepty, léky, garáž a další. Pro iPhone, iPad, Mac a Apple Watch."),
     dict(id="poptavka", slug="poptavka", name="Poptávka", title="Poptávka – EasyForLife",
