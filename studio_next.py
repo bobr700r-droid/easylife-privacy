@@ -54,7 +54,7 @@ def btn(label, href, cls=""):
 
 def pic(name, alt, w=960, h=675, lazy=True):
     l = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return (f'<picture><source srcset="/s/img/{name}.avif" type="image/avif"><img src="/s/img/{name}.webp" alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
+    return (f'<picture><source srcset="/s/img/{name}.avif?v=2" type="image/avif"><img src="/s/img/{name}.webp?v=2" alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
 
 def mark(text, hl):
     """Nadpis s ručně podtrženou částí (SVG tah)."""

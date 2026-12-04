@@ -85,8 +85,8 @@ def words(text, hl=""):
 def pic(name, alt, w, h, cls="", lazy=True):
     """Obrázek ze site/studio/img: AVIF + WebP, rozměry kvůli CLS."""
     l = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return (f'<picture><source srcset="/s/img/{name}.avif" type="image/avif">'
-            f'<img src="/s/img/{name}.webp" alt="{esc(alt)}" width="{w}" height="{h}"{l}{f" class={cls}" if cls else ""}></picture>')
+    return (f'<picture><source srcset="/s/img/{name}.avif?v=2" type="image/avif">'
+            f'<img src="/s/img/{name}.webp?v=2" alt="{esc(alt)}" width="{w}" height="{h}"{l}{f" class={cls}" if cls else ""}></picture>')
 
 def ld(*objs):
     return "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>' for o in objs)
