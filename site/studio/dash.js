@@ -52,7 +52,7 @@
     return { m: a.m, y: a.y, rev: a.rev + b.rev, c: c, cost: a.cost + b.cost, inc: a.inc + b.inc, out: a.out + b.out, units: a.units.map(function (v, j) { return v + b.units[j]; }), stockF: (a.stockF + b.stockF) / 2 };
   });
 
-  var S = { per: 12, unit: 'all' };
+  var S = { per: 12, unit: 'all', cmp: false };
   var sum = function (a, f) { return a.reduce(function (s, d) { return s + f(d); }, 0); };
   var stockOf = function (u) { return sum(CATS, function (c) { return u === 'eshop' ? c[2] : u === 'shop' ? c[3] : c[2] + c[3]; }); };
 
@@ -150,13 +150,21 @@
       });
       pts.push(x.toFixed(1) + ',' + Y(p).toFixed(1));
       label(F, i, d, n);
-      hook(g, host, x, '<b>' + MF[d.m] + ' ' + d.y + '</b><span class="k rev">Obrat</span>' + kc(d.rev) + '<span class="k cost">Náklady</span>' + kc(d.cost) + '<span class="k prof">Zisk</span>' + kc(p));
+      var ly0 = S.cmp ? DATA[S.unit][24 - 12 - n + i] : null;
+      hook(g, host, x, '<b>' + MF[d.m] + ' ' + d.y + '</b><span class="k rev">Obrat</span>' + kc(d.rev) + '<span class="k cost">Náklady</span>' + kc(d.cost) + '<span class="k prof">Zisk</span>' + kc(p)
+        + (ly0 ? '<span class="k ly">Obrat loni</span>' + kc(ly0.rev) + '<span class="k">Změna</span>' + sgn(d.rev / ly0.rev - 1) : ''));
     });
+    if (S.cmp) {
+      var ly = DATA[S.unit].slice(24 - 12 - S.per, 24 - 12), lp = ly.map(function (d, i) { return F.X(i).toFixed(1) + ',' + Y(Math.min(d.rev, hi * 1.05)).toFixed(1); });
+      var lpath = el('path', { d: 'M' + lp.join('L'), class: 'ln ly', pathLength: 1 }, F.sv);
+      anim(lpath, [{ strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 900 });
+      [].forEach.call(F.sv.querySelectorAll('g.hit'), function (g, i) { g.dataset.ly = ly[i] ? kc(ly[i].rev) : ''; });
+    }
     var path = el('path', { d: 'M' + pts.join('L'), class: 'ln prof', pathLength: 1 }, F.sv);
     pts.forEach(function (p) { var q = p.split(','); el('circle', { cx: q[0], cy: q[1], r: 3.5, class: 'dot prof' }, F.sv); });
     if (an) anim(path, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1100, delay: 200 });
     var legend = host.querySelector('.d-leg') || host.appendChild(Object.assign(document.createElement('p'), { className: 'd-leg' }));
-    legend.innerHTML = '<span class="k rev">Obrat</span><span class="k cost">Náklady</span><span class="k prof">Zisk</span>';
+    legend.innerHTML = '<span class="k rev">Obrat</span><span class="k cost">Náklady</span><span class="k prof">Zisk</span>' + (S.cmp ? '<span class="k ly">Obrat loni</span>' : '');
     var tb = host.querySelector('table') || host.appendChild(Object.assign(document.createElement('table'), { className: 'd-sr' }));
     tb.innerHTML = '<caption>Obrat, náklady a zisk po měsících</caption><tr><th>Měsíc</th><th>Obrat</th><th>Náklady</th><th>Zisk</th></tr>' +
       c.map(function (d) { return '<tr><td>' + MF[d.m] + ' ' + d.y + '</td><td>' + kc(d.rev) + '</td><td>' + kc(d.cost) + '</td><td>' + kc(d.rev - d.cost) + '</td></tr>'; }).join('');
@@ -237,8 +245,76 @@
     [].forEach.call($('d-stock').querySelectorAll('.d-cell i'), function (e) { anim(e, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700 }); });
   }
 
+  function donut(R) {
+    var host = $('d-donut'), K = [['goods', 'Zboží'], ['wages', 'Mzdy'], ['rent', 'Nájem'], ['mkt', 'Marketing'], ['energy', 'Energie'], ['other', 'Ostatní']];
+    var v = K.map(function (k) { return sum(R.cur, function (d) { return d.c[k[0]]; }); }), tot = sum(v, function (x) { return x; }), acc = 0, r = 42, C = 2 * Math.PI * r;
+    host.innerHTML = '';
+    var sv = el('svg', { viewBox: '0 0 120 120', class: 'd-dsvg', role: 'img', 'aria-label': 'Náklady celkem ' + mk(tot) + ': ' + K.map(function (k, i) { return k[1] + ' ' + pf.format(v[i] / tot); }).join(', ') }, host);
+    var mid = el('text', { x: 60, y: 57, 'text-anchor': 'middle', class: 'd-dv' }, sv), sub = el('text', { x: 60, y: 73, 'text-anchor': 'middle', class: 'd-dl' }, sv);
+    var reset = function () { mid.textContent = ax(tot); sub.textContent = 'náklady'; };
+    reset();
+    K.forEach(function (k, i) {
+      var len = v[i] / tot * C, gap = Math.min(1.6, len * .3);
+      var c = el('circle', { cx: 60, cy: 60, r: r, class: 'd-seg', tabindex: 0, stroke: 'var(--d-x' + (i + 1) + ')', 'stroke-dasharray': (len - gap).toFixed(2) + ' ' + (C - len + gap).toFixed(2), 'stroke-dashoffset': (-acc).toFixed(2), transform: 'rotate(-90 60 60)' }, sv);
+      acc += len;
+      var on = function () { mid.textContent = pf.format(v[i] / tot); sub.textContent = k[1].toLowerCase(); c.classList.add('on'); };
+      var off = function () { reset(); c.classList.remove('on'); };
+      c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off); c.addEventListener('focus', on); c.addEventListener('blur', off);
+      anim(c, [{ strokeDasharray: '0 ' + C }, { strokeDasharray: c.getAttribute('stroke-dasharray') }], { duration: 900, delay: i * 70 });
+    });
+  }
+
+  var ALERTS = [
+    ['bad', 'Faktura po splatnosti', function () { return 'FV-2026-0' + (400 + Math.floor(Math.random() * 90)) + ' · ' + (5 + Math.floor(Math.random() * 20)) + ' dní · ' + kc(4e3 + Math.random() * 3e4); }],
+    ['warn', 'Dochází zásoba', function () { var p = PRODS[Math.floor(Math.random() * PRODS.length)]; return p[0] + ' · vydrží ' + (3 + Math.floor(Math.random() * 6)) + ' dní'; }],
+    ['warn', 'Konkurence zlevnila', function () { var p = PRODS[Math.floor(Math.random() * 4)]; return p[0] + ' · o ' + (4 + Math.floor(Math.random() * 9)) + ' %'; }],
+    ['ok', 'Nová objednávka', function () { return '#' + (10200 + Math.floor(Math.random() * 800)) + ' · ' + kc(300 + Math.random() * 2400) + ' · e-shop'; }],
+    ['ok', 'Platba spárována', function () { return 'Banka → FV-2026-0' + (300 + Math.floor(Math.random() * 99)) + ' · ' + kc(2e3 + Math.random() * 2e4); }],
+    ['warn', 'Marže pod plánem', function () { return (S.unit === 'eshop' ? 'E-shop' : 'Prodejna') + ' · ' + n1.format(17 + Math.random() * 3) + ' % (plán 22 %)'; }]
+  ];
+  var al = { n: 0, t: 0, vis: false };
+  function alert1(first) {
+    var list = $('d-alerts').querySelector('ul') || $('d-alerts').appendChild(Object.assign(document.createElement('ul'), { className: 'd-alist' }));
+    var a = ALERTS[al.n++ % ALERTS.length], li = document.createElement('li'), d = new Date(Date.now() - (first ? (6 - al.n) * 7 * 6e4 : 0));
+    li.className = 'd-al ' + a[0];
+    li.innerHTML = '<i aria-hidden="true"></i><span><b>' + a[1] + '</b><small>' + a[2]() + '</small></span><time>' + d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }) + '</time>';
+    list.insertBefore(li, list.firstChild);
+    if (!first) anim(li, [{ opacity: 0, transform: 'translateY(-10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 500 });
+    while (list.children.length > 4) list.lastChild.remove();
+  }
+  function alerts() {
+    if (!$('d-alerts').querySelector('li')) for (var i = 0; i < 4; i++) alert1(true);
+    clearInterval(al.t);
+    if (!RM) al.t = setInterval(function () { if (al.vis && !document.hidden) alert1(false); }, 4200);
+  }
+
+  function heat() {
+    var host = $('d-heat'), r = rng(S.unit === 'eshop' ? 5 : S.unit === 'shop' ? 9 : 7), D = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'], H = [8, 10, 12, 14, 16, 18, 20], M = [], mx = 0;
+    D.forEach(function (_, di) {
+      M.push(H.map(function (h) {
+        var shop = (di < 5 ? (h >= 10 && h <= 18 ? 1 : .25) : di === 5 ? (h >= 8 && h <= 12 ? 1.2 : .2) : .05) * (h === 16 ? 1.25 : 1);
+        var es = (h >= 18 ? 1.3 : h >= 12 ? .9 : .5) * (di >= 5 ? 1.25 : 1);
+        var v = (S.unit === 'eshop' ? es : S.unit === 'shop' ? shop : es * .6 + shop * .5) * (.75 + .5 * r());
+        mx = Math.max(mx, v); return v;
+      }));
+    });
+    host.innerHTML = '<div class="d-heat" role="img" aria-label="Nejvíc se prodává ' + (S.unit === 'eshop' ? 'večer a o víkendu' : S.unit === 'shop' ? 've všední dny odpoledne a v sobotu dopoledne' : 'odpoledne a večer') + '"><span></span>' + H.map(function (h) { return '<small>' + h + '</small>'; }).join('') +
+      D.map(function (d, di) { return '<small>' + d + '</small>' + M[di].map(function (v, hi) { var k = v / mx; return '<b style="--k:' + k.toFixed(2) + ';--dl:' + ((di * 7 + hi) * 12) + 'ms" title="' + d + ' ' + H[hi] + '–' + (H[hi] + 2) + ' h: ' + nf.format(Math.round(k * 100)) + ' % špičky"></b>'; }).join(''); }).join('') + '</div>' +
+      '<p class="d-leg"><span>méně</span><span class="d-grad" aria-hidden="true"></span><span>víc objednávek</span></p>';
+  }
+
+  function csv() {
+    var c = compute().cur, rows = [['Měsíc', 'Obrat', 'Náklady', 'Zisk', 'Příjmy', 'Výdaje']].concat(c.map(function (d) { return [MF[d.m] + ' ' + d.y, d.rev, d.cost, d.rev - d.cost, d.inc, d.out].map(function (v) { return typeof v === 'number' ? Math.round(v) : v; }); }));
+    var b = new Blob(['﻿' + rows.map(function (r) { return r.join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'prehled-ukazka-' + S.unit + '-' + S.per + 'm.csv'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    var btn = $('d-csv'), t0 = btn.textContent; btn.textContent = 'Staženo ✓'; setTimeout(function () { btn.textContent = t0; }, 1600);
+    return b;
+  }
+  window.EFLDash = { csv: csv, state: S };
+
   var R = null;
-  function render(an) { R = compute(); kpis(R); main(R, an); flow(R); cash(R, an); top(R); dead(); stock(R); }
+  function render(an) { R = compute(); kpis(R); main(R, an); donut(R); flow(R); cash(R, an); top(R); dead(); stock(R); heat(); }
   function group(id, key) {
     var g = $(id);
     g.addEventListener('click', function (e) {
@@ -249,7 +325,10 @@
     });
   }
   group('d-period', 'per'); group('d-unit', 'unit');
-  render(true);
+  $('d-cmp').addEventListener('click', function () { S.cmp = !S.cmp; this.setAttribute('aria-pressed', S.cmp); main(R, false); });
+  $('d-csv').addEventListener('click', csv);
+  render(true); alerts();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { al.vis = es[0].isIntersecting; }).observe(root); else al.vis = true;
   var lw = $('d-main').clientWidth, rt = 0;
   if ('ResizeObserver' in window) new ResizeObserver(function () {
     var w = $('d-main').clientWidth; if (Math.abs(w - lw) < 4) return; lw = w;
