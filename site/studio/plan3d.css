@@ -1,0 +1,31 @@
+/* 3D z půdorysu – doplněk k tools.css (jen uvnitř .t-3d) */
+.t-3d{--c:#ef8a17;--p3-ink:#ece7dc;--p3-glass:rgb(18 19 23/.74)}
+.t-3d .t-stage canvas{aspect-ratio:16/10;border-radius:20px;background:radial-gradient(130% 110% at 50% 0%,#30333b 0%,#1a1c21 52%,#0f1013 100%);box-shadow:0 24px 50px -24px rgb(0 0 0/.55),inset 0 0 0 1px rgb(255 255 255/.05);transition:background-color .6s;outline:none}
+.t-3d.p3-night .t-stage canvas{background:radial-gradient(130% 110% at 50% 0%,#1f2840 0%,#10162a 55%,#070a12 100%)}
+.t-3d .t-stage canvas:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.p3-hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.p3-hud>*{pointer-events:auto}
+.p3-seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--p3-glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.09),0 8px 20px -10px rgb(0 0 0/.6)}
+.p3-seg button{font:inherit;font-size:.8rem;font-weight:700;color:#cfc9be;background:none;border:0;border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .15s}
+.p3-seg button:hover{color:#fff}
+.p3-seg button:active{transform:scale(.95)}
+.p3-seg button[aria-pressed=true]{background:var(--c);color:#1b1206}
+.p3-ico{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;color:#ffc46b;background:var(--p3-glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.09),0 8px 20px -10px rgb(0 0 0/.6);transition:background .3s,color .3s,transform .15s}
+.p3-ico:active{transform:scale(.92)}
+.p3-ico svg{width:19px;height:19px;grid-area:1/1;transition:opacity .3s,transform .4s}
+.p3-ico .m{opacity:0;transform:rotate(-40deg) scale(.6)}
+.p3-ico[aria-pressed=true]{background:#2b3558;color:#dfe6ff}
+.p3-ico[aria-pressed=true] .s{opacity:0;transform:rotate(40deg) scale(.6)}
+.p3-ico[aria-pressed=true] .m{opacity:1;transform:none}
+.p3-seg button:focus-visible,.p3-ico:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.t-3d .t-2d canvas{background:#17191d;color:var(--p3-ink);border-color:rgb(255 255 255/.08);border-radius:16px}
+.t-3d .cfg-row button[aria-pressed=true],.t-3d .t-btns button[aria-pressed=true]{color:#1b1206}
+.t-3d .t-btns button[aria-pressed=true]::before{opacity:0}
+.t-3d #p3-tool button,.t-3d #p3-floor button{padding:6px 12px}
+@media (max-width:600px){
+  .t-3d .t-stage canvas{aspect-ratio:4/3.4;border-radius:16px}
+  .p3-hud{top:8px;left:8px;right:8px}
+  .p3-seg button{padding:6px 10px;font-size:.76rem}
+  .p3-ico{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){.t-3d .t-stage canvas,.p3-seg button,.p3-ico,.p3-ico svg{transition:none}}

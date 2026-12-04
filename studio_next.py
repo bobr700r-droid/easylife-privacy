@@ -125,17 +125,30 @@ def _toy(kind):
                 '<button type="button" class="s-btn sm line" id="an-png">Stáhnout obrázek</button><button type="button" class="s-btn sm line" id="an-link">Zkopírovat odkaz</button></div>'
                 '<p class="t-msg wide" id="an-msg" role="status" aria-live="polite"></p></div></div>', "anim.js", "Napište název firmy, zvolte styl a barvy. Animace se vykreslí ve vašem prohlížeči.")
     if kind == "3d":
-        return ('<div class="t-3d"><div class="t-stage"><canvas id="p3-gl" width="960" height="600" role="img" aria-label="3D model z půdorysu, tažením otáčejte"></canvas>'
-                '<p class="t-hint">Tažením otáčejte · kolečkem nebo dvěma prsty přibližujte</p></div>'
+        sun = '<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        moon = '<svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>'
+        seg = lambda gid, label, items, first: (f'<div class="cfg-row" id="{gid}" role="group" aria-label="{label}">'
+                + "".join(f'<button type="button" data-v="{i}" aria-pressed="{"true" if i == first else "false"}">{n}</button>' for i, n in items) + "</div>")
+        return ('<div class="t-3d"><div class="t-stage p3-stage"><canvas id="p3-gl" width="960" height="600" tabindex="0" role="application" aria-roledescription="3D náhled" '
+                'aria-label="3D model z půdorysu. Tažením nebo šipkami otáčíte, plus a minus přibližuje."></canvas>'
+                '<div class="p3-hud"><div class="p3-seg" id="p3-view" role="group" aria-label="Pohled">'
+                + "".join(f'<button type="button" data-v="{i}" aria-pressed="{"true" if i == "top" else "false"}">{n}</button>' for i, n in (("top", "Nadhled"), ("iso", "Izometrie"), ("walk", "Průchod")))
+                + f'</div><button type="button" class="p3-ico" id="p3-night" aria-pressed="false" aria-label="Noční osvětlení" title="Den / noc">{sun}{moon}</button></div>'
+                '<p class="t-hint" id="p3-hint">Tažením otáčejte · kolečkem nebo dvěma prsty přibližujte</p></div>'
                 '<div class="t-ctl"><fieldset class="wide"><legend>Ukázkový půdorys</legend><div class="cfg-row" id="p3-presets">'
                 + "".join(f'<button type="button" data-v="{i}"{" aria-pressed=true" if k == 0 else ""}>{n}</button>' for k, (i, n) in enumerate(X.PLAN_PRESETS))
-                + '</div></fieldset><div class="wide t-2d"><canvas id="p3-2d" width="480" height="360" aria-label="Půdorys: tažením nakreslíte novou zeď"></canvas>'
-                '<p class="t-hint">Půdorys: tažením přidáte zeď</p></div>'
-                '<label>Výška stěn<input type="range" id="p3-h" min="1" max="3.2" step="0.1" value="2.6"></label><label>Barva stěn<input type="color" id="p3-col" value="#e9e4d8"></label>'
+                + '</div></fieldset><fieldset class="wide"><legend>Kreslení do půdorysu</legend>'
+                + seg("p3-tool", "Nástroj", (("w", "Zeď"), ("d", "Dveře"), ("o", "Okno")), "w")
+                + '</fieldset><div class="wide t-2d"><canvas id="p3-2d" width="480" height="360" aria-label="Půdorys: tažením nakreslíte novou zeď"></canvas>'
+                '<p class="t-hint">Zeď táhněte v mřížce, dveře a okna vložíte klepnutím na zeď</p></div>'
+                '<fieldset class="wide"><legend>Podlahy</legend>'
+                + seg("p3-floor", "Podlahy", (("auto", "Podle místností"), ("wood", "Dřevo"), ("tile", "Dlažba"), ("carpet", "Koberec"), ("conc", "Stěrka")), "auto")
+                + '</fieldset><label>Výška stěn<input type="range" id="p3-h" min="1.2" max="3.2" step="0.1" value="2.6"></label><label>Barva stěn<input type="color" id="p3-col" value="#ece6da"></label>'
                 '<label class="wide">Vlastní půdorys jako podklad (zůstane jen ve vašem prohlížeči)<input type="file" id="p3-file" accept="image/*"></label>'
-                '<div class="t-btns wide"><button type="button" class="s-btn sm line" id="p3-undo">Zpět o zeď</button><button type="button" class="s-btn sm line" id="p3-clear">Smazat zdi</button>'
-                '<button type="button" class="s-btn sm line" id="p3-spin">Otáčet</button></div><p class="t-msg wide" id="p3-msg" role="status" aria-live="polite"></p></div></div>',
-                "plan3d.js", "Vyberte půdorys nebo nakreslete vlastní zdi. Skutečná zakázka má i okna, dveře, materiály a nábytek.")
+                '<div class="t-btns wide"><button type="button" class="s-btn sm line" id="p3-furn" aria-pressed="true">Nábytek</button><button type="button" class="s-btn sm line" id="p3-cut" aria-pressed="true">Řez stěn</button><button type="button" class="s-btn sm line" id="p3-spin" aria-pressed="false">Otáčet</button>'
+                '<button type="button" class="s-btn sm line" id="p3-undo">Zpět</button><button type="button" class="s-btn sm line" id="p3-clear">Smazat vše</button></div>'
+                '<p class="t-msg wide" id="p3-msg" role="status" aria-live="polite"></p></div></div>',
+                "plan3d.js", "Vyberte půdorys a prohlédněte si ho z nadhledu, v izometrii nebo ho projděte. Okna, dveře, podlahy, nábytek i noční osvětlení – a do půdorysu můžete přikreslit vlastní zdi, dveře a okna.")
     if kind == "data":
         return ('<div class="t-dash" id="dash"><div class="d-top"><div class="cfg-row" id="d-period" role="group" aria-label="Období">'
                 '<button type="button" data-v="12" aria-pressed="true">12 měsíců</button><button type="button" data-v="6">6 měsíců</button><button type="button" data-v="3">Čtvrtletí</button></div>'
@@ -237,7 +250,7 @@ def write_pages(site, lang, root, pre, page):
         c = next((x["c"] for x in X.SERVICES if x["id"] == s["id"]), "#e4572e")
         tools = s["id"] in ("animace", "3d", "data")
         doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"],
-                   head=ld(*schema) + (f'<link rel="stylesheet" href="/s/tools.css?v={_v(S.SRC / "tools.css")}">' if tools else ""))
+                   head=ld(*schema) + (f'<link rel="stylesheet" href="/s/tools.css?v={_v(S.SRC / "tools.css")}"><link rel="stylesheet" href="/s/plan3d.css?v={_v(S.SRC / "plan3d.css")}">' if tools else ""))
         site.write(f'{s["slug"]}/index.html', doc, root)
         out.append((lang, s["slug"], ["cs"]))
     # stará adresa /reference/ → /ukazky/#reference
