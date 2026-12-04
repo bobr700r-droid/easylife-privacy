@@ -1,0 +1,27 @@
+/* Animace textu – doplněk k tools.css (formáty, palety, průběh nahrávání) */
+.t-anim .t-stage{display:flex;justify-content:center;align-items:center;isolation:isolate}
+.t-anim .t-stage canvas{aspect-ratio:auto;height:auto;max-width:100%;transform-origin:50% 50%}
+.t-anim[data-ar="1:1"] .t-stage canvas{width:min(100%,64vh,560px)}
+.t-anim[data-ar="9:16"] .t-stage canvas{width:min(100%,calc(min(74vh,680px)*9/16))}
+.an-prog{position:absolute;left:14px;right:14px;bottom:12px;height:4px;border-radius:4px;background:rgb(255 255 255/.22);opacity:0;transition:opacity .3s;pointer-events:none;overflow:hidden}
+.an-prog i{display:block;height:100%;background:var(--c,#e4572e);transform:scaleX(0);transform-origin:left center;border-radius:inherit}
+.t-anim.an-rec .an-prog{opacity:1}
+.t-anim.an-rec #an-rec{position:relative;padding-left:30px}
+.t-anim.an-rec #an-rec::before{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#e5383b;animation:an-pulse 1s ease-in-out infinite}
+.t-anim .cfg-row button{transition:background .25s,color .25s,border-color .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.t-anim .cfg-row button[aria-pressed=true]{transform:scale(1.04)}
+.t-anim .cfg-row button:active{transform:scale(.94)}
+.an-pal{display:flex;flex-wrap:wrap;gap:10px}
+.an-pal button{width:48px;height:32px;padding:0;border-radius:999px;border:1px solid var(--line);cursor:pointer;
+  background:linear-gradient(90deg,var(--b) 0 46%,var(--f) 46% 70%,var(--a) 70%);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.an-pal button:hover{transform:translateY(-2px) scale(1.06)}
+.an-pal button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper,#fff),0 0 0 4px var(--c,#e4572e)}
+.an-pal button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.t-anim select{font:inherit;font-weight:500;color:var(--ink);background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:9px 10px;width:100%;min-width:0}
+.t-anim select:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.t-anim .an-chk{display:flex;align-items:center;gap:8px;align-self:end;min-height:40px;cursor:pointer;line-height:1.25}
+.t-anim .t-ctl .an-chk input[type=checkbox][id]{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--c)}
+.t-anim .t-msg.an-in{animation:an-in .45s cubic-bezier(.2,1,.3,1) both}
+@keyframes an-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes an-pulse{50%{opacity:.35;transform:scale(.75)}}
+@media (prefers-reduced-motion:reduce){.t-anim *,.t-anim *::before{animation:none!important;transition:none!important}}

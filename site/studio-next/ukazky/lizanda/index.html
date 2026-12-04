@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lízanda – vzorový web | EasyForLife</title>
+<meta name="description" content="Smyšlená zmrzlinárna Lízanda z Kroměříže – poctivá zmrzlina, kornout si složíte sami. Ukázka webu od EasyForLife.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF5FA2">
+<link rel="preload" href="/ukazky/lizanda/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ukazky/lizanda/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ukazky/lizanda/style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 18 20 38 28 18Z' fill='%23F2A65A' stroke='%232A1748' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='14' r='10' fill='%23FF5FA2' stroke='%232A1748' stroke-width='2.5'/%3E%3C/svg%3E">
+<script src="/ukazky/lizanda/app.js?v=1" defer></script>
+</head>
+<body>
+<div class="studio" role="note">
+  <span>Ukázka studia EasyForLife · smyšlená značka</span>
+  <a href="/ukazky/">← Všechny ukázky</a>
+  <a href="/poptavka/?sluzba=webdesign&amp;styl=lizanda">Chci podobný web</a>
+</div>
+
+<a class="skip" href="#kornout">Přeskočit na skládání kornoutu</a>
+
+<header class="top">
+  <a class="logo" href="#uvod" aria-label="Lízanda – na začátek">
+    <svg viewBox="0 0 40 48" aria-hidden="true"><path d="M11 20 20 46 29 20Z" fill="#F2A65A" stroke="#2A1748" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 26l10 6M13 22l13 8" stroke="#2A1748" stroke-width="1.6" opacity=".45"/><circle cx="20" cy="15" r="11" fill="#FF5FA2" stroke="#2A1748" stroke-width="2.6"/><circle cx="16" cy="11" r="2.4" fill="#fff" opacity=".8"/></svg>
+    <span>Lízanda</span>
+  </a>
+  <nav aria-label="Hlavní navigace">
+    <a href="#prichute">Příchutě</a>
+    <a href="#kornout">Kornout</a>
+    <a href="#kde">Kde jsme</a>
+  </nav>
+  <p class="open" id="open-pill"><i aria-hidden="true"></i><span>Otevírací doba</span></p>
+</header>
+
+<main id="uvod">
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="hero-copy">
+      <p class="kicker">Zmrzlinárna z Kroměříže · od roku 2014</p>
+      <h1 id="h-hero" class="bounce" data-split>Lízni si barvu.</h1>
+      <p class="lead">Devět poctivých příchutí denně, mléko z farmy za humny a ovoce, které jsme ráno sami nakrájeli. Kornout si složíš přesně podle sebe.</p>
+      <p class="cta"><a class="btn btn-ink" href="#kornout">Složit kornout</a><a class="btn btn-line" href="#prichute">Co je dnes v pultu</a></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="hero-cone" viewBox="0 0 260 360">
+        <g class="sc s3"><circle cx="130" cy="92" r="58" fill="#FFD23F" stroke="#2A1748" stroke-width="6"/><circle cx="108" cy="72" r="10" fill="#fff" opacity=".7"/></g>
+        <g class="sc s2"><circle cx="100" cy="150" r="56" fill="#2FD3A5" stroke="#2A1748" stroke-width="6"/><circle cx="160" cy="150" r="56" fill="#3B6CFF" stroke="#2A1748" stroke-width="6"/></g>
+        <path d="M58 182 130 352 202 182Z" fill="#F2A65A" stroke="#2A1748" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M80 200l92 46M70 186l116 58M100 196l-30 30M140 196l-55 60M180 196l-80 92" stroke="#2A1748" stroke-width="3" opacity=".3"/>
+        <path d="M52 182h156a6 6 0 0 1 0 14H52a6 6 0 0 1 0-14Z" fill="#FF5FA2" stroke="#2A1748" stroke-width="6"/>
+      </svg>
+      <span class="spr" style="--x:8%;--y:18%;--r:20deg;--c:#FFD23F;--d:0s"></span>
+      <span class="spr" style="--x:86%;--y:12%;--r:-30deg;--c:#3B6CFF;--d:.6s"></span>
+      <span class="spr" style="--x:92%;--y:58%;--r:60deg;--c:#fff;--d:1.2s"></span>
+      <span class="spr" style="--x:4%;--y:70%;--r:-10deg;--c:#2FD3A5;--d:.3s"></span>
+      <span class="spr dot" style="--x:20%;--y:44%;--c:#fff;--d:.9s"></span>
+      <span class="spr dot" style="--x:76%;--y:84%;--c:#FFD23F;--d:1.5s"></span>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Dnes v pultu">
+    <div class="ticker-in" id="ticker"></div>
+  </div>
+
+  <section class="flavors" id="prichute" aria-labelledby="h-fl">
+    <div class="sec-head">
+      <h2 id="h-fl">Dnes v pultu</h2>
+      <p>Každý den jinak. Ťukni na kartu a uvidíš, z čeho je.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filtr příchutí">
+      <button type="button" data-f="vse" aria-pressed="true">Všechno</button>
+      <button type="button" data-f="ovoce" aria-pressed="false">Ovocné</button>
+      <button type="button" data-f="smetana" aria-pressed="false">Smetanové</button>
+      <button type="button" data-f="vegan" aria-pressed="false">Veganské</button>
+    </div>
+    <ul class="fl-grid" id="fl-grid"></ul>
+  </section>
+
+  <section class="builder" id="kornout" aria-labelledby="h-b">
+    <div class="sec-head">
+      <h2 id="h-b">Slož si kornout</h2>
+      <p>Až tři kopečky, poleva, posyp. Připravíme ho na minutu přesně, ať ti neteče po ruce.</p>
+    </div>
+    <div class="b-wrap">
+      <div class="b-stage">
+        <svg id="b-svg" viewBox="0 0 300 420" role="img" aria-labelledby="b-desc"><title id="b-desc">Tvůj kornout</title>
+          <g id="b-scoops"></g>
+          <g id="b-cone"></g>
+          <g id="b-top"></g>
+        </svg>
+        <p class="b-empty" id="b-empty">Zatím prázdný. Přidej první kopeček.</p>
+      </div>
+      <div class="b-ctl">
+        <fieldset>
+          <legend>1. Na čem</legend>
+          <div class="seg" id="b-base"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Kopečky <small id="b-count">0 ze 3</small></legend>
+          <div class="pick" id="b-flavors"></div>
+        </fieldset>
+        <fieldset>
+          <legend>3. Navrch</legend>
+          <div class="seg tops" id="b-tops"></div>
+        </fieldset>
+        <div class="b-sum">
+          <ul id="b-list" aria-label="Shrnutí objednávky"></ul>
+          <p class="b-total">Celkem <b id="b-total">0 Kč</b></p>
+          <div class="b-btns">
+            <button type="button" class="btn btn-ink" id="b-order">Připravit k vyzvednutí</button>
+            <button type="button" class="btn btn-line" id="b-undo">Odebrat kopeček</button>
+            <button type="button" class="btn btn-line" id="b-reset">Začít znovu</button>
+          </div>
+          <p class="b-msg" id="b-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="h-how">
+    <h2 id="h-how" class="sr-only">Jak zmrzlinu děláme</h2>
+    <article class="how-c c1"><b>12 km</b><h3>Mléko od sousedů</h3><p>Ze statku za kopcem ho vozíme každé ráno ve vlastních konvích.</p></article>
+    <article class="how-c c2"><b>0</b><h3>Prášků a směsí</h3><p>Žádné hotové základy. Jen mléko, smetana, cukr, vajíčka a ovoce.</p></article>
+    <article class="how-c c3"><b>7:30</b><h3>Míchání každé ráno</h3><p>Co se neprodá, druhý den nenabízíme. Proto je pult každý den trochu jiný.</p></article>
+  </section>
+
+  <section class="where" id="kde" aria-labelledby="h-kde">
+    <div class="where-copy">
+      <h2 id="h-kde">Kde nás najdeš</h2>
+      <p class="addr">Pod Zahradou 14, Kroměříž<br>u&nbsp;brány do Podzámecké zahrady</p>
+      <p class="now" id="now-text">Otevřeno od dubna do října, denně 11–20 h.</p>
+      <dl class="hours">
+        <div><dt>Duben–červen</dt><dd>11–19 h</dd></div>
+        <div><dt>Červenec–srpen</dt><dd>10–21 h</dd></div>
+        <div><dt>Září–říjen</dt><dd>12–18 h</dd></div>
+      </dl>
+    </div>
+    <div class="where-map" aria-hidden="true">
+      <svg viewBox="0 0 320 240"><rect width="320" height="240" rx="28" fill="#2A1748"/><path d="M-10 170C60 140 120 200 200 160S300 90 340 110" stroke="#3B6CFF" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M40 0v240M0 70h320M170 0v240" stroke="#ffffff" stroke-opacity=".14" stroke-width="10"/><circle cx="250" cy="60" r="34" fill="#2FD3A5" opacity=".9"/><circle cx="276" cy="86" r="22" fill="#2FD3A5" opacity=".7"/>
+        <g class="pin"><path d="M170 120c-16 0-28-12-28-28s12-28 28-28 28 12 28 28c0 20-28 46-28 46Z" fill="#FF5FA2" stroke="#fff" stroke-width="4"/><circle cx="170" cy="92" r="9" fill="#fff"/></g></svg>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-logo">Lízanda</p>
+  <address>Lízanda s.r.o. · Pod Zahradou 14, 767&nbsp;01 Kroměříž · <a href="mailto:ahoj@lizanda.example">ahoj@lizanda.example</a></address>
+  <p class="foot-small">Lízanda je smyšlená značka. Jména, příchutě, ceny, adresa i e-mail jsou vymyšlené pro ukázku studia EasyForLife.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+</body>
+</html>

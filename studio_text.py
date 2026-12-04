@@ -192,7 +192,8 @@ APP_FAQ = [
 ]
 
 # ---------- animace ----------
-ANIM_STYLES = [("pismena", "Písmena"), ("vlna", "Vlna"), ("stroj", "Psací stroj"), ("neon", "Neon"), ("castice", "Částice"), ("logo", "Odhalení")]
+ANIM_STYLES = [("pismena", "Písmena"), ("vlna", "Vlna"), ("stroj", "Psací stroj"), ("neon", "Neon"), ("castice", "Částice"), ("logo", "Odhalení"),
+               ("preklop", "3D překlopení"), ("preliv", "Přeliv"), ("glitch", "Glitch"), ("obrys", "Kresba obrysu"), ("pruzina", "Pružina"), ("lista", "Lišta")]
 ANIM_FEATS = [
     ("spark", "Animované logo", "Logo, které se umí představit. Pro úvod videa, web, prezentace i sociální sítě."),
     ("play", "Vysvětlující video", "Krátký animovaný spot, který ukáže, co děláte a proč je to dobré."),

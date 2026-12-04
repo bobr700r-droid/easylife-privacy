@@ -115,15 +115,26 @@ def top(k, h1, lead, sid="", hl=""):
 # ---------- interaktivní ukázky (převzaté z 1.11) ----------
 def _toy(kind):
     if kind == "animace":
-        return ('<div class="t-anim"><div class="t-stage"><canvas id="an-c" width="960" height="540" role="img" aria-label="Náhled animace"></canvas></div>'
+        pal = [("#151412", "#f3efe6", "#e4572e", "Tmavá s oranžovou"), ("#0b1020", "#e8f0ff", "#3fd0ff", "Noční modrá"), ("#fff4e0", "#1d1630", "#ff3d7f", "Světlá s růžovou"),
+               ("#0f2a1d", "#f2ffe9", "#b6f23a", "Lesní se žlutozelenou"), ("#1b0b2e", "#fff1fb", "#ff9f1c", "Fialová s oranžovou")]
+        ratios = [("16:9", "Na šířku 16:9"), ("1:1", "Čtverec 1:1"), ("9:16", "Na výšku 9:16")]
+        return ('<div class="t-anim" data-ar="16:9"><div class="t-stage"><canvas id="an-c" width="960" height="540" role="img" aria-label="Náhled animace"></canvas>'
+                '<span class="an-prog" aria-hidden="true"><i></i></span></div>'
                 '<div class="t-ctl"><label class="wide">Váš text<input id="an-text" maxlength="40" value="Vaše značka" autocomplete="off"></label>'
                 '<fieldset class="wide"><legend>Styl animace</legend><div class="cfg-row" id="an-styles">'
-                + "".join(f'<button type="button" data-v="{i}"{" aria-pressed=true" if k == 0 else ""}>{n}</button>' for k, (i, n) in enumerate(X.ANIM_STYLES))
+                + "".join(f'<button type="button" data-v="{i}" aria-pressed="{"true" if k == 0 else "false"}">{n}</button>' for k, (i, n) in enumerate(X.ANIM_STYLES))
+                + '</div></fieldset><fieldset class="wide"><legend>Formát</legend><div class="cfg-row" id="an-ratio">'
+                + "".join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if k == 0 else "false"}">{n}</button>' for k, (v, n) in enumerate(ratios))
+                + '</div></fieldset><fieldset class="wide"><legend>Barevná paleta</legend><div class="an-pal" id="an-pal">'
+                + "".join(f'<button type="button" data-p="{k}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="Paleta: {n}" title="{n}" style="--b:{b};--f:{f};--a:{a}"></button>' for k, (b, f, a, n) in enumerate(pal))
                 + '</div></fieldset><label>Pozadí<input type="color" id="an-bg" value="#151412"></label><label>Text<input type="color" id="an-fg" value="#f3efe6"></label>'
                 '<label>Akcent<input type="color" id="an-ac" value="#e4572e"></label><label>Tempo<input type="range" id="an-speed" min="0.5" max="2" step="0.1" value="1"></label>'
+                '<label>Video<select id="an-fps"><option value="60">60 snímků/s</option><option value="30">30 snímků/s</option></select></label>'
+                '<label class="an-chk"><input type="checkbox" id="an-alpha"><span>Obrázek s průhledným pozadím</span></label>'
                 '<div class="t-btns wide"><button type="button" class="s-btn sm" id="an-play">Přehrát znovu</button><button type="button" class="s-btn sm line" id="an-rec">Stáhnout video</button>'
                 '<button type="button" class="s-btn sm line" id="an-png">Stáhnout obrázek</button><button type="button" class="s-btn sm line" id="an-link">Zkopírovat odkaz</button></div>'
-                '<p class="t-msg wide" id="an-msg" role="status" aria-live="polite"></p></div></div>', "anim.js", "Napište název firmy, zvolte styl a barvy. Animace se vykreslí ve vašem prohlížeči.")
+                '<p class="t-msg wide" id="an-msg" role="status" aria-live="polite"></p></div></div>', "anim.js",
+                "Napište název firmy, zvolte styl, formát a barvy. Animace se vykreslí ve vašem prohlížeči, video i obrázek si stáhnete v plném rozlišení.")
     if kind == "3d":
         sun = '<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
         moon = '<svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>'
@@ -238,6 +249,13 @@ def p_poptavka(site, s):
     body, schema = S.p_poptavka(site, s)
     return body.replace('class="s-top"', 'class="s-top x-top"'), schema
 
+TOOL_CSS = {"animace": ["anim"], "3d": ["plan3d"], "data": ["dash"], "automatizace": ["auto"], "ukazky": ["anim", "plan3d", "dash", "auto"]}
+
+def tool_css(names):
+    if not names:
+        return ""
+    return "".join(f'<link rel="stylesheet" href="/s/{n}.css?v={_v(S.SRC / (n + ".css"))}">' for n in ["tools", *names])
+
 PAGES = {"ukazky": p_ukazky, "cenik": p_cenik, "appky": p_appky, "poptavka": p_poptavka}
 
 def write_pages(site, lang, root, pre, page):
@@ -248,9 +266,8 @@ def write_pages(site, lang, root, pre, page):
         body, schema = PAGES.get(s["id"], p_service)(site, s)
         schema.append(crumbs((s["name"], f'/{s["slug"]}/')))
         c = next((x["c"] for x in X.SERVICES if x["id"] == s["id"]), "#e4572e")
-        tools = s["id"] in ("animace", "3d", "data")
         doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"],
-                   head=ld(*schema) + (f'<link rel="stylesheet" href="/s/tools.css?v={_v(S.SRC / "tools.css")}"><link rel="stylesheet" href="/s/plan3d.css?v={_v(S.SRC / "plan3d.css")}">' if tools else ""))
+                   head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])))
         site.write(f'{s["slug"]}/index.html', doc, root)
         out.append((lang, s["slug"], ["cs"]))
     # stará adresa /reference/ → /ukazky/#reference
