@@ -1512,6 +1512,22 @@ APPS = [
        ("Verze pro Windows ukládá projekty jako soubory .prostor ve tvém počítači; síťové funkce (AI, odkaz na prohlídku) fungují stejně jako výše.",
         "The Windows version stores projects as .prostor files on your computer; network features (AI, tour link) work as described above.")),
     ]),
+  dict(slug="komander", name="Komandér", mark="▤", color="#C2671A",
+    tagline=("Správce souborů pro Mac a iPhone se servery a záložkami.",
+             "File manager for Mac and iPhone with servers and tabs."),
+    summary=("Komandér nesbírá žádná osobní data a nemá žádný vlastní server, účet, reklamy ani analytiku. Soubory zůstávají v tvém zařízení nebo na serverech, které si sám připojíš.",
+             "Komandér collects no personal data and has no server of its own, account, ads or analytics. Files stay on your device or on the servers you connect yourself."),
+    sections=[
+      (("Soubory a servery", "Files and servers"),
+       ("Komandér pracuje se soubory v zařízení a na serverech, které si sám připojíš (FTP, FTPS, SFTP, na iPhonu a iPadu také SMB přes appku Soubory). Data putují přímo mezi tvým zařízením a tímto serverem, autor je nevidí a neukládá.",
+        "Komandér works with files on your device and on servers you connect yourself (FTP, FTPS, SFTP, and on iPhone and iPad also SMB via the Files app). Data goes directly between your device and that server; the author never sees or stores it.")),
+      (("Hesla k serverům", "Server passwords"),
+       ("Hesla a klíče k serverům jsou uložené v Klíčence zařízení a nikam se neodesílají.",
+        "Server passwords and keys are stored in the device Keychain and are never sent anywhere.")),
+      (("Aktualizace", "Updates"),
+       ("Verze pro Mac mimo App Store kontroluje novou verzi stažením veřejného seznamu verzí z easyforlife.cz; neposílá žádné údaje o tobě.",
+        "The Mac version outside the App Store checks for updates by downloading a public version list from easyforlife.cz; no data about you is sent.")),
+    ]),
 ]
 
 EXTERNAL = []
