@@ -140,17 +140,17 @@ WEB_STEPS = [
     ("Spuštění a péče", "Přepneme doménu, nastavíme zálohy a hlídání. Dál se o web staráme v rámci měsíčního provozu.", "den spuštění"),
 ]
 WEB_PRICES = [
-    ("Web Start", "14 900 Kč", "provoz 490 Kč/měs.", "5 pracovních dní", ["Jednostránkový web nebo landing page", "Kontaktní formulář", "Základ SEO a profil Google Business", "6 jazyků volitelně"], False),
-    ("Web Firma", "29 900 Kč", "provoz 990 Kč/měs.", "2–3 týdny", ["Až 8 podstránek", "Blog nebo novinky, galerie", "Rezervace nebo poptávkový formulář", "Analytika bez cookies"], True),
-    ("E-shop Shoptet", "24 900 Kč", "provoz 990 Kč/měs. + tarif Shoptetu", "2–3 týdny", ["Nastavení Shoptetu a šablona ve vaší značce", "Import až 200 produktů", "Platby a doprava", "Napojení na fakturaci"], False),
-    ("E-shop na míru", "od 79 000 Kč", "provoz 1 990–2 990 Kč/měs.", "4–6 týdnů", ["Vlastní řešení bez poplatků platformě", "Katalog a filtry podle parametrů", "Platby, fakturace, pokladna, ARES", "Správcovská aplikace pro iPhone"], False),
+    ("Web Start", "12 900 Kč", "provoz 490 Kč/měs.", "5 pracovních dní", ["Jednostránkový web nebo landing page", "Kontaktní formulář", "Základ SEO a profil Google Business", "6 jazyků volitelně"], False),
+    ("Web Firma", "24 900 Kč", "provoz 990 Kč/měs.", "2–3 týdny", ["Až 8 podstránek", "Blog nebo novinky, galerie", "Rezervace nebo poptávkový formulář", "Analytika bez cookies"], True),
+    ("E-shop na míru", "od 69 000 Kč", "provoz od 1 990 Kč/měs.", "5–8 týdnů", ["Vlastní řešení, bez tarifu platformy", "Katalog a import feedu dodavatele", "Platební brána, dopravci, fakturace a ARES", "Správa objednávek i z iPhonu"], False),
+    ("E-shop s napojeními", "od 119 000 Kč", "provoz 1 990–2 990 Kč/měs.", "podle nabídky", ["Feedy více dodavatelů, ceny a sklad samy", "Hlídání cen konkurence", "Výběr zboží podle parametrů, pokladna", "Správcovská aplikace pro iPhone"], False),
 ]
 WEB_FAQ = [
-    ("Kolik stojí web na míru?", "Jednostránkový web (Web Start) stojí 14 900 Kč a je hotový do 5 pracovních dnů. Firemní web až s 8 podstránkami (Web Firma) stojí 29 900 Kč. Přesnou cenu vždy potvrdíme v nabídce předem."),
+    ("Kolik stojí web na míru?", "Jednostránkový web (Web Start) stojí od 12 900 Kč a je hotový do 5 pracovních dnů. Firemní web až s 8 podstránkami (Web Firma) stojí od 24 900 Kč. Přesnou cenu vždy potvrdíme v nabídce předem."),
     ("Co potřebujete, abyste mohli začít?", "Stačí logo (pokud ho máte), stručný popis toho, co děláte, a představa, co má návštěvník na webu udělat. S texty i výběrem obrázků pomůžeme."),
     ("Budu si moci web upravovat sám?", "Ano, pokud chcete. U balíčku Web Firma připravíme správu novinek a galerie. Drobné úpravy jsou navíc součástí měsíčního provozu, takže je můžete nechat na nás."),
     ("Co obnáší měsíční provoz?", "Hosting, SSL certifikát, zálohy, hlídání dostupnosti, bezpečnostní aktualizace a podle tarifu i čas na úpravy. U webů je provoz doporučený, ne povinný."),
-    ("Děláte i e-shopy?", "Ano. Pro menší sortiment nastavíme Shoptet (24 900 Kč), pro specifické potřeby stavíme e-shop na míru od 79 000 Kč, například s výběrem zboží podle parametrů, vlastní fakturací a pokladnou."),
+    ("Děláte i e-shopy?", "Ano, vlastní e-shopy stavíme sami, stejně jako naše motobaterie.cz a motokoutek.cz. E-shop na míru od 69 000 Kč, s napojením na více dodavatelů a hlídáním cen konkurence od 119 000 Kč. Bez tarifu platformy a bez procent z obratu."),
     ("Jak rychlé weby stavíte?", "Cílíme na 95 a více bodů v nástroji Lighthouse na mobilním zařízení. Weby jsou statické nebo velmi lehké, bez zbytečných knihoven, a před spuštěním je měříme."),
 ]
 

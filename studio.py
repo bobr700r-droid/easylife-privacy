@@ -207,7 +207,7 @@ def p_webdesign(site, s):
     story = '<div class="s-story"><div class="s-story-line" aria-hidden="true"><i></i></div>' + "".join(
         f'<article class="rv"><b>{k + 1}</b><div><h3>{t}</h3><p>{p}</p><small>{d}</small></div></article>' for k, (t, p, d) in enumerate(X.WEB_STEPS)) + "</div>"
     body = (hero(s, "Webdesign a e-shopy", "Weby, které vypadají draze a načtou se hned", "načtou se hned",
-                 "Navrhneme a postavíme web nebo e-shop na míru vaší značce. S animacemi, které dávají smysl, špičkovou rychlostí a pevnou cenou od 14 900 Kč.",
+                 "Navrhneme a postavíme web nebo e-shop na míru vaší značce. S animacemi, které dávají smysl, špičkovou rychlostí a pevnou cenou od 12 900 Kč.",
                  V_WEB, ("Prohlédnout ukázky", "#ukazky"))
             + marquee(["Návrh na míru", "Animace", "Rychlost", "SEO", "E-shop", "Přístupnost", "6 jazyků", "Světlý i tmavý režim", "Rezervace", "Péče po spuštění"])
             + sec("Co je v ceně každého webu", "Žádné šablony z tržiště. Každý web stavíme ručně, lehký a rychlý, aby ho měl rád návštěvník i vyhledávač.", f'<div class="s-bento">{bento}</div>')
@@ -218,7 +218,7 @@ def p_webdesign(site, s):
             + sec("Balíčky a ceny", "Pevná cena a termín předem. Rozsah si potvrdíme v nabídce, žádná překvapení na faktuře.", prices(X.WEB_PRICES, "webdesign") , "cenik")
             + care() + faq(X.WEB_FAQ)
             + band("Pojďme postavit váš nový web", "Napište, co potřebujete. Do dvou pracovních dnů pošleme návrh řešení s pevnou cenou a termínem.", "webdesign"))
-    return body, [service_ld(s, [("Web Start", 14900, False), ("Web Firma", 29900, False), ("E-shop Shoptet", 24900, False), ("E-shop na míru", 79000, True)]), faq_ld(X.WEB_FAQ)]
+    return body, [service_ld(s, [("Web Start", 12900, False), ("Web Firma", 24900, False), ("E-shop na míru", 69000, False), ("E-shop s napojeními", 119000, True)]), faq_ld(X.WEB_FAQ)]
 
 def p_aplikace(site, s):
     plats = "".join(f'<li class="rv" style="--rd:{k * 60}ms">{ico(i)}<b>{n}</b><span>{t}</span></li>' for k, (i, n, t) in enumerate(X.APP_PLATFORMS))
@@ -237,7 +237,7 @@ def p_aplikace(site, s):
                   f'<div class="s-wall">{wall}</div><p class="s-more rv"><a class="s-btn line" href="/#apps">Celý katalog aplikací {ico("arrow", "si ar")}</a></p>')
             + sec("Jak vývoj probíhá", "", steps(X.APP_STEPS), "postup")
             + sec("Balíčky a ceny", "Pevná cena podle rozsahu. K aplikacím a portálům patří měsíční provoz 1 990–4 990 Kč (aktualizace na nové systémy, server, podpora).", prices(X.APP_PRICES, "aplikace"), "cenik", "s-alt")
-            + f'<div class="wrap"><p class="s-note rv">{X.VAT} Workshop „Nápad → MVP“ (4 900 Kč): za dvě hodiny spolu projdeme nápad, rozsah první verze a odhad ceny.</p></div>'
+            + f'<div class="wrap"><p class="s-note rv">{X.VAT} Workshop „Nápad → MVP“ (2 490 Kč): za dvě hodiny spolu projdeme nápad, rozsah první verze a odhad ceny.</p></div>'
             + faq(X.APP_FAQ) + band("Máte nápad na aplikaci?", "Popište ho pár větami. Ozveme se s návrhem první verze, cenou a termínem.", "aplikace"))
     return body, [service_ld(s, [("Mobilní aplikace", 89000, True), ("Aplikace z ekosystému pod vaší značkou", 19900, True), ("Webová aplikace / portál", 99000, True)]), faq_ld(X.APP_FAQ)]
 
