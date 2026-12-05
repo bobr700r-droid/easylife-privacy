@@ -1557,7 +1557,7 @@ class Site:
             ap = a.get("apple") or ""
             alt = f'<a class="x-link" href="{esc(ap)}" rel="noopener">{"TestFlight" if "testflight" in ap else "App Store"}</a>' if ap else ""
             steps = T["dl_win_steps"][LANGS.index(lang)] if a["platform"] == "windows" else T["dl_steps"][LANGS.index(lang)][:3 if a.get("updates") else 2]
-            return (f'<article class="x-get rv" style="--rd:{k * 50}ms" id="{a["id"]}"><img class="x-get-i" src="{self.on_cz(a["icon"], lang)}" alt="" width="88" height="88" loading="lazy">'
+            return (f'<article class="x-get rv" style="--rd:{k * 50}ms" id="{a["id"]}"><img class="x-get-i" src="{self.on_cz(a["icon"], lang)}{"" if "?" in a["icon"] else "?v=2"}" alt="" width="88" height="88" loading="lazy">'
                     f'<div class="x-get-b"><p class="x-k">{"Windows" if a["platform"] == "windows" else "macOS"}{" · " + cnt if cnt else ""}</p><h3>{esc(a["name"])}</h3>'
                     f'<p class="x-get-d">{esc(tx(a["desc"]))}</p><dl class="x-get-f">{dl}</dl>'
                     f'<p class="x-act"><a class="x-btn" href="{esc(self.on_cz(a["href"], lang))}" download data-busy="{esc(t("mac_busy", lang))}">'
