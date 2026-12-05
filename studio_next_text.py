@@ -140,7 +140,7 @@ H = {
              "Conoces el precio y la fecha de antemano. Ves el trabajo crecer en una dirección de prueba. Tras el lanzamiento, lo cuidamos.",
              "Cenę i termin znasz z góry. Postęp pracy widzisz na adresie testowym. Po starcie dalej się wszystkim zajmujemy."],
     "svc_h": ["Co děláme", "What we do", "Čo robíme", "Was wir machen", "Qué hacemos", "Co robimy"],
-    "demo_h": ["Šest ukázek, šest rukopisů", "Six demos, six hands", "Šesť ukážok, šesť rukopisov", "Sechs Demos, sechs Handschriften", "Seis demos, seis estilos", "Sześć dem, sześć charakterów"],
+    "demo_h": ["Osm ukázek, osm rukopisů", "Eight demos, eight hands", "Osem ukážok, osem rukopisov", "Acht Demos, acht Handschriften", "Ocho demos, ocho estilos", "Osiem dem, osiem charakterów"],
     "demo_p": ["Smyšlené značky, skutečné weby. Každý jinak: písmo, barvy, navigace i pohyb. Otevřete si je i na mobilu.",
                "Fictional brands, real websites. Each one different: type, colour, navigation and motion.",
                "Vymyslené značky, skutočné weby. Každý inak: písmo, farby, navigácia aj pohyb.",
@@ -179,6 +179,10 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
          text="Kreslená zelenina sleduje kurzor očima a semínko v košíku vyklíčí. E-shop s kalendářem výsevu a dopravou zdarma nad 500 Kč."),
     dict(id="lizanda", name="Lízanda", kind="Zmrzlinárna, Kroměříž", style="Barevné bloky", shop=False, c="#ff5fa2",
          text="Velké kulaté písmo, sytě barevné bloky a pohyb na pružinkách. Kornout si návštěvník složí sám a cena se počítá při každém kopečku."),
+    dict(id="pasticka", name="Pastička", kind="Italské bistro, Plzeň", style="Otočné prkénko", shop=False, c="#F2792F",
+         text="Prkénko s jídly se při rolování otočí a s každým jídlem se přebarví celá stránka. Rezervace stolu i objednávka s sebou přímo na webu."),
+    dict(id="odraz", name="Odraz", kind="Běžecké boty", style="Produktová stránka", shop=True, c="#7A5CF0",
+         text="Obří nápis, bota se naklání za myší a s každou barvou se přebarví celá stránka. Velikosti podle skladu, košík a bota rozložená na vrstvy."),
 ]
 
 # ---------- stránky ----------
@@ -196,7 +200,7 @@ PAGES = [
     dict(id="automatizace", slug="automatizace", name="Automatizace", title="Automatizace a AI pro firmy – EasyForLife",
          desc="Jeden automatický postup od 4 900 Kč: objednávky, faktury, e-maily a přepisování mezi programy. Propojení více systémů po auditu."),
     dict(id="ukazky", slug="ukazky", name="Ukázky", title="Ukázky: weby, aplikace, animace, 3D, data a automatizace – EasyForLife",
-         desc="Ukázky všeho, co děláme: šest vzorových webů, obrazovky aplikací, animace textu, 3D z půdorysu, firemní přehled a automatizace. Většinu si vyzkoušíte v prohlížeči."),
+         desc="Ukázky všeho, co děláme: osm vzorových webů, obrazovky aplikací, animace textu, 3D z půdorysu, firemní přehled a automatizace. Většinu si vyzkoušíte v prohlížeči."),
     dict(id="cenik", slug="cenik", name="Ceník", title="Ceník a jak spolupracujeme – EasyForLife",
          desc="Všechny ceny na jednom místě: weby od 7 900 Kč, e-shopy od 39 000 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
     dict(id="appky", slug="appky", name="Appky", title="Aplikace EasyForLife pro iPhone, iPad a Mac",

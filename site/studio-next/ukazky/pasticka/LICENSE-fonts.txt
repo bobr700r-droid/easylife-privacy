@@ -1,0 +1,15 @@
+Písma použitá ve vzorovém webu Pastička (ukázka studia EasyForLife, self-hosted woff2, subsety latin + latin-ext)
+
+1) Fraunces (variabilní, osy opsz, SOFT, WONK, wght)
+   Autoři: Undercase Type (Phaedra Charles, Flavia Zimbardi)
+   Licence: SIL Open Font License 1.1 – https://openfontlicense.org
+   Zdroj licence: https://github.com/google/fonts/tree/main/ofl/fraunces
+   Soubory: https://cdn.jsdelivr.net/fontsource/fonts/fraunces:vf@latest/{latin,latin-ext}-full-normal.woff2
+
+2) Instrument Sans (variabilní, osa wght)
+   Autoři: Rodrigo Fuenzalida, Jordan Egstad
+   Licence: SIL Open Font License 1.1 – https://openfontlicense.org
+   Zdroj licence: https://github.com/google/fonts/tree/main/ofl/instrumentsans
+   Soubory: https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans:vf@latest/{latin,latin-ext}-wght-normal.woff2
+
+Písma jsou uložena lokálně a nenačítají se z cizích serverů. Ilustrace jídel a surovin jsou vlastní kresba (SVG generované v prohlížeči).

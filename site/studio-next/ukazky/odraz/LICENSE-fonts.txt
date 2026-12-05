@@ -1,0 +1,13 @@
+Písma použitá ve vzorovém e-shopu Odraz (ukázka studia EasyForLife, self-hosted woff2, subsety latin + latin-ext)
+
+1) Archivo (variabilní, osy wght 100–900 a wdth 62–125)
+   Autor: Omnibus-Type (Héctor Gatti), The Archivo Project Authors
+   Licence: SIL Open Font License 1.1 – https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt
+   Soubory: https://cdn.jsdelivr.net/fontsource/fonts/archivo:vf@latest/{latin,latin-ext}-wdth-normal.woff2
+
+2) Manrope (variabilní, osa wght 200–800)
+   Autor: Mikhail Sharanda (The Manrope Project Authors, https://github.com/sharanda/manrope)
+   Licence: SIL Open Font License 1.1 – https://github.com/google/fonts/tree/main/ofl/manrope
+   Soubory: https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/{latin,latin-ext}-wght-normal.woff2
+
+Písma jsou uložena lokálně a nenačítají se z cizích serverů. Bota je vlastní kresba (SVG ve vrstvách), žádné cizí fotky ani značky.
