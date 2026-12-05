@@ -5,14 +5,22 @@
   var links = [].slice.call(nav.querySelectorAll('a[data-cat]')), secs = [].slice.call(d.querySelectorAll('.x-cat'));
   var ids = secs.map(function (s) { return s.id; });
   function vt(go) { if (d.startViewTransition && !RM) { var v = d.startViewTransition(go); v.ready.catch(function () {}); v.finished.catch(function () {}); } else go(); }
+  // posun až po přepnutí sekcí (dřív se cíl počítal ještě se všemi sekcemi → po skrytí ostatních stránka skončila dole)
+  function toCat(cat, smooth) {
+    var t = cat === 'vse' ? nav : d.getElementById(cat); if (!t) return;
+    var y = cat === 'vse' ? nav.offsetTop - 80 : t.getBoundingClientRect().top + scrollY - nav.offsetHeight + 2;
+    scrollTo({ top: Math.max(0, Math.round(y)), behavior: smooth && !RM ? 'smooth' : 'auto' });
+  }
   function apply(cat, scroll, quiet) {
     var go = function () {
       secs.forEach(function (s) { s.hidden = cat !== 'vse' && s.id !== cat; });
       links.forEach(function (a) { if (a.dataset.cat === cat) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       var on = nav.querySelector('[aria-current]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth' });
     };
-    if (quiet) go(); else vt(go);
-    if (scroll) { var t = cat === 'vse' ? nav : d.getElementById(cat); var y = t.getBoundingClientRect().top + scrollY - (cat === 'vse' ? 0 : nav.offsetHeight); scrollTo({ top: Math.max(0, cat === 'vse' ? nav.offsetTop - 80 : y + 2), behavior: RM ? 'auto' : 'smooth' }); }
+    if (quiet || !d.startViewTransition || RM) { go(); if (scroll) toCat(cat, !quiet); return; }
+    var v = d.startViewTransition(go); v.ready.catch(function () {});
+    var done = false, after = function () { if (done) return; done = true; if (scroll) toCat(cat, true); };
+    v.finished.then(after, after);
   }
   function fromHash() { var h = decodeURIComponent(location.hash.slice(1)); if (h === 'reference') return 'weby'; return ids.indexOf(h) >= 0 ? h : 'vse'; }
   links.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var c = a.dataset.cat; history.replaceState(null, '', c === 'vse' ? location.pathname : '#' + c); apply(c, true); }); });
