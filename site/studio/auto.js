@@ -1,199 +1,252 @@
-/* Ukázky automatizace: 4 animované scénáře s demo daty (nic se neodesílá). */
+/* Ukázky automatizace (kolo 2): čtyři interaktivní scénáře pro firmy. Vše smyšlené, nic se neodesílá.
+   1) faktura e-mailem → zaúčtování → schválení → platba, 2) schvalování dovolené, 3) docházející zásoba → objednávka,
+   4) živý tok e-shop → platba → faktura → sklad → doprava → účetnictví + ranní souhrn do mobilu. */
 (function () {
   'use strict';
+  var root = document.getElementById('auto');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
   var d = document, RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
   var kc = function (v) { return nf.format(Math.round(v)) + ' Kč'; };
-  var h = function (tag, cls, html, parent) { var e = d.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var h = function (tag, cls, html, par) { var e = d.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (par) par.appendChild(e); return e; };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, RM ? Math.min(ms, 60) : ms); }); };
+  var anim = function (e, kf, o) { if (!RM && e && e.animate) return e.animate(kf, Object.assign({ duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }, o)); };
+  var pop = function (e) { anim(e, [{ opacity: 0, transform: 'translateY(10px) scale(.97)' }, { opacity: 1, transform: 'none' }]); return e; };
+  var tm = function (add) { var t = new Date(Date.now() + (add || 0) * 6e4); return t.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }); };
+  var day = function (n) { var t = new Date(); t.setDate(t.getDate() + n); return t.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' }); };
+  var I = {
+    mail: '<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>', scan: '<path d="M7 3H4v3M17 3h3v3M7 21H4v-3M17 21h3v-3M7 12h10"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/>',
+    ok: '<path d="m5 12 4 4 10-10"/>', bank: '<path d="M3 10 12 4l9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/>', cart: '<path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    card: '<path d="M3 6h18v12H3z"/><path d="M3 10h18"/>', doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>', box: '<path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/>',
+    truck: '<path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>', cal: '<path d="M4 5h16v15H4zM4 9h16M8 3v4M16 3v4"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'
+  };
+  var ic = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>'; };
 
   var SC = [
-    { id: 'robot', name: 'Robot vyplní formulář', lead: 'Starý program bez napojení? Robot se jednou naučí, kam kliknout a co napsat, a pak přepisuje objednávky z e-mailu sám. Na vzdálené ploše, ve dne i v noci.',
-      steps: ['Přijde objednávka e-mailem', 'Robot otevře program na vzdálené ploše', 'Vyplní pole podle naučeného postupu', 'Zkontroluje součet a uloží', 'Zapíše výsledek do deníku'], stat: ['Ručně 6 min', 'Robot 40 s'] },
-    { id: 'feed', name: 'Feed dodavatele → katalog', lead: 'Dodavatel pošle ceník a sklad jako XML. Každou noc se načte, přepočítá na vaše ceny s marží a zaktualizuje e-shop. Nové zboží přibude, vyprodané se schová.',
-      steps: ['Stažení feedu dodavatele', 'Párování s katalogem podle kódu', 'Přepočet ceny: nákup + marže, zaokrouhlení', 'Aktualizace skladu a dostupnosti', 'Souhrn změn e-mailem'], stat: ['Ručně 2 h denně', 'Automaticky 3 min'] },
-    { id: 'ceny', name: 'Hlídání cen konkurence', lead: 'Robot projde ceny u konkurence, porovná je s vašimi a když se něco změní, pošle upozornění s návrhem nové ceny. Rozhodnutí zůstává na vás.',
-      steps: ['Projití cen u konkurence', 'Porovnání s vaším ceníkem', 'Konkurence zlevnila: výpočet návrhu', 'Upozornění do telefonu', 'Po schválení se cena upraví'], stat: ['Ručně 1 h týdně', 'Automaticky každé ráno'] },
-    { id: 'tok', name: 'Objednávka → faktura → e-mail', lead: 'Objednávka z e-shopu projde celým tokem sama: vystaví se faktura, odečte sklad, zákazník dostane potvrzení a vy oznámení do telefonu.',
-      steps: ['Nová objednávka z e-shopu', 'Faktura v PDF', 'Odečtení skladu', 'Potvrzení zákazníkovi', 'Oznámení do telefonu'], stat: ['Ručně 8 min', 'Automaticky 5 s'] }
+    { id: 'faktura', ic: 'mail', n: 'Faktura se zaplatí sama', s: 'e-mail → účetnictví → banka' },
+    { id: 'dovolena', ic: 'cal', n: 'Schválení dovolené', s: 'žádost → kontrola → kalendář' },
+    { id: 'zasoby', ic: 'box', n: 'Zboží se objedná samo', s: 'sklad → dodavatel' },
+    { id: 'tok', ic: 'cart', n: 'Objednávka bez přepisování', s: 'e-shop → sklad → účetnictví' }
   ];
-
-  function init(root) {
-    if (!root || root.dataset.on) return;
-    root.dataset.on = '1';
-    var cur = 0, run = 0, paused = false, vis = false, waiters = [];
-    root.innerHTML = '';
-    var tabs = h('div', 'au-tabs', null, root); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Ukázky automatizace');
-    var body = h('div', 'au-body', null, root);
-    var stage = h('div', 'au-stage', null, body); stage.id = 'au-panel'; stage.setAttribute('role', 'tabpanel');
-    var side = h('div', 'au-side', null, body);
-    var lead = h('p', 'au-lead', '', side), ol = h('ol', 'au-steps', null, side), stat = h('p', 'au-stat', '', side);
-    var ctl = h('div', 'au-ctl', null, side);
-    var bPlay = h('button', 's-btn sm line', 'Pozastavit', ctl); bPlay.type = 'button';
-    var bAgain = h('button', 's-btn sm line', 'Přehrát znovu', ctl); bAgain.type = 'button';
-    var live = h('p', 'au-live t-msg', '', side); live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
-    var tb = SC.map(function (s, i) {
-      var b = h('button', '', '<span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(s.name), tabs);
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'au-panel'); b.id = 'au-t-' + s.id;
-      b.addEventListener('click', function () { show(i); });
-      b.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { e.preventDefault(); show((i + k + SC.length) % SC.length); tb[cur].focus(); } });
-      return b;
-    });
-
-    // časování, které jde zrušit i pozastavit
-    function wait(ms, my) {
-      return new Promise(function (res, rej) {
-        var left = RM ? 0 : ms, last = performance.now();
-        (function tick() {
-          if (my !== run) return rej('stop');
-          var now = performance.now(); if (!paused && vis) left -= now - last; last = now;
-          if (left <= 0) return res();
-          requestAnimationFrame(tick);
-        })();
-      });
-    }
-    function step(i) { [].forEach.call(ol.children, function (li, k) { li.className = k < i ? 'done' : k === i ? 'on' : ''; }); if (SC[cur].steps[i]) live.textContent = SC[cur].steps[i]; }
-    function flash(e) { e.classList.remove('au-flash'); void e.offsetWidth; e.classList.add('au-flash'); }
-    function pos(e) { var a = e.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 }; }
-    function type(input, text, my, speed) {
-      var k = 0; input.classList.add('au-focus');
-      return (function next() {
-        if (k > text.length) { input.classList.remove('au-focus'); return Promise.resolve(); }
-        input.textContent = text.slice(0, k++);
-        return wait(speed || 45, my).then(next);
-      })();
-    }
-    function tween(e, a, b, ms, fmt) {
-      var t0 = performance.now();
-      if (RM) { e.textContent = fmt(b); return; }
-      (function f(t) { var k = Math.min(1, (t - t0) / ms), q = 1 - Math.pow(1 - k, 3); e.textContent = fmt(a + (b - a) * q); if (k < 1) requestAnimationFrame(f); })(t0);
-    }
-    function toast(host, title, text, cls) {
-      var t = h('div', 'au-toast ' + (cls || ''), '<i aria-hidden="true"></i><b>' + esc(title) + '</b><span>' + esc(text) + '</span>', host);
-      requestAnimationFrame(function () { t.classList.add('in'); });
-      return t;
-    }
-
-    // ---------- 1) robot na vzdálené ploše ----------
-    function robot(my) {
-      stage.innerHTML = '<div class="au-rdp"><div class="au-mail"><p class="au-cap">Doručená pošta</p><div class="au-msg"><b>Objednávka č. 2381</b><small>od: nakup@odberatel.example</small>' +
-        '<dl><dt>Odběratel</dt><dd>Odběratel 1042</dd><dt>IČO</dt><dd>12345678</dd><dt>Položka</dt><dd>Paleta A4 papíru</dd><dt>Množství</dt><dd>12</dd><dt>Dodat</dt><dd>15. 1.</dd></dl></div></div>' +
-        '<div class="au-win"><div class="au-bar"><i></i><i></i><i></i><span>Vzdálená plocha · Objednávkový program</span></div><div class="au-form">' +
-        ['Odběratel', 'IČO', 'Položka', 'Množství', 'Cena/ks', 'Dodat'].map(function (l, i) { return '<label><span>' + l + '</span><output data-f="' + i + '"></output></label>'; }).join('') +
-        '<p class="au-sum">Celkem: <b data-sum>0 Kč</b></p><button type="button" tabindex="-1" class="au-save">Uložit</button></div></div>' +
-        '<svg class="au-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z"/></svg><div class="au-log"></div></div>';
-      var cur = stage.querySelector('.au-cur'), F = stage.querySelectorAll('output'), msg = stage.querySelector('.au-msg'), log = stage.querySelector('.au-log');
-      var move = function (e) { var p = pos(e); cur.style.transform = 'translate(' + (p.x - 4) + 'px,' + (p.y - 2) + 'px)'; return wait(650, my); };
-      var V = ['Odběratel 1042', '12345678', 'Paleta A4 papíru', '12', '1 190', '15. 1. 2027'];
-      cur.style.transform = 'translate(40px,40px)';
-      step(0);
-      return wait(500, my).then(function () { msg.classList.add('in'); return wait(1100, my); })
-        .then(function () { step(1); stage.querySelector('.au-win').classList.add('in'); return wait(900, my); })
-        .then(function () { step(2); var p = Promise.resolve(); V.forEach(function (v, i) { p = p.then(function () { return move(F[i]); }).then(function () { return type(F[i], v, my, i === 2 ? 35 : 55); }); }); return p; })
-        .then(function () { step(3); var s = stage.querySelector('[data-sum]'); tween(s, 0, 12 * 1190, 700, kc); flash(s); return wait(900, my); })
-        .then(function () { return move(stage.querySelector('.au-save')); })
-        .then(function () { var b = stage.querySelector('.au-save'); b.classList.add('press'); return wait(250, my).then(function () { b.classList.remove('press'); b.textContent = 'Uloženo ✓'; b.classList.add('ok'); return wait(700, my); }); })
-        .then(function () { step(4); h('p', '', '<time>' + new Date().toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }) + '</time> Objednávka 2381 zapsána · 38 s · bez chyby', log); log.classList.add('in'); return wait(2600, my); });
-    }
-
-    // ---------- 2) feed dodavatele ----------
-    var ITEMS = [['Baterie 12 V 9 Ah', 'B-1209', 612, 14], ['Řetězová sada 520', 'R-520', 1390, 6], ['Brzdové destičky', 'BD-31', 289, 40], ['Olejový filtr', 'OF-204', 96, 120], ['Zapalovací svíčka', 'ZS-8', 74, 0], ['Rukavice letní', 'RK-L', 520, 9]];
-    function feed(my) {
-      stage.innerHTML = '<div class="au-feed"><div class="au-code"><p class="au-cap">feed-dodavatele.xml</p><pre></pre></div><div class="au-cat"><p class="au-cap">Katalog e-shopu <span class="au-cnt"><b data-n="new">0</b> nové · <b data-n="chg">0</b> změněné ceny · <b data-n="out">0</b> vyprodané</span></p><div class="au-grid"></div></div></div>';
-      var pre = stage.querySelector('pre'), grid = stage.querySelector('.au-grid'), n = { new: 0, chg: 0, out: 0 };
-      var bump = function (k) { n[k]++; var e = stage.querySelector('[data-n=' + k + ']'); e.textContent = n[k]; flash(e); };
-      step(0);
-      var p = wait(400, my).then(function () { step(1); });
-      ITEMS.forEach(function (it, i) {
-        p = p.then(function () {
-          var line = h('code', '', '&lt;item code="' + it[1] + '"&gt;&lt;name&gt;' + esc(it[0]) + '&lt;/name&gt;&lt;price&gt;' + it[2] + '&lt;/price&gt;&lt;stock&gt;' + it[3] + '&lt;/stock&gt;&lt;/item&gt;', pre);
-          line.classList.add('in'); pre.scrollTop = pre.scrollHeight;
-          return wait(420, my).then(function () {
-            if (i === 1) step(2); if (i === 3) step(3);
-            var sell = Math.ceil(it[2] * 1.28 / 10) * 10 - 1, old = i % 3 === 1 ? sell + 40 : 0;
-            var c = h('div', 'au-card' + (it[3] ? '' : ' out'), '<i style="--h:' + (i * 57 % 360) + '"></i><b>' + esc(it[0]) + '</b><small>' + it[1] + '</small><span class="au-pr"></span><em>' + (it[3] ? 'Skladem ' + it[3] + ' ks' : 'Vyprodáno') + '</em>', grid);
-            requestAnimationFrame(function () { c.classList.add('in'); });
-            var pr = c.querySelector('.au-pr');
-            if (old) { pr.innerHTML = '<s>' + kc(old) + '</s> <b></b>'; tween(pr.querySelector('b'), old, sell, 600, kc); bump('chg'); }
-            else { pr.innerHTML = '<b>' + kc(sell) + '</b>'; bump(it[3] ? 'new' : 'out'); }
-            return wait(380, my);
-          });
-        });
-      });
-      return p.then(function () { step(4); toast(stage, 'Souhrn odeslán', '2 nové, 2 změněné ceny, 1 vyprodané · 03:12'); return wait(3000, my); });
-    }
-
-    // ---------- 3) hlídání cen konkurence ----------
-    var PR = [['Baterie 12 V 9 Ah', 789, [799, 829, 779]], ['Řetězová sada 520', 1899, [1949, 1999, 1979]], ['Brzdové destičky', 369, [379, 359, 389]], ['Olejový filtr', 129, [139, 135, 129]], ['Helma integrální', 3490, [3590, 3550, 3690]]];
-    function ceny(my) {
-      stage.innerHTML = '<div class="au-price"><div class="au-tblw"><p class="au-cap">Ceny dnes v 6:00</p><table class="au-tbl"><thead><tr><th>Produkt</th><th>Vy</th><th>Konk. A</th><th>Konk. B</th><th>Konk. C</th></tr></thead><tbody>' +
-        PR.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td class="me">' + kc(r[1]) + '</td>' + r[2].map(function (v) { return '<td>' + kc(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
-        '</tbody></table><div class="au-scan" aria-hidden="true"></div></div><div class="au-phone" aria-hidden="true"><div class="au-notch"></div><p class="au-clock">6:02</p></div></div>';
-      var rows = stage.querySelectorAll('tbody tr'), scan = stage.querySelector('.au-scan'), phone = stage.querySelector('.au-phone');
-      step(0);
-      var p = wait(300, my);
-      [].forEach.call(rows, function (r, i) {
-        p = p.then(function () {
-          scan.style.transform = 'translateY(' + (r.offsetTop) + 'px)'; scan.style.height = r.offsetHeight + 'px'; scan.classList.add('in');
-          r.classList.add('scan');
-          return wait(520, my).then(function () { r.classList.remove('scan'); r.classList.add('seen'); if (i === 1) step(1); });
-        });
-      });
-      return p.then(function () {
-        scan.classList.remove('in'); step(2);
-        var td = rows[1].children[3]; td.classList.add('drop'); tween(td, 1999, 1849, 800, kc); return wait(1200, my);
-      }).then(function () {
-        step(3); phone.classList.add('in');
-        var t = toast(phone, 'Konkurence zlevnila', 'Řetězová sada 520: Konk. B 1 849 Kč (−8 %). Návrh: 1 869 Kč.', 'warn');
-        h('span', 'au-acts', '<u>Nechat</u><u class="yes">Upravit cenu</u>', t);
-        return wait(1800, my).then(function () { var y = t.querySelector('.yes'); y.classList.add('press'); return wait(400, my); });
-      }).then(function () {
-        step(4); var me = rows[1].querySelector('.me'); me.classList.add('upd'); tween(me, 1899, 1869, 700, kc);
-        phone.querySelector('.au-toast').classList.add('done'); return wait(3000, my);
-      });
-    }
-
-    // ---------- 4) objednávka → faktura → e-mail ----------
-    var NODES = [['cart', 'Objednávka', '#10 482 · 2 položky · 1 548 Kč'], ['doc', 'Faktura', 'FV-2027-0012.pdf'], ['box', 'Sklad', 'Baterie 12 V 9 Ah: 14 → 13'], ['mail', 'E-mail zákazníkovi', 'Potvrzení + faktura v příloze'], ['bell', 'Oznámení', 'Do telefonu i na hodinky']];
-    var ICO = { cart: '<path d="M3 4h2l2.4 10.2a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>', doc: '<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/>', box: '<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>' };
-    function tok(my) {
-      stage.innerHTML = '<div class="au-flow"><div class="au-rail" aria-hidden="true"><i></i><b class="au-dot"></b></div>' + NODES.map(function (n) {
-        return '<div class="au-node"><span class="au-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[n[0]] + '</svg></span><b>' + n[1] + '</b><small>' + esc(n[2]) + '</small></div>'; }).join('') + '</div>';
-      var nodes = stage.querySelectorAll('.au-node'), dot = stage.querySelector('.au-dot'), fill = stage.querySelector('.au-rail i'), flow = stage.querySelector('.au-flow');
-      var p = wait(300, my);
-      [].forEach.call(nodes, function (nd, i) {
-        p = p.then(function () {
-          step(i);
-          var k = i / (nodes.length - 1), vert = flow.clientWidth < 560;
-          dot.style[vert ? 'top' : 'left'] = (k * 100) + '%'; dot.style[vert ? 'left' : 'top'] = '';
-          fill.style.setProperty('--k', k);
-          return wait(450, my).then(function () { nd.classList.add('on'); return wait(650, my); });
-        });
-      });
-      return p.then(function () { toast(stage, 'Objednávka #10 482 vyřízena', 'Za 5 s, bez jediného kliknutí', 'ok'); return wait(3200, my); });
-    }
-
-    var RUN = [robot, feed, ceny, tok];
-    function play() {
-      var my = ++run, s = SC[cur];
-      lead.textContent = s.lead;
-      ol.innerHTML = s.steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-      stat.innerHTML = '<span>' + s.stat[0] + '</span><b>' + s.stat[1] + '</b>';
-      stage.dataset.s = s.id;
-      RUN[cur](my).then(function () { if (my === run) { step(99); if (RM) { live.textContent = 'Hotovo.'; return; } return wait(600, my).then(play); } }).catch(function () {});
-    }
-    function show(i) {
-      cur = i; paused = false; bPlay.textContent = 'Pozastavit';
-      tb.forEach(function (b, k) { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-      stage.setAttribute('aria-labelledby', tb[i].id);
-      if (d.startViewTransition && !RM && vis) { var v = d.startViewTransition(play); v.ready.catch(function () {}); v.finished.catch(function () {}); } else play();
-    }
-    bPlay.addEventListener('click', function () { paused = !paused; bPlay.textContent = paused ? 'Pokračovat' : 'Pozastavit'; root.classList.toggle('paused', paused); });
-    bAgain.addEventListener('click', function () { show(cur); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: .15 }).observe(root); else vis = true;
-    show(0);
-    root.EFL = { show: show, state: function () { return { cur: cur, run: run, paused: paused, vis: vis }; } };
+  root.innerHTML = '<div class="a-tabs" role="tablist" aria-label="Scénáře automatizace">' + SC.map(function (s, i) {
+    return '<button type="button" role="tab" id="a-t-' + s.id + '" aria-controls="a-p" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + ic(s.ic) + '<span><b>' + s.n + '</b><small>' + s.s + '</small></span></button>';
+  }).join('') + '</div><div class="a-p" id="a-p" role="tabpanel"></div><p class="t-hint">Smyšlená firma a smyšlená data. Nic se neodesílá, vše běží jen ve vašem prohlížeči.</p>';
+  var tabs = root.querySelector('.a-tabs'), P = root.querySelector('#a-p'), run = 0, saved = 0;
+  var savedEl = function () { return P.querySelector('.a-saved b'); };
+  function addSaved(min) { saved += min; var e = savedEl(); if (e) { e.textContent = nf.format(saved) + ' min'; anim(e.parentNode, [{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 400 }); } }
+  function frame(lead, ctl, stage) {
+    P.innerHTML = '<div class="a-side"><p class="a-lead">' + lead + '</p><div class="a-ctl">' + ctl + '</div><p class="a-saved">Ušetřeno ruční práce v této ukázce: <b>' + nf.format(saved) + ' min</b></p></div><div class="a-stage">' + stage + '</div>';
+    pop(P.querySelector('.a-stage'));
   }
-  window.EFLAuto = { init: init };
-  [].forEach.call(d.querySelectorAll('.t-auto'), function (r) { if (r.offsetParent !== null || !('IntersectionObserver' in window)) init(r); else { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); init(r); } }); io.observe(r); } });
+  function log(box, t, cls) { var li = h('li', cls || '', '<time>' + tm() + '</time><span>' + t + '</span>'); box.insertBefore(li, box.firstChild); pop(li); while (box.children.length > 6) box.lastChild.remove(); }
+  function phone(stage, title, body, acts) {
+    var ph = stage.querySelector('.a-phone'); if (!ph) return Promise.resolve(null);
+    var n = h('div', 'a-note', '<div class="a-nh">' + ic('bell') + '<b>' + title + '</b><time>teď</time></div><p>' + body + '</p>' + (acts ? '<div class="a-na">' + acts.map(function (a, i) { return '<button type="button" data-i="' + i + '" class="' + (i ? 'line' : '') + '">' + a + '</button>'; }).join('') + '</div>' : ''));
+    var list = ph.querySelector('.a-notes'); list.insertBefore(n, list.firstChild); while (list.children.length > 3) list.lastChild.remove();
+    anim(n, [{ opacity: 0, transform: 'translateY(-14px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+    anim(ph, [{ transform: 'rotate(-1.5deg)' }, { transform: 'rotate(1.5deg)' }, { transform: 'none' }], { duration: 360 });
+    if (!acts) return Promise.resolve(null);
+    return new Promise(function (res) { n.querySelector('.a-na').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; [].forEach.call(n.querySelectorAll('button'), function (x) { x.disabled = true; }); b.classList.add('on'); res(+b.dataset.i); }); });
+  }
+  var phoneHtml = '<div class="a-phone" aria-live="polite"><div class="a-ph-top"><span>' + tm() + '</span><i></i></div><div class="a-notes"></div></div>';
+
+  // ---------- 1) faktura ----------
+  var INV = [['Dodavatel kávy', 'Zelená káva Brazílie 60 kg', 48600, '501 Spotřeba materiálu', 14], ['Pronajímatel prodejny', 'Nájem prodejny – prosinec', 32000, '518 Nájemné', 10], ['Dodavatel elektřiny', 'Elektřina – listopad', 6840, '502 Spotřeba energie', 7]];
+  function sFaktura(my) {
+    var st = { inv: 0, lim: 20000, busy: false };
+    frame('Dodavatel pošle fakturu e-mailem. Systém ji přečte, zaúčtuje, a když je vyšší než váš limit, pošle vám ji do mobilu ke schválení. K datu splatnosti ji zaplatí a spáruje s výpisem.',
+      '<fieldset><legend>Která faktura přijde</legend><div class="cfg-row" id="a-inv">' + INV.map(function (v, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + v[1].split(' – ')[0] + ' · ' + kc(v[2]) + '</button>'; }).join('') + '</div></fieldset>'
+      + '<label>Schvalovat platby nad <b id="a-limv">' + kc(st.lim) + '</b><input type="range" id="a-lim" min="5000" max="50000" step="1000" value="' + st.lim + '"></label>'
+      + '<button type="button" class="s-btn sm" id="a-go">' + ic('mail') + ' Poslat fakturu e-mailem</button>',
+      '<ol class="a-steps" id="a-steps">' + [['mail', 'E-mail'], ['scan', 'Přečtení'], ['book', 'Zaúčtování'], ['bell', 'Schválení'], ['bank', 'Platba']].map(function (s) { return '<li>' + ic(s[0]) + '<span>' + s[1] + '</span></li>'; }).join('') + '</ol>'
+      + '<div class="a-two"><div class="a-doc" id="a-doc"><p class="a-empty">Zatím žádná faktura. Klepněte na „Poslat fakturu e-mailem“.</p></div>' + phoneHtml + '</div><ul class="a-log" id="a-log"></ul>');
+    var $ = function (s) { return P.querySelector(s); }, steps = $('#a-steps').children, doc = $('#a-doc'), lg = $('#a-log');
+    $('#a-inv').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || st.busy) return; st.inv = +b.dataset.v; [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); }); });
+    $('#a-lim').addEventListener('input', function () { st.lim = +this.value; $('#a-limv').textContent = kc(st.lim); });
+    var setStep = function (i, cls) { steps[i].className = cls; if (cls === 'on') anim(steps[i], [{ transform: 'scale(.9)' }, { transform: 'scale(1.06)' }, { transform: 'none' }], { duration: 500 }); };
+    $('#a-go').addEventListener('click', async function () {
+      if (st.busy) return; st.busy = true; var btn = this; btn.disabled = true;
+      var v = INV[st.inv], no = 'FV' + (2026100 + Math.floor(Math.random() * 900)), vs = no.replace('FV', ''), due = day(v[4]);
+      [].forEach.call(steps, function (s) { s.className = ''; });
+      setStep(0, 'on'); log(lg, 'Přišel e-mail s přílohou ' + no + '.pdf');
+      doc.innerHTML = '<div class="a-paper"><div class="a-ph"><b>Faktura ' + no + '</b><small>PDF příloha</small></div><dl>'
+        + [['Dodavatel', v[0]], ['Předmět', v[1]], ['Částka', kc(v[2])], ['Splatnost', due], ['Variabilní symbol', vs]].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl><i class="a-scan"></i></div>';
+      pop(doc.firstChild); await wait(700); if (my !== run) return;
+      setStep(0, 'done'); setStep(1, 'on'); doc.classList.add('scan');
+      var dds = doc.querySelectorAll('dl > div');
+      for (var i = 0; i < dds.length; i++) { await wait(260); if (my !== run) return; dds[i].classList.add('hit'); }
+      doc.classList.remove('scan'); log(lg, 'Údaje přečteny: ' + v[0] + ', ' + kc(v[2]));
+      await wait(350); if (my !== run) return;
+      setStep(1, 'done'); setStep(2, 'on');
+      var acc = h('div', 'a-acc', '<span>Zaúčtováno</span><b>' + v[3] + ' / 321 Dodavatelé</b><em>' + kc(v[2]) + '</em>', doc); pop(acc);
+      log(lg, 'Zaúčtováno na ' + v[3].split(' ')[0] + ', uloženo do archivu dokladů');
+      await wait(600); if (my !== run) return;
+      setStep(2, 'done'); setStep(3, 'on');
+      var ok = true;
+      if (v[2] > st.lim) {
+        log(lg, 'Částka je nad limitem ' + kc(st.lim) + ' – čeká na vaše schválení', 'warn');
+        var a = await phone(P, 'Schválit platbu?', v[0] + ' · <b>' + kc(v[2]) + '</b><br>splatnost ' + due, ['Schválit', 'Zamítnout']); if (my !== run) return;
+        ok = a === 0;
+      } else { log(lg, 'Pod limitem ' + kc(st.lim) + ' – schváleno automaticky'); await wait(500); if (my !== run) return; }
+      if (!ok) { setStep(3, 'bad'); log(lg, 'Zamítnuto. Dodavateli odešel dotaz k faktuře.', 'bad'); acc.insertAdjacentHTML('beforeend', '<strong class="a-stamp bad">Zamítnuto</strong>'); }
+      else {
+        setStep(3, 'done'); setStep(4, 'on'); log(lg, 'Platební příkaz připraven k ' + due + ' (VS ' + vs + ')');
+        await wait(900); if (my !== run) return;
+        setStep(4, 'done'); log(lg, 'Zaplaceno a spárováno s bankovním výpisem', 'ok');
+        var s = h('strong', 'a-stamp', 'Zaplaceno', acc); anim(s, [{ opacity: 0, transform: 'rotate(-14deg) scale(1.8)' }, { opacity: 1, transform: 'rotate(-8deg) scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+        phone(P, 'Zaplaceno', v[0] + ' · ' + kc(v[2]));
+        addSaved(7);
+      }
+      st.busy = false; btn.disabled = false; btn.lastChild.textContent = ' Poslat další fakturu';
+    });
+  }
+
+  // ---------- 2) dovolená ----------
+  var TEAM = [['Grafička', 'Studio', [[2, 3]]], ['Skladník', 'Sklad', [[6, 7]]], ['Skladnice', 'Sklad', []], ['Účetní', 'Kancelář', [[0, 0]]], ['Prodavač', 'Prodejna', [[8, 9]]]];
+  var DAYS = (function () { var o = [], t = new Date(); t.setDate(t.getDate() + ((8 - t.getDay()) % 7 || 7)); while (o.length < 10) { if (t.getDay() % 6) o.push(new Date(t)); t.setDate(t.getDate() + 1); } return o; })();
+  var TERMS = [['Po–St', 0, 2], ['Celý týden', 0, 4], ['Čt–Pá', 3, 4], ['Druhý týden', 5, 9]];
+  function sDovolena(my) {
+    var st = { who: 2, term: 1, busy: false, left: [12, 9, 14, 7, 11] };
+    frame('Zaměstnanec klepne na „Chci dovolenou“. Systém sám zkontroluje zbývající dny a kolize v týmu, vedoucímu pošle žádost do mobilu a po schválení zapíše termín do kalendáře a pro mzdy.',
+      '<fieldset><legend>Kdo žádá</legend><div class="cfg-row" id="a-who">' + TEAM.map(function (p, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === st.who) + '">' + p[0] + '</button>'; }).join('') + '</div></fieldset>'
+      + '<fieldset><legend>Termín</legend><div class="cfg-row" id="a-term">' + TERMS.map(function (t, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === st.term) + '">' + t[0] + '</button>'; }).join('') + '</div></fieldset>'
+      + '<button type="button" class="s-btn sm" id="a-go">' + ic('cal') + ' Požádat o dovolenou</button>',
+      '<div class="a-cal" id="a-cal"></div><div class="a-two"><ul class="a-log" id="a-log"></ul>' + phoneHtml + '</div>');
+    var $ = function (s) { return P.querySelector(s); }, cal = $('#a-cal'), lg = $('#a-log');
+    function draw() {
+      cal.innerHTML = '<div class="a-cr a-chd"><span></span><div class="a-days">' + DAYS.map(function (dd, i) { return '<small class="' + (i === 5 ? 'wk' : '') + '">' + ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'][dd.getDay()] + '<b>' + dd.getDate() + '.</b></small>'; }).join('') + '</div></div>'
+        + TEAM.map(function (p, i) { return '<div class="a-cr' + (i === st.who ? ' me' : '') + '" data-r="' + i + '"><span><b>' + p[0] + '</b><small>' + p[1] + ' · zbývá ' + st.left[i] + ' dní</small></span><div class="a-days">' + DAYS.map(function (_, j) { return '<i class="' + (j === 5 ? 'wk' : '') + '" style="grid-column:' + (j + 1) + '"></i>'; }).join('') + p[2].map(function (r) { return '<em class="a-bar ok" style="grid-column:' + (r[0] + 1) + '/' + (r[1] + 2) + '"></em>'; }).join('') + '</div></div>'; }).join('');
+    }
+    draw();
+    $('#a-who').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || st.busy) return; st.who = +b.dataset.v; [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); });
+    $('#a-term').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || st.busy) return; st.term = +b.dataset.v; [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); }); });
+    $('#a-go').addEventListener('click', async function () {
+      if (st.busy) return; st.busy = true; var btn = this; btn.disabled = true;
+      var p = TEAM[st.who], t = TERMS[st.term], n = t[2] - t[1] + 1, row = cal.querySelector('[data-r="' + st.who + '"]');
+      var bar = h('em', 'a-bar wait', '', row.querySelector('.a-days')); bar.style.gridColumn = (t[1] + 1) + '/' + (t[2] + 2);
+      anim(bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 500 });
+      log(lg, p[0] + ' žádá o dovolenou ' + DAYS[t[1]].toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' }) + '–' + DAYS[t[2]].toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' }) + ' (' + n + ' dní)');
+      await wait(700); if (my !== run) return;
+      if (n > st.left[st.who]) { log(lg, 'Nedostatek dovolené: zbývá jen ' + st.left[st.who] + ' dní. Žádost vrácena.', 'bad'); bar.className = 'a-bar bad'; st.busy = false; btn.disabled = false; return; }
+      log(lg, 'Zbývající dovolená v pořádku: ' + st.left[st.who] + ' → ' + (st.left[st.who] - n) + ' dní', 'ok');
+      await wait(600); if (my !== run) return;
+      var clash = TEAM.some(function (q, i) { return i !== st.who && q[1] === p[1] && q[2].some(function (r) { return r[0] <= t[2] && r[1] >= t[1]; }); });
+      if (clash) { log(lg, 'Pozor: v týmu „' + p[1] + '“ je ve stejné dny nepřítomen kolega. Vedoucí to uvidí v žádosti.', 'warn'); row.classList.add('clash'); }
+      else log(lg, 'Bez kolize v týmu „' + p[1] + '“', 'ok');
+      await wait(500); if (my !== run) return;
+      var a = await phone(P, 'Žádost o dovolenou', p[0] + ' · <b>' + n + ' dní</b>' + (clash ? '<br><span class="warn">V týmu bude chybět i kolega</span>' : '<br>Bez kolize v týmu'), ['Schválit', 'Zamítnout']); if (my !== run) return;
+      row.classList.remove('clash');
+      if (a === 0) {
+        bar.className = 'a-bar ok'; p[2].push([t[1], t[2]]); st.left[st.who] -= n;
+        row.querySelector('small').textContent = p[1] + ' · zbývá ' + st.left[st.who] + ' dní';
+        log(lg, 'Schváleno. Zapsáno do sdíleného kalendáře, podklady pro mzdy aktualizovány.', 'ok');
+        phone(P, 'Dovolená schválena', p[0] + ': hezky si odpočiňte.'); addSaved(5);
+      } else { bar.className = 'a-bar bad'; anim(bar, [{ opacity: 1 }, { opacity: 0 }], { duration: 800, delay: 900, fill: 'forwards' }); log(lg, 'Zamítnuto. ' + p[0] + ' dostal(a) zprávu s návrhem jiného termínu.', 'bad'); }
+      st.busy = false; btn.disabled = false;
+    });
+  }
+
+  // ---------- 3) zásoby ----------
+  var STOCK = [['Espresso Classico 1 kg', 64, 25, 120, 9], ['Kapsle Lungo 50 ks', 48, 20, 100, 7], ['Filtry papírové 100 ks', 90, 30, 200, 6], ['Mléčná konvice 0,6 l', 14, 6, 24, 1.4]];
+  function sZasoby(my) {
+    var st = { q: STOCK.map(function (s) { return s[1]; }), ord: STOCK.map(function () { return 0; }), day: 0, auto: null, busy: false };
+    frame('Každý prodej se odečte ze skladu. Když zásoba klesne pod minimum, systém spočítá, kolik objednat podle průměrného prodeje a dodací lhůty, a objednávku pošle dodavateli. Vy jen převezmete zboží.',
+      '<div class="t-btns"><button type="button" class="s-btn sm" id="a-day">' + ic('cart') + ' Prodat zboží za 1 den</button><button type="button" class="s-btn sm line" id="a-auto" aria-pressed="false">Spustit dny za sebou</button></div>'
+      + '<p class="a-note2">Den <b id="a-dn">0</b> · objednávek u dodavatelů: <b id="a-on">0</b></p>',
+      '<div class="a-stock" id="a-stock">' + STOCK.map(function (s, i) { return '<div class="a-sk" data-i="' + i + '"><div class="a-skh"><b>' + s[0] + '</b><span><b class="q">' + s[1] + '</b> ks</span></div><div class="a-gauge"><i class="fill"></i><i class="min" style="--m:' + (s[2] / s[3] * 100) + '%"><small>min. ' + s[2] + '</small></i></div><p class="a-sks"></p></div>'; }).join('') + '</div>'
+      + '<ul class="a-log" id="a-log"></ul>');
+    var $ = function (s) { return P.querySelector(s); }, lg = $('#a-log'), on = 0;
+    function paint() {
+      STOCK.forEach(function (s, i) {
+        var c = P.querySelector('.a-sk[data-i="' + i + '"]'), q = st.q[i], k = Math.min(1, q / s[3]);
+        c.querySelector('.q').textContent = q; c.querySelector('.fill').style.width = (k * 100) + '%';
+        c.classList.toggle('low', q < s[2]);
+        c.querySelector('.a-sks').innerHTML = st.ord[i] ? 'Objednáno ' + st.ord[i] + ' ks · dorazí za ' + Math.max(1, 2 - (st.day - (c._od || 0))) + ' dny' : 'Prodej ~' + nf.format(s[4]) + ' ks/den · vydrží ' + Math.max(0, Math.floor(q / s[4])) + ' dní';
+      });
+      $('#a-dn').textContent = st.day; $('#a-on').textContent = on;
+    }
+    paint();
+    function oneDay() {
+      st.day++;
+      STOCK.forEach(function (s, i) {
+        var c = P.querySelector('.a-sk[data-i="' + i + '"]');
+        if (st.ord[i] && st.day - c._od >= 2) { st.q[i] += st.ord[i]; log(lg, 'Dorazilo ' + st.ord[i] + ' ks: ' + s[0] + '. Naskladněno, faktura dodavatele čeká ke schválení.', 'ok'); st.ord[i] = 0; anim(c, [{ boxShadow: '0 0 0 3px rgba(31,143,78,.7)' }, { boxShadow: '0 0 0 0 transparent' }], { duration: 900 }); }
+        var sold = Math.max(0, Math.round(s[4] * (.6 + Math.random() * .9)));
+        st.q[i] = Math.max(0, st.q[i] - sold);
+        if (st.q[i] < s[2] && !st.ord[i]) {
+          var need = Math.round((s[3] - st.q[i]) / (s[3] > 50 ? 10 : 2)) * (s[3] > 50 ? 10 : 2);
+          st.ord[i] = need; c._od = st.day; on++;
+          log(lg, 'Pod minimem (' + st.q[i] + ' ks): ' + s[0] + ' → objednávka ' + need + ' ks odeslána dodavateli', 'warn');
+          var tag = h('div', 'a-po', ic('mail') + '<span>Objednávka odeslána<b>' + need + ' ks · ' + tm() + '</b></span>', c); pop(tag); setTimeout(function () { tag.remove(); }, RM ? 1500 : 2600);
+          addSaved(4);
+        }
+      });
+      paint();
+    }
+    $('#a-day').addEventListener('click', function () { oneDay(); });
+    $('#a-auto').addEventListener('click', function () {
+      var b = this;
+      if (st.auto) { clearInterval(st.auto); st.auto = null; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Spustit dny za sebou'; return; }
+      b.setAttribute('aria-pressed', 'true'); b.textContent = 'Zastavit'; oneDay();
+      st.auto = setInterval(function () { if (my !== run) { clearInterval(st.auto); return; } oneDay(); if (st.day >= 40) b.click(); }, 1300);
+    });
+  }
+
+  // ---------- 4) živý tok ----------
+  var NODES = [['cart', 'E-shop', 'objednávka'], ['card', 'Platba', 'kartou / převodem'], ['doc', 'Faktura', 'vystavena a odeslána'], ['box', 'Sklad', 'odečteno, vychystáno'], ['truck', 'Doprava', 'štítek vytištěn'], ['book', 'Účetnictví', 'zaúčtováno']];
+  var GOODS = [['Espresso Classico 1 kg', 459], ['Kapsle Lungo 50 ks', 349], ['Ruční mlýnek Kónus', 1490], ['Dárková sada Ochutnávka', 690], ['Etiopie Sidamo 250 g', 289]];
+  function sTok(my) {
+    var st = { n: 0, sum: 0, inv: 0, stock: 186, live: 0, no: 10480 + Math.floor(Math.random() * 200) };
+    frame('Zákazník objedná v e-shopu. Platba, faktura, odečet ze skladu, štítek pro dopravce i zaúčtování proběhnou samy – nikdo nic nepřepisuje. Ráno vám do mobilu přijde souhrn.',
+      '<div class="t-btns"><button type="button" class="s-btn sm" id="a-ord">' + ic('cart') + ' Přišla objednávka</button><button type="button" class="s-btn sm line" id="a-five">5 objednávek najednou</button><button type="button" class="s-btn sm line" id="a-sum">' + ic('bell') + ' Ranní souhrn do mobilu</button></div>'
+      + '<div class="a-kp"><div><small>Objednávky dnes</small><b id="a-k1">0</b></div><div><small>Tržby dnes</small><b id="a-k2">0 Kč</b></div><div><small>Faktur vystaveno</small><b id="a-k3">0</b></div><div><small>Espresso skladem</small><b id="a-k4">186 ks</b></div></div>',
+      '<div class="a-flow" id="a-flow">' + NODES.map(function (n, i) { return '<div class="a-node" data-i="' + i + '">' + ic(n[0]) + '<b>' + n[1] + '</b><small>' + n[2] + '</small><span class="a-cnt">0</span></div>'; }).join('') + '</div>'
+      + '<div class="a-two"><ul class="a-log" id="a-log"></ul>' + phoneHtml + '</div>');
+    var $ = function (s) { return P.querySelector(s); }, flow = $('#a-flow'), lg = $('#a-log'), nodes = flow.querySelectorAll('.a-node');
+    function tween(e, to, fmt) { var from = +e.dataset.v || 0; e.dataset.v = to; if (RM) { e.textContent = fmt(to); return; } var t0 = performance.now(); (function s(t) { var k = Math.min(1, (t - t0) / 500); e.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(s); })(t0); }
+    function hit(i) { var c = nodes[i].querySelector('.a-cnt'); c.textContent = +c.textContent + 1; nodes[i].classList.add('on'); anim(nodes[i], [{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 380 }); setTimeout(function () { nodes[i].classList.remove('on'); }, 500); }
+    async function order() {
+      var g = GOODS[Math.floor(Math.random() * GOODS.length)], q = 1 + Math.floor(Math.random() * 3), tot = g[1] * q + 89, no = ++st.no;
+      var tok = h('div', 'a-tok', '#' + no + '<small>' + kc(tot) + '</small>', flow); st.live++;
+      var fr = flow.getBoundingClientRect();
+      var at = function (i) { var r = nodes[i].getBoundingClientRect(); return [r.left - fr.left + r.width / 2, r.top - fr.top + r.height - 30]; };
+      var p0 = at(0); tok.style.transform = 'translate(' + p0[0] + 'px,' + p0[1] + 'px) translate(-50%,0)';
+      pop(tok); hit(0); log(lg, 'Objednávka #' + no + ': ' + q + '× ' + g[0] + ' (' + kc(tot) + ')');
+      for (var i = 1; i < nodes.length; i++) {
+        await wait(520); if (my !== run) return;
+        var a = at(i - 1), b = at(i);
+        if (!RM && tok.animate) await tok.animate([{ transform: 'translate(' + a[0] + 'px,' + a[1] + 'px) translate(-50%,0)' }, { transform: 'translate(' + b[0] + 'px,' + b[1] + 'px) translate(-50%,0)' }], { duration: 480, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).finished.catch(function () {});
+        tok.style.transform = 'translate(' + b[0] + 'px,' + b[1] + 'px) translate(-50%,0)';
+        if (my !== run) return;
+        hit(i);
+        if (i === 1) { st.sum += tot; tween($('#a-k2'), st.sum, kc); }
+        if (i === 2) { st.inv++; $('#a-k3').textContent = st.inv; log(lg, 'Faktura FV-' + no + ' odeslána zákazníkovi e-mailem'); }
+        if (i === 3 && g[0].indexOf('Espresso') === 0) { st.stock -= q; tween($('#a-k4'), st.stock, function (v) { return nf.format(v) + ' ks'; }); }
+        if (i === 4) log(lg, 'Štítek pro dopravce vytištěn, zákazník dostal číslo zásilky');
+      }
+      st.n++; $('#a-k1').textContent = st.n; log(lg, 'Hotovo: #' + no + ' zaúčtováno bez jediného ručního kroku', 'ok'); addSaved(6);
+      anim(tok, [{ opacity: 1 }, { opacity: 0, transform: tok.style.transform + ' scale(.6)' }], { duration: 400, fill: 'forwards' });
+      setTimeout(function () { tok.remove(); st.live--; }, 420);
+    }
+    $('#a-ord').addEventListener('click', function () { if (st.live < 8) order(); });
+    $('#a-five').addEventListener('click', function () { for (var i = 0; i < 5; i++) setTimeout(function () { if (st.live < 8) order(); }, i * 380); });
+    $('#a-sum').addEventListener('click', function () {
+      phone(P, 'Dobré ráno – souhrn za včerejšek', '<b>' + st.n + '</b> objednávek · tržby <b>' + kc(st.sum) + '</b><br>' + st.inv + ' faktur vystaveno, 0 chyb<br>Espresso: ' + st.stock + ' ks' + (st.stock < 150 ? ' – <span class="warn">brzy objednat</span>' : ' skladem'));
+      log(lg, 'Ranní souhrn odeslán do mobilu (7:00)');
+    });
+  }
+
+  var FN = [sFaktura, sDovolena, sZasoby, sTok];
+  function show(i, focus) {
+    run++;
+    [].forEach.call(tabs.children, function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+    P.setAttribute('aria-labelledby', 'a-t-' + SC[i].id);
+    FN[i](run);
+    if (focus) tabs.children[i].focus();
+  }
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i); });
+  tabs.addEventListener('keydown', function (e) { var cur = [].indexOf.call(tabs.children, d.activeElement); if (cur < 0) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show((cur + (e.key === 'ArrowRight' ? 1 : 3)) % 4, true); } });
+  show(0);
+  window.EFLAuto = { show: show };
 })();

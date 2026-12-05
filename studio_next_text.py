@@ -1,5 +1,7 @@
 """Texty webu 1.12.0 (studio_next.py). CENÍK JE JEN TADY: PRICES (balíčky služeb) a CARE (provoz). Vykáme."""
 from studio_text import CARE, F_TYPES, F_BUDGET, F_TERM, ANIM_STYLES, PLAN_PRESETS, REFS  # noqa: F401
+# animovaný nápis: jen pět nejefektnějších stylů (kolo 2, 5. 12.)
+ANIM_STYLES = [("castice", "Částice"), ("neon", "Neon"), ("preklop", "3D překlopení"), ("obrys", "Kresba obrysu"), ("lista", "Lišta")]
 
 VAT = "Ceny jsou konečné, nejsme plátci DPH."
 HOUR = "790 Kč/h"

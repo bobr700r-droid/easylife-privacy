@@ -158,15 +158,17 @@
   function hex(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
 
   /* ---------- shadery ---------- */
-  var GROW = 'uniform vec4 uCut;uniform vec2 uCutP;attribute vec2 aW;vec3 gr(vec3 p,float k){if(k==1.||k==3.)p.y*=uG.x;else if(k==2.||k==4.)p.y*=uG.y;else if(k==5.)p.y*=uG.z;' +
-    'if((k==1.||k==5.)&&uCutP.y>0.){float c=smoothstep(.12,.5,dot(aW-uCut.xy,uCut.zw)/uCutP.x)*uCutP.y;p.y=min(p.y,mix(p.y,.9,c));}return p;}';
+  /* řez stěn: místo zplacatění geometrie (dřív splývala okna a dveře do jedné roviny a blikala) se stěna nad výškou řezu zahodí
+     a vnitřek řezu se vybarví jako plný průřez (rub plochy = barva průřezu) */
+  var GROW = 'uniform vec4 uCut;uniform vec3 uCutP;attribute vec2 aW;varying float vCt;vec3 gr(vec3 p,float k){if(k==1.||k==3.)p.y*=uG.x;else if(k==2.||k==4.)p.y*=uG.y;else if(k==5.)p.y*=uG.z;' +
+    'vCt=99.;if((k==1.||k==5.)&&uCutP.y>0.){float c=smoothstep(.12,.5,dot(aW-uCut.xy,uCut.zw)/uCutP.x)*uCutP.y;if(c>.001)vCt=mix(uCutP.z+.05,1.02,c);}return p;}';
   var VS = 'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec2 aK;uniform mat4 uM;uniform mat4 uL;uniform vec3 uG;' +
     'varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec4 vS;varying vec2 vK;' + GROW +
     'void main(){vec3 p=gr(aP,floor(aK.y+.5));vN=aN;vC=aC;vW=p;vK=aK;vS=uL*vec4(p+aN*.035,1.);gl_Position=uM*vec4(p,1.);}';
   var SVS = 'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec2 aK;uniform mat4 uL;uniform vec3 uG;' + GROW +
-    'void main(){gl_Position=uL*vec4(gr(aP,floor(aK.y+.5)),1.);}';
-  var SFS = 'precision highp float;void main(){vec4 e=fract(vec4(1.,255.,65025.,16581375.)*gl_FragCoord.z);e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}';
-  var FS = 'uniform sampler2D uSh;uniform float uSz;uniform float uShOn;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uSky;uniform vec3 uGnd;' +
+    'varying float vY;void main(){vec3 p=gr(aP,floor(aK.y+.5));vY=p.y;gl_Position=uL*vec4(p,1.);}';
+  var SFS = 'precision highp float;varying float vCt;varying float vY;void main(){if(vY>vCt)discard;vec4 e=fract(vec4(1.,255.,65025.,16581375.)*gl_FragCoord.z);e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}';
+  var FS = 'varying float vCt;uniform vec3 uE;uniform sampler2D uSh;uniform float uSz;uniform float uShOn;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uSky;uniform vec3 uGnd;' +
     'uniform vec3 uWall;uniform vec3 uGc;uniform float uN;uniform vec4 uLR[6];uniform vec3 uLP[6];uniform vec2 uO;uniform float uRad;uniform vec3 uG;' +
     'varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec4 vS;varying vec2 vK;' +
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
@@ -174,7 +176,8 @@
     'float up(vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./16581375.));}' +
     'float sh(){if(uShOn<.5)return 1.;vec3 s=vS.xyz/vS.w*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;float r=0.;' +
     'for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)r+=step(s.z-.0009,up(texture2D(uSh,s.xy+vec2(float(i),float(j))*1.3/uSz)));return r/9.;}' +
-    'void main(){float m=floor(vK.x+.5),k=floor(vK.y+.5);vec2 w=vW.xz;vec3 c=vC;vec3 n=normalize(vN);' +
+    'void main(){if(vW.y>vCt)discard;float m=floor(vK.x+.5),k=floor(vK.y+.5);vec2 w=vW.xz;vec3 c=vC;vec3 n=normalize(vN);' +
+    'if(vCt<50.&&m!=5.&&dot(n,uE-vW)<0.){gl_FragColor=vec4(mix(vec3(.2,.2,.22),vec3(.11,.12,.16),uN),1.);return;}' +
     'if(m==7.){vec2 q=abs(vC.xy);float d=length(max(q-.45,0.))/.55;gl_FragColor=vec4(0.,0.,0.,vC.z*(1.-smoothstep(0.,1.,d))*(k>3.5?uG.y:uG.x));return;}' +
     'if(m==8.){float u=clamp(vC.x,0.,1.);gl_FragColor=vec4(0.,0.,0.,vC.z*(1.-u)*(1.-u)*uG.x);return;}' +
     'if(m==1.){float r=floor(w.y/.2),o=h(vec2(r,7.))*3.,x=w.x+o,pl=floor(x/1.3);c*=.8+.32*h(vec2(r,pl));c*=.9+.18*ns(vec2(x*2.,w.y*60.));' +
@@ -295,20 +298,20 @@
         var dh = Math.min(2.05, H - .12), gh = Math.min(2.25, H - .1), sill = Math.min(o.sill, H * .4), wh = Math.min(2.15, H - .15), w = b - a, j;
         if (o.k === 'd') {
           piece(a, b, dh, H);
-          bx(a + .025, 0, .05, TH + .04, 0, dh, K.wh); bx(b - .025, 0, .05, TH + .04, 0, dh, K.wh); bx((a + b) / 2, 0, w, TH + .04, dh - .05, .05, K.wh);
+          bx(a + .025, 0, .05, TH + .04, 0, dh, K.wh); bx(b - .025, 0, .05, TH + .04, 0, dh, K.wh); bx((a + b) / 2, 0, w - .1, TH + .04, dh - .05, .05, K.wh);
           var ang = 1.15, sd = o.s, hx = at(a + .05, sd * (e + .02)), dx = ux * Math.cos(ang) + nx * sd * Math.sin(ang), dz = uz * Math.cos(ang) + nz * sd * Math.sin(ang), ll = w - .1;
           A = OP; prism(rect(hx[0] + dx * ll / 2, hx[1] + dz * ll / 2, ll, .04, Math.atan2(dz, dx)), 0, dh - .06, K.fr, 0, k);
           prism(rect(hx[0] + dx * (ll - .08), hx[1] + dz * (ll - .08), .14, .1, Math.atan2(dz, dx)), .98, 1.02, K.met, 0, k);
         } else if (o.k === 'w') {
           piece(a, b, 0, sill); piece(a, b, wh, H); strip(a, b);
           bx(a + .03, 0, .06, .1, sill, wh - sill, K.wf); bx(b - .03, 0, .06, .1, sill, wh - sill, K.wf);
-          bx((a + b) / 2, 0, w, .1, wh - .06, .06, K.wf); bx((a + b) / 2, 0, w, .1, sill, .06, K.wf);
-          bx((a + b) / 2, 0, w + .08, TH + .12, sill - .03, .03, K.wh);
+          bx((a + b) / 2, 0, w - .12, .1, wh - .06, .06, K.wf); bx((a + b) / 2, 0, w - .12, .1, sill, .06, K.wf);
+          bx((a + b) / 2, 0, w + .08, TH + .12, sill - .025, .04, K.wh);
           if (w > 1.3) for (j = 1; j < Math.round(w / .9); j++) bx(a + w * j / Math.round(w / .9), 0, .05, .08, sill, wh - sill, K.wf);
           bx((a + b) / 2, 0, w - .1, .02, sill + .06, wh - sill - .12, K.gl, 5);
         } else {
           piece(a, b, gh, H);
-          bx(a + .03, 0, .06, .1, 0, gh, K.wf); bx(b - .03, 0, .06, .1, 0, gh, K.wf); bx((a + b) / 2, 0, w, .1, gh - .06, .06, K.wf); bx((a + b) / 2, 0, w, .1, 0, .04, K.wf);
+          bx(a + .03, 0, .06, .1, 0, gh, K.wf); bx(b - .03, 0, .06, .1, 0, gh, K.wf); bx((a + b) / 2, 0, w - .12, .1, gh - .06, .06, K.wf); bx((a + b) / 2, 0, w - .12, .1, 0, .04, K.wf);
           for (j = 1; j < Math.round(w / .9); j++) bx(a + w * j / Math.round(w / .9), 0, .05, .08, 0, gh, K.wf);
           bx((a + b) / 2, 0, w - .1, .02, .04, gh - .1, K.gl, 5);
         }
@@ -363,7 +366,7 @@
       try {
         var hp = gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), hi = !hp || hp.precision > 0;
         prog = mk(VS, (hi ? 'precision highp float;' : 'precision mediump float;') + FS,
-          ['uM', 'uL', 'uG', 'uCut', 'uCutP', 'uSh', 'uSz', 'uShOn', 'uSun', 'uSunC', 'uSky', 'uGnd', 'uWall', 'uGc', 'uN', 'uLR', 'uLP', 'uO', 'uRad'], U);
+          ['uM', 'uL', 'uG', 'uCut', 'uCutP', 'uE', 'uSh', 'uSz', 'uShOn', 'uSun', 'uSunC', 'uSky', 'uGnd', 'uWall', 'uGc', 'uN', 'uLR', 'uLP', 'uO', 'uRad'], U);
         buf = gl.createBuffer();
         if (hi) {
           try {
@@ -419,13 +422,13 @@
       if (!gc.width || !gc.height) return;
       if (!gl) return renderIso();
       var v = view(), asp = gc.width / gc.height, hh = cam.dist * Math.tan(.36), P = mix(persp(v.fov, asp, .05, 260), ortho(-hh * asp, hh * asp, -hh, hh, -60, 260), v.ob);
-      var M = mul(P, look(v.e, v.c)), gG = [grow.w, grow.f, grow.n], bb = box(), cut = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, Math.sin(cam.yaw), Math.cos(cam.yaw)], cutP = [Math.max(bb[2] - bb[0], bb[3] - bb[1]) / 2 + .01, cam.cut * (1 - v.w)];
-      if (Math.abs(cam.yaw - shYaw) > .03 || Math.abs(cutP[1] - shCut) > .01) { shDirty = true; shYaw = cam.yaw; shCut = cutP[1]; }
+      var M = mul(P, look(v.e, v.c)), gG = [grow.w, grow.f, grow.n], bb = box(), cut = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, Math.sin(cam.yaw), Math.cos(cam.yaw)], cutP = [Math.max(bb[2] - bb[0], bb[3] - bb[1]) / 2 + .01, cam.cut * (1 - v.w), H * grow.w];
+      if (Math.abs(cam.yaw - shYaw) > .008 || Math.abs(cutP[1] - shCut) > .005) { shDirty = true; shYaw = cam.yaw; shCut = cutP[1]; }
       if (shOn && shDirty) {
         LM = lightM();
         gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ);
         gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.useProgram(sprog); gl.uniformMatrix4fv(SU.uL, false, new Float32Array(LM)); gl.uniform3fv(SU.uG, gG); gl.uniform4fv(SU.uCut, cut); gl.uniform2fv(SU.uCutP, cutP);
+        gl.useProgram(sprog); gl.uniformMatrix4fv(SU.uL, false, new Float32Array(LM)); gl.uniform3fv(SU.uG, gG); gl.uniform4fv(SU.uCut, cut); gl.uniform3fv(SU.uCutP, cutP);
         gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); draw('op');
         gl.bindFramebuffer(gl.FRAMEBUFFER, null); shDirty = false;
       }
@@ -435,7 +438,7 @@
       gl.useProgram(prog);
       var nt = night;
       gl.uniformMatrix4fv(U.uM, false, new Float32Array(M)); gl.uniformMatrix4fv(U.uL, false, new Float32Array(LM));
-      gl.uniform3fv(U.uG, gG); gl.uniform4fv(U.uCut, cut); gl.uniform2fv(U.uCutP, cutP); gl.uniform1f(U.uShOn, shOn ? 1 : 0); gl.uniform1f(U.uSz, SZ);
+      gl.uniform3fv(U.uG, gG); gl.uniform4fv(U.uCut, cut); gl.uniform3fv(U.uCutP, cutP); gl.uniform3fv(U.uE, v.e); gl.uniform1f(U.uShOn, shOn ? 1 : 0); gl.uniform1f(U.uSz, SZ);
       gl.activeTexture(gl.TEXTURE0); if (stex) gl.bindTexture(gl.TEXTURE_2D, stex); gl.uniform1i(U.uSh, 0);
       gl.uniform3fv(U.uSun, SUN); gl.uniform3fv(U.uSunC, mix([.78, .72, .62], [.13, .16, .26], nt));
       gl.uniform3fv(U.uSky, mix([.54, .57, .64], [.07, .09, .15], nt)); gl.uniform3fv(U.uGnd, mix([.36, .32, .28], [.04, .04, .06], nt));

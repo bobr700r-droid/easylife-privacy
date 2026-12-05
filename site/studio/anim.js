@@ -5,7 +5,7 @@
   if (window.EFLAnim) { window.EFLAnim.init(); return; }
 
   // ---------- společné ----------
-  var STY = ['pismena', 'vlna', 'stroj', 'neon', 'castice', 'logo', 'preklop', 'preliv', 'glitch', 'obrys', 'pruzina', 'lista'];
+  var STY = ['castice', 'neon', 'preklop', 'obrys', 'lista']; // ostatní styly (písmena, vlna, …) ze stránky vyřazeny, kód zůstává
   var NAMES = { pismena: 'Písmena', vlna: 'Vlna', stroj: 'Psací stroj', neon: 'Neon', castice: 'Částice', logo: 'Odhalení', preklop: '3D překlopení',
     preliv: 'Přeliv', glitch: 'Glitch', obrys: 'Kresba obrysu', pruzina: 'Pružina', lista: 'Lišta' };
   // formát: logické rozměry kreslení a měřítko exportu (→ 1920×1080, 1080×1080, 1080×1920)
@@ -46,7 +46,7 @@
     root.dataset.on = '1';
     var iBg = $('#an-bg'), iFg = $('#an-fg'), iAc = $('#an-ac'), iSp = $('#an-speed'), msg = $('#an-msg'), gAr = $('#an-ratio'), iFps = $('#an-fps'), iAl = $('#an-alpha'),
       gPal = $('#an-pal'), bRec = $('#an-rec'), stage = c.parentNode, prog = $('.an-prog i');
-    var S = { t: iT.value || 'Vaše značka', s: 'pismena', bg: iBg.value, fg: iFg.value, ac: iAc.value, sp: +iSp.value || 1, ar: '16:9', fps: 60 };
+    var S = { t: iT.value || 'Vaše značka', s: 'castice', bg: iBg.value, fg: iFg.value, ac: iAc.value, sp: +iSp.value || 1, ar: '16:9', fps: 60 };
     var W = 960, H = 540, ES = 2, dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
     var x = c.getContext('2d'), PX = dpr, EX = 0, TR = false;
     var L = null, parts = null, partKey = '', off = null;

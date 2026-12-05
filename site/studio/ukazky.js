@@ -30,4 +30,18 @@
     var go = function () { [].forEach.call(d.querySelectorAll('.x-app'), function (f) { f.hidden = b.dataset.f !== 'all' && f.dataset.biz !== b.dataset.f; }); };
     vt(go);
   });
+  // aplikace: klepnutím na zařízení snímek ve velkém
+  var trio = d.querySelectorAll('.x-trio .x-dev');
+  if (trio.length && window.HTMLDialogElement) {
+    var dlg = d.createElement('dialog'); dlg.className = 'x-lb'; dlg.innerHTML = '<button type="button" class="x-lb-x" aria-label="Zavřít">×</button><img alt="">';
+    d.body.appendChild(dlg);
+    var big = dlg.querySelector('img');
+    dlg.addEventListener('click', function (e) { if (e.target !== big) dlg.close(); });
+    [].forEach.call(trio, function (el) {
+      el.setAttribute('role', 'button'); el.tabIndex = 0;
+      var open = function () { var im = el.querySelector('img'); big.src = im.currentSrc || im.src; big.alt = im.alt; dlg.showModal(); };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+  }
 })();

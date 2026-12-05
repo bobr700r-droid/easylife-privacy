@@ -18,3 +18,13 @@ APP_GALLERY = [
     dict(file="albumnik-1", app="Albumník", cap="Automatický návrh fotoknihy po dvojstranách", dev="ipad", w=1200, h=1727, c="#E8B4A0", biz=False),
     dict(file="kancl-2", app="Kanclík", cap="Dokumenty, tabulky, prezentace a PDF v jedné appce", dev="iphone", w=600, h=1298, c="#2B5BA8", biz=True),
 ]
+
+# Kolo 2 (5. 12.): jen tři appky, každá na iPhonu, iPadu i Macu – přehledové obrazovky s ukázkovými daty.
+APP_ROWS = [
+    dict(id="casomira", app="Časomíra", c="#2b3cf0", biz=True, lead="Kam jde čas: práce, zakázky, cesty a volno. Týden na jedné obrazovce, s grafy a porovnáním.",
+         shots=[("iphone", 600, 1298, "Můj čas na iPhonu"), ("ipad", 1000, 1333, "Týdenní přehled na iPadu"), ("mac", 1400, 932, "Přehled času na Macu")]),
+    dict(id="plakatnik", app="Plakátník", c="#e0338f", biz=True, lead="Plakáty, pozvánky a příspěvky ze šablon. Stejný návrh dokončíte na telefonu, tabletu i počítači.",
+         shots=[("iphone", 600, 1298, "Šablony na iPhonu"), ("ipad", 1000, 1333, "Editor se šablonami na iPadu"), ("mac", 1400, 875, "Editor s panelem vlastností na Macu")]),
+    dict(id="smenarna", app="Směnárna", c="#149ddc", biz=False, lead="Kurzy ČNB a výdaje z cest v korunách: rozpočet, denní limit a útrata po kategoriích.",
+         shots=[("iphone", 600, 1282, "Výdaje z cesty na iPhonu"), ("ipad", 1000, 1222, "Výdaje z cesty na iPadu"), ("mac", 1400, 875, "Výdaje z cesty na Macu")]),
+]

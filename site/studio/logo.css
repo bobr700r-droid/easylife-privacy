@@ -1,0 +1,6 @@
+/* Animace log – doplněk k tools.css + anim.css */
+.t-logo .t-stage canvas{cursor:pointer;background:#f6f2ea}
+.t-logo .t-note{margin:2px 0 0;font-size:.8rem;line-height:1.45;color:var(--muted)}
+.x-subt{font-family:var(--disp);font-size:clamp(1.15rem,2.2vw,1.45rem);letter-spacing:-.02em;margin:clamp(26px,4vw,44px) 0 6px}
+.x-subt:first-child{margin-top:0}
+.x-subp{margin:0 0 14px;color:var(--muted);font-size:.95rem}
