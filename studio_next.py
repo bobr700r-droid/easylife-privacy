@@ -387,7 +387,7 @@ def p_appky(site, s):
             + '<div class="wrap"><div class="t-cta rv"><div><p class="x-k">Testování</p><h2>Chcete appky zkoušet dřív než ostatní?</h2>'
               '<p>Přihlaste se k testování. Na iPhonu, iPadu a Macu přes TestFlight, na Windows a Androidu odkazem ke stažení.</p></div>'
               f'{btn("Přihlásit se k testování", "/testovani/", "t-big")}</div>'
-              '<p class="x-act"><a class="x-link" href="/ke-stazeni/">Ke stažení</a><a class="x-link" href="/podpora/">Podpora</a></p></div>'
+              '<p class="x-act x-applinks"><a class="x-link" href="/ke-stazeni/">Ke stažení</a><a class="x-link" href="/podpora/">Podpora</a></p></div>'
             + _REST.get("cs", ""))
     return body, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": s["title"], "url": f"{CZ}/appky/", "publisher": ORG}]
 
