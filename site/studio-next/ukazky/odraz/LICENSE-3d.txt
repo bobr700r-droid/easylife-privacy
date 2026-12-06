@@ -1,0 +1,13 @@
+3D vizuály vzorového webu (ukázka studia EasyForLife)
+
+Všechny modely jsou vlastní práce: modelované skriptem v Blenderu 5.3 (bpy, headless),
+renderované v Cycles (Metal GPU, OpenImageDenoise), zdrojové skripty jsou v repu
+v scripts/blender-ukazky/ (common.py, shoe.py, food.py, food_lib.py).
+Žádné cizí fotky, modely ani ochranné známky.
+
+Použité cizí podklady (jen osvětlení a textura dřeva podnosu), všechny CC0 1.0 (public domain):
+- HDRI „Studio Small 09“ – Sergej Majboroda, Poly Haven
+  https://polyhaven.com/a/studio_small_09  · licence CC0: https://polyhaven.com/license
+- Textura „Wood Table 001“ – Dimitrios Savva, Rico Cilliers, Poly Haven
+  https://polyhaven.com/a/wood_table_001  · licence CC0: https://polyhaven.com/license
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

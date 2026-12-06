@@ -1,213 +1,252 @@
-/* ODRAZ – boty (smyšlená značka). Ukázka EasyForLife. Bez knihoven. */
+/* ODRAZ – boty (smyšlená značka). Ukázka EasyForLife. Bez knihoven: 360° sekvence renderů z Blenderu na canvasu. */
 (function () {
   'use strict';
-  var d = document, $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
-  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, SHOE = window.ODRAZ_SHOE, root = d.documentElement;
+  var d = document, root = d.documentElement, $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BASE = '/ukazky/odraz/img/', FR = 48, SMALL = matchMedia('(max-width: 699px)').matches;
   var kc = function (n) { return n.toLocaleString('cs-CZ') + ' Kč'; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var say = function (t) { var a = $('#announce'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 30); };
-  var toastT, toast = function (t) { var el = $('#toast'); el.textContent = t; el.hidden = false; el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2800); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var say = function (t) { var a = $('#announce'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 40); };
+  var toastT, toast = function (t) { var el = $('#toast'); el.textContent = t; el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2800); };
 
   var CW = [
-    { id: 'lava', name: 'Láva', price: 3290, badge: 'Novinka', out: [36, 46],
-      v: { bg: '#FF6B3D', wordc: '#FF8C61', ink: '#1E1726', c1: '#E8401F', c2: '#2A2733', c3: '#FFD23F', c3d: '#E0A800', mid: '#FBF7EE', mid2: '#D9D2C4', sole: '#2A2733', lace: '#FFF8EE', lin: '#15131B' } },
-    { id: 'led', name: 'Led', price: 3290, badge: 'Bestseller', out: [39],
-      v: { bg: '#8FD3FF', wordc: '#B4E2FF', ink: '#0B1D33', c1: '#2F7FE0', c2: '#0F2A4A', c3: '#FFFFFF', c3d: '#C9DDF0', mid: '#FFFFFF', mid2: '#CFE0EF', sole: '#0F2A4A', lace: '#FFFFFF', lin: '#0A1A2E' } },
-    { id: 'mech', name: 'Mech', price: 3290, badge: 'Do terénu', out: [36, 37, 45, 46],
-      v: { bg: '#A6DB78', wordc: '#C1EA9A', ink: '#142416', c1: '#3F8F3C', c2: '#1F3A22', c3: '#F4EE7A', c3d: '#D2C64A', mid: '#F6F3E4', mid2: '#D3CDB4', sole: '#1F3A22', lace: '#F6F3E4', lin: '#142416' } },
-    { id: 'pulnoc', name: 'Půlnoc', price: 3590, badge: 'Limitovaná', out: [],
-      v: { bg: '#2E2566', wordc: '#3F338C', ink: '#F4F1FF', c1: '#7A5CF0', c2: '#17122F', c3: '#FF5FA2', c3d: '#D93C80', mid: '#EDE9FF', mid2: '#B8AEE6', sole: '#17122F', lace: '#FF8DC0', lin: '#0D0A1C' } },
-    { id: 'citron', name: 'Citron', price: 3290, badge: 'Léto', out: [41, 42],
-      v: { bg: '#FFE15A', wordc: '#FFEC97', ink: '#1E1A10', c1: '#F5B700', c2: '#26222A', c3: '#FF4F79', c3d: '#D92C57', mid: '#FFFFFF', mid2: '#E3DCCB', sole: '#26222A', lace: '#FFFFFF', lin: '#111111' } }
+    { id: 'lava', name: 'Láva', price: 3290, badge: 'Novinka', out: [36, 46], sw: ['#E8401F', '#2A2733', '#FFD23F'],
+      v: { bg: '#FF6B3D', wordc: '#FF8558', ink: '#1E1726', acc: '#1E1726', accInk: '#FFFFFF' } },
+    { id: 'led', name: 'Led', price: 3290, badge: 'Bestseller', out: [39], sw: ['#2F7FE0', '#0F2A4A', '#FFFFFF'],
+      v: { bg: '#8FD3FF', wordc: '#A9DDFF', ink: '#0B1D33', acc: '#0B1D33', accInk: '#FFFFFF' } },
+    { id: 'mech', name: 'Mech', price: 3290, badge: 'Do terénu', out: [36, 37, 45, 46], sw: ['#3F8F3C', '#1F3A22', '#F4EE7A'],
+      v: { bg: '#A6DB78', wordc: '#B9E592', ink: '#142416', acc: '#142416', accInk: '#FFFFFF' } },
+    { id: 'pulnoc', name: 'Půlnoc', price: 3590, badge: 'Limitovaná', out: [], sw: ['#4B3BB0', '#17122F', '#FF5FA2'],
+      v: { bg: '#2E2566', wordc: '#3A2F80', ink: '#F4F1FF', acc: '#FF5FA2', accInk: '#17122F' } },
+    { id: 'citron', name: 'Citron', price: 3290, badge: 'Léto', out: [41, 42], sw: ['#FFCC00', '#26222A', '#FF4F79'],
+      v: { bg: '#FFE15A', wordc: '#FFEA85', ink: '#1E1A10', acc: '#1E1A10', accInk: '#FFFFFF' } }
   ];
   var SIZES = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];
-  var cur = 0, size = null, busy = false;
+  var VIEWS = [[0, '3/4 pohled'], [4, 'Bok'], [16, 'Pata'], [28, 'Vnitřní strana'], [40, 'Špička']];
+  var cur = 0, size = null;
 
-  $('#tilt').innerHTML = SHOE('h');
-  var shoe = $('#shoe'), tilt = $('#tilt'), word = $('#word'), word2 = $('#word2');
-  function letters(t) { return Array.from(t).map(function (ch, k) { return '<i style="--k:' + k + '">' + ch + '</i>'; }).join(''); }
-  word.innerHTML = word2.innerHTML = letters('VLNA');
-  // druhé slovo (obrys) leží přesně na prvním
-  function alignWord() { word2.style.top = word.offsetTop + 'px'; }
+  // ---------- sekvence snímků ----------
+  var cache = {};
+  function frameUrl(c, f, small) { return BASE + (small ? 'seq-s/' : 'seq/') + c + '/' + pad(f) + '.webp'; }
+  function Seq(c) {
+    if (cache[c]) return cache[c];
+    var s = { c: c, img: new Array(FR), ok: new Array(FR), n: 0, started: false };
+    s.load = function (first) {
+      if (s.started) return; s.started = true;
+      var order = [], seen = {};
+      [first || 0].concat([0, 6, 12, 18, 24, 30, 36, 42], [3, 9, 15, 21, 27, 33, 39, 45]).forEach(function (f) { if (!seen[f]) { seen[f] = 1; order.push(f); } });
+      for (var f = 0; f < FR; f++) if (!seen[f]) order.push(f);
+      var i = 0, active = 0;
+      function next() {
+        while (active < 6 && i < order.length) {
+          (function (f) {
+            var im = new Image(); im.decoding = 'async'; active++;
+            im.onload = function () {
+              var done = function () { s.img[f] = im; s.ok[f] = true; s.n++; active--; progress(s); draw(); next(); };
+              if (im.decode) im.decode().then(done, done); else done();
+            };
+            im.onerror = function () { active--; next(); };
+            im.src = frameUrl(c, f, SMALL);
+          })(order[i++]);
+        }
+      }
+      next();
+    };
+    cache[c] = s; return s;
+  }
+  function nearest(s, f) {
+    if (s.ok[f]) return s.img[f];
+    for (var k = 1; k < FR / 2; k++) { var a = (f + k) % FR, b = (f - k + FR) % FR; if (s.ok[a]) return s.img[a]; if (s.ok[b]) return s.img[b]; }
+    return null;
+  }
+
+  // ---------- hero: canvas 360° ----------
+  var viewer = $('#viewer'), cv = $('#cv'), ctx = cv.getContext('2d'), poster = $('#poster'), loadEl = $('#load');
+  var ang = 0, drag = null, vel = 0, autoSpin = !RM, live = true, raf = 0, lastT = 0, scrollBase = 0, lastFrame = -1, seq = null;
+  if (SMALL) { cv.width = 720; cv.height = 480; }
+  function progress(s) { if (s !== seq) return; loadEl.style.setProperty('--p', Math.round(s.n / FR * 100) + '%'); loadEl.classList.toggle('done', s.n >= FR); }
+  function frameIdx() { var a = ang + scrollBase; return ((Math.round(a) % FR) + FR) % FR; }
+  function draw(force) {
+    if (!seq) return;
+    var f = frameIdx(); if (!force && f === lastFrame && seq.ok[f]) return;
+    var im = nearest(seq, f); if (!im) return;
+    ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    lastFrame = seq.ok[f] ? f : -1;
+    if (!viewer.classList.contains('ready')) viewer.classList.add('ready');
+  }
+  function loop(t) {
+    raf = 0; if (!live) return;
+    var dt = Math.min(64, t - (lastT || t)); lastT = t;
+    if (!drag) {
+      if (Math.abs(vel) > .01) { ang += vel; vel *= .94; }
+      else if (autoSpin) ang += dt * .0035;
+    }
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function kick() { if (!raf && live) raf = requestAnimationFrame(loop); }
+  viewer.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, a: ang, id: e.pointerId, horiz: null, lx: e.clientX, lt: performance.now() };
+    vel = 0;
+  });
+  addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.horiz === null && Math.hypot(dx, dy) > 6) { drag.horiz = Math.abs(dx) > Math.abs(dy); if (drag.horiz) { try { viewer.setPointerCapture(e.pointerId); } catch (_) {} autoSpin = false; $('#hint').classList.add('gone'); } }
+    if (drag.horiz) {
+      ang = drag.a - dx / viewer.offsetWidth * FR * 1.1;
+      var now = performance.now(); vel = -(e.clientX - drag.lx) / viewer.offsetWidth * FR * 1.1 * Math.min(1, 16 / Math.max(1, now - drag.lt)); drag.lx = e.clientX; drag.lt = now;
+      kick();
+    }
+  });
+  function endDrag(e) { if (!drag || e.pointerId !== drag.id) return; drag = null; setTimeout(function () { if (!drag && !RM) autoSpin = true; }, 4000); }
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  viewer.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); autoSpin = false; ang += e.key === 'ArrowRight' ? -2 : 2; draw(true); } });
+  viewer.tabIndex = 0; viewer.setAttribute('aria-label', 'Otočný pohled na botu, šipkami doleva a doprava otáčíte');
+  addEventListener('scroll', function () { scrollBase = scrollY / 22; kick(); }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { live = en[0].isIntersecting; if (live) kick(); }).observe($('#hero'));
+  d.addEventListener('visibilitychange', function () { live = !d.hidden; if (live) kick(); });
 
   // ---------- barvy ----------
-  var sws = $('#swatches');
-  sws.innerHTML = CW.map(function (c, i) { return '<button class="sw" type="button" data-i="' + i + '" aria-pressed="false" aria-label="' + c.name + '" title="' + c.name + '" style="--a:' + c.v.c1 + ';--b:' + c.v.c2 + ';--c:' + c.v.c3 + '"></button>'; }).join('');
-  var bgfx = $('#bgfx');
-  function paintBg(c) {
-    var el = d.createElement('i'); el.style.background = c; bgfx.appendChild(el);
-    el.offsetWidth; el.className = 'on';
-    var old = $$('i', bgfx).slice(0, -1);
-    setTimeout(function () { old.forEach(function (o) { o.remove(); }); }, 900);
-  }
+  function swBtn(c, i, cls) { return '<button class="sw' + (cls || '') + '" type="button" data-i="' + i + '" aria-pressed="false" aria-label="' + c.name + '" title="' + c.name + '" style="--a:' + c.sw[0] + ';--b:' + c.sw[1] + ';--c:' + c.sw[2] + '"></button>'; }
+  $('#hsw').innerHTML = CW.map(function (c, i) { return swBtn(c, i); }).join('');
+  $('#sw').innerHTML = CW.map(function (c, i) { return swBtn(c, i); }).join('');
+  $('#coll').innerHTML = CW.map(function (c, i) {
+    return '<li class="rv" style="transition-delay:' + i * 60 + 'ms"><button type="button" data-i="' + i + '" aria-pressed="false" style="--c:' + c.v.bg + ';--i:' + c.v.ink + '"><img src="' + frameUrl(c.id, 4, true) + '" width="720" height="480" alt="" loading="lazy" decoding="async"><b>' + esc(c.name) + '</b><span>' + kc(c.price) + ' · ' + esc(c.badge) + '</span></button></li>';
+  }).join('');
   function applyVars(v) { for (var k in v) root.style.setProperty('--' + k, v[k]); var m = $('meta[name="theme-color"]'); if (m) m.content = v.bg; }
   function renderSizes() {
     var c = CW[cur];
-    if (size && c.out.indexOf(size) >= 0) size = null;
+    if (size && c.out.indexOf(size) >= 0) { size = null; }
     $('#sizes').innerHTML = SIZES.map(function (s) {
       var off = c.out.indexOf(s) >= 0;
       return '<button class="sz" type="button" data-s="' + s + '" aria-pressed="' + (s === size) + '"' + (off ? ' disabled aria-label="' + s + ', vyprodáno"' : '') + '>' + s + '</button>';
     }).join('');
   }
-  function setInfo() {
+  var gView = 1;
+  function renderGallery() {
     var c = CW[cur];
-    $('#cname').textContent = c.name; $('#price').textContent = kc(c.price); $('#badge').textContent = c.badge;
-    shoe.setAttribute('aria-label', 'Bota Odraz Vlna 01 v barvě ' + c.name);
-    $$('.sw', sws).forEach(function (b, i) { b.setAttribute('aria-pressed', i === cur ? 'true' : 'false'); });
-    renderSizes();
+    $('#gthumbs').innerHTML = VIEWS.map(function (v, k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === gView) + '" aria-label="' + v[1] + '"><img src="' + frameUrl(c.id, v[0], true) + '" alt="" width="720" height="480" loading="lazy"></button>'; }).join('');
+    setG(VIEWS[gView][0]);
   }
-  function setColor(i, dir) {
-    i = (i + CW.length) % CW.length;
-    if (i === cur || busy) return;
-    dir = dir || (i > cur ? 1 : -1); cur = i;
+  var gFrame = 4, gimg = $('#gimg');
+  function setG(f) { gFrame = ((f % FR) + FR) % FR; gimg.src = frameUrl(CW[cur].id, gFrame, SMALL); gimg.alt = 'Odraz Vlna 01, ' + CW[cur].name; }
+  function setColor(i, first) {
+    i = (i + CW.length) % CW.length; if (i === cur && !first) return; cur = i;
     var c = CW[i];
-    paintBg(c.v.bg);
-    if (RM) { applyVars(c.v); setInfo(); say('Barva ' + c.name); return; }
-    busy = true;
-    var out = tilt.animate([{ transform: 'translateX(0) rotate(0) scale(1)', opacity: 1 }, { transform: 'translateX(' + (-dir * 38) + '%) rotate(' + (-dir * 14) + 'deg) scale(.86)', opacity: 0 }], { duration: 340, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
-    $('#ball svg').animate([{ transform: 'translateY(0)' }, { transform: 'translate(' + (-dir * 40) + '%,-260%) rotate(' + (dir * 300) + 'deg)' }, { transform: 'translateY(0) rotate(' + (dir * 540) + 'deg)' }], { duration: 900, easing: 'cubic-bezier(.3,.7,.4,1)' });
-    burst = dir;
-    setTimeout(function () { applyVars(c.v); setInfo(); }, 140);
-    out.finished.then(function () {
-      out.cancel();
-      tilt.animate([{ transform: 'translateX(' + (dir * 42) + '%) rotate(' + (dir * 16) + 'deg) scale(.86)', opacity: 0 }, { transform: 'translateX(0) rotate(0) scale(1)', opacity: 1 }], { duration: 760, easing: 'cubic-bezier(.3,1.35,.5,1)' });
-      word.classList.remove('jump'); word2.classList.remove('jump'); word.offsetWidth; word.classList.add('jump'); word2.classList.add('jump');
-      setTimeout(function () { busy = false; }, 420);
-    });
-    say('Barva ' + c.name + ', ' + kc(c.price));
+    applyVars(c.v);
+    ['#hname', '#cname', '#pname'].forEach(function (s) { $(s).textContent = c.name; });
+    $('#hprice').textContent = $('#price').textContent = kc(c.price); $('#badge').textContent = c.badge;
+    cv.setAttribute('aria-label', 'Bota Odraz Vlna 01 v barvě ' + c.name + ', otočný pohled 360°');
+    $$('.sw').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.i === i ? 'true' : 'false'); });
+    $$('#coll button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.i === i ? 'true' : 'false'); });
+    seq = Seq(c.id); seq.load(frameIdx()); progress(seq);
+    poster.src = frameUrl(c.id, 0, SMALL); poster.removeAttribute('srcset');
+    if (!first && !RM) viewer.animate([{ transform: 'scale(.94) rotate(-3deg)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.34,1.45,.5,1)' });
+    draw(true);
+    renderSizes(); renderGallery(); exSrc();
+    if (!first) say('Barva ' + c.name + ', ' + kc(c.price));
+    // ostatní barvy přednačíst v klidu
+    if (first && 'requestIdleCallback' in window) requestIdleCallback(function () { CW.forEach(function (x) { var im = new Image(); im.src = frameUrl(x.id, 0, SMALL); }); });
   }
-  sws.addEventListener('click', function (e) { var b = e.target.closest('.sw'); if (b) setColor(+b.dataset.i); });
-  $('#prev').addEventListener('click', function () { setColor(cur - 1, -1); });
-  $('#next').addEventListener('click', function () { setColor(cur + 1, 1); });
+  d.addEventListener('click', function (e) { var b = e.target.closest('.sw,#coll button'); if (b) { setColor(+b.dataset.i); if (b.closest('#coll')) $('#hero').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); } });
+  d.addEventListener('keydown', function (e) {
+    if ((e.target.closest && e.target.closest('input,select,textarea,dialog,#viewer')) || e.altKey || e.metaKey || e.ctrlKey) return;
+    var r = $('#hero').getBoundingClientRect(); if (r.bottom < 120) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); setColor(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setColor(cur - 1); }
+  });
+
+  // ---------- galerie v detailu: náhledy + tažení ----------
+  $('#gthumbs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; gView = +b.dataset.k; $$('#gthumbs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); setG(VIEWS[gView][0]); });
+  var gd = null, gmain = $('#gmain');
+  gmain.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button !== 0) return; gd = { x: e.clientX, y: e.clientY, f: gFrame, id: e.pointerId, h: null }; Seq(CW[cur].id).load(gFrame); });
+  addEventListener('pointermove', function (e) {
+    if (!gd || e.pointerId !== gd.id) return;
+    var dx = e.clientX - gd.x, dy = e.clientY - gd.y;
+    if (gd.h === null && Math.hypot(dx, dy) > 6) { gd.h = Math.abs(dx) > Math.abs(dy); if (gd.h) try { gmain.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (gd.h) { var f = Math.round(gd.f - dx / gmain.offsetWidth * FR); if (((f % FR) + FR) % FR !== gFrame) setG(f); }
+  });
+  addEventListener('pointerup', function () { gd = null; }); addEventListener('pointercancel', function () { gd = null; });
+
+  // ---------- velikosti, košík ----------
   $('#sizes').addEventListener('click', function (e) {
     var b = e.target.closest('.sz'); if (!b || b.disabled) return;
     size = +b.dataset.s; $('#size-msg').textContent = '';
     $$('.sz').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
   });
-  d.addEventListener('keydown', function (e) {
-    if ((e.target.closest && e.target.closest('input,select,textarea,dialog')) || e.altKey || e.metaKey || e.ctrlKey) return;
-    var r = $('#hero').getBoundingClientRect(); if (r.bottom < 120) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); setColor(cur + 1, 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); setColor(cur - 1, -1); }
-  });
-  var wl = 0;
-  $('#hero').addEventListener('wheel', function (e) {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 12) { e.preventDefault(); var n = Date.now(); if (n < wl) return; wl = n + 800; setColor(cur + (e.deltaX > 0 ? 1 : -1), e.deltaX > 0 ? 1 : -1); }
-  }, { passive: false });
-
-  // ---------- tažení = otáčení boty, švih = další barva ----------
-  var drag = null, rotY = 0, rotX = 0;
-  shoe.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, horiz: null, dx: 0 };
-  });
-  addEventListener('pointermove', function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (drag.horiz === null && Math.hypot(dx, dy) > 8) { drag.horiz = Math.abs(dx) > Math.abs(dy); if (drag.horiz) { shoe.classList.add('drag'); try { shoe.setPointerCapture(e.pointerId); } catch (_) {} } }
-    if (drag.horiz) { drag.dx = dx; rotY = Math.max(-28, Math.min(28, dx / 6)); }
-  });
-  function endDrag(e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    var dx = drag.dx, h = drag.horiz; drag = null; shoe.classList.remove('drag'); rotY = 0;
-    if (h && Math.abs(dx) > 140) setColor(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-  }
-  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
-
-  // ---------- poletující prvky ----------
-  var PT = [['dot', 8, 30, .6], ['ring', 90, 22, .4], ['plus', 24, 40, .9], ['sq', 82, 64, .7], ['wave', 70, 14, .5], ['dot', 30, 12, .3], ['plus', 94, 46, .8], ['ring', 4, 52, 1], ['sq', 40, 84, .5], ['dot', 62, 88, .9]];
-  var parts = $('#parts'), pts = [];
-  PT.forEach(function (p, j) {
-    var el = d.createElement('div'); el.className = 'pt'; el.style.left = p[1] + '%'; el.style.top = p[2] + '%';
-    el.innerHTML = '<i style="--t:' + (5 + j % 4) + 's;animation-delay:' + (-j * .7) + 's">' + (p[0] === 'wave' ? '<svg viewBox="0 0 44 20"><path d="M3 12c6-9 10 5 19-2s12-4 19-3" stroke="var(--c3)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>' : '<span class="' + p[0] + '" style="display:block"></span>') + '</i>';
-    parts.appendChild(el); pts.push({ el: el, k: p[3], j: j });
-  });
-
-  // ---------- smyčka: náklon za myší, parallaxa vrstev ----------
-  var mx = 0, my = 0, sx = 0, sy = 0, ry = 0, burst = 0, bp = 0, live = false, raf = 0;
-  var layers = ['l-lace', 'l-tongue', 'l-up', 'l-mid', 'l-out'].map(function (c, i) { return { el: $('.' + c, tilt), k: [1.6, 1.2, .8, .2, -.4][i] }; });
-  addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-  function frame() {
-    raf = 0; if (!live) return;
-    sx += (mx - sx) * .08; sy += (my - sy) * .08; ry += ((rotY || sx * 22) - ry) * .12;
-    rotX = -sy * 12;
-    bp += (burst - bp) * .14; burst *= .88;
-    tilt.style.transform = 'rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rotX.toFixed(2) + 'deg)';
-    layers.forEach(function (l) { l.el.style.transform = 'translate(' + (sx * 14 * l.k).toFixed(1) + 'px,' + (sy * 8 * l.k).toFixed(1) + 'px)'; });
-    pts.forEach(function (p) { p.el.style.transform = 'translate3d(' + (-sx * 70 * p.k + bp * 90 * p.k * (p.j % 2 ? 1 : -1)).toFixed(1) + 'px,' + (-sy * 50 * p.k - Math.abs(bp) * 40 * p.k).toFixed(1) + 'px,0)'; });
-    raf = requestAnimationFrame(frame);
-  }
-  if (!RM && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { live = en[0].isIntersecting; if (live && !raf) raf = requestAnimationFrame(frame); }).observe($('#hero'));
-    d.addEventListener('visibilitychange', function () { if (d.hidden) live = false; else { live = true; if (!raf) raf = requestAnimationFrame(frame); } });
-  }
-
-  // ---------- rozložená bota (rolování) – vykreslí se až před doskrolováním ----------
-  var ex = $('#tech'), exShoe = $('#ex-shoe'), exL = null, exItems = $$('#ex-list li');
-  var EXD = { 'l-lace': -150, 'l-tongue': -110, 'l-up': -50, 'l-mid': 40, 'l-out': 110 };
-  function buildEx() { if (exL) return; exShoe.innerHTML = SHOE('e', '', '40 -110 960 720'); exL = Object.keys(EXD).map(function (c) { return { el: $('.' + c, exShoe), dy: EXD[c] }; }); exScroll(); }
-  function exScroll() {
-    if (!exL) return;
-    var r = ex.getBoundingClientRect(), span = r.height - innerHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, span)));
-    var e = RM ? (p > .2 ? 1 : 0) : Math.min(1, p / .75), k = 1 - Math.pow(1 - e, 3);
-    exL.forEach(function (l) { l.el.style.transform = 'translateY(' + (l.dy * k).toFixed(1) + 'px)'; });
-    var on = { 'lace': .15, 'up': .35, 'mid': .55, 'out': .72 };
-    exItems.forEach(function (li) { li.classList.toggle('on', e >= on[li.dataset.l]); });
-  }
-  if ('IntersectionObserver' in window) { var eo = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { buildEx(); eo.disconnect(); } }, { rootMargin: '400px' }); eo.observe(ex); } else buildEx();
-  addEventListener('scroll', exScroll, { passive: true });
-
-  // ---------- košík ----------
-  var cart = [], cartEl = $('#cart'), cartBtn = $('#cart-btn'), mini = 0;
+  var cart = [], cartEl = $('#cart'), cartBtn = $('#cart-btn'), scrim = $('#scrim');
   function renderCart() {
     var sum = 0;
     $('#cart-list').innerHTML = cart.map(function (it, i) {
       var c = CW[it.c]; sum += c.price;
-      var st = Object.keys(c.v).map(function (k) { return '--' + k + ':' + c.v[k]; }).join(';');
-      return '<li><span class="mini" style="' + st + ';background:' + c.v.bg + '">' + SHOE('m' + (mini++)) + '</span><div><b>Vlna 01 · ' + esc(c.name) + '</b><small>Velikost ' + it.s + ' · ' + kc(c.price) + '</small></div><button type="button" data-i="' + i + '">Odebrat</button></li>';
+      return '<li><span class="th" style="background:' + c.v.bg + '"><img src="' + frameUrl(c.id, 4, true) + '" alt="" width="720" height="480"></span><div><b>Vlna 01 · ' + esc(c.name) + '</b><small>Velikost ' + it.s + ' · ' + kc(c.price) + '</small></div><button class="rm" type="button" data-i="' + i + '">Odebrat</button></li>';
     }).join('');
     $('#cart-empty').hidden = cart.length > 0; $('#cart-sum').textContent = kc(sum); $('#cart-n').textContent = cart.length; $('#checkout').disabled = !cart.length;
   }
-  function openCart(o) { cartEl.hidden = !o; cartBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  function openCart(o) { cartEl.hidden = !o; scrim.hidden = !o; cartBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) $('#cart-x').focus(); }
   cartBtn.addEventListener('click', function () { openCart(cartEl.hidden); });
   $('#cart-x').addEventListener('click', function () { openCart(false); cartBtn.focus(); });
+  scrim.addEventListener('click', function () { openCart(false); });
   $('#cart-list').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) { cart.splice(+b.dataset.i, 1); renderCart(); } });
   $('#add').addEventListener('click', function () {
     var b = this;
-    if (!size) { $('#size-msg').textContent = 'Vyberte velikost.'; var s = $('#sizes'); s.classList.remove('shake'); s.offsetWidth; s.classList.add('shake'); var f = $('.sz:not(:disabled)', s); if (f) f.focus(); return; }
+    if (!size) { $('#size-msg').textContent = 'Vyberte prosím velikost.'; var s = $('#sizes'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); var f = $('.sz:not(:disabled)', s); if (f) f.focus(); return; }
     cart.push({ c: cur, s: size }); renderCart();
-    cartBtn.classList.remove('pop'); cartBtn.offsetWidth; cartBtn.classList.add('pop');
+    cartBtn.classList.remove('pop'); void cartBtn.offsetWidth; cartBtn.classList.add('pop');
     b.classList.add('ok'); $('span', b).textContent = 'Přidáno ✓';
-    setTimeout(function () { b.classList.remove('ok'); $('span', b).textContent = 'Do košíku'; }, 1500);
+    setTimeout(function () { b.classList.remove('ok'); $('span', b).textContent = 'Přidat do košíku'; }, 1500);
     toast('Vlna 01 ' + CW[cur].name + ', velikost ' + size + ' je v košíku');
   });
   $('#checkout').addEventListener('click', function () {
     var b = this; b.disabled = true; b.textContent = 'Chvilku…';
-    setTimeout(function () { b.textContent = 'K pokladně'; b.disabled = false; toast('Ukázka: pokladna tu není, nic se neobjednalo.'); }, 600);
+    setTimeout(function () { b.textContent = 'K pokladně'; b.disabled = false; toast('Ukázka: pokladna tu není, nic se neobjednalo.'); }, 700);
   });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cartEl.hidden) { openCart(false); cartBtn.focus(); } });
-
-  // ---------- tabulka velikostí ----------
   var sd = $('#size-dlg');
   $('#sd-body').innerHTML = SIZES.map(function (s) { return '<tr><td>' + s + '</td><td>' + (22.5 + (s - 36) * .65).toFixed(1).replace('.', ',') + ' cm</td></tr>'; }).join('');
   $('#size-help').addEventListener('click', function () { if (sd.showModal) sd.showModal(); else sd.setAttribute('open', ''); });
   $('#sd-x').addEventListener('click', function () { sd.close ? sd.close() : sd.removeAttribute('open'); });
   sd.addEventListener('click', function (e) { if (e.target === sd) sd.close(); });
 
-  // ---------- čísla ----------
-  if (!RM && 'IntersectionObserver' in window) {
+  // ---------- rozložená bota ----------
+  var tech = $('#tech'), exImgs = $$('#ex img'), exItems = $$('#ex-list li'), exOn = false;
+  var OFF = { laces: -22, upper: -7, mid: 10, out: 21 };
+  function exSrc() { if (!exOn) return; exImgs.forEach(function (im) { im.src = BASE + 'ex/' + CW[cur].id + '-' + im.dataset.l + '.webp'; }); }
+  exImgs.forEach(function (im) { im.style.setProperty('--o', OFF[im.dataset.l]); });
+  function exScroll() {
+    var r = tech.getBoundingClientRect(), span = r.height - innerHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, span)));
+    var e = RM ? (p > .15 ? 1 : 0) : Math.min(1, p / .55), k = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+    exImgs.forEach(function (im) { im.style.setProperty('--e', k.toFixed(4)); });
+    var act = p < .6 ? null : ['laces', 'upper', 'mid', 'out'][Math.min(3, Math.floor((p - .6) / .1))];
+    exItems.forEach(function (li) { li.classList.toggle('on', act === li.dataset.l || (act === null && k > .98 && false)); });
+    exImgs.forEach(function (im) { im.classList.toggle('dim', !!act && im.dataset.l !== act); });
+  }
+  if ('IntersectionObserver' in window) { var eo = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { exOn = true; exSrc(); eo.disconnect(); } }, { rootMargin: '600px' }); eo.observe(tech); } else { exOn = true; exSrc(); }
+  addEventListener('scroll', exScroll, { passive: true });
+
+  // ---------- hlavička, odhalování, čísla ----------
+  var top = $('#top'), hero = $('#hero');
+  function onSc() { top.classList.toggle('solid', scrollY > hero.offsetHeight - 80); }
+  addEventListener('scroll', onSc, { passive: true });
+  if ('IntersectionObserver' in window && !RM) {
+    var ro = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vis'); ro.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(function (el) { ro.observe(el); });
     var fo = new IntersectionObserver(function (en) {
       en.forEach(function (x) {
         if (!x.isIntersecting) return; fo.unobserve(x.target);
         var el = x.target, end = +el.dataset.count, t0 = performance.now();
-        (function tick(t) { var k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })(t0);
+        (function tick(t) { var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })(t0);
       });
     }, { threshold: .6 });
     $$('[data-count]').forEach(function (f) { f.textContent = '0'; fo.observe(f); });
-  }
+    var navA = $$('.nav a'), so = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) navA.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + x.target.id ? 'true' : 'false'); }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['koupit', 'tech', 'recenze', 'kolekce'].forEach(function (id) { so.observe($('#' + id)); });
+  } else $$('.rv').forEach(function (el) { el.classList.add('vis'); });
 
-  paintBg(CW[0].v.bg); applyVars(CW[0].v); setInfo(); renderCart(); alignWord();
-  var top = $('#top'); function onSc() { top.classList.toggle('solid', scrollY > 8); } addEventListener('scroll', onSc, { passive: true }); onSc();
-  addEventListener('resize', alignWord);
-  if (d.fonts && d.fonts.ready) d.fonts.ready.then(alignWord);
+  setColor(0, true); renderCart(); onSc(); exScroll(); kick();
 })();

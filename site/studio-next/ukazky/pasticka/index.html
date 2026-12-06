@@ -3,63 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pastička – vzorový web | EasyForLife</title>
-<meta name="description" content="Smyšlené italské bistro Pastička z Plzně – těstoviny, pizza a risotto na otočném prkénku. Ukázka webu od EasyForLife.">
+<title>Pastička – italské bistro v Plzni | ukázka EasyForLife</title>
+<meta name="description" content="Pastička, smyšlené italské bistro z Plzně: carbonara, neapolská pizza, risotto, lasagne a tiramisù na otočném podnosu. Rezervace stolu i objednávka s sebou. Vzorový web studia EasyForLife.">
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://easyforlife.cz/ukazky/pasticka/">
 <meta name="theme-color" content="#F2792F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Pastička – italské bistro v Plzni">
+<meta property="og:description" content="Pět jídel na otočném podnosu. Vzorový web studia EasyForLife.">
+<meta property="og:url" content="https://easyforlife.cz/ukazky/pasticka/">
+<meta property="og:image" content="https://easyforlife.cz/s/img/demo-pasticka.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/ukazky/pasticka/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/ukazky/pasticka/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ukazky/pasticka/style.css?v=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23E6B074' stroke='%231F1A2E' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='20' r='10' fill='%23F5D47C'/%3E%3Cpath d='M14 20c2-5 10-5 12 0' stroke='%23C08528' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-<script src="/ukazky/pasticka/dishes.js?v=1" defer></script>
-<script src="/ukazky/pasticka/app.js?v=1" defer></script>
+<link rel="preload" as="image" imagesrcset="/ukazky/pasticka/img/tray-1200.webp 1200w, /ukazky/pasticka/img/tray-1400.webp 1400w, /ukazky/pasticka/img/tray-2000.webp 2000w" imagesizes="(max-width: 899px) 170vw, 118vh" fetchpriority="high">
+<link rel="stylesheet" href="/ukazky/pasticka/style.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23F2792F'/%3E%3Cpath d='M11 21c3-7 15-7 18 0M13 25c3-4 11-4 14 0M15 17c2-3 8-3 10 0' stroke='%231F1A2E' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pastička","servesCuisine":"Italská","priceRange":"119–259 Kč","address":{"@type":"PostalAddress","streetAddress":"Pražská 18","addressLocality":"Plzeň","postalCode":"301 00","addressCountry":"CZ"},"openingHours":["Tu-Th 11:00-22:00","Fr-Sa 11:00-23:00","Su 12:00-21:00"],"acceptsReservations":true,"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"312"},"description":"Smyšlené bistro – ukázka webu studia EasyForLife."}</script>
+<script src="/ukazky/pasticka/app.js?v=2" defer></script>
 </head>
 <body>
-<div class="bgfx" id="bgfx" aria-hidden="true"></div>
 <div class="studio" role="note">
   <span>Ukázka studia EasyForLife · smyšlená značka</span>
   <a href="/ukazky/">← Všechny ukázky</a>
   <a href="/poptavka/?sluzba=webdesign&amp;styl=pasticka">Chci podobný web</a>
 </div>
-
-<a class="skip" href="#menu">Přeskočit na celé menu</a>
+<a class="skip" href="#menu">Přeskočit na menu</a>
 
 <header class="top" id="top">
-  <a class="logo" href="#tour" aria-label="Pastička – na začátek">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="currentColor" opacity=".18"/><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 21c3-7 15-7 18 0M13 25c3-4 11-4 14 0M15 17c2-3 8-3 10 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+  <a class="logo" href="#uvod" aria-label="Pastička – na začátek">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11 21c3-7 15-7 18 0M13 25.5c3-4 11-4 14 0M15 16.5c2-3 8-3 10 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
     <span>Pastička</span>
   </a>
-  <nav aria-label="Hlavní navigace">
+  <nav class="nav" id="nav" aria-label="Hlavní navigace">
     <a href="#menu">Menu</a>
-    <a href="#nas">Pec a lidé</a>
+    <a href="#pribeh">Pec a lidé</a>
+    <a href="#recenze">Recenze</a>
     <a href="#kde">Kde jsme</a>
   </nav>
-  <button class="bag-btn" id="bag-btn" type="button" aria-controls="bag" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">Objednávka, položek: </span><b id="bag-n">0</b></button>
-  <button class="btn btn-a btn-s" type="button" data-res>Rezervace</button>
+  <button class="bag-btn" id="bag-btn" type="button" aria-controls="bag" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">Objednávka s sebou, položek: </span><b id="bag-n">0</b></button>
+  <button class="btn btn-a btn-s top-res" type="button" data-res>Rezervace</button>
 </header>
 
 <main>
-  <section class="tour" id="tour" aria-roledescription="karusel" aria-label="Jídla na otočném prkénku">
+  <!-- ÚVOD: otočný podnos -->
+  <section class="tour" id="uvod" aria-roledescription="karusel" aria-label="Pět jídel na otočném podnosu">
     <div class="stage" id="stage">
+      <div class="paint" id="paint" aria-hidden="true"></div>
       <h1 class="sr-only">Pastička – italské bistro v Plzni</h1>
-      <p class="kicker">Italské bistro · Plzeň</p>
       <div class="word" id="word" aria-hidden="true"></div>
       <div class="floats" id="floats" aria-hidden="true"></div>
-      <div class="board" id="board">
-        <div class="spin" id="spin"></div>
-        <div class="light" aria-hidden="true"></div>
+      <div class="tray-wrap" id="trayWrap">
+        <div class="tray" id="tray">
+          <img id="trayImg" src="/ukazky/pasticka/img/tray-1200.webp" srcset="/ukazky/pasticka/img/tray-1200.webp 1200w, /ukazky/pasticka/img/tray-1400.webp 1400w, /ukazky/pasticka/img/tray-2000.webp 2000w" sizes="(max-width: 899px) 170vw, 118vh" width="2000" height="2000" alt="" fetchpriority="high" decoding="async">
+        </div>
+        <button class="tray-hit" id="trayHit" type="button" aria-label="Otočit podnos na další jídlo"></button>
       </div>
       <div class="floats front" id="floats2" aria-hidden="true"></div>
 
-      <div class="info" id="info">
-        <p class="num"><b id="num">01</b><span> / 05</span></p>
+      <div class="info" id="info" aria-live="polite">
+        <p class="kicker">Italské bistro · Plzeň</p>
+        <p class="num"><b id="num">01</b><span>/ 05</span></p>
         <h2 id="dname">Spaghetti alla carbonara</h2>
-        <p class="desc" id="ddesc">Guanciale, žloutky, pecorino a čerstvě mletý pepř. Bez smetany, tak jak se to v Římě dělá.</p>
+        <p class="desc" id="ddesc"></p>
         <ul class="tags" id="dtags" aria-label="Suroviny"></ul>
         <div class="buy">
           <p class="price" id="dprice">239 Kč</p>
-          <button class="btn btn-a" type="button" id="order">Objednat</button>
-          <button class="btn btn-b" type="button" data-res>Rezervace</button>
+          <button class="btn btn-a" type="button" id="order"><span>Objednat s sebou</span></button>
+          <button class="btn btn-b" type="button" data-res>Rezervovat stůl</button>
         </div>
       </div>
 
@@ -68,69 +79,111 @@
         <ol class="dots" id="dots" aria-label="Vyberte jídlo"></ol>
         <button class="arr" id="next" type="button" aria-label="Další jídlo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <p class="hint" id="hint"><span class="mouse" aria-hidden="true"></span><span class="hint-d">Rolujte, táhněte prkénko nebo použijte šipky</span><span class="hint-m">Rolujte nebo přejeďte prstem do strany</span></p>
-      <p class="sr-only" id="announce" aria-live="polite"></p>
+      <p class="hint" aria-hidden="true"><span class="mouse"></span><span class="hint-d">Rolujte nebo táhněte podnos</span><span class="hint-m">Rolujte nebo přejeďte prstem</span></p>
     </div>
   </section>
 
-  <section class="menu" id="menu" aria-labelledby="h-menu">
+  <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Pasta fresca</span><i>✺</i><span>Pizza napoletana</span><i>✺</i><span>Risotto</span><i>✺</i><span>Lasagne della nonna</span><i>✺</i><span>Dolci</span><i>✺</i><span>Pasta fresca</span><i>✺</i><span>Pizza napoletana</span><i>✺</i><span>Risotto</span><i>✺</i><span>Lasagne della nonna</span><i>✺</i><span>Dolci</span><i>✺</i></div></div>
+
+  <!-- MENU -->
+  <section class="sec menu" id="menu" aria-labelledby="h-menu">
     <div class="wrap">
-      <p class="eyebrow">Na prkénku dnes</p>
-      <h2 id="h-menu">Celé menu</h2>
-      <p class="lead">Pět jídel, žádný dlouhý lístek. Těsto zraje dva dny, omáčky vaříme ráno a co dojde, dojde.</p>
-      <ul class="menu-list" id="menu-list">
-        <li data-k="0"><span class="thumb"></span><div><h3>Spaghetti alla carbonara</h3><p>Guanciale, žloutky, pecorino romano, pepř</p></div><b>239 Kč</b></li>
-        <li data-k="1"><span class="thumb"></span><div><h3>Pizza Basilico</h3><p>Rajčata San Marzano, fior di latte, bazalka, olivový olej</p></div><b>219 Kč</b></li>
-        <li data-k="2"><span class="thumb"></span><div><h3>Risotto ai funghi</h3><p>Carnaroli, hříbky, parmazán, petržel</p></div><b>259 Kč</b></li>
-        <li data-k="3"><span class="thumb"></span><div><h3>Lasagne della nonna</h3><p>Ragù z hovězího, bešamel, parmazán</p></div><b>249 Kč</b></li>
-        <li data-k="4"><span class="thumb"></span><div><h3>Tiramisù</h3><p>Mascarpone, piškoty, espresso, kakao</p></div><b>119 Kč</b></li>
-      </ul>
+      <header class="sec-h">
+        <p class="eyebrow">Na podnosu dnes</p>
+        <h2 id="h-menu">Pět jídel. <em>Žádný dlouhý lístek.</em></h2>
+        <p class="lead">Těsto zraje dva dny, omáčky vaříme ráno a co dojde, dojde. Všechno si můžete vzít i s sebou.</p>
+      </header>
+      <ul class="bento" id="bento"></ul>
+      <p class="allergens">Alergeny vám rádi řekneme u stolu. Bezlepkové těstoviny máme na požádání, pizzu bohužel ne.</p>
     </div>
   </section>
 
-  <section class="nas" id="nas" aria-labelledby="h-nas">
-    <div class="wrap nas-in">
-      <div>
+  <!-- PŘÍBĚH -->
+  <section class="sec story" id="pribeh" aria-labelledby="h-story">
+    <div class="wrap story-in">
+      <figure class="story-pic rv">
+        <div class="disc" aria-hidden="true"></div>
+        <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#circ">pec na dřevo · 450 °C · 90 vteřin · pec na dřevo · 450 °C ·</textPath></text></svg>
+        <img src="/ukazky/pasticka/img/dish-basilico-1200.webp" srcset="/ukazky/pasticka/img/dish-basilico-720.webp 720w, /ukazky/pasticka/img/dish-basilico-1200.webp 1200w" sizes="(max-width: 899px) 92vw, 46vw" width="1200" height="900" alt="Pizza Basilico s mozzarellou a bazalkou na bílém talíři" loading="lazy" decoding="async">
+      </figure>
+      <div class="story-txt rv">
         <p class="eyebrow">Pec a lidé</p>
-        <h2 id="h-nas">Malá kuchyně, velká pec</h2>
-        <p>Pastičku jsme otevřeli v bývalé tiskárně kousek od náměstí. Je tu dvanáct stolů, jedna pec na dřevo a kuchař, který se učil u babičky v&nbsp;Kalábrii. Proto se tu nespěchá.</p>
+        <h2 id="h-story">Malá kuchyně, <em>velká pec</em></h2>
+        <p>Pastičku jsme otevřeli v bývalé tiskárně kousek od náměstí. Je tu dvanáct stolů, jedna pec na dřevo a kuchař Marco, který se učil u babičky v Kalábrii. Proto se tu nespěchá.</p>
+        <p>Mouku vozíme z Neapole, rajčata ze Sarna a bazalku pěstujeme na dvorku. Všechno ostatní je z trhu na Republice.</p>
+        <ul class="facts">
+          <li><b><span data-count="450">450</span> °C</b><span>v peci na dřevo</span></li>
+          <li><b><span data-count="48">48</span> h</b><span>zraje těsto</span></li>
+          <li><b><span data-count="12">12</span></b><span>stolů, radši si rezervujte</span></li>
+        </ul>
       </div>
-      <ul class="facts">
-        <li><b data-count="450">450</b><span>°C v peci na dřevo</span></li>
-        <li><b data-count="48">48</b><span>hodin zraje těsto</span></li>
-        <li><b data-count="12">12</b><span>stolů, radši si rezervujte</span></li>
-      </ul>
     </div>
   </section>
 
-  <section class="kde" id="kde" aria-labelledby="h-kde">
-    <div class="wrap kde-in">
-      <div>
-        <p class="eyebrow">Kde jsme</p>
-        <h2 id="h-kde">Pražská 18, Plzeň</h2>
-        <p class="now" id="now">Út–Ne 11–22 h, v pondělí peče jen chleba.</p>
-        <dl class="hours"><div><dt>Úterý–čtvrtek</dt><dd>11–22 h</dd></div><div><dt>Pátek–sobota</dt><dd>11–23 h</dd></div><div><dt>Neděle</dt><dd>12–21 h</dd></div></dl>
-        <p><button class="btn btn-a" type="button" data-res>Rezervovat stůl</button></p>
+  <!-- SUROVINY -->
+  <section class="sec pantry" aria-labelledby="h-pantry">
+    <div class="wrap">
+      <header class="sec-h center">
+        <p class="eyebrow">Ze spíže</p>
+        <h2 id="h-pantry">Suroviny, za které se <em>nestydíme</em></h2>
+      </header>
+      <ul class="pantry-grid" id="pantry"></ul>
+    </div>
+  </section>
+
+  <!-- RECENZE -->
+  <section class="sec reviews" id="recenze" aria-labelledby="h-rev">
+    <div class="wrap">
+      <header class="sec-h rev-h">
+        <div>
+          <p class="eyebrow">Recenze</p>
+          <h2 id="h-rev">Co o nás <em>říkají hosté</em></h2>
+        </div>
+        <div class="score" aria-label="Průměrné hodnocení 4,9 z 5 z 312 recenzí"><b>4,9</b><span class="stars" aria-hidden="true">★★★★★</span><small>312 recenzí</small></div>
+      </header>
+      <div class="rev-row" tabindex="0" aria-label="Recenze, posouvejte do strany">
+        <figure class="rev rv"><span class="stars" aria-label="5 z 5">★★★★★</span><blockquote><p>Nejlepší carbonara, jakou jsem mimo Řím jedla. Žádná smetana, jen vajíčko a pecorino. A tiramisù na odchod je povinnost.</p></blockquote><figcaption><b>Klára H.</b> · listopad 2026</figcaption></figure>
+        <figure class="rev rv"><span class="stars" aria-label="5 z 5">★★★★★</span><blockquote><p>Pizza má ten správný nafouklý okraj s puntíky od pece. Rezervace přes web zabrala deset vteřin.</p></blockquote><figcaption><b>Ondřej P.</b> · říjen 2026</figcaption></figure>
+        <figure class="rev rv"><span class="stars" aria-label="4 z 5">★★★★☆</span><blockquote><p>Risotto se dělá 18 minut a je to znát. V pátek bez rezervace nemáte šanci, tak si stůl zamluvte dopředu.</p></blockquote><figcaption><b>Marie a Tomáš</b> · září 2026</figcaption></figure>
       </div>
-      <div class="map" aria-hidden="true">
-        <svg viewBox="0 0 320 240"><rect width="320" height="240" rx="26" fill="#1F1A2E"/><path d="M-10 60h340M-10 170h340M90-10v260M230-10v260" stroke="#fff" stroke-opacity=".1" stroke-width="14"/><path d="M-10 210C80 190 150 230 330 196" stroke="#4A82D6" stroke-width="20" fill="none" opacity=".8"/><rect x="104" y="76" width="112" height="80" rx="10" fill="#F2792F" opacity=".25"/><g class="pin"><circle cx="160" cy="112" r="26" fill="#F2792F" stroke="#fff" stroke-width="4"/><path d="M148 113c3-7 21-7 24 0M151 119c3-4 15-4 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+    </div>
+  </section>
+
+  <!-- KDE -->
+  <section class="sec where" id="kde" aria-labelledby="h-kde">
+    <div class="wrap where-in">
+      <div class="where-txt rv">
+        <p class="eyebrow">Kde jsme</p>
+        <h2 id="h-kde">Pražská 18, <em>Plzeň</em></h2>
+        <p class="now" id="now"><i aria-hidden="true"></i><span>Út–Ne 11–22 h, v pondělí peče jen chleba.</span></p>
+        <dl class="hours"><div><dt>Úterý–čtvrtek</dt><dd>11–22 h</dd></div><div><dt>Pátek–sobota</dt><dd>11–23 h</dd></div><div><dt>Neděle</dt><dd>12–21 h</dd></div><div><dt>Pondělí</dt><dd>zavřeno</dd></div></dl>
+        <p class="where-cta"><button class="btn btn-a" type="button" data-res>Rezervovat stůl</button><a class="btn btn-b" href="tel:+420777123456">+420 777 123 456</a></p>
+      </div>
+      <div class="map rv" aria-hidden="true">
+        <svg viewBox="0 0 480 360"><rect width="480" height="360" rx="28" fill="#2A2438"/><g stroke="#fff" stroke-opacity=".07" stroke-width="18" fill="none"><path d="M-20 90h520M-20 250h520M130-20v400M340-20v400"/><path d="M-20 40 500 320" stroke-width="10"/></g><path d="M-20 316C120 286 230 346 500 300" stroke="#4A82D6" stroke-width="26" fill="none" opacity=".75"/><rect x="152" y="110" width="166" height="118" rx="14" fill="#F2792F" opacity=".22"/><text x="236" y="250" fill="#fff" fill-opacity=".45" font-size="13" text-anchor="middle" font-family="sans-serif">nám. Republiky</text><g class="pin"><circle cx="236" cy="168" r="30" fill="#F2792F" stroke="#FFF8EE" stroke-width="5"/><path d="M223 170c4-8 22-8 26 0M226 176c3-4 17-4 20 0M228 164c3-4 13-4 16 0" stroke="#1F1A2E" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p class="foot-logo">Pastička</p>
-  <address>Pastička s.r.o. · Pražská 18, 301&nbsp;00 Plzeň · <a href="mailto:stul@pasticka.example">stul@pasticka.example</a></address>
-  <p class="foot-small">Pastička je smyšlená značka. Jména, jídla, ceny, adresa i e-mail jsou vymyšlené pro ukázku studia EasyForLife. Všechny ilustrace jídel jsou vlastní kresba.</p>
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-logo">Pastička</p>
+      <address>Pastička s.r.o. · Pražská 18, 301&nbsp;00 Plzeň<br><a href="mailto:stul@pasticka.example">stul@pasticka.example</a> · <a href="tel:+420777123456">+420 777 123 456</a></address>
+    </div>
+    <nav aria-label="Patička"><a href="#menu">Menu</a><a href="#pribeh">Pec a lidé</a><a href="#recenze">Recenze</a><a href="#kde">Kde jsme</a></nav>
+  </div>
+  <p class="foot-small wrap">Pastička je smyšlená značka. Jména, jídla, ceny, recenze, adresa i e-mail jsou vymyšlené pro ukázku studia EasyForLife. Jídla jsou 3D modely z Blenderu, žádné cizí fotky.</p>
 </footer>
 
-<aside class="bag" id="bag" aria-label="Objednávka" hidden>
+<aside class="bag" id="bag" aria-label="Objednávka s sebou" hidden>
   <div class="bag-h"><h2>Objednávka s sebou</h2><button class="x" type="button" id="bag-x" aria-label="Zavřít objednávku">×</button></div>
   <ul class="bag-list" id="bag-list"></ul>
-  <p class="bag-empty" id="bag-empty">Zatím nic. Klikněte u jídla na Objednat.</p>
-  <div class="bag-f"><p>Celkem <b id="bag-sum">0 Kč</b></p><button class="btn btn-a" type="button" id="bag-send" disabled>Odeslat objednávku</button></div>
+  <p class="bag-empty" id="bag-empty">Zatím nic. U jídla klikněte na Objednat.</p>
+  <div class="bag-f"><p>Celkem <b id="bag-sum">0 Kč</b></p><p class="bag-note">Vyzvednutí za 20 minut · platba na místě</p><button class="btn btn-a" type="button" id="bag-send" disabled>Odeslat objednávku</button></div>
 </aside>
+<div class="scrim" id="scrim" hidden></div>
 
 <dialog class="res" id="res" aria-labelledby="res-h">
   <form id="res-form" novalidate>
@@ -155,6 +208,7 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<noscript><style>.word,.floats,.ctrl,.hint{display:none}.board{display:none}.tour{height:auto}.stage{position:static;height:auto}</style></noscript>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+<noscript><style>.word,.floats,.ctrl,.hint{display:none}.tour{height:auto}.stage{position:relative;height:100svh}</style></noscript>
 </body>
 </html>

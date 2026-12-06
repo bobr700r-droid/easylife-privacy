@@ -179,10 +179,10 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
          text="Kreslená zelenina sleduje kurzor očima a semínko v košíku vyklíčí. E-shop s kalendářem výsevu a dopravou zdarma nad 500 Kč."),
     dict(id="lizanda", name="Lízanda", kind="Zmrzlinárna, Kroměříž", style="Barevné bloky", shop=False, c="#ff5fa2",
          text="Velké kulaté písmo, sytě barevné bloky a pohyb na pružinkách. Kornout si návštěvník složí sám a cena se počítá při každém kopečku."),
-    dict(id="pasticka", name="Pastička", kind="Italské bistro, Plzeň", style="Otočné prkénko", shop=False, c="#F2792F",
-         text="Prkénko s jídly se při rolování otočí a s každým jídlem se přebarví celá stránka. Rezervace stolu i objednávka s sebou přímo na webu."),
-    dict(id="odraz", name="Odraz", kind="Běžecké boty", style="Produktová stránka", shop=True, c="#7A5CF0",
-         text="Obří nápis, bota se naklání za myší a s každou barvou se přebarví celá stránka. Velikosti podle skladu, košík a bota rozložená na vrstvy."),
+    dict(id="pasticka", name="Pastička", kind="Italské bistro, Plzeň", style="3D podnos z Blenderu", shop=False, c="#F2792F",
+         text="Pět jídel jako fotorealistické 3D rendery z Blenderu na otočném podnosu. Při rolování se podnos točí a s každým jídlem se přebarví celá stránka. Rezervace stolu i objednávka s sebou."),
+    dict(id="odraz", name="Odraz", kind="Běžecké boty", style="360° produkt z Blenderu", shop=True, c="#7A5CF0",
+         text="Bota jako 3D model z Blenderu, kterou otočíte o 360° tažením i rolováním. Pět barev přebarví celou stránku, velikosti podle skladu, košík a bota rozložená na vrstvy."),
 ]
 
 # ---------- stránky ----------
