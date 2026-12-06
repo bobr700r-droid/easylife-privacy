@@ -1,5 +1,6 @@
 """Odraz Vlna 01 – běžecká bota modelovaná skriptem (Blender 5, Cycles).
-Použití: Blender -b -P shoe.py -- MODE COLOR OUT [W H SAMPLES FRAMES]
+Použití: Blender -b -P shoe.py -- MODE COLOR OUT [W H SAMPLES FRAMES ANGLE ONLY]
+ONLY (turntable): all | odd – jen liché snímky (zdvojnásobení hustoty: sudé = snímky poloviční sekvence)
 MODE: still | turntable | explode
 """
 import sys, os, math, random
@@ -17,6 +18,7 @@ RH = int(argv[4]) if len(argv) > 4 else 800
 SAMP = int(argv[5]) if len(argv) > 5 else 96
 FRAMES = int(argv[6]) if len(argv) > 6 else 48
 ANGLE = float(argv[7]) if len(argv) > 7 else -28.0
+ONLY = argv[8] if len(argv) > 8 else 'all'
 
 
 def hx(h):
@@ -593,6 +595,8 @@ if MODE == 'still':
 elif MODE == 'turntable':
     os.makedirs(OUT, exist_ok=True)
     for f in range(FRAMES):
+        if ONLY == 'odd' and f % 2 == 0:
+            continue
         root.rotation_euler.z = math.radians(ANGLE) + 2 * math.pi * f / FRAMES
         sc.render.filepath = os.path.join(OUT, '%02d.png' % f)
         bpy.ops.render.render(write_still=True)

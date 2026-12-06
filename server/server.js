@@ -39,7 +39,9 @@ function send(req, res, file, status = 200) {
   let body = fs.readFileSync(file);
   const etag = 'W/"' + crypto.createHash("sha1").update(body).digest("base64url").slice(0, 20) + '"';
   const headers = { "content-type": TYPES[ext] || "application/octet-stream",
-    "cache-control": ext === ".html" || ext === ".xml" ? "public, max-age=300" : "public, max-age=86400",
+    // atlasy snímků ukázek (img/atlas/…?v=N) se pod danou verzí nemění → rok + immutable; ostatní den
+    "cache-control": ext === ".html" || ext === ".xml" ? "public, max-age=300"
+      : /\/img\/atlas\/[^?]+\?v=[\w.-]+$/.test(req.url || "") && status === 200 ? "public, max-age=31536000, immutable" : "public, max-age=86400",
     "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", vary: "accept-encoding", etag,
     ...(ext === ".html" ? { "content-security-policy": cspFor(body, etag), "x-frame-options": "DENY" } : {}),
     ...(isHttps(req) ? { "strict-transport-security": "max-age=15552000; includeSubDomains" } : {}),
