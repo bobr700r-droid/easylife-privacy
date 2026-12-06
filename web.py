@@ -328,7 +328,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.14.31"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.15.0"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -835,6 +835,9 @@ background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gra
 @media (max-width:560px){.t-tall{grid-row:span 1}.t-tall .app-icon{width:52px;height:52px}.t-tall h3{font-size:1.1rem}.t-tall p{-webkit-line-clamp:2}}
 .tile-foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:2px}.tile-foot .priv{margin:0}
 .webl{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:800;color:var(--ink);text-decoration:none}.webl:hover{text-decoration:underline}.webl .ico,.btn .ico{width:16px;height:16px}
+.tstl{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:800;color:color-mix(in srgb,var(--c,var(--ink)) 65%,var(--ink));text-decoration:none;padding:3px 9px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--c,var(--ink)) 45%,transparent);transition:background .2s,color .2s,transform .2s}
+.tstl .ico{width:14px;height:14px}.tstl:hover{background:var(--c,var(--ink));color:#fff;transform:translateY(-1px)}.tstl:active{transform:scale(.96)}
+.tstb .ico{width:16px;height:16px}
 .chip.acc{background:color-mix(in oklab,var(--c,var(--blue)) 18%,var(--surface));font-size:.72rem;padding:3px 9px;box-shadow:none}
 .chip.acc::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E") center/contain no-repeat}
 .app-head .chip.acc{font-size:.85rem;padding:6px 12px}
@@ -1094,7 +1097,8 @@ class Site:
         tf = "testflight.apple.com" in st
         if not st and a["site"].get("status") == "testflight":  # bez veřejného odkazu: žádost o pozvánku e-mailem
             subj = urllib.parse.quote(f'TestFlight – {a["name"]}')
-            apple = (f'<a class="store" href="mailto:{CONTACT}?subject={subj}" rel="noopener"><small>{t("st_beta", lang)}</small>'
+            ask = f'/testovani/?app={urllib.parse.quote(a["id"])}' if lang == "cs" else f'mailto:{CONTACT}?subject={subj}'  # česky formulář přihlášky
+            apple = (f'<a class="store" href="{ask}" rel="noopener"><small>{t("st_beta", lang)}</small>'
                      f'<b>TestFlight</b><em>{t("st_invite", lang)}</em></a>')
         else:
             apple = btn(st, t("st_beta" if tf else "st_get", lang), "TestFlight" if tf else "App Store", t("soon", lang))
@@ -1121,7 +1125,13 @@ class Site:
         return (f'<article class="tile {size} rv" style="--c:{self.color(a)};--rd:{k * 60}ms">{big}'
                 f'<div class="tile-top">{self.app_icon(a, 132 if size == "t-big" else 64)}<div class="status">{self.status(a, lang)}</div></div>'
                 f'<div class="tile-body"><h3><a href="{url(lang, a["id"])}">{esc(a["name"])}</a></h3><p>{esc(a["tagline"][lang])}</p>'
-                f'<div class="tile-foot">{self.sep_chip(a, lang)}{self.account(a, lang)}{self.web_btn(a, lang, "webl")}{self.privacy_link(a, lang, "priv")}</div></div></article>')
+                f'<div class="tile-foot">{self.sep_chip(a, lang)}{self.account(a, lang)}{self.web_btn(a, lang, "webl")}{self.privacy_link(a, lang, "priv")}{self.test_link(a, lang)}</div></div></article>')
+
+    def test_link(self, a, lang, cls="tstl"):
+        """Chci testovat → formulář /testovani/ s předvyplněnou appkou (jen česky – formulář a zpracování jsou české, Mainhub 1.87.0)."""
+        if lang != "cs":
+            return ""
+        return f'<a class="{cls}" style="--c:{self.color(a)}" href="/testovani/?app={urllib.parse.quote(a["id"])}">{icon("check")}Chci testovat</a>'
 
     def bento(self, apps, lang, featured=True):
         """Velikosti dlaždic tak, aby 4sloupcová mřížka vyšla bez děr: první velká, zbytek doplnit širokými."""
@@ -1753,7 +1763,7 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                 f'<div class="fly-layer small" aria-hidden="true">{fly}</div><div class="wrap">'
                 f'<a class="back" href="{url(lang)}#{anchor}">{icon("arrow-left")}{t("back", lang)}</a>'
                 f'<div class="app-head"><div><a class="fam-chip" style="--fc:{fc}" href="{url(lang)}#{anchor}">{icon(a["family"])}{fam_name}</a>'
-                f'<h1>{esc(a["name"])}</h1><p class="tag">{esc(a["tagline"][lang])}</p><div class="actions">{self.web_btn(a, lang)}{self.status(a, lang)}{self.sep_chip(a, lang)}{self.account(a, lang)}{web}</div>{self.stores(a, lang)}{mac}{plats}</div>'
+                f'<h1>{esc(a["name"])}</h1><p class="tag">{esc(a["tagline"][lang])}</p><div class="actions">{self.web_btn(a, lang)}{self.status(a, lang)}{self.sep_chip(a, lang)}{self.account(a, lang)}{web}{self.test_link(a, lang, "btn tstb")}</div>{self.stores(a, lang)}{mac}{plats}</div>'
                 f'<div class="hero-icon">{self.app_icon(a, 300).replace(" loading=\"lazy\"", "")}</div></div></div></section>')
         body += f'<div class="wrap" style="--c:{c}"><article class="detail"><div class="desc rv">{desc}</div>'
         if a["id"] == "cifernikar":
@@ -1775,7 +1785,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             body += self.newsletter(lang, a, android="iOS" in pl)
         if not a.get("store") and not s.get("released"):  # released: vydané mimo obchody (Ke stažení), bez „brzy vydáme“
             tf = s.get("status") == "testflight"
-            ask = f' <a href="mailto:{CONTACT}?subject={esc(a["name"])}%20%E2%80%93%20testov%C3%A1n%C3%AD">{CONTACT}</a>' if tf else ""
+            ask = (f' <a href="/testovani/?app={urllib.parse.quote(a["id"])}">Přihlásit se k testování</a>' if lang == "cs"
+                   else f' <a href="mailto:{CONTACT}?subject={esc(a["name"])}%20%E2%80%93%20testov%C3%A1n%C3%AD">{CONTACT}</a>') if tf else ""
             body += f'<p class="note">{icon("check")}<span>{t("tf_note" if tf else "dev_note", lang)}{ask}</span></p>'
         body += "</article></div>" + self.schema(a, lang)
         if others:

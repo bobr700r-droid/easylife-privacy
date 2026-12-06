@@ -384,9 +384,61 @@ def p_cenik(site, s):
 def p_appky(site, s):
     n = len([a for a in site.apps if not a.get("separate")])
     body = (top(X.H["apps_k"][0].format(n=n), "Appky, které sami používáme.", X.H["apps_p"][0], "", "sami používáme.")
-            + '<div class="wrap"><p class="x-act"><a class="x-link" href="/ke-stazeni/">Ke stažení</a><a class="x-link" href="/podpora/">Podpora</a></p></div>'
+            + '<div class="wrap"><div class="t-cta rv"><div><p class="x-k">Testování</p><h2>Chcete appky zkoušet dřív než ostatní?</h2>'
+              '<p>Přihlaste se k testování. Na iPhonu, iPadu a Macu přes TestFlight, na Windows a Androidu odkazem ke stažení.</p></div>'
+              f'{btn("Přihlásit se k testování", "/testovani/", "t-big")}</div>'
+              '<p class="x-act"><a class="x-link" href="/ke-stazeni/">Ke stažení</a><a class="x-link" href="/podpora/">Podpora</a></p></div>'
             + _REST.get("cs", ""))
     return body, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": s["title"], "url": f"{CZ}/appky/", "publisher": ORG}]
+
+TESTERI_URL = "https://hub.luksafoto.cz/api/testeri/prihlaska"  # Mainhub 1.87.0 (server/testeri.js), CORS jen easyforlife.cz
+T_PLATFORMS = [("iphone", "iPhone"), ("ipad", "iPad"), ("mac", "Mac"), ("windows", "Windows"), ("android", "Android")]
+
+def tester_apps(site):
+    """Appky do formuláře testování: katalog EasyLife (česky) + appky jen ke stažení, které v katalogu nejsou (Herna, Dosah…)."""
+    out = [(a["id"], a["name"], site.color(a)) for a in site.apps]
+    ids, names = {i for i, _, _ in out}, {n.lower() for _, n, _ in out}
+    try:
+        extra = [x for x in site.dl_apps() if x.get("ok") and x["id"] not in ids and x["name"].lower() not in names]  # Ciferníkář pro Windows = táž appka
+    except Exception:  # bez sítě / GitHubu – formulář i tak s katalogem
+        extra = []
+    out += [(x["id"], x["name"], "#5d5850") for x in extra]
+    return sorted(out, key=lambda x: x[1].lower())
+
+def p_testovani(site, s):
+    plats = "".join(f'<label class="chip"><input type="checkbox" name="platformy" value="{v}"><span>{l}</span></label>' for v, l in T_PLATFORMS)
+    apps = "".join(f'<label class="chip t-app" data-n="{esc(n.lower())}" style="--c:{c}"><input type="checkbox" name="appky" value="{esc(i)}" data-name="{esc(n)}"><span>{esc(n)}</span></label>'
+                   for i, n, c in tester_apps(site))
+    form = (f'<form class="s-form t-form rv" id="testovani" data-action="{TESTERI_URL}" data-mail="{MAIL}" novalidate>'
+            '<label>Jméno a příjmení<input name="jmeno" required autocomplete="name" maxlength="80"></label>'
+            '<label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="120" aria-describedby="t-mail-help"></label>'
+            '<p class="wide t-help" id="t-mail-help">Zadejte e-mail, pod kterým máte <b>Apple ID</b> (iPhone, iPad, Mac) nebo <b>Google účet</b> (Android). '
+            'Na tuhle adresu vám Apple pošle pozvánku do TestFlightu a Google přístup k testovací verzi – s jinou adresou by pozvánka nefungovala.</p>'
+            '<label>Telefon <small>(nepovinné)</small><input name="telefon" type="tel" autocomplete="tel" maxlength="30" placeholder="+420"></label><span class="t-gap" aria-hidden="true"></span>'
+            f'<fieldset class="wide"><legend>Na čem budete testovat? <small>(můžete vybrat víc)</small></legend><div class="chips">{plats}</div></fieldset>'
+            '<fieldset class="wide t-apps-f"><legend>Které appky chcete zkoušet?</legend>'
+            '<div class="t-apps-bar"><label class="chip t-all"><input type="checkbox" name="vse" value="1"><span>Všechny appky</span></label>'
+            '<input class="t-filter" type="search" placeholder="Najít appku…" aria-label="Najít appku" autocomplete="off"><span class="t-count" aria-live="polite"></span></div>'
+            f'<div class="chips t-apps">{apps}</div></fieldset>'
+            '<label class="wide">Poznámka <small>(nepovinné)</small><textarea name="poznamka" rows="3" maxlength="2000" placeholder="Jaký máte telefon nebo počítač, co vás na appce zajímá…"></textarea></label>'
+            '<label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>'
+            '<label class="wide check"><input type="checkbox" name="souhlas" value="1" required><span>Souhlasím se zpracováním uvedených údajů za účelem testování aplikací. '
+            '<a href="/soukromi.html#testovani">Zásady ochrany soukromí</a></span></label>'
+            f'<div class="wide s-send"><button type="submit" class="s-btn">Přihlásit se k testování {S.ico("arrow", "si ar")}</button><p class="s-fmsg" role="status" aria-live="polite"></p></div></form>')
+    thanks = ('<div class="t-thanks" id="t-thanks" tabindex="-1" hidden><span class="t-ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>'
+              '<h2>Děkujeme, přihláška je odeslaná.</h2><p>Jakmile vás přidáme, přijde vám pozvánka přímo od Apple (TestFlight) nebo odkaz ke stažení pro Windows a Android. '
+              'Žádný e-mail od nás teď nečekejte – ozveme se, až bude testovací verze připravená.</p>'
+              '<p class="x-act"><a class="x-link" href="/appky/">Zpět na appky</a><a class="x-link" href="https://testflight.apple.com/" rel="noopener">Co je TestFlight</a></p></div>')
+    side = ('<div class="s-side rv"><h2>Jak testování probíhá</h2><ol>'
+            '<li><b>Pošlete přihlášku.</b> Stačí jméno, e-mail a výběr appek.</li>'
+            '<li><b>Přidáme vás</b> do testovací skupiny. iPhone, iPad a Mac přes TestFlight, Windows a Android odkazem.</li>'
+            '<li><b>Pozvánka přijde od Apple</b> na e-mail vašeho Apple ID. Nainstalujete appku TestFlight a v ní testovací verzi.</li>'
+            '<li><b>Zkoušíte a hlásíte,</b> co nefunguje nebo co by se hodilo. Přímo z TestFlightu, nebo e-mailem.</li></ol>'
+            f'<p>Dotaz? <a href="mailto:{MAIL}">{MAIL}</a></p><p class="s-fine">Údaje použijeme jen k pozvání do testování a ke komunikaci o testovacích verzích. '
+            'Nikomu je neprodáváme, přihlášku na požádání smažeme. Testování je zdarma a kdykoli ho můžete ukončit.</p></div>')
+    body = (top("Testování", "Zkoušejte nové verze jako první.", "Přihlaste se k testování aplikací EasyForLife. Nové funkce dostanete dřív než ostatní a vaše připomínky rozhodnou, co vyjde.", "", "jako první.")
+            + f'<section class="x-sec t-sec"><div class="wrap"><div class="s-form-grid"><div class="t-main">{form}{thanks}</div>{side}</div></div></section>')
+    return body, [{"@context": "https://schema.org", "@type": "WebPage", "name": s["title"], "url": f"{CZ}/testovani/", "publisher": ORG}]
 
 def p_poptavka(site, s):
     body, schema = S.p_poptavka(site, s)
@@ -399,7 +451,7 @@ def tool_css(names):
         return ""
     return "".join(f'<link rel="stylesheet" href="/s/{n}.css?v={_v(S.SRC / (n + ".css"))}">' for n in ["tools", *names])
 
-PAGES = {"ukazky": p_ukazky, "cenik": p_cenik, "appky": p_appky, "poptavka": p_poptavka}
+PAGES = {"ukazky": p_ukazky, "cenik": p_cenik, "appky": p_appky, "poptavka": p_poptavka, "testovani": p_testovani}
 
 def write_pages(site, lang, root, pre, page):
     if lang != "cs":

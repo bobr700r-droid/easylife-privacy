@@ -385,3 +385,42 @@ footer{border-top:1px solid var(--rule)}
 .x-catf .x-btn-c{padding:10px 16px;font-size:.92rem}
 .x-catf .x-btn-c:hover{background:var(--c);border-color:var(--c);color:#fff}
 .x-cats-in{position:relative}
+/* 1.15.0: přihláška k testování (/testovani/) a výzva na /appky/ */
+.t-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin:8px 0 26px;padding:clamp(22px,4vw,40px);border:2px solid var(--ink);background:var(--surface);position:relative;overflow:hidden}
+.t-cta::before{content:"";position:absolute;inset:auto -60px -60px auto;width:180px;height:180px;border-radius:50%;background:var(--acc);opacity:.12;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.t-cta:hover::before{transform:scale(1.35)}
+.t-cta>div{max-width:620px;position:relative}.t-cta h2{font:800 clamp(1.6rem,3.6vw,2.4rem)/1.05 var(--disp);margin:6px 0 10px;letter-spacing:-.02em}.t-cta p{margin:0;color:var(--mute)}
+.t-cta .x-btn.t-big{padding:18px 26px;font-size:1.05rem;position:relative}
+.t-cta .x-btn.t-big:active,.t-form .s-btn:active{transform:scale(.97)}
+.t-sec{padding-top:0}
+.t-form .t-help{margin:-8px 0 0;font-size:.88rem;color:var(--mute);line-height:1.45}
+.t-form .t-gap{display:block}
+@media (max-width:620px){.t-form{grid-template-columns:1fr}.t-form .t-gap{display:none}}
+.t-form fieldset[aria-invalid=true] legend{color:var(--acc)}
+.t-form fieldset[aria-invalid=true] .chip span{border-color:var(--acc)}
+.t-apps-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px}
+.t-form input.t-filter{width:auto;flex:1 1 180px;max-width:280px;padding:8px 12px}
+.t-count{font-size:.86rem;color:var(--mute);font-weight:600}
+.t-apps{max-height:340px;overflow:auto;padding:2px;overscroll-behavior:contain;transition:opacity .25s}
+.t-form.t-every .t-apps{opacity:.45}
+.t-app span{position:relative;padding-left:26px;transition:background .2s,color .2s,border-color .2s}
+.t-app span::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--c)}
+.t-app.t-pre span{border-color:var(--ink)}
+.chip span{transition:background .2s,color .2s,border-color .2s,transform .15s}.chip:active span{transform:scale(.95)}
+.t-all span{border-style:dashed}
+.t-form .s-btn{position:relative}
+.t-form .s-btn:disabled{opacity:.65;cursor:progress}
+.t-form .s-btn.busy::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:t-spin .7s linear infinite}
+@keyframes t-spin{to{transform:rotate(1turn)}}
+.t-form .s-fmsg.ok{color:inherit}
+.t-form.sent{opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+.t-thanks{border:2px solid var(--ink);padding:clamp(24px,4vw,44px);background:var(--surface);outline:none}
+.t-thanks.in{animation:t-in .45s cubic-bezier(.2,.8,.2,1) both}
+.t-thanks h2{font:800 clamp(1.6rem,3.6vw,2.3rem)/1.08 var(--disp);margin:14px 0 10px}.t-thanks p{color:var(--mute);max-width:56ch}
+.t-ok svg{width:56px;height:56px;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.t-ok circle{stroke-dasharray:151;stroke-dashoffset:151;animation:t-draw .6s .1s ease-out forwards}
+.t-ok path{stroke-dasharray:36;stroke-dashoffset:36;animation:t-draw .35s .55s ease-out forwards}
+@keyframes t-draw{to{stroke-dashoffset:0}}
+@keyframes t-in{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.t-ok circle,.t-ok path{stroke-dashoffset:0}}
+.t-form .chip{background:none;padding:0;border:0;border-radius:0;box-shadow:none;font-size:inherit;color:inherit}

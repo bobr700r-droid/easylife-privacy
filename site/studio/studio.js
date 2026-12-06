@@ -38,4 +38,33 @@ fetch(f.dataset.action,{method:'POST',headers:{'content-type':'application/json'
 var body='Typ: '+data.typ.join(', ')+'\nRozpočet: '+data.rozpocet+'\nTermín: '+data.termin+'\nJméno: '+data.jmeno+'\nTelefon: '+data.telefon+'\nFirma: '+data.firma+'\n\n'+data.zprava;
 msg.className='s-fmsg err';msg.textContent=(j&&j.error)||'Odeslání se nepovedlo. ';
 var l=d.createElement('a');l.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);l.textContent='Poslat e-mailem';msg.appendChild(l)})})}
+// přihláška k testování (/testovani/ → Mainhub /api/testeri/prihlaska, CORS jen easyforlife.cz)
+var tf=q('#testovani');
+if(tf){var t1=Date.now(),tp=new URLSearchParams(location.search),pre=(tp.get('app')||'').replace(/[^a-z0-9-]/g,''),src='';
+var all=q('input[name=vse]',tf),boxes=qa('.t-apps input',tf),flt=q('.t-filter',tf),cnt=q('.t-count',tf),tmsg=q('.s-fmsg',tf),tbtn=q('button[type=submit]',tf);
+var count=function(){var n=boxes.filter(function(x){return x.checked}).length;cnt.textContent=all.checked?'všechny appky':n?('vybráno: '+n):'';tf.classList.toggle('t-every',all.checked)};
+if(pre){var pb=boxes.filter(function(x){return x.value===pre})[0];if(pb){pb.checked=true;src=pre;var pl=pb.closest('label');tf.querySelector('.t-apps').insertBefore(pl,tf.querySelector('.t-apps').firstChild);pl.classList.add('t-pre')}}
+boxes.forEach(function(x){x.addEventListener('change',function(){if(x.checked&&all.checked)all.checked=false;count()})});
+all.addEventListener('change',count);
+flt.addEventListener('input',function(){var v=flt.value.trim().toLowerCase();qa('.t-apps .chip',tf).forEach(function(c){c.hidden=!!v&&c.dataset.n.indexOf(v)<0})});
+flt.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()});
+count();
+var tsay=function(t,ok){tmsg.textContent=t;tmsg.className='s-fmsg '+(ok?'ok':'err')};
+tf.addEventListener('submit',function(e){e.preventDefault();
+qa('[aria-invalid]',tf).forEach(function(x){x.removeAttribute('aria-invalid')});
+var plats=qa('input[name=platformy]:checked',tf).map(function(x){return x.value}),apps=boxes.filter(function(x){return x.checked}).map(function(x){return{id:x.value,name:x.dataset.name}});
+var bad=qa('[required]',tf).filter(function(x){return x.type==='checkbox'?!x.checked:!x.value.trim()||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()))});
+if(!plats.length)bad.push(q('input[name=platformy]',tf));
+if(!all.checked&&!apps.length)bad.push(all);
+if(bad.length){bad.forEach(function(x){(x.type==='checkbox'&&x.closest('fieldset')?x.closest('fieldset'):x).setAttribute('aria-invalid','true')});bad[0].focus();
+return tsay(!plats.length&&bad.length===1?'Vyberte prosím, na čem budete testovat.':!all.checked&&!apps.length&&bad.length===1?'Vyberte prosím alespoň jednu appku, nebo Všechny.':'Doplňte prosím zvýrazněná pole.',false)}
+var data={jmeno:tf.jmeno.value.trim(),email:tf.email.value.trim(),telefon:tf.telefon.value.trim(),platformy:plats,appky:all.checked?[]:apps,vse:all.checked,
+poznamka:tf.poznamka.value.trim(),souhlas:tf.souhlas.checked,website:tf.website.value,ts:t1,zdroj:src};
+tbtn.disabled=true;tbtn.classList.add('busy');tsay('Odesílám…',true);
+fetch(tf.dataset.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),credentials:'omit'})
+.then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;return j})})
+.then(function(){var th=q('#t-thanks');tf.classList.add('sent');setTimeout(function(){tf.hidden=true;th.hidden=false;th.classList.add('in');th.focus({preventScroll:true});th.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})},still?0:260)})
+.catch(function(j){tbtn.disabled=false;tbtn.classList.remove('busy');
+tmsg.className='s-fmsg err';tmsg.textContent=(j&&j.error)||'Odeslání se nepovedlo. ';
+if(!(j&&j.error)){var l=d.createElement('a');l.href='mailto:'+tf.dataset.mail+'?subject='+encodeURIComponent('Přihláška k testování')+'&body='+encodeURIComponent('Jméno: '+data.jmeno+'\nE-mail: '+data.email+'\nZařízení: '+plats.join(', ')+'\nAppky: '+(all.checked?'všechny':apps.map(function(a){return a.name}).join(', '))+'\n\n'+data.poznamka);l.textContent='Poslat e-mailem';tmsg.appendChild(l)}})})}
 })();

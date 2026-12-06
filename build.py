@@ -1588,7 +1588,7 @@ SCRIPT = """<script>
 (function(){var b=document.querySelectorAll('.lang button'),a=document.querySelectorAll('[data-lang]');
 function show(l){a.forEach(function(e){e.hidden=e.dataset.lang!==l});b.forEach(function(e){e.setAttribute('aria-pressed',String(e.dataset.for===l))});document.documentElement.lang=l}
 b.forEach(function(e){e.addEventListener('click',function(){show(e.dataset.for)})});
-var n=(navigator.language||'cs').toLowerCase();var h=location.hash;show(h.indexOf('#en')===0?'en':h==='#cs'||h==='#newsletter'||h==='#platby'?'cs':(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en');var t=h.length>3&&document.getElementById(h.slice(1));if(t)t.scrollIntoView()})();
+var n=(navigator.language||'cs').toLowerCase();var h=location.hash;show(h.indexOf('#en')===0?'en':h==='#cs'||h==='#newsletter'||h==='#platby'||h==='#testovani'?'cs':(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en');var t=h.length>3&&document.getElementById(h.slice(1));if(t)t.scrollIntoView()})();
 </script>"""
 
 def page(title, inner, color="#0b7d70", mark="E", brand="EasyForLife", home="index.html"):
@@ -1625,6 +1625,17 @@ NEWSLETTER = [
      "You can unsubscribe at any time via the “Unsubscribe” link in every e-mail (your mail app’s unsubscribe button works too) or by writing to info@luksafoto.cz. Unsubscribing deletes your address from the list."),
 ]
 
+# Přihláška k testování na easyforlife.cz/testovani/ (web 1.15.0) → Mainhub (server/testeri.js), viz studio_next.p_testovani.
+TESTERS = [
+    ("Přihláška k testování aplikací", "Sign-up for app testing"),
+    ("Na stránce easyforlife.cz/testovani/ se můžeš přihlásit k testování nových verzí aplikací EasyForLife. Správcem je {op}. Zpracováváme jméno, e-mail (ten, pod kterým máš Apple ID nebo Google účet – na něj přijde pozvánka do TestFlightu nebo do testování na Google Play), nepovinně telefon, zvolená zařízení (iPhone, iPad, Mac, Windows, Android), vybrané aplikace, poznámku a čas odeslání a souhlasu. Účelem je pozvat tě do testování a komunikovat s tebou o testovacích verzích; právním základem je tvůj souhlas (čl. 6 odst. 1 písm. a GDPR).",
+     "On easyforlife.cz/testovani/ you can sign up to test new versions of the EasyForLife apps. The controller is {op}. We process your name, e-mail (the one used for your Apple ID or Google account – the TestFlight or Google Play testing invitation goes there), optionally your phone, the chosen devices (iPhone, iPad, Mac, Windows, Android), the selected apps, your note and the time of sending and consent. The purpose is to invite you to testing and to communicate about test versions; the legal basis is your consent (Art. 6(1)(a) GDPR)."),
+    ("Přihláška se ukládá na našem vlastním serveru Mainhub (NAS v ČR, EU). Když tě přidáme do TestFlightu, předáme jméno a e-mail společnosti Apple (App Store Connect – Apple je pro TestFlight samostatným správcem, <a href=\"https://www.apple.com/legal/privacy/\">apple.com/legal/privacy</a>); u Androidu obdobně Googlu. Formulář nepoužívá cookies, sledování ani CAPTCHA třetích stran – proti spamu stačí skryté pole a časový limit; IP adresu neukládáme. Automatický e-mail ti po odeslání nepošleme.",
+     "Sign-ups are stored on our own server Mainhub (NAS in Czechia, EU). When we add you to TestFlight, we pass your name and e-mail to Apple (App Store Connect – Apple is an independent controller for TestFlight, <a href=\"https://www.apple.com/legal/privacy/\">apple.com/legal/privacy</a>); for Android likewise to Google. The form uses no cookies, tracking or third-party CAPTCHA – a hidden field and a time limit stop spam; we do not store your IP address. We send no automatic e-mail after you submit."),
+    ("Údaje držíme po dobu testování. Přihlášky, které nevyřídíme, mažeme nejpozději po 12 měsících. Souhlas můžeš kdykoli odvolat a požádat o výmaz, přístup nebo opravu na info@easyforlife.eu nebo info@luksafoto.cz; z TestFlightu se odhlásíš i sám v aplikaci TestFlight. Máš právo podat stížnost u ÚOOÚ (uoou.gov.cz).",
+     "We keep the data for the duration of testing. Sign-ups we do not process are deleted within 12 months at the latest. You can withdraw consent at any time and ask for erasure, access or correction at info@easyforlife.eu or info@luksafoto.cz; you can also leave TestFlight yourself in the TestFlight app. You have the right to lodge a complaint with the Czech DPA (uoou.gov.cz)."),
+]
+
 # Platba kartou na easyforlife.cz (Podpora vývoje, služby) přes Comgate – web.py / platby.py, server/server.js.
 PAYMENTS = [
     ("Platby kartou", "Card payments"),
@@ -1642,7 +1653,8 @@ def index():
         parts.append(f'<article data-lang="{lang}"{" hidden" if lang=="en" else ""}><h1>{("Ochrana soukromí","Privacy")[i]}</h1>'
                      f'<p class="meta">{("Zásady ochrany soukromí aplikací EasyForLife.","Privacy policies of the EasyForLife apps.")[i]}</p><ul class="apps">{items}</ul>'
                      f'<h2 id="{("newsletter", "en-newsletter")[i]}">{NEWSLETTER[0][i]}</h2>' + "".join(f"<p>{x[i].format(op=OPERATOR[i])}</p>" for x in NEWSLETTER[1:])
-                     + f'<h2 id="{("platby", "en-platby")[i]}">{PAYMENTS[0][i]}</h2>' + "".join(f"<p>{x[i].format(op=OPERATOR[i])}</p>" for x in PAYMENTS[1:]) + '</article>')
+                     + f'<h2 id="{("platby", "en-platby")[i]}">{PAYMENTS[0][i]}</h2>' + "".join(f"<p>{x[i].format(op=OPERATOR[i])}</p>" for x in PAYMENTS[1:])
+                     + f'<h2 id="{("testovani", "en-testovani")[i]}">{TESTERS[0][i]}</h2>' + "".join(f"<p>{x[i].format(op=OPERATOR[i])}</p>" for x in TESTERS[1:]) + '</article>')
     return page("EasyForLife – soukromí", "".join(parts))
 
 OUT.mkdir(exist_ok=True)

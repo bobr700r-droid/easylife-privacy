@@ -205,6 +205,8 @@ PAGES = [
          desc="Všechny ceny na jednom místě: weby od 7 900 Kč, e-shopy od 39 000 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
     dict(id="appky", slug="appky", name="Appky", title="Aplikace EasyForLife pro iPhone, iPad a Mac",
          desc="Vlastní aplikace EasyForLife pro každý den: rozpočet, cesty, recepty, léky, garáž a další. Pro iPhone, iPad, Mac a Apple Watch."),
+    dict(id="testovani", slug="testovani", name="Testování", title="Přihláška k testování aplikací – EasyForLife",
+         desc="Vyzkoušejte nové verze aplikací EasyForLife dřív než ostatní. Na iPhonu, iPadu a Macu přes TestFlight, na Windows a Androidu z odkazu. Stačí jméno a e-mail."),
     dict(id="poptavka", slug="poptavka", name="Poptávka", title="Poptávka – EasyForLife",
          desc="Napište, co potřebujete: web, e-shop, aplikaci, animaci, 3D nebo firemní přehled. Do dvou pracovních dnů pošleme nabídku s pevnou cenou a termínem."),
 ]
