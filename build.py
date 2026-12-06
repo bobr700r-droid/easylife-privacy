@@ -1528,6 +1528,22 @@ APPS = [
        ("Verze pro Mac mimo App Store kontroluje novou verzi stažením veřejného seznamu verzí z easyforlife.cz; neposílá žádné údaje o tobě.",
         "The Mac version outside the App Store checks for updates by downloading a public version list from easyforlife.cz; no data about you is sent.")),
     ]),
+  dict(slug="schuzky", name="Schůzky", mark="▶", color="#12B886",
+    tagline=("Videohovory s odkazem pro druhou stranu, naplánované i okamžité schůzky.",
+             "Video calls with a link for the other side, scheduled and instant meetings."),
+    summary=("Schůzky nesbírají žádná data pro autora ani třetí strany, nemají reklamy ani analytiku. Schůzky (název, čas, účastníci, poznámka) se ukládají v tvém zařízení a – když appku propojíš se svým Mainhubem – na tvém vlastním serveru.",
+             "Schůzky collect no data for the author or third parties and have no ads or analytics. Meetings (title, time, participants, note) are stored on your device and – if you connect the app to your own Mainhub – on your own server."),
+    sections=[
+      (("Videohovor", "Video call"),
+       ("Hovor běží na serveru Jitsi Meet – bez Mainhubu na serveru zvoleném v Nastavení (výchozí meet.jit.si, provozuje 8x8 podle svých zásad), s Mainhubem na tvém serveru. Kamera a mikrofon se používají jen během hovoru, ke kterému se sám připojíš; obraz a zvuk appka nenahrává ani neukládá.",
+        "Calls run on a Jitsi Meet server – without Mainhub on the server chosen in Settings (default meet.jit.si, run by 8x8 under its own policy), with Mainhub on your own server. Camera and microphone are used only during a call you join yourself; the app never records or stores video or audio.")),
+      (("Kalendář a Kontakty", "Calendar and Contacts"),
+       ("Kalendář appka čte jen při hledání volného času (zjistí, kdy máš obsazeno) a zapisuje do něj schůzky, když to zapneš. Názvy a podrobnosti tvých událostí nikam neposílá – Mainhubu předá jen začátky a konce obsazených úseků. Z Kontaktů se přenese jen jméno a e-mail účastníků, které sám vybereš.",
+        "The app reads Calendar only to find free time (when you are busy) and writes meetings to it if you turn that on. Your event titles and details are never sent anywhere – Mainhub only receives the start and end of busy periods. From Contacts, only the name and email of participants you pick are used.")),
+      (("Mainhub a odkaz pro druhou stranu", "Mainhub and the guest link"),
+       ("Propojení s Mainhubem je volitelné a jde jen na tvůj vlastní server; přístupový token je v Klíčence zařízení. Odkaz pro druhou stranu obsahuje jen náhodný název místnosti – sdílíš ho sám (Zprávy, e-mail, WhatsApp, QR). Oznámení před schůzkou jsou místní, bez serveru.",
+        "Connecting to Mainhub is optional and goes only to your own server; the access token is kept in the device Keychain. The guest link contains only a random room name – you share it yourself (Messages, email, WhatsApp, QR). Reminders are local notifications, with no server involved.")),
+    ]),
 ]
 
 EXTERNAL = []
