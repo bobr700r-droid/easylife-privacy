@@ -91,15 +91,58 @@ def fixed_box():
 def steps():
     return '<ol class="x-steps">' + "".join(f'<li class="rv" style="--rd:{k * 70}ms"><b>{k + 1}</b><h3>{esc(t)}</h3><p>{esc(p)}</p></li>' for k, (t, p) in enumerate(X.STEPS)) + "</ol>"
 
-def demo_card(d, k, big=False):
-    kind = "E-shop" if d["shop"] else "Web"
-    return (f'<a class="x-demo{" big" if big else ""} rv" style="--c:{d["c"]};--rd:{k % 3 * 70}ms" href="/ukazky/{d["id"]}/">'
-            f'<span class="x-shot">{pic("demo-" + d["id"], f"{kind} {d["name"]}: {d["style"]}")}</span>'
-            f'<span class="x-demo-t"><small>{k + 1:02d} · {esc(d["style"])}</small><b>{esc(d["name"])}</b><em>{kind} · {esc(d["kind"])}</em>'
-            + (f'<span>{esc(d["text"])}</span>' if big else "") + '</span></a>')
+# ---------- galerie vzorových webů (7. 12.: bento mřížka, živé smyčky, filtr) ----------
+# pořadí a velikost dlaždic v mřížce; ukázky, které tu nejsou, se přidají na konec jako „m“
+WG_ORDER = [("odraz", "xl"), ("pasticka", "tall"), ("propadlo", "m"), ("lizanda", "m"), ("bujarka", "m"),
+            ("rastr", "w5"), ("vila-lom", "w7"), ("pomalu", "band")]
+WG_TECH = {  # technologie podle skutečného kódu ukázky
+    "rastr": ["Canvas 2D", "Mřížka a typografie"], "pomalu": ["Košík", "Obálky generované z názvu"],
+    "propadlo": ["WebGL shader", "Kamera řízená scrollem"], "vila-lom": ["Kalkulačka rezervace", "Pomalý pohyb"],
+    "bujarka": ["SVG ilustrace", "Košík", "Kalendář výsevu"], "lizanda": ["Pružinové animace", "Konfigurátor kornoutu"],
+    "pasticka": ["3D rendery z Blenderu", "Rezervace stolu"], "odraz": ["360° model z Blenderu", "Košík a sklad"],
+}
+WG_LOOP = SRC / "img" / "loop"
 
-def demos(big=False):
-    return f'<div class="x-demos{" big" if big else ""}">' + "".join(demo_card(d, k, big) for k, d in enumerate(X.DEMOS)) + "</div>"
+def _wg_items():
+    by = {d["id"]: d for d in X.DEMOS}
+    out = [(by[i], z) for i, z in WG_ORDER if i in by]
+    return out + [(d, "m") for d in X.DEMOS if d["id"] not in dict(WG_ORDER)]
+
+WG_L = {"cs": ("Prohlédnout", "Chci něco podobného"), "sk": ("Pozrieť", "Chcem niečo podobné")}
+
+def wg_tile(d, k, size="m", lazy=True, lang="cs"):
+    go, want = WG_L.get(lang, ("View", "I want something similar"))
+    kind = "E-shop" if d["shop"] else "Web"
+    did = d["id"]
+    loop = WG_LOOP / f"{did}.mp4"
+    vid = (f'<video class="x-wt-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/s/img/loop/{did}.mp4?v={_v(loop)}"></video>'
+           if loop.exists() else "")
+    tags = "".join(f"<li>{esc(t)}</li>" for t in WG_TECH.get(did, []))
+    ask = f'/poptavka/?sluzba=webdesign&amp;styl={esc("Jako ukázka " + d["name"])}' if lang == "cs" else ask_url(lang)
+    return (f'<article class="x-wt z-{size} rv" style="--c:{d["c"]};--rd:{k % 3 * 70}ms" data-kind="{"eshop" if d["shop"] else "web"}">'
+            f'<div class="x-wt-win" aria-hidden="true"><span class="x-wt-bar"><i></i><i></i><i></i><em>{did}.cz</em>'
+            + ('<b class="x-wt-live"><span></span>Živě</b>' if vid else "") + '</span>'
+            f'<span class="x-wt-m">{pic("demo-" + did, "", lazy=lazy)}{vid}</span></div>'
+            f'<div class="x-wt-t"><p class="x-wt-k"><span>{k + 1:02d}</span>{kind} · {esc(d["style"])}</p>'
+            f'<h3><a class="x-wt-a" href="/ukazky/{did}/">{esc(d["name"])}</a></h3><p class="x-wt-o">{esc(d["kind"])}</p>'
+            f'<p class="x-wt-d">{esc(d["text"])}</p><ul class="x-wt-tags" aria-label="Použité technologie">{tags}</ul>'
+            f'<p class="x-wt-f"><span class="x-wt-go">{go} {AR}</span><a class="x-wt-cta" href="{ask}">{want}</a></p></div></article>')
+
+def wg_script():
+    return f'<script src="/s/wgal.js?v={_v(SRC / "wgal.js")}" defer></script>'
+
+def demos(mode="grid", filt=False, lang="cs"):
+    """Vzorové weby – stejný vzhled všude: grid = bento mřížka (Ukázky, Weby a e-shopy), rail = vodorovný pás (úvod)."""
+    items = _wg_items()
+    tiles = "".join(wg_tile(d, k, z if mode == "grid" else "rail", lazy=not (mode == "grid" and k == 0), lang=lang) for k, (d, z) in enumerate(items))
+    bar = ""
+    if filt:
+        n_shop = sum(1 for d, _ in items if d["shop"])
+        bar = ('<div class="x-wg-f" role="group" aria-label="Filtr vzorových webů">'
+               f'<button type="button" data-f="all" aria-pressed="true">Vše <span>{len(items)}</span></button>'
+               f'<button type="button" data-f="web" aria-pressed="false">Weby <span>{len(items) - n_shop}</span></button>'
+               f'<button type="button" data-f="eshop" aria-pressed="false">E-shopy <span>{n_shop}</span></button></div>')
+    return f'{bar}<div class="x-wg {mode}">{tiles}</div>{wg_script()}'
 
 def faq(items):
     return ('<section class="x-sec"><div class="wrap x-split">' + head("Otázky", "Časté otázky")
@@ -215,7 +258,7 @@ def p_service(site, s):
     keys = ["webdesign", "eshop"] if sid == "webdesign" else [sid]
     extra = ""
     if sid == "webdesign":
-        extra = f'<section class="x-sec x-alt" id="ukazky"><div class="wrap">{head("Ukázky", X.H["demo_h"][0], X.H["demo_p"][0])}{demos()}</div></section>'
+        extra = f'<section class="x-sec x-alt" id="ukazky"><div class="wrap">{head("Ukázky", X.H["demo_h"][0], X.H["demo_p"][0])}{demos("grid", True)}</div></section>'
     if sid == "aplikace":
         shots = "".join(f'<figure class="rv"><img src="/shots/{a}/{m}.webp" alt="{esc(alt)}" width="460" height="996" loading="lazy" decoding="async"><figcaption>{esc(alt)}</figcaption></figure>'
                         for a, m, alt in S.X.APP_SHOTS)
@@ -236,7 +279,7 @@ def p_service(site, s):
 
 CAT_OF = {"webdesign": "weby", "aplikace": "aplikace", "animace": "animace", "3d": "3d", "data": "data", "automatizace": "automatizace"}
 CATS = [  # id kotvy, služba, krátký název, nadpis, popis
-    ("weby", "webdesign", "Weby a e-shopy", "Šest stylů, žádná šablona.",
+    ("weby", "webdesign", "Weby a e-shopy", "Každý web jinak. Žádná šablona.",
      "Vzorové weby pro smyšlené značky: každý stojí na jiném písmu, barvách, navigaci a pohybu. Pod nimi projekty, které skutečně běží."),
     ("aplikace", "aplikace", "Aplikace", "Obrazovky z našich aplikací.",
      "Jedna aplikace, tři zařízení: iPhone, iPad i Mac. Stejná data, rozložení vždy na míru obrazovce."),
@@ -262,28 +305,57 @@ def gallery():
                 f'<div class="x-trio">{devs}</div></article>')
     return f'<div class="x-arows">{out}</div><p class="x-note">Snímky jsou z našich aplikací s ukázkovými daty.</p>'
 
+def uk_hero():
+    """Úvod přehledu ukázek: text s čísly + živá koláž nejlepších ukázek (vpravo, na mobilu pod textem)."""
+    by = {d["id"]: d for d in X.DEMOS}
+    picks = [i for i in ("odraz", "pasticka", "propadlo", "lizanda") if i in by]
+    cards = ""
+    for k, i in enumerate(picks):
+        d = by[i]
+        loop = WG_LOOP / f"{i}.mp4"
+        vid = (f'<video class="x-wt-v" muted loop playsinline preload="none" data-auto data-src="/s/img/loop/{i}.mp4?v={_v(loop)}"></video>'
+               if k == 0 and loop.exists() else "")
+        cards += (f'<a class="x-uc u{k}" href="/ukazky/{i}/" style="--c:{d["c"]}" tabindex="-1"><span class="x-wt-bar"><i></i><i></i><i></i><em>{i}.cz</em></span>'
+                  f'<span class="x-wt-m">{pic("demo-" + i, "", lazy=k > 0)}{vid}</span><b>{esc(d["name"])}</b></a>')
+    app = A.APP_ROWS[0]
+    cards += (f'<a class="x-uc uph" href="#aplikace" style="--c:{app["c"]}" tabindex="-1">'
+              f'{pic("apps/" + app["id"] + "-iphone", "", 600, 1304)}</a>')
+    n_int = len([c for c in CATS if c[0] not in ("weby", "aplikace")])
+    nums = [(len(X.DEMOS), "vzorových webů"), (len(X.REFS), "projekty naostro"), (len(A.APP_ROWS), "appky na 3 zařízeních"), (n_int, "ukázky na vyzkoušení")]
+    nl = "".join(f'<li><b>{n}</b><span>{esc(t)}</span></li>' for n, t in nums)
+    return (f'<section class="x-uh"><div class="wrap x-uh-g"><div class="x-uh-t"><p class="x-k">Ukázky a reference</p>'
+            f'<h1>{mark("Ukázky všeho, co děláme.", "všeho, co děláme.")}</h1>'
+            '<p class="x-lead">Weby, aplikace, animace, 3D, firemní přehledy i automatizace. Většinu si rovnou vyzkoušíte: běží ve vašem prohlížeči a nic se neodesílá.</p>'
+            f'<ul class="x-uh-n">{nl}</ul>'
+            f'<p class="x-act">{btn("Chci něco podobného", ask_url("cs"))}<a class="x-link" href="#weby">Prohlédnout weby</a></p></div>'
+            f'<div class="x-uh-c" aria-hidden="true">{cards}</div></div></section>')
+
 def p_ukazky(site, s):
     refs = "".join(
-        f'<article class="x-ref rv"><a class="x-ref-img" href="{u}" rel="noopener">{S.pic("ref-" + i, "Náhled webu " + n, 1200, 750)}</a>'
-        f'<div><p class="x-k">{esc(k)}</p><h3>{esc(n)}</h3><p>{esc(p)}</p><a class="x-link" href="{u}" rel="noopener">{esc(u.split("//")[1].strip("/"))} {AR}</a></div></article>'
-        for i, n, k, u, c, p, pts in X.REFS)
+        f'<article class="x-wt x-rf rv" style="--c:{c};--rd:{k * 70}ms"><div class="x-wt-win" aria-hidden="true"><span class="x-wt-bar"><i></i><i></i><i></i><em>{esc(u.split("//")[1].strip("/"))}</em>'
+        f'<b class="x-wt-live on"><span></span>Běží naostro</b></span><span class="x-wt-m">{S.pic("ref-" + i, "", 1200, 750)}</span></div>'
+        f'<div class="x-wt-t"><p class="x-wt-k">{esc(kd)}</p><h3><a class="x-wt-a" href="{u}" rel="noopener">{esc(n)}</a></h3><p class="x-wt-d">{esc(p)}</p>'
+        f'<ul class="x-rf-p">' + "".join(f"<li>{esc(x)}</li>" for x in pts) + f'</ul><p class="x-wt-f"><span class="x-wt-go">{esc(u.split("//")[1].strip("/"))} {AR}</span></p></div></article>'
+        for k, (i, n, kd, u, c, p, pts) in enumerate(X.REFS))
     svc = {x["id"]: x for x in X.SERVICES}
-    tabs = '<a href="#vse" data-cat="vse" aria-current="true">Vše</a>' + "".join(f'<a href="#{c}" data-cat="{c}" style="--c:{svc[sid]["c"]}">{esc(n)}</a>' for c, sid, n, _, _ in CATS)
+    count = {"weby": len(X.DEMOS) + len(X.REFS), "aplikace": len(A.APP_ROWS)}
+    tabs = '<a href="#vse" data-cat="vse" aria-current="true">Vše</a>' + "".join(
+        f'<a href="#{c}" data-cat="{c}" style="--c:{svc[sid]["c"]}"><i aria-hidden="true"></i>{esc(n)}' + (f'<small>{count[c]}</small>' if c in count else "") + '</a>'
+        for c, sid, n, _, _ in CATS)
     secs = ""
     for k, (cid, sid, name, h2, lead) in enumerate(CATS):
         if cid == "weby":
-            content = (f'{demos(True)}<p class="x-note">Vzorové weby: značky, texty i čísla jsou smyšlené. E-shopy mají funkční košík, objednávka se nikam neodesílá.</p>'
-                       f'<div class="x-subh" id="reference">{head("Reference", "Projekty, které běží", "Navrhli jsme je, naprogramovali a sami je provozujeme.")}</div><div class="x-refs">{refs}</div>')
+            content = (f'{demos("grid", True)}<p class="x-note">Vzorové weby: značky, texty i čísla jsou smyšlené. E-shopy mají funkční košík, objednávka se nikam neodesílá.</p>'
+                       f'<div class="x-subh" id="reference">{head("Reference", "Projekty, které běží", "Navrhli jsme je, naprogramovali a sami je provozujeme.")}</div><div class="x-rfs">{refs}</div>')
         elif cid == "aplikace":
             content = gallery()
         else:
             content = tool_box(sid)
         secs += (f'<section class="x-sec x-cat{" x-alt" if k % 2 else ""}" id="{cid}" data-cat="{cid}" style="--c:{svc[sid]["c"]}"><div class="wrap">'
                  f'{head(f"{k + 1:02d} · {name}", esc(h2), esc(lead))}{content}'
-                 f'<p class="x-more x-catf"><a class="x-link" href="/{svc[sid]["slug"]}/">{esc(name)}: co přesně děláme</a>'
+                 f'<p class="x-more x-catf">{btn("Chci něco podobného", ask_url("cs", sid), "x-btn-c")}<a class="x-link" href="/{svc[sid]["slug"]}/">{esc(name)}: co přesně děláme</a>'
                  f'<a class="x-link" href="/cenik/#{sid}">Ceny {nb(X.START[sid] if X.START[sid].startswith("od") else "od " + X.START[sid])}</a></p></div></section>')
-    body = (top("Ukázky", "Ukázky všeho, co děláme.",
-                "Weby, aplikace, animace, 3D, firemní přehledy i automatizace. Většinu si můžete rovnou vyzkoušet: běží ve vašem prohlížeči a nic se neodesílá.", "", "všeho, co děláme.")
+    body = (uk_hero()
             + f'<nav class="x-cats" aria-label="Kategorie ukázek"><div class="wrap"><div class="x-cats-in">{tabs}</div></div></nav>'
             + f'<div class="x-catwrap">{secs}</div>' + band()
             + f'<script src="/s/ukazky.js?v={_v(S.SRC / "ukazky.js")}" defer></script>')
@@ -369,7 +441,7 @@ def home(site, lang, rest, page):
             f'<div class="x-stack">{stack}</div></div></section>'
             f'<section class="x-sec" id="sluzby"><div class="wrap">{head("01", esc(T("svc_h")))}<ol class="x-idx">{rows}</ol>'
             + ("" if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
-            + f'<section class="x-sec x-ink" id="ukazky"><div class="wrap">{head("02", esc(T("demo_h")), esc(T("demo_p")))}</div><div class="x-rail">{demos()}</div>'
+            + f'<section class="x-sec x-ink" id="ukazky"><div class="wrap">{head("02", esc(T("demo_h")), esc(T("demo_p")))}</div><div class="x-rail">{demos("rail", lang=lang)}</div>'
             + (f'<div class="wrap"><p class="x-more"><a class="x-link inv" href="/ukazky/">Všechny ukázky a reference</a></p></div>' if cs else "") + "</section>"
             + how + "</div>" + (f'<div class="studio nx">{apps}</div>' if cs else rest)
             + f'<div class="studio nx"><section class="x-band"><div class="wrap"><h2>{esc(T("band_h"))}</h2><p>{esc(T("band_p"))}</p>'

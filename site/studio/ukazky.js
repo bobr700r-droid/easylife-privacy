@@ -15,7 +15,9 @@
     var go = function () {
       secs.forEach(function (s) { s.hidden = cat !== 'vse' && s.id !== cat; });
       links.forEach(function (a) { if (a.dataset.cat === cat) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      var on = nav.querySelector('[aria-current]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth' });
+      // jen vodorovně v liště (scrollIntoView posouval i stránku, když lišta ještě nebyla vidět – na mobilu skok pod úvod)
+      var on = nav.querySelector('[aria-current]'), box = nav.querySelector('.x-cats-in');
+      if (on && box && box.scrollTo) box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2, behavior: RM || quiet ? 'auto' : 'smooth' });
     };
     if (quiet || !d.startViewTransition || RM) { go(); if (scroll) toCat(cat, !quiet); return; }
     var v = d.startViewTransition(go); v.ready.catch(function () {});

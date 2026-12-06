@@ -45,6 +45,19 @@ function send(req, res, file, status = 200) {
     ...(isHttps(req) ? { "strict-transport-security": "max-age=15552000; includeSubDomains" } : {}),
     ...(SPECIAL[path.basename(file)] || {}) };
   if (status === 200 && req.headers["if-none-match"] === etag) { res.writeHead(304, headers); return res.end(); }
+  // video (smyčky náhledů na /ukazky/): Safari na iPhonu přehraje mp4 jen s odpovědí 206 na Range
+  if (status === 200 && (ext === ".mp4" || ext === ".webm")) {
+    headers["accept-ranges"] = "bytes";
+    const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || "").trim());
+    if (m && (m[1] || m[2])) {
+      const size = body.length;
+      let a = m[1] ? +m[1] : Math.max(0, size - +m[2]), b = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+      if (a >= size || a > b) { res.writeHead(416, { ...headers, "content-range": `bytes */${size}` }); return res.end(); }
+      res.writeHead(206, { ...headers, "content-range": `bytes ${a}-${b}/${size}`, "content-length": b - a + 1 });
+      return res.end(req.method === "HEAD" ? undefined : body.subarray(a, b + 1));
+    }
+    headers["content-length"] = body.length;
+  }
   if (COMPRESS.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) { body = zlib.gzipSync(body); headers["content-encoding"] = "gzip"; }
   res.writeHead(status, headers);
   res.end(req.method === "HEAD" ? undefined : body);
