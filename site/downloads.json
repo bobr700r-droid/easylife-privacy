@@ -8,13 +8,12 @@
    "page": "/komander/",
    "updates": "sparkle",
    "desc": {
-    "cs": "Dvoupanelový správce souborů – rychlý jako Total Commander, s frontou kopírování, F-klávesami a rychlým mazáním přímo na NASu.",
-    "en": "A dual-pane file manager – as fast as Total Commander, with a copy queue, F-keys and fast deletes right on your NAS."
+    "cs": "Plná verze bez omezení App Store: dvoupanelový správce souborů – rychlý jako Total Commander, s frontou kopírování, F-klávesami, přístupem k celému disku a rychlým mazáním přímo na NASu.",
+    "en": "Full version without App Store limits: a dual-pane file manager – as fast as Total Commander, with a copy queue, F-keys, full disk access and fast deletes right on your NAS."
    },
    "pageLangs": [
     "cs"
-   ],
-   "hidden": true
+   ]
   },
   {
    "id": "herna",
