@@ -123,7 +123,7 @@
   }
   function render(a) {
     if (!seq) return 0;
-    var fl = Math.floor(a), t = a - fl; t = t < .3 ? 0 : t > .7 ? 1 : (t = (t - .3) / .4, t * t * (3 - 2 * t)); // čisté snímky, prolnutí jen uprostřed
+    var fl = Math.floor(a), t = a - fl; t = t < .38 ? 0 : t > .62 ? 1 : (t = (t - .38) / .24, t * t * (3 - 2 * t)); // čisté snímky, prolnutí jen uprostřed
     var f0 = ((fl % HF) + HF) % HF, f1 = (f0 + 1) % HF;
     var sOk = hasAny(seq, f0) || hasAny(seq, f1), pOk = prev && (hasAny(prev, f0) || hasAny(prev, f1));
     if (!sOk && !pOk) return 0;
