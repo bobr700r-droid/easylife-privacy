@@ -1,5 +1,5 @@
-/* EasyForLife – redesign 2026-12, kolo 2: vzhled (systém/světlý/tmavý), výběr jazyka, plynulý scroll,
-   stavba úvodu „Od prázdné stránky“ řízená scrollem, přilepená scéna ukázek, čísla. Vlastní kód bez knihoven.
+/* EasyForLife – redesign 2026-12, kolo 3: vzhled (systém/světlý/tmavý), výběr jazyka, plynulý scroll,
+   stavba úvodu „Od prázdné stránky“ (sama se přehraje, scroll ji přeskočí), čísla. Vlastní kód bez knihoven.
    Vše je vylepšení: bez JS i s prefers-reduced-motion zůstává obsah celý a v hotovém stavu. */
 (function () {
   'use strict';
@@ -101,50 +101,32 @@
     t.focus({ preventScroll: true });
   });
 
-  // ---------- úvod „Od prázdné stránky“: --p podle scrollu, kroky a rozsvícení ----------
+  // ---------- úvod „Od prázdné stránky“: etapy .st1–.st5 se samy přehrají (~3 s), scroll / klávesa / dotyk je přeskočí ----------
+  // Jen přepínání tříd v časovačích, animují CSS přechody (opacity/transform) – žádná práce v každém snímku.
   var B = d.querySelector('[data-build]');
   if (B && !RM && innerHeight >= 520) {
-    B.classList.add('on');
-    var steps = qa('.rd-steps li', B), TH = [0, .14, .34, .54, .78], lastP = -1;
-    var stick = B.querySelector('.rd-b-stick');
-    frames.push(function () {
-      var r = B.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      var span = B.offsetHeight - stick.offsetHeight;
-      var p = span > 0 ? clamp(((hdrBox ? hdrBox.offsetHeight : 0) - r.top) / span, 0, 1) : 1;
-      if (Math.abs(p - lastP) < .0005) return; lastP = p;
-      B.style.setProperty('--p', p.toFixed(4));
-      B.classList.toggle('lit', p >= .8);
-      var cur = 0; for (var i = 0; i < TH.length; i++) if (p >= TH[i] + (i ? .02 : 0)) cur = i;
-      steps.forEach(function (li, i) { li.classList.toggle('cur', i === cur && p > .01); li.classList.toggle('done', i < cur); });
-    });
-  }
-
-  // ---------- ukázky: přilepená scéna (desktop) ----------
-  var S = d.querySelector('.rd-show');
-  if (S && !RM && 'IntersectionObserver' in W) {
-    var g = S.querySelector('.rd-show-g'), items = qa('.rd-si', S), stage = null, frs = [], num = null, cur = 0;
-    var act = function (i) {
-      cur = i;
-      items.forEach(function (li, k) { li.classList.toggle('act', k === i); });
-      frs.forEach(function (f, k) { f.classList.toggle('act', k === i); });
-      if (num) num.innerHTML = '<b>' + (i < 9 ? '0' : '') + (i + 1) + '</b> / ' + (items.length < 10 ? '0' : '') + items.length;
+    var steps = qa('.rd-steps li', B), AT = [150, 650, 1150, 1750, 2450, 3100], timers = [], run = false;
+    var stage = function (n) {
+      for (var i = 1; i <= 5; i++) B.classList.toggle('st' + i, i <= n);
+      steps.forEach(function (li, i) { li.classList.toggle('cur', i === n - 1); li.classList.toggle('done', i < n - 1); });
     };
-    var build = function () {
-      var want = innerWidth >= 1000 && innerHeight >= 600;
-      if (want === !!stage) return;
-      if (want) {
-        stage = d.createElement('div'); stage.className = 'rd-stage'; stage.setAttribute('aria-hidden', 'true');
-        frs = items.map(function (li) { var f = li.querySelector('.rd-fr').cloneNode(true); stage.appendChild(f); return f; });
-        num = d.createElement('p'); num.className = 'rd-stage-n'; stage.appendChild(num);
-        g.appendChild(stage); S.classList.add('on'); act(cur);
-      } else { stage.remove(); stage = null; frs = []; num = null; S.classList.remove('on'); }
+    var clear = function () { timers.forEach(clearTimeout); timers = []; };
+    var finish = function () { if (!run) return; run = false; clear(); stage(5); B.classList.add('done'); };
+    var start = function () {
+      clear(); B.classList.add('rs'); B.classList.remove('done'); stage(0); void B.offsetWidth; B.classList.remove('rs'); run = true;
+      AT.forEach(function (t, i) { timers.push(setTimeout(function () { if (i < 5) stage(i + 1); else finish(); }, t)); });
     };
-    var sio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) act(items.indexOf(e.target)); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    items.forEach(function (li) { sio.observe(li); });
-    build(); W.addEventListener('resize', build);
+    B.classList.add('rs', 'on');
+    if (W.scrollY > 40 || location.hash) { stage(5); B.classList.add('done'); void B.offsetWidth; B.classList.remove('rs'); } else start();
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { W.addEventListener(ev, finish, { passive: true }); });
+    W.addEventListener('scroll', function () { if (W.scrollY > 20) finish(); }, { passive: true });
+    B.addEventListener('pointerdown', function (e) { if (!e.target.closest('.rd-replay')) finish(); });
+    var rb = d.createElement('button');
+    rb.type = 'button'; rb.className = 'rd-replay';
+    rb.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1"/><path d="M12.5 1.5v3h-3"/></svg>';
+    rb.appendChild(d.createTextNode(B.getAttribute('data-replay') || 'Replay'));
+    rb.addEventListener('click', start);
+    B.querySelector('.rd-sheet').appendChild(rb);
   }
 
   // ---------- slova nadpisů sekcí ----------

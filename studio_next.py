@@ -90,6 +90,10 @@ def svc_price(sid):
 def nb(t):
     return re.sub(r"(\d) (\d)", "\\1\u00a0\\2", esc(t))
 
+def vl(t):
+    """Česká typografie: jednopísmenné předložky a spojky nenechat na konci řádku."""
+    return re.sub(r"(?<![\w\u00C0-\u017F])([AIKOSUVZaikosuvz]) ", "\\1\u00a0", esc(t))
+
 def packages(keys, sid):
     out = ""
     for key in keys:
@@ -523,40 +527,39 @@ RD = {  # texty redesignu (cs, en, sk, de, es, pl)
     "steps": [["Mřížka", "Drátěný model", "Text", "Obrázky", "Barvy a pohyb"], ["Grid", "Wireframe", "Type", "Images", "Colour & motion"],
               ["Mriežka", "Drôtený model", "Text", "Obrázky", "Farby a pohyb"], ["Raster", "Wireframe", "Text", "Bilder", "Farbe & Bewegung"],
               ["Retícula", "Wireframe", "Texto", "Imágenes", "Color y movimiento"], ["Siatka", "Makieta", "Tekst", "Obrazy", "Kolor i ruch"]],
-    "start": ["Prázdná stránka. Rolujte a web se postaví před vašima očima.", "A blank page. Scroll and watch the site build itself.",
-              "Prázdna stránka. Rolujte a web sa postaví pred vašimi očami.", "Eine leere Seite. Scrollen Sie – die Website baut sich vor Ihren Augen.",
-              "Una página en blanco. Desplázate y mira cómo se construye la web.", "Pusta strona. Przewiń, a strona zbuduje się na twoich oczach."],
+    "replay": ["Přehrát znovu", "Replay", "Prehrať znova", "Nochmal abspielen", "Repetir", "Odtwórz ponownie"],
+    "all": ["Všechny ukázky", "All showcases", "Všetky ukážky", "Alle Beispiele", "Todos los ejemplos", "Wszystkie przykłady"],
 }
 
 def rd(key, lang):
     return RD[key][LANGS.index(lang)]
 
-BUILD_IMGS = ["odraz", "pasticka", "rastr"]
+BUILD_IMGS = ["rastr", "lizanda", "vila-lom"]
 
 def build_hero(T, lang):
-    """Signature úvodu „Od prázdné stránky“: mřížka → drátěný model → text → obrázky → barvy a pohyb (řídí scroll, bez JS hotový stav)."""
+    """Signature úvodu „Od prázdné stránky“: titulek na prázdném listu → mřížka → drátěný model → text → obrázky → barvy a pohyb.
+    Přehraje se sám za ~3 s (rd.js), bez JS a v klidné verzi hotový stav."""
     specs = ["kicker · mono 12/1.3", "H1 · Bricolage 800 · 0.86", "perex · 20/1.5 · max 38ch", "CTA · 52 px"]
     blocks = [f'<p class="x-k rd-kick">{esc(T("kick"))}</p>', f'<h1 class="rd-h1" id="rd-h1">{mark(T("h1"), T("h1_hl"))}</h1>',
-              f'<p class="x-lead">{esc(T("lead"))}</p>',
+              f'<p class="x-lead">{vl(T("lead"))}</p>',
               f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="#ukazky">{esc(T("nav_demo"))}</a></p>']
     if lang == "cs":
         pr = " · ".join(f'{n} <b>{nb(X.START[k].replace("od ", ""))}</b>' for n, k in (("web od", "webdesign"), ("e-shop od", "eshop"), ("aplikace od", "aplikace")))
         blocks.append(f'<p class="rd-from"><a href="/cenik/">{pr}</a></p>'); specs.append("ceny · mono 13")
-    txt = "".join(f'<div class="rd-blk rd-tb" style="--k:{k}" data-spec="{sp}">{b}</div>' for k, (b, sp) in enumerate(zip(blocks, specs)))
+    txt = "".join(f'<div class="rd-blk rd-tb{" rd-th" if k == 1 else ""}" style="--k:{k}" data-spec="{sp}">{b}</div>' for k, (b, sp) in enumerate(zip(blocks, specs)))
     ims = "".join(f'<figure class="rd-blk rd-im i{k}" style="--k:{k}" data-spec="{d}.cz · 960 × 675"><span class="rd-x"></span><span class="rd-bar"><i></i><i></i><i></i></span>'
                   f'<span class="rd-im-m">{pic("demo-" + d, "", sizes="(max-width: 760px) 30vw, 30vw")}</span></figure>' for k, d in enumerate(BUILD_IMGS))
     cols = "".join(f'<i style="--k:{k}"></i>' for k in range(12))
-    steps = "".join(f'<li data-s="{k}"><b>{k + 1:02d}</b> {esc(s)}</li>' for k, s in enumerate(rd("steps", lang)))
-    return (f'<section class="rd-b" data-build aria-labelledby="rd-h1"><div class="rd-b-stick"><div class="rd-sheet">'
+    steps = "".join(f'<li data-n="{k + 1:02d}" data-l="{esc(s)}"></li>' for k, s in enumerate(rd("steps", lang)))
+    return (f'<section class="rd-b" data-build data-replay="{esc(rd('replay', lang))}" aria-labelledby="rd-h1"><div class="rd-b-stick"><div class="rd-sheet">'
             f'<div class="rd-grid" aria-hidden="true">{cols}</div>'
             f'<div class="rd-comp"><div class="rd-txt">{txt}</div><div class="rd-imgs" aria-hidden="true">{ims}</div></div>'
-            f'<p class="rd-start" aria-hidden="true"><b>EasyForLife · {esc(T("kick"))}</b>{esc(rd("start", lang))}</p>'
             f'<ol class="rd-steps" aria-hidden="true">{steps}</ol></div></div></section>')
 
 def showcase(lang):
     """Ukázky na úvodu: každá celá – okno prohlížeče + telefon. Desktop s JS: text vlevo, okno se přepíná v přilepené scéně vpravo."""
     go, want = WG_L.get(lang, ("View", "I want something similar"))
-    items = _wg_items()
+    items = _wg_items()[:3]
     out = ""
     for k, (d, _z) in enumerate(items):
         did = d["id"]
@@ -564,16 +567,16 @@ def showcase(lang):
         tags = "".join(f"<li>{esc(t)}</li>" for t in WG_TECH.get(did, []))
         ask = f'/poptavka/?sluzba=webdesign&amp;styl={esc("Jako ukázka " + d["name"])}' if lang == "cs" else ask_url(lang)
         phone = SRC / "img" / f"demo-{did}-phone.webp"
-        ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic("demo-" + did + "-phone", "", 390, 844, sizes="(max-width: 760px) 24vw, 200px")}</span></span>'
+        ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic("demo-" + did + "-phone", "", 390, 844, sizes="(max-width: 760px) 24vw, 110px")}</span></span>'
               if phone.exists() else "")
-        out += (f'<li class="rd-si" style="--c:{d["c"]}" data-i="{k}"><div class="rd-si-t">'
-                f'<p class="x-wt-k"><span>{k + 1:02d}</span>{kind} · {esc(d["style"])}</p>'
-                f'<h3><a href="/ukazky/{did}/">{esc(d["name"])}</a></h3><p class="x-wt-o">{esc(d["kind"])}</p>'
-                f'<p class="x-wt-d">{esc(d["text"])}</p><ul class="x-wt-tags" aria-label="Použité technologie">{tags}</ul>'
-                f'<p class="rd-si-l"><a class="x-btn sm" href="/ukazky/{did}/">{go} {AR}</a><a class="x-link" href="{ask}">{want}</a></p></div>'
+        out += (f'<li class="rd-si" style="--c:{d["c"]}">'
                 f'<figure class="rd-fr" aria-hidden="true"><span class="rd-win"><span class="rd-bar"><i></i><i></i><i></i><em>{did}.cz</em></span>'
-                f'<span class="rd-win-m">{pic("demo-" + did, "", sizes="(max-width: 760px) 80vw, 50vw")}</span></span>{ph}</figure></li>')
-    return f'<ol class="rd-show-l">{out}</ol>'
+                f'<span class="rd-win-m">{pic("demo-" + did, "", sizes="(max-width: 760px) 80vw, 28vw")}</span></span>{ph}</figure>'
+                f'<div class="rd-si-t"><p class="x-wt-k"><span>{k + 1:02d}</span>{kind} · {esc(d["style"])}</p>'
+                f'<h3><a href="/ukazky/{did}/">{esc(d["name"])}</a></h3><p class="x-wt-o">{esc(d["kind"])}</p>'
+                f'<p class="x-wt-d">{vl(d["text"])}</p>'
+                f'<p class="rd-si-l"><a class="x-link" href="/ukazky/{did}/">{go}<span class="vh"> {esc(d["name"])}</span></a><a class="x-link" href="{ask}">{want}</a></p></div></li>')
+    return f'<ol class="rd-show3">{out}</ol>'
 
 def home(site, lang, rest, page):
     T = lambda k: tl(k, lang)
@@ -581,24 +584,22 @@ def home(site, lang, rest, page):
     n = len([a for a in site.apps if not a.get("separate")])
     rows = "".join(
         f'<li class="rv" style="--c:{s["c"]};--rd:{k * 50}ms"><a href="/{s["slug"]}/"{"" if cs else " hreflang=cs"}><span class="x-n">{k + 1:02d}</span>'
-        f'<b>{esc(X.SVC_T[s["id"]][i][0])}</b><span class="x-d">{esc(X.SVC_T[s["id"]][i][1])}</span>'
-        f'<span class="x-p">{esc(svc_price(s["id"])) if cs else ""}</span>{AR}</a></li>' for k, s in enumerate(X.SERVICES))
-    more = f'<p class="x-more"><a class="x-link" href="/ukazky/">Všechny ukázky a reference</a></p>' if cs else ""
-    gallery = (f'<section class="x-sec rd-show" id="ukazky"><div class="wrap">{head("01 / " + esc(T("nav_demo")), esc(T("demo_h")), esc(T("demo_p")))}'
-               f'<div class="rd-show-g">{showcase(lang)}</div>{more}</div></section>')
+        f'<b>{esc(X.SVC_T[s["id"]][i][0])}</b><span class="x-d">{vl(X.SVC_T[s["id"]][i][1])}</span>'
+        f'<span class="x-p">{esc(svc_price(s["id"])).replace(" · ", "<br>").replace("e-shop", "e\u2011shop") if cs else ""}</span>{AR}</a></li>' for k, s in enumerate(X.SERVICES))
     nums = ""
     if cs:
         stats = [(str(n), "vlastních aplikací v provozu"), (str(len(X.DEMOS)), "vzorových webů, každý jiný"),
                  (str(len(X.SERVICES)), "služeb pod jednou střechou"), ("2", "pracovní dny na pevnou nabídku")]
-        st = "".join(f'<li class="rv" style="--rd:{k * 80}ms"><b data-count>{v}</b><span>{esc(t)}</span></li>' for k, (v, t) in enumerate(stats))
-        pr = "".join(f'<li class="rv" style="--c:{s["c"]};--rd:{k * 60}ms"><a href="/cenik/#{s["id"]}"><span>{esc(X.SVC_T[s["id"]][0][0])}</span>'
-                     f'<b data-count>{nb(X.START[s["id"]])}</b></a></li>' for k, s in enumerate(X.SERVICES))
-        nums = f'<section class="x-sec rd-num"><div class="wrap"><ul class="rd-stats">{st}</ul></div></section>'
+        st = "".join(f'<li><b data-count>{v}</b><span>{esc(t)}</span></li>' for v, t in stats)
+        nums = f'<ul class="rd-stats">{st}</ul>'
+    more = (f'<p class="rd-all"><a class="x-btn sm" href="/ukazky/"{"" if cs else " hreflang=cs"}>{esc(rd("all", lang))} ({len(X.DEMOS)}) {AR}</a></p>')
+    gallery = (f'<section class="x-sec rd-show" id="ukazky"><div class="wrap"><div class="rd-hrow">{head("01 / " + esc(T("nav_demo")), esc(T("demo_h")), esc(T("demo_p")))}{more}</div>'
+               f'{showcase(lang)}{nums}</div></section>')
     how = ""
     if cs:
-        cards = "".join(f'<li style="--k:{k}"><div class="rd-card"><b>{k + 1:02d}</b><h3>{esc(t)}</h3><p>{esc(p)}</p></div></li>' for k, (t, p) in enumerate(X.STEPS))
-        how = (f'<section class="x-sec rd-how"><div class="wrap x-split">{head("03 / Postup", X.H["how_h"][0])}<ol class="rd-stack">{cards}</ol></div>'
-               f'<div class="wrap">{fixed_box()}<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p></div></section>')
+        cards = "".join(f'<li style="--k:{k}"><div class="rd-card"><b>{k + 1:02d}</b><h3>{vl(t)}</h3><p>{vl(p)}</p></div></li>' for k, (t, p) in enumerate(X.STEPS))
+        how = (f'<section class="x-sec rd-how"><div class="wrap">{head("03 / Postup", X.H["how_h"][0])}<ol class="rd-flow">{cards}</ol></div>'
+               f'<div class="wrap"><p class="rd-fixed-n"><b>{esc(X.FIXED[0][0])}.</b> {vl(X.FIXED[0][1])} <a class="x-link" href="/cenik/#pevna-cena">Co znamená pevná cena</a></p></div></section>')
     faqs = []
     if cs:
         Q = {k: v[3] for k, v in X.SVC.items()}
@@ -611,7 +612,7 @@ def home(site, lang, rest, page):
            f'<div class="rd-cta-b"><p>{esc(T("band_p"))}</p><a class="rd-ball rd-mag" href="{ask_url(lang)}"><span>{esc(T("cta_long"))}</span>{AR}</a></div>'
            f'<p class="rd-mail"><a class="x-link" href="mailto:{MAIL}">{MAIL}</a></p></div></section>')
     body = (f'<div class="studio nx rd-home">' + build_hero(T, lang)
-            + gallery + nums
+            + gallery
             + f'<section class="x-sec rd-svc" id="sluzby"><div class="wrap">{head(("02 / " + esc(T("nav")) + " a ceny") if cs else esc(T("nav")), esc(T("svc_h")), f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} {X.VAT}" if cs else "")}<ol class="x-idx">{rows}</ol>'
             + (f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p>' if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
             + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + (f'<div class="studio nx">{apps}</div>' if cs else rest)
