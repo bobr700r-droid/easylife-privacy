@@ -1015,6 +1015,10 @@ class Site:
             if src and (not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime):
                 subprocess.run(["sips", "-Z", "440", str(src), "--out", str(tmp)], check=True, capture_output=True)
                 subprocess.run(["cwebp", "-quiet", "-q", "86", str(tmp), "-o", str(dst)], check=True)
+            small = d / f"{a['id']}-s.webp"  # 192 px pro malé ikony (≤ 64 px na 3× displeji) – srcset v app_icon
+            if dst.exists() and (not small.exists() or dst.stat().st_mtime > small.stat().st_mtime):
+                subprocess.run(["sips", "-Z", "192", str(dst), "-s", "format", "png", "--out", str(tmp)], check=True, capture_output=True)
+                subprocess.run(["cwebp", "-quiet", "-q", "84", str(tmp), "-o", str(small)], check=True)
         tmp.unlink(missing_ok=True)
 
     def copy_shots(self):
@@ -1047,7 +1051,9 @@ class Site:
         if a["id"] == "easylife" and not self.has_icon(a):  # EasyForLife Hub: ikona = logo
             return f'<span class="app-icon logo-mark" aria-hidden="true">{LOGO}</span>'
         if (self.out / "icons" / f"{a['id']}.webp").exists():
-            return f'<img class="app-icon" src="{self.icon_url(a)}" width="{size}" height="{size}" alt="" loading="lazy">'
+            small = self.out / "icons" / f"{a['id']}-s.webp"
+            ss = (f' srcset="{self.icon_url(a, "-s")} 192w, {self.icon_url(a)} 440w" sizes="{size}px"' if small.exists() else "")
+            return f'<img class="app-icon" src="{self.icon_url(a)}"{ss} width="{size}" height="{size}" alt="" loading="lazy" decoding="async">'
         return f'<span class="app-icon mark" style="--c:{self.color(a)}" aria-hidden="true">{esc(a["name"][0])}</span>'
 
     def cta(self, a, lang):
@@ -1063,9 +1069,9 @@ class Site:
             href += "#en"
         return f'<a class="{cls}" href="{href}">{t("privacy", lang)}</a>'
 
-    def icon_url(self, a):
-        """Adresa ikony s verzí podle času souboru, ať se nová ikona neschová v cache prohlížeče."""
-        return f'/icons/{a["id"]}.webp?v={int((self.out / "icons" / f"{a['id']}.webp").stat().st_mtime)}'
+    def icon_url(self, a, suf=""):
+        """Adresa ikony s verzí podle času souboru, ať se nová ikona neschová v cache prohlížeče (suf "-s" = malá varianta)."""
+        return f'/icons/{a["id"]}{suf}.webp?v={int((self.out / "icons" / f"{a['id']}{suf}.webp").stat().st_mtime)}'
 
     def has_icon(self, a):
         return (self.out / "icons" / f"{a['id']}.webp").exists()
@@ -1764,7 +1770,7 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                 f'<a class="back" href="{url(lang)}#{anchor}">{icon("arrow-left")}{t("back", lang)}</a>'
                 f'<div class="app-head"><div><a class="fam-chip" style="--fc:{fc}" href="{url(lang)}#{anchor}">{icon(a["family"])}{fam_name}</a>'
                 f'<h1>{esc(a["name"])}</h1><p class="tag">{esc(a["tagline"][lang])}</p><div class="actions">{self.web_btn(a, lang)}{self.status(a, lang)}{self.sep_chip(a, lang)}{self.account(a, lang)}{web}{self.test_link(a, lang, "btn tstb")}</div>{self.stores(a, lang)}{mac}{plats}</div>'
-                f'<div class="hero-icon">{self.app_icon(a, 300).replace(" loading=\"lazy\"", "")}</div></div></div></section>')
+                f'<div class="hero-icon">{self.app_icon(a, 300).replace(" loading=\"lazy\" decoding=\"async\"", " fetchpriority=\"high\"")}</div></div></div></section>')
         body += f'<div class="wrap" style="--c:{c}"><article class="detail"><div class="desc rv">{desc}</div>'
         if a["id"] == "cifernikar":
             body += self.cifernikar_extra()
