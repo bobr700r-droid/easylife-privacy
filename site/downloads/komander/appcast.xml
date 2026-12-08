@@ -6,19 +6,18 @@
     <description>Aktualizace Komandéru</description>
     <language>cs</language>
     <item>
-      <title>Komandér 0.19.2</title>
-      <pubDate>Tue, 08 Dec 2026 21:58:50 +0100</pubDate>
-      <sparkle:version>202612082153</sparkle:version>
-      <sparkle:shortVersionString>0.19.2</sparkle:shortVersionString>
+      <title>Komandér 0.19.3</title>
+      <pubDate>Tue, 08 Dec 2026 22:07:24 +0100</pubDate>
+      <sparkle:version>202612082203</sparkle:version>
+      <sparkle:shortVersionString>0.19.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>Komandér 0.19.2</h3>
+      <description><![CDATA[<h3>Komandér 0.19.3</h3>
 <ul>
-<li><b>Plný přístup k disku se pozná správně:</b> Komandér ho ověřuje skutečným čtením chráněných složek (Pošta, Zprávy, Safari…). Na macOS 27 dřív hlásil „bez Plného přístupu“, i když byl zapnutý. Se zapnutým přístupem se zbytek disku v Analýze jmenuje Systémová data APFS, ne „Nepřístupné“.</li>
-<li><b>Analýza disku – cesta zpět:</b> nahoře jsou drobečky Macintosh HD › Users › … – kliknutím skočíte o úroveň i víc výš. Zpět ⌘[, Vpřed ⌘], Nahoru ⌘↑ jako ve Finderu, v seznamu Největší řádek Nahoru. Graf se přepíná spolu se seznamem.</li>
-<li><b>Průběh skenu:</b> prstenec končí přesně na průběhu a plynule dojede bez přestřelení, bez lesku, který po něm jezdil; nový neurčitý průběh.</li>
-<li><b>Rychlejší sken celého disku:</b> hledání smazaných souborů držených procesy běží souběžně se skenem (asi o 2 s dřív hotovo), vlákna se budí jen podle potřeby a starý výsledek se uvolňuje mimo hlavní vlákno – okno se při Skenovat znovu nezasekne.</li>
+<li><b>Výběr tažením myší jako ve Finderu:</b> táhněte z prázdného místa pod soubory nebo z volného místa v řádku (mimo ikonu a název) – objeví se obdélník a soubory pod ním se označí. ⌘ přidává a odebírá, ⇧ výběr rozšíří, klik do prázdna označení zruší.</li>
+<li><b>U okraje se panel sám posouvá</b>, i když myš stojí – takhle označíte i dlouhý seznam.</li>
+<li>S označenými soubory pracují F5, F6, F8, ⌘C i přetažení. Za ikonu nebo název soubory dál přetáhnete jinam.</li>
 </ul>]]></description>
-      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.2.zip" sparkle:edSignature="DfC1zX1H7CrqlhANiVHoWUfwJChpoAJiU+pwEkASA6NrHuG4/H7HBCnB+ZBffnpyxTkzO9bwTW9gJxbdT+8aCw==" length="10462169" type="application/zip"/>
+      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.3.zip" sparkle:edSignature="iTK3ux9NRlsKm4+xTh9JSNj0yrRiXjMl+Ocrh0Hc+5EXt+ryoX/EQRCwEbG4gbUjOmpaE+Wbb7XuzILMw01eDg==" length="10478752" type="application/zip"/>
     </item>
   </channel>
 </rss>
