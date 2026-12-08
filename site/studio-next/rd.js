@@ -1,5 +1,6 @@
-/* EasyForLife – redesign 2026-12: plynulý scroll, kurzor, magnetická tlačítka, shader v úvodu, připnutá galerie, čísla.
-   Vlastní kód bez knihoven. Vše je vylepšení: bez JS i s prefers-reduced-motion zůstává obsah celý a statický. */
+/* EasyForLife – redesign 2026-12, kolo 2: vzhled (systém/světlý/tmavý), výběr jazyka, plynulý scroll,
+   stavba úvodu „Od prázdné stránky“ řízená scrollem, přilepená scéna ukázek, čísla. Vlastní kód bez knihoven.
+   Vše je vylepšení: bez JS i s prefers-reduced-motion zůstává obsah celý a v hotovém stavu. */
 (function () {
   'use strict';
   if (window.__rd) return; window.__rd = 1;
@@ -7,25 +8,55 @@
   var mm = function (q) { return W.matchMedia && matchMedia(q).matches; };
   var RM = mm('(prefers-reduced-motion: reduce)');
   var FINE = mm('(hover: hover) and (pointer: fine)');
-  var conn = navigator.connection || {}, SAVE = !!conn.saveData;
   var qa = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var frames = [];
-  var sy = W.scrollY, vy = 0, lastT = 0;
+  var sy = W.scrollY, lastT = 0;
 
-  // ---------- hlavička: výška do CSS, schovávání, průběh čtení ----------
-  var hdr = d.querySelector('.wrap > .top');
-  var hdrBox = hdr && hdr.parentNode;
+  // ---------- vzhled: podle systému / světlý / tmavý (uloženo v localStorage) ----------
+  var tBtns = qa('[data-theme-set]');
+  function setTheme(v, save) {
+    if (v === 'light' || v === 'dark') de.setAttribute('data-theme', v); else de.removeAttribute('data-theme');
+    tBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === (v === 'light' || v === 'dark' ? v : 'system'))); });
+    var dark = v === 'dark' || (v !== 'light' && mm('(prefers-color-scheme: dark)'));
+    qa('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', dark ? '#09090b' : '#f6f6f3'); m.removeAttribute('media'); });
+    if (save) try { if (v === 'light' || v === 'dark') localStorage.setItem('theme', v); else localStorage.removeItem('theme'); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved, false);
+  tBtns.forEach(function (b) { b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set'), true); }); });
+  if (W.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (!de.getAttribute('data-theme')) setTheme(null, false); });
+
+  // ---------- výběr jazyka (details/summary + Escape, šipky, klik mimo) ----------
+  qa('.lsel').forEach(function (dt) {
+    var sum = dt.querySelector('summary'), links = qa('a', dt);
+    var sync = function () { sum.setAttribute('aria-expanded', String(dt.open)); };
+    sync();
+    dt.addEventListener('toggle', function () {
+      sync();
+      if (dt.open && d.activeElement === sum) { var c = dt.querySelector('[aria-current]') || links[0]; if (c) setTimeout(function () { c.focus(); }, 0); }
+    });
+    dt.addEventListener('keydown', function (e) {
+      var i = links.indexOf(d.activeElement);
+      if (e.key === 'Escape' && dt.open) { dt.open = false; sum.focus(); e.preventDefault(); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && dt.open) {
+        e.preventDefault(); var n = e.key === 'ArrowDown' ? i + 1 : i - 1;
+        links[(n + links.length) % links.length].focus();
+      } else if (e.key === 'ArrowDown' && !dt.open && d.activeElement === sum) { e.preventDefault(); dt.open = true; }
+      else if (e.key === 'Home' && dt.open) { e.preventDefault(); links[0].focus(); }
+      else if (e.key === 'End' && dt.open) { e.preventDefault(); links[links.length - 1].focus(); }
+    });
+    dt.addEventListener('focusout', function (e) { if (dt.open && e.relatedTarget && !dt.contains(e.relatedTarget)) dt.open = false; });
+    d.addEventListener('pointerdown', function (e) { if (dt.open && !dt.contains(e.target)) dt.open = false; });
+  });
+
+  // ---------- hlavička: výška do CSS, průběh čtení ----------
+  var hdrBox = d.querySelector('.wrap > .top'); hdrBox = hdrBox && hdrBox.parentNode;
   function measure() { if (hdrBox) de.style.setProperty('--hdr-h', hdrBox.offsetHeight + 'px'); }
   measure(); W.addEventListener('resize', measure);
-  var hideAcc = 0;
   frames.push(function () {
     var max = de.scrollHeight - innerHeight;
     if (hdrBox) hdrBox.style.setProperty('--prog', max > 0 ? (sy / max).toFixed(4) : 0);
-    if (RM) return;
-    hideAcc = vy > 0 ? Math.min(hideAcc + vy, 200) : Math.max(hideAcc + vy * 2, 0);
-    var hide = sy > 320 && hideAcc > 60 && !d.querySelector('.top :focus');
-    de.classList.toggle('rd-hide', hide);
   });
 
   // ---------- plynulý scroll kolečkem (jen myš; klávesnice, dotyk a posuvník zůstávají nativní) ----------
@@ -57,7 +88,6 @@
     y = clamp(y, 0, de.scrollHeight - innerHeight);
     if (ss.on) { if (!ss.act) ss.c = W.scrollY; ss.t = y; ss.act = true; } else W.scrollTo(0, y);
   }
-  // kotvy na stejné stránce (plynule, se zaměřením cíle kvůli klávesnici a čtečkám)
   if (ss.on) d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="#"]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -65,12 +95,57 @@
     if (u.pathname !== location.pathname || u.origin !== location.origin || u.hash.length < 2) return;
     var t = d.getElementById(decodeURIComponent(u.hash.slice(1))); if (!t) return;
     e.preventDefault();
-    var y = t.getBoundingClientRect().top + W.scrollY - (t.classList.contains('rd-hs') ? 0 : 70);
-    scrollToY(y);
+    scrollToY(t.getBoundingClientRect().top + W.scrollY - (hdrBox ? hdrBox.offsetHeight : 0));
     history.pushState(null, '', u.hash);
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
     t.focus({ preventScroll: true });
   });
+
+  // ---------- úvod „Od prázdné stránky“: --p podle scrollu, kroky a rozsvícení ----------
+  var B = d.querySelector('[data-build]');
+  if (B && !RM && innerHeight >= 520) {
+    B.classList.add('on');
+    var steps = qa('.rd-steps li', B), TH = [0, .14, .34, .54, .78], lastP = -1;
+    var stick = B.querySelector('.rd-b-stick');
+    frames.push(function () {
+      var r = B.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      var span = B.offsetHeight - stick.offsetHeight;
+      var p = span > 0 ? clamp(((hdrBox ? hdrBox.offsetHeight : 0) - r.top) / span, 0, 1) : 1;
+      if (Math.abs(p - lastP) < .0005) return; lastP = p;
+      B.style.setProperty('--p', p.toFixed(4));
+      B.classList.toggle('lit', p >= .8);
+      var cur = 0; for (var i = 0; i < TH.length; i++) if (p >= TH[i] + (i ? .02 : 0)) cur = i;
+      steps.forEach(function (li, i) { li.classList.toggle('cur', i === cur && p > .01); li.classList.toggle('done', i < cur); });
+    });
+  }
+
+  // ---------- ukázky: přilepená scéna (desktop) ----------
+  var S = d.querySelector('.rd-show');
+  if (S && !RM && 'IntersectionObserver' in W) {
+    var g = S.querySelector('.rd-show-g'), items = qa('.rd-si', S), stage = null, frs = [], num = null, cur = 0;
+    var act = function (i) {
+      cur = i;
+      items.forEach(function (li, k) { li.classList.toggle('act', k === i); });
+      frs.forEach(function (f, k) { f.classList.toggle('act', k === i); });
+      if (num) num.innerHTML = '<b>' + (i < 9 ? '0' : '') + (i + 1) + '</b> / ' + (items.length < 10 ? '0' : '') + items.length;
+    };
+    var build = function () {
+      var want = innerWidth >= 1000 && innerHeight >= 600;
+      if (want === !!stage) return;
+      if (want) {
+        stage = d.createElement('div'); stage.className = 'rd-stage'; stage.setAttribute('aria-hidden', 'true');
+        frs = items.map(function (li) { var f = li.querySelector('.rd-fr').cloneNode(true); stage.appendChild(f); return f; });
+        num = d.createElement('p'); num.className = 'rd-stage-n'; stage.appendChild(num);
+        g.appendChild(stage); S.classList.add('on'); act(cur);
+      } else { stage.remove(); stage = null; frs = []; num = null; S.classList.remove('on'); }
+    };
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) act(items.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach(function (li) { sio.observe(li); });
+    build(); W.addEventListener('resize', build);
+  }
 
   // ---------- slova nadpisů sekcí ----------
   if (!RM) qa('.rd-home .x-head h2, .rd-cta h2').forEach(function (h) {
@@ -83,14 +158,6 @@
       io.observe(h);
     }
   });
-
-  // ---------- místní čas v úvodu ----------
-  var clk = d.querySelector('[data-clock]');
-  if (clk && W.Intl) {
-    var fmt = new Intl.DateTimeFormat(de.lang || 'cs', { timeZone: 'Europe/Prague', hour: '2-digit', minute: '2-digit' });
-    var tick = function () { clk.textContent = fmt.format(new Date()) + ' CET'; };
-    tick(); setInterval(tick, 20000);
-  }
 
   // ---------- čísla, která se dopočítají při zobrazení ----------
   var nums = qa('[data-count]');
@@ -115,105 +182,18 @@
     nums.forEach(function (n) { cio.observe(n); });
   }
 
-  // ---------- běžící pás: rychlost a směr podle scrollu ----------
-  var mq = d.querySelector('.rd-mq'), mqT = mq && mq.firstElementChild, mqX = 0, mqDir = 1, mqVis = false;
-  if (mq && !RM) {
-    mq.classList.add('js-run');
-    new IntersectionObserver(function (es) { mqVis = es[0].isIntersecting; }).observe(mq);
-    frames.push(function (dt) {
-      if (!mqVis) return;
-      if (vy) mqDir = vy > 0 ? 1 : -1;
-      var w = mqT.scrollWidth / 2;
-      mqX -= (0.05 + Math.min(Math.abs(vy), 80) * 0.012) * dt * mqDir;
-      if (mqX <= -w) mqX += w; if (mqX > 0) mqX -= w;
-      mqT.style.transform = 'translate3d(' + mqX.toFixed(1) + 'px,0,0)';
-    });
-  }
-
-  // ---------- připnutá vodorovná galerie ----------
-  var hs = d.querySelector('.rd-hs');
-  if (hs) {
-    var tr = hs.querySelector('.rd-hs-track'), cards = qa('.x-wt', hs), nEl = hs.querySelector('.rd-hs-n'), bar = hs.querySelector('.rd-hs-bar');
-    var dist = 0, pinned = false, top0 = 0;
-    var setup = function () {
-      var want = !RM && innerWidth >= 900 && innerHeight >= 560;
-      if (want !== pinned) { pinned = want; hs.classList.toggle('rd-pin', pinned); if (!pinned) { hs.style.height = ''; tr.style.transform = ''; } }
-      if (!pinned) return;
-      dist = Math.max(0, tr.scrollWidth - innerWidth);
-      hs.style.height = (dist + innerHeight) + 'px';
-      top0 = hs.getBoundingClientRect().top + W.scrollY;
-    };
-    setup(); W.addEventListener('resize', setup); W.addEventListener('load', setup);
-    // klávesnice: zaměřená karta mimo obraz → posunout stránku tak, aby byla vidět
-    tr.addEventListener('focusin', function (e) {
-      if (!pinned) return;
-      var c = e.target.closest('.x-wt, .rd-hs-end'); if (!c) return;
-      scrollToY(top0 + clamp(c.offsetLeft - innerWidth * .2, 0, dist));
-    });
-    frames.push(function () {
-      if (!pinned) return;
-      var r = hs.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      var p = dist ? clamp(-r.top / dist, 0, 1) : 0;
-      tr.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
-      bar.style.setProperty('--p', p.toFixed(4));
-      var cur = 0, mid = innerWidth / 2;
-      cards.forEach(function (c, i) {
-        var b = c.getBoundingClientRect(), cx = b.left + b.width / 2;
-        if (b.left < mid) cur = i;
-        c.style.setProperty('--px', ((cx - mid) / innerWidth * -36).toFixed(1) + 'px');
-      });
-      nEl.textContent = (cur + 1 < 10 ? '0' : '') + (cur + 1);
-    });
-  }
-
-  // ---------- magnetická tlačítka ----------
-  if (FINE && !RM) qa('.rd-mag, .nav-cta').forEach(function (el) {
+  // ---------- magnetické kulaté tlačítko výzvy ----------
+  if (FINE && !RM) qa('.rd-mag').forEach(function (el) {
     el.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       var r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
       el.classList.add('is-mag');
-      el.style.transform = 'translate(' + (x * .3).toFixed(1) + 'px,' + (y * .4).toFixed(1) + 'px)';
+      el.style.transform = 'translate(' + (x * .25).toFixed(1) + 'px,' + (y * .25).toFixed(1) + 'px)';
     });
     el.addEventListener('pointerleave', function () { el.classList.remove('is-mag'); el.style.transform = ''; });
   });
 
-  // ---------- vlastní kurzor ----------
-  var cur = null, ring = null, label = null, mx = -100, my = -100, rx = -100, ry = -100;
-  if (FINE && !RM) {
-    cur = d.createElement('div'); cur.className = 'rd-cur'; cur.setAttribute('aria-hidden', 'true');
-    ring = d.createElement('div'); ring.className = 'rd-cur-r'; ring.setAttribute('aria-hidden', 'true');
-    label = d.createElement('em'); ring.appendChild(label);
-    d.body.appendChild(ring); d.body.appendChild(cur);
-    if (d.querySelector('.rd-home')) de.classList.add('rd-nocur');
-    d.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      if (!de.classList.contains('rd-cur-on')) { rx = mx; ry = my; de.classList.add('rd-cur-on'); }
-    }, { passive: true });
-    d.addEventListener('pointerover', function (e) {
-      var t = e.target.closest ? e.target : null; if (!t) return;
-      var txt = t.closest('input, textarea, select, [contenteditable], canvas, iframe');
-      var lab = t.closest('[data-cursor]');
-      var lnk = t.closest('a, button, summary, label, [role="button"]');
-      de.classList.toggle('rd-cur-text', !!txt);
-      de.classList.toggle('rd-cur-label', !!lab && !txt);
-      de.classList.toggle('rd-cur-link', !!lnk && !lab && !txt);
-      if (lab) label.textContent = lab.getAttribute('data-cursor');
-    });
-    d.addEventListener('pointerdown', function () { de.classList.add('rd-cur-down'); });
-    d.addEventListener('pointerup', function () { de.classList.remove('rd-cur-down'); });
-    d.documentElement.addEventListener('pointerleave', function () { de.classList.remove('rd-cur-on'); });
-    frames.push(function (dt) {
-      var k = 1 - Math.pow(1 - .2, dt / 16.7);
-      rx += (mx - rx) * k; ry += (my - ry) * k;
-      cur.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-    });
-  }
-
   // ---------- hlavní smyčka ----------
-  var prevY = W.scrollY;
   function loop(t) {
     var dt = lastT ? Math.min(t - lastT, 50) : 16.7; lastT = t;
     if (ss.act) {
@@ -222,67 +202,9 @@
       if (Math.abs(ss.t - ss.c) < .5) { ss.c = ss.t; ss.act = false; }
       W.scrollTo(0, ss.c);
     }
-    sy = W.scrollY; vy = sy - prevY; prevY = sy;
+    sy = W.scrollY;
     for (var i = 0; i < frames.length; i++) frames[i](dt);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-
-  // ---------- shader v úvodu (WebGL, až po načtení stránky; pauza mimo obraz) ----------
-  var cv = d.querySelector('.rd-gl');
-  if (cv && !RM && !SAVE) {
-    var start = function () { setTimeout(function () { (W.requestIdleCallback || function (f) { f(); })(initGL); }, 200); };
-    if (d.readyState === 'complete') start(); else W.addEventListener('load', start);
-  }
-  function initGL() {
-    var gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power' });
-    if (!gl) return;
-    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    var fs = [
-      'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;',
-      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}',
-      'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}',
-      'void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 p=vec2(uv.x*ar,uv.y);vec2 q=vec2(m.x*ar,m.y);float dm=length(p-q);',
-      'vec2 w=vec2(fb(p*1.5+t*.045),fb(p*1.5+vec2(5.2,1.3)-t*.038));w+=(q-p)*.55*exp(-dm*2.2);',
-      'float f=fb(p*1.3+w*1.9+vec2(0.,t*.02));',
-      'vec3 col=vec3(.035,.035,.043);',
-      'col=mix(col,vec3(.16,.3,1.)*.7,smoothstep(.36,.8,f)*.9);',
-      'col=mix(col,vec3(1.,.35,.17),smoothstep(.5,.92,f+w.x*.3)*.95);',
-      'col=mix(col,vec3(.55,.27,.85)*.7,smoothstep(.55,.95,w.y)*.3);',
-      'col+=vec3(1.,.4,.2)*.3*exp(-dm*4.);',
-      'float v=smoothstep(1.25,.15,length((uv-vec2(.78,.68))*vec2(1.,1.25)));col*=.22+.78*v;',
-      'col*=1.-s*.75;col+=(h(gl_FragCoord.xy+fract(t))-.5)*.04;',
-      'gl_FragColor=vec4(col,1.);}'
-    ].join('\n');
-    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
-    var a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return;
-    var pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr);
-    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm'), uS = gl.getUniformLocation(pr, 's');
-    var hero = cv.parentNode, scale = FINE ? .5 : .35, vis = true, tm = 0, pmx = .72, pmy = .6, tmx = .72, tmy = .6, auto = !FINE;
-    function size() { var w = hero.clientWidth, h = hero.clientHeight; cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale)); gl.viewport(0, 0, cv.width, cv.height); }
-    size(); W.addEventListener('resize', size);
-    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(hero);
-    hero.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return; auto = false;
-      var r = hero.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = 1 - (e.clientY - r.top) / r.height;
-    }, { passive: true });
-    var first = true, acc = 0;
-    frames.push(function (dt) {
-      if (!vis || d.hidden) return;
-      acc += dt; if (!FINE && acc < 33) return; // na dotyku 30 snímků/s stačí
-      tm += acc / 1000; acc = 0;
-      if (auto) { tmx = .7 + Math.sin(tm * .3) * .18; tmy = .62 + Math.cos(tm * .23) * .16; }
-      pmx += (tmx - pmx) * .05; pmy += (tmy - pmy) * .05;
-      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, tm + 12.); gl.uniform2f(uM, pmx, pmy);
-      gl.uniform1f(uS, clamp(sy / (hero.offsetHeight || 1), 0, 1));
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (first) { first = false; cv.classList.add('on'); }
-    });
-  }
 })();
