@@ -53,9 +53,19 @@ AR = ico("arrow", "si ar")
 def btn(label, href, cls=""):
     return f'<a class="x-btn {cls}" href="{href}">{label} {AR}</a>'
 
-def pic(name, alt, w=960, h=675, lazy=True):
+PIC_W = (480, 640)  # menší varianty <name>-<w>.avif/.webp (náhledy ukázek) pro srcset
+
+def _srcset(name, ext, w):
+    """srcset z menších variant, které existují v site/studio-next/img, + originál."""
+    vs = [f"/s/img/{name}-{x}.{ext}?v=2 {x}w" for x in PIC_W if x < w and (SRC / "img" / f"{name}-{x}.{ext}").exists()]
+    return ", ".join(vs + [f"/s/img/{name}.{ext}?v=2 {w}w"]) if vs else f"/s/img/{name}.{ext}?v=2"
+
+def pic(name, alt, w=960, h=675, lazy=True, sizes="(max-width: 760px) 92vw, 50vw"):
     l = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return (f'<picture><source srcset="/s/img/{name}.avif?v=2" type="image/avif"><img src="/s/img/{name}.webp?v=2" alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
+    a, wb = _srcset(name, "avif", w), _srcset(name, "webp", w)
+    sz = f' sizes="{sizes}"' if " " in a else ""
+    ws = f' srcset="{wb}"' if " " in wb else ""
+    return (f'<picture><source srcset="{a}"{sz} type="image/avif"><img src="/s/img/{name}.webp?v=2"{ws}{sz} alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
 
 def mark(text, hl):
     """Nadpis s ručně podtrženou částí (SVG tah)."""
@@ -108,6 +118,9 @@ def _wg_items():
     out = [(by[i], z) for i, z in WG_ORDER if i in by]
     return out + [(d, "m") for d in X.DEMOS if d["id"] not in dict(WG_ORDER)]
 
+WG_SIZES = {"rail": "(max-width: 760px) 90vw, 460px", "xl": "(max-width: 760px) 92vw, 60vw", "band": "(max-width: 760px) 92vw, 60vw",
+            "w7": "(max-width: 760px) 92vw, 55vw", "m": "(max-width: 760px) 92vw, 34vw"}
+
 WG_L = {"cs": ("Prohlédnout", "Chci něco podobného"), "sk": ("Pozrieť", "Chcem niečo podobné")}
 
 def wg_tile(d, k, size="m", lazy=True, lang="cs"):
@@ -122,7 +135,7 @@ def wg_tile(d, k, size="m", lazy=True, lang="cs"):
     return (f'<article class="x-wt z-{size} rv" style="--c:{d["c"]};--rd:{k % 3 * 70}ms" data-kind="{"eshop" if d["shop"] else "web"}">'
             f'<div class="x-wt-win" aria-hidden="true"><span class="x-wt-bar"><i></i><i></i><i></i><em>{did}.cz</em>'
             + ('<b class="x-wt-live"><span></span>Živě</b>' if vid else "") + '</span>'
-            f'<span class="x-wt-m">{pic("demo-" + did, "", lazy=lazy)}{vid}</span></div>'
+            f'<span class="x-wt-m">{pic("demo-" + did, "", lazy=lazy, sizes=WG_SIZES.get(size, WG_SIZES["m"]))}{vid}</span></div>'
             f'<div class="x-wt-t"><p class="x-wt-k"><span>{k + 1:02d}</span>{kind} · {esc(d["style"])}</p>'
             f'<h3><a class="x-wt-a" href="/ukazky/{did}/">{esc(d["name"])}</a></h3><p class="x-wt-o">{esc(d["kind"])}</p>'
             f'<p class="x-wt-d">{esc(d["text"])}</p><ul class="x-wt-tags" aria-label="Použité technologie">{tags}</ul>'
@@ -479,7 +492,7 @@ def home(site, lang, rest, page):
         f'<li class="rv" style="--c:{s["c"]};--rd:{k * 50}ms"><a href="/{s["slug"]}/"{"" if cs else " hreflang=cs"}><span class="x-n">{k + 1:02d}</span>'
         f'<b>{esc(X.SVC_T[s["id"]][i][0])}</b><span class="x-d">{esc(X.SVC_T[s["id"]][i][1])}</span>'
         f'<span class="x-p">{esc(svc_price(s["id"])) if cs else ""}</span>{AR}</a></li>' for k, s in enumerate(X.SERVICES))
-    stack = "".join(f'<a class="x-card c{k}" href="/ukazky/{d["id"]}/" style="--c:{d["c"]}" tabindex="-1" aria-hidden="true">{pic("demo-" + d["id"], "", lazy=k > 0)}</a>'
+    stack = "".join(f'<a class="x-card c{k}" href="/ukazky/{d["id"]}/" style="--c:{d["c"]}" tabindex="-1" aria-hidden="true">{pic("demo-" + d["id"], "", lazy=k > 0, sizes="(max-width: 760px) 62vw, 330px")}</a>'
                     for k, d in enumerate(X.DEMOS[:3]))
     how = (f'<section class="x-sec x-alt"><div class="wrap">{head("Postup", X.H["how_h"][0])}{steps()}{fixed_box()}'
            f'<p class="x-more">{btn("Celý ceník", "/cenik/")}</p></div></section>') if cs else ""

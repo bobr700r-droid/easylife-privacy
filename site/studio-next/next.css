@@ -1,4 +1,10 @@
 /* EasyForLife 1.12.0 – papír, inkoust, jedna barva. Bez gradientů a stínů. */
+/* písmo: jen 2 podmnožiny (latin, latin-ext), variabilní řez, swap; preload v hlavičce */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(/s/fonts/bricolage-grotesque-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(/s/fonts/bricolage-grotesque-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* škála a rozestupy – jedno místo pro celý web */
+:root{--step-h2:clamp(2rem,4.6vw,3.6rem);--step-h1:clamp(2.5rem,6.4vw,5.4rem);--step-lead:clamp(1.06rem,1.6vw,1.28rem);
+--sec-y:clamp(56px,8vw,110px);--head-gap:clamp(28px,4vw,48px);--pad-x:clamp(20px,3.2vw,40px);--ease-out:cubic-bezier(.2,1,.3,1)}
 :root{--paper:#f3efe6;--paper2:#e9e3d6;--ink:#151412;--mute:#5d5850;--rule:#d3cbbb;--acc:#bd3f17;--on-acc:#fff;
 --bg:var(--paper);--surface:#faf8f3;--surface2:var(--paper2);--muted:var(--mute);--line:var(--rule);--shadow:none;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--disp:"Bricolage Grotesque",var(--font);color-scheme:light}
@@ -22,7 +28,7 @@ footer{border-top:1px solid var(--rule)}
 .nx{--c:var(--acc)}
 .nx h1,.nx h2,.nx h3{font-family:var(--disp);letter-spacing:-.035em;margin:0}
 .x-k{font:500 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:0 0 14px}
-.x-lead{font-size:clamp(1.06rem,1.6vw,1.28rem);line-height:1.5;max-width:40ch;color:var(--ink);margin:22px 0 0}
+.x-lead{font-size:var(--step-lead);line-height:1.5;max-width:40ch;color:var(--ink);margin:22px 0 0}
 .x-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:30px 0 0}
 .x-btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;padding:14px 20px;border:1.5px solid var(--ink);transition:background .2s,color .2s}
 .x-btn:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
@@ -34,13 +40,13 @@ footer{border-top:1px solid var(--rule)}
 .x-link .si{width:16px;height:16px}
 .x-more{margin:34px 0 0}
 .x-note{color:var(--mute);font-size:.9rem;margin:24px 0 0;max-width:70ch}
-.x-sec{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--rule)}
+.x-sec{padding:var(--sec-y) 0;border-top:1px solid var(--rule)}
 .x-sec.x-tight{padding-top:20px;border-top:0}
 .x-alt{background:var(--paper2)}
 .x-ink{background:var(--ink);color:var(--paper);border-top:0}
 .x-ink .x-k,.x-ink .x-head p{color:color-mix(in srgb,var(--paper) 65%,transparent)}
-.x-head{margin:0 0 clamp(28px,4vw,48px);max-width:760px}
-.x-head h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1}
+.x-head{margin:0 0 var(--head-gap);max-width:760px}
+.x-head h2{font-size:var(--step-h2);line-height:1}
 .x-head>p:last-child:not(.x-k){color:var(--mute);margin:16px 0 0;font-size:1.05rem;max-width:56ch}
 .x-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px clamp(30px,6vw,90px);align-items:start}
 .x-split>.x-head{position:sticky;top:24px}
@@ -78,7 +84,7 @@ footer{border-top:1px solid var(--rule)}
 .x-idx .si{width:24px;height:24px;align-self:center}
 @media (max-width:860px){.x-p{white-space:normal}.x-idx a{grid-template-columns:2.4rem minmax(0,1fr) 24px;padding:18px 4px}.x-idx b{grid-column:2}.x-d,.x-p{grid-column:2;text-align:left}.x-idx .si{grid-column:3;grid-row:1}}
 /* ukázky */
-.x-rail{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1180px)/2));padding:6px max(20px,calc((100vw - 1180px)/2)) 14px;scrollbar-width:thin}
+.x-rail{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--pad-x),calc((100vw - 76rem)/2 + var(--pad-x)));padding:6px max(var(--pad-x),calc((100vw - 76rem)/2 + var(--pad-x))) 14px;scrollbar-width:thin}
 /* postup a pevná cena */
 .x-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
 .x-steps li{border-top:2px solid var(--ink);padding-top:14px}
@@ -104,7 +110,7 @@ footer{border-top:1px solid var(--rule)}
 @media (prefers-color-scheme:dark){.x-band .x-btn.inv{background:var(--paper);color:var(--ink)}}
 /* podstránky */
 .x-top{padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,70px)}
-.x-top h1{font-size:clamp(2.5rem,6.4vw,5.4rem);line-height:.96;font-weight:800;max-width:15ch}
+.x-top h1{font-size:var(--step-h1);line-height:.96;font-weight:800;max-width:15ch}
 .x-dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
 .x-dl div{border-top:1px solid var(--rule);padding:16px 0 20px}
 .x-dl dt{font:700 1.1rem var(--disp);letter-spacing:-.02em;margin-bottom:4px}.x-dl dd{margin:0;color:var(--mute)}
@@ -209,7 +215,7 @@ footer{border-top:1px solid var(--rule)}
 .x-how[open] ol{animation:xhow .35s ease}
 @keyframes xhow{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .x-sup-g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,70px);align-items:center}
-.x-sup h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1;margin:0 0 16px}
+.x-sup h2{font-size:var(--step-h2);line-height:1;margin:0 0 16px}
 .x-sup .x-lead{max-width:56ch}
 .x-qr{margin:0;background:#fff;border:1px solid var(--ink);padding:14px;transform:rotate(2deg);transition:transform .4s cubic-bezier(.2,1,.3,1)}
 .x-qr:hover{transform:rotate(0) scale(1.03)}
@@ -425,3 +431,30 @@ footer{border-top:1px solid var(--rule)}
 @media (prefers-reduced-motion:reduce){.t-ok circle,.t-ok path{stroke-dashoffset:0}}
 .t-form .chip{background:none;padding:0;border:0;border-radius:0;box-shadow:none;font-size:inherit;color:inherit}
 .x-act.x-applinks{margin:0 0 clamp(36px,6vw,64px);padding-bottom:4px}
+
+/* ---- ladění 12/2026: mřížka, přechody stránek, odhalování sekcí, hover/focus ---- */
+.wrap{padding-inline:var(--pad-x)}
+/* přechod mezi stránkami (cross-document View Transitions, Chrome/Edge 126+, Safari 18.2+; jinde běžná navigace) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.22s ease both x-vt-fade-out}
+::view-transition-new(root){animation:.34s var(--ease-out) both x-vt-fade-in}
+@keyframes x-vt-fade-out{to{opacity:0}}
+@keyframes x-vt-fade-in{from{opacity:0;transform:translateY(8px)}}
+/* odhalování sekcí: kde prohlížeč umí scroll-driven animace, pohyb (vysunutí) řídí přímo scroll bez JS;
+   zjevení (opacity) dál přes IntersectionObserver (.rv.in), ať text nikdy nezůstane napůl průhledný (kontrast).
+   Bez podpory zůstává původní přechod .rv → .rv.in. */
+@media (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .js main .rv:not(.tile):not(.sticker){transform:none;transition:opacity .7s ease var(--rd,0s);
+   animation:x-rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+ }
+}
+@keyframes x-rise{from{translate:0 34px}to{translate:0 0}}
+/* hover/focus: jasný stav na všem, co jde ovládat */
+.x-btn,.x-link,.nav a{transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease-out)}
+.x-btn:active{transform:translateY(1px)}
+.x-link:hover .ar,.x-btn:hover .ar{transform:translateX(3px)}
+.ar{transition:transform .25s var(--ease-out)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.skip:focus-visible{outline-offset:0}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
