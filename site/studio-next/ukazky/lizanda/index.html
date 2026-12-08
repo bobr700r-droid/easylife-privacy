@@ -9,9 +9,15 @@
 <meta name="theme-color" content="#FF5FA2">
 <link rel="preload" href="/ukazky/lizanda/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/lizanda/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ukazky/lizanda/style.css?v=1">
+<link rel="stylesheet" href="/ukazky/lizanda/style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 18 20 38 28 18Z' fill='%23F2A65A' stroke='%232A1748' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='14' r='10' fill='%23FF5FA2' stroke='%232A1748' stroke-width='2.5'/%3E%3C/svg%3E">
-<script src="/ukazky/lizanda/app.js?v=1" defer></script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/SplitText.min.js" defer></script>
+<script src="/ukazky/_lib/lenis.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/lizanda/app.js?v=2" defer></script>
 </head>
 <body>
 <div class="studio" role="note">
@@ -39,11 +45,19 @@
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero-copy">
       <p class="kicker">Zmrzlinárna z Kroměříže · od roku 2014</p>
-      <h1 id="h-hero" class="bounce" data-split>Lízni si barvu.</h1>
+      <h1 id="h-hero" class="bounce" data-bounce>Lízni si barvu.</h1>
       <p class="lead">Devět poctivých příchutí denně, mléko z farmy za humny a ovoce, které jsme ráno sami nakrájeli. Kornout si složíš přesně podle sebe.</p>
       <p class="cta"><a class="btn btn-ink" href="#kornout">Složit kornout</a><a class="btn btn-line" href="#prichute">Co je dnes v pultu</a></p>
+      <div class="swatch" role="group" aria-label="Barva dne – vyber příchuť">
+        <p class="swatch-l">Barva dne: <b id="sw-name">Malina s bazalkou</b></p>
+        <button type="button" data-sw="0" aria-pressed="true" style="--c:#FF5FA2"><span class="sr-only">Malina s bazalkou</span></button>
+        <button type="button" data-sw="1" aria-pressed="false" style="--c:#B7E07A"><span class="sr-only">Pistácie</span></button>
+        <button type="button" data-sw="2" aria-pressed="false" style="--c:#FFB020"><span class="sr-only">Mango s chilli</span></button>
+        <button type="button" data-sw="3" aria-pressed="false" style="--c:#A99CFF"><span class="sr-only">Borůvkový tvaroh</span></button>
+      </div>
     </div>
     <div class="hero-art" aria-hidden="true">
+      <p class="price-blob"><b>45&nbsp;Kč</b>kopeček<br>kornout zdarma</p>
       <svg class="hero-cone" viewBox="0 0 260 360">
         <g class="sc s3"><circle cx="130" cy="92" r="58" fill="#FFD23F" stroke="#2A1748" stroke-width="6"/><circle cx="108" cy="72" r="10" fill="#fff" opacity=".7"/></g>
         <g class="sc s2"><circle cx="100" cy="150" r="56" fill="#2FD3A5" stroke="#2A1748" stroke-width="6"/><circle cx="160" cy="150" r="56" fill="#3B6CFF" stroke="#2A1748" stroke-width="6"/></g>
@@ -60,13 +74,10 @@
     </div>
   </section>
 
-  <div class="ticker" aria-label="Dnes v pultu">
-    <div class="ticker-in" id="ticker"></div>
-  </div>
 
   <section class="flavors" id="prichute" aria-labelledby="h-fl">
     <div class="sec-head">
-      <h2 id="h-fl">Dnes v pultu</h2>
+      <h2 id="h-fl" data-split>Dnes v pultu</h2>
       <p>Každý den jinak. Ťukni na kartu a uvidíš, z čeho je.</p>
     </div>
     <div class="chips" role="group" aria-label="Filtr příchutí">
@@ -80,7 +91,7 @@
 
   <section class="builder" id="kornout" aria-labelledby="h-b">
     <div class="sec-head">
-      <h2 id="h-b">Slož si kornout</h2>
+      <h2 id="h-b" data-split>Slož si kornout</h2>
       <p>Až tři kopečky, poleva, posyp. Připravíme ho na minutu přesně, ať ti neteče po ruce.</p>
     </div>
     <div class="b-wrap">
@@ -121,14 +132,14 @@
 
   <section class="how" aria-labelledby="h-how">
     <h2 id="h-how" class="sr-only">Jak zmrzlinu děláme</h2>
-    <article class="how-c c1"><b>12 km</b><h3>Mléko od sousedů</h3><p>Ze statku za kopcem ho vozíme každé ráno ve vlastních konvích.</p></article>
-    <article class="how-c c2"><b>0</b><h3>Prášků a směsí</h3><p>Žádné hotové základy. Jen mléko, smetana, cukr, vajíčka a ovoce.</p></article>
-    <article class="how-c c3"><b>7:30</b><h3>Míchání každé ráno</h3><p>Co se neprodá, druhý den nenabízíme. Proto je pult každý den trochu jiný.</p></article>
+    <article class="how-c c1" data-rv><b>12 km</b><h3>Mléko od sousedů</h3><p>Ze statku za kopcem ho vozíme každé ráno ve vlastních konvích.</p></article>
+    <article class="how-c c2" data-rv><b>0</b><h3>Prášků a směsí</h3><p>Žádné hotové základy. Jen mléko, smetana, cukr, vajíčka a ovoce.</p></article>
+    <article class="how-c c3" data-rv><b>7:30</b><h3>Míchání každé ráno</h3><p>Co se neprodá, druhý den nenabízíme. Proto je pult každý den trochu jiný.</p></article>
   </section>
 
   <section class="where" id="kde" aria-labelledby="h-kde">
     <div class="where-copy">
-      <h2 id="h-kde">Kde nás najdeš</h2>
+      <h2 id="h-kde" data-split>Kde nás najdeš</h2>
       <p class="addr">Pod Zahradou 14, Kroměříž<br>u&nbsp;brány do Podzámecké zahrady</p>
       <p class="now" id="now-text">Otevřeno od dubna do října, denně 11–20 h.</p>
       <dl class="hours">
@@ -137,7 +148,7 @@
         <div><dt>Září–říjen</dt><dd>12–18 h</dd></div>
       </dl>
     </div>
-    <div class="where-map" aria-hidden="true">
+    <div class="where-map" aria-hidden="true" data-rv>
       <svg viewBox="0 0 320 240"><rect width="320" height="240" rx="28" fill="#2A1748"/><path d="M-10 170C60 140 120 200 200 160S300 90 340 110" stroke="#3B6CFF" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M40 0v240M0 70h320M170 0v240" stroke="#ffffff" stroke-opacity=".14" stroke-width="10"/><circle cx="250" cy="60" r="34" fill="#2FD3A5" opacity=".9"/><circle cx="276" cy="86" r="22" fill="#2FD3A5" opacity=".7"/>
         <g class="pin"><path d="M170 120c-16 0-28-12-28-28s12-28 28-28 28 12 28 28c0 20-28 46-28 46Z" fill="#FF5FA2" stroke="#fff" stroke-width="4"/><circle cx="170" cy="92" r="9" fill="#fff"/></g></svg>
     </div>

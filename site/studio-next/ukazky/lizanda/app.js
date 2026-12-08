@@ -25,7 +25,7 @@
   var SCOOP = 45, MAX = 3;
 
   // ---------- nadpis: rozskákaná písmena ----------
-  $$('[data-split]').forEach(function (h) {
+  $$('[data-bounce]').forEach(function (h) {
     var t = h.textContent; h.setAttribute('aria-label', t); h.textContent = '';
     var w = d.createElement('span'); w.setAttribute('aria-hidden', 'true');
     var i = 0;
@@ -38,10 +38,6 @@
     h.appendChild(w);
   });
 
-  // ---------- běžící pás ----------
-  var tk = $('#ticker'), line = FL.map(function (f) { return '<span>' + esc(f[1]) + '</span>'; }).join('');
-  tk.innerHTML = '<div class="tk-a">' + line + '</div><div class="tk-a" aria-hidden="true">' + line + '</div>';
-  $$('.tk-a', tk).forEach(function (a) { a.style.display = 'flex'; });
 
   // ---------- otevírací doba podle data ----------
   (function () {
@@ -201,4 +197,33 @@
     gio.observe(grid);
     grid.addEventListener('animationstart', function (e) { if (e.target.classList && e.target.classList.contains('fl')) e.target.style.opacity = ''; });
   }
+})();
+
+/* Redesign 12/2026 – barva dne: celé úvodní pole se přebarví z místa kliknutí */
+(function () {
+  var hero = document.querySelector('.hero'), name = document.getElementById('sw-name');
+  var SW = [['Malina s bazalkou', '#FF5FA2', '#E8316F', '#FF9EC6', '#FFD23F', '#FF5FA2'],
+            ['Pistácie', '#B7E07A', '#9BCB5A', '#2FD3A5', '#FFF1C9', '#B7E07A'],
+            ['Mango s chilli', '#FFB020', '#FF7A3D', '#FFD23F', '#FF5FA2', '#FFB020'],
+            ['Borůvkový tvaroh', '#A99CFF', '#7B6CF0', '#3B6CFF', '#FFF1C9', '#A99CFF']];
+  var meta = document.querySelector('meta[name=theme-color]');
+  function apply(i) {
+    var c = SW[i];
+    hero.style.setProperty('--hb', c[1]); hero.style.setProperty('--s1', c[2]); hero.style.setProperty('--s2', c[3]); hero.style.setProperty('--s3', c[4]);
+    if (meta) meta.content = c[5];
+    name.textContent = c[0];
+    document.querySelectorAll('[data-sw]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.sw === i)); });
+  }
+  document.querySelectorAll('[data-sw]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      var i = +b.dataset.sw, r = b.getBoundingClientRect();
+      document.documentElement.style.setProperty('--vx', (r.left + r.width / 2) + 'px');
+      document.documentElement.style.setProperty('--vy', (r.top + r.height / 2) + 'px');
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(function () { apply(i); });
+      else apply(i);
+    });
+  });
+  var M = window.M; if (!M) return;
+  M.gsap.to('.hero-cone', { yPercent: 14, rotate: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  M.gsap.from('.price-blob', { scale: 0, rotate: -40, duration: .9, ease: 'back.out(2.4)', delay: .7 });
 })();

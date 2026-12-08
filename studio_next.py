@@ -115,10 +115,10 @@ def steps():
 # pořadí a velikost dlaždic v mřížce; ukázky, které tu nejsou, se přidají na konec jako „m“
 WG_ORDER = [("odraz", "xl"), ("pasticka", "tall"), ("propadlo", "m"), ("lizanda", "m"), ("bujarka", "m"),
             ("rastr", "w5"), ("vila-lom", "w7"), ("pomalu", "band")]
-WG_TECH = {  # technologie podle skutečného kódu ukázky
-    "rastr": ["Canvas 2D", "Mřížka a typografie"], "pomalu": ["Košík", "Obálky generované z názvu"],
-    "propadlo": ["WebGL shader", "Kamera řízená scrollem"], "vila-lom": ["Kalkulačka rezervace", "Pomalý pohyb"],
-    "bujarka": ["SVG ilustrace", "Košík", "Kalendář výsevu"], "lizanda": ["Pružinové animace", "Konfigurátor kornoutu"],
+WG_TECH = {  # technologie podle skutečného kódu ukázky (redesign 12/2026)
+    "rastr": ["Canvas 2D ve dvou barvách", "Soutisk řízený scrollem"], "pomalu": ["Košík", "Obálka z linorytu"],
+    "propadlo": ["Mapa hloubky + WebGL", "Kamera řízená scrollem"], "vila-lom": ["Fotka s hloubkou (WebGL)", "Kalkulačka rezervace"],
+    "bujarka": ["SVG ilustrace", "Košík", "Kořeny rostou scrollem"], "lizanda": ["View Transitions", "Konfigurátor kornoutu"],
     "pasticka": ["3D rendery z Blenderu", "Rezervace stolu"], "odraz": ["360° model z Blenderu", "Košík a sklad"],
 }
 WG_LOOP = SRC / "img" / "loop"

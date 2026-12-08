@@ -361,3 +361,28 @@ body.locked{overflow:hidden}
   .js .lt,.js .reveal,.js .lines .ln>span,.toc li{opacity:1;transform:none;filter:none}
   .book:hover svg{transform:none}
 }
+
+/* ===== Redesign 12/2026: titulní strana jako obálka – linoryt pod hlavičkou časopisu ===== */
+.titul__name{position:relative;z-index:2;font-size:clamp(92px,21vw,360px);margin-bottom:-.2em;mix-blend-mode:multiply}
+.titul__body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,48px);align-items:stretch;margin-top:auto}
+.titul__art{position:relative;margin:0;min-height:0}
+.titul__img{position:relative;overflow:hidden;aspect-ratio:16/10;background:#E9E1D2;clip-path:inset(0)}
+.titul__img img{width:100%;height:118%;object-fit:cover;object-position:50% 45%;margin-top:-9%}
+.titul__art figcaption{margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.titul__body .titul__lines{display:flex;flex-direction:column;border-top:1px solid var(--ink);margin-top:0}
+.titul__body .cl{padding:18px 0 20px;border-right:0;border-bottom:1px solid var(--rule)}
+.titul__body .cl+.cl{padding-left:0}
+.titul__body .cl:hover{background:var(--paper-2);padding-left:10px}
+.titul__body .cl{transition:background .6s,padding .5s var(--slow)}
+.titul__buy{display:flex;flex-wrap:wrap;gap:10px;margin:auto 0 0;padding-top:20px}
+.titul__foot{margin-top:18px}
+.js .titul__img{animation:cover-in 1.6s var(--slow) both .3s}
+@keyframes cover-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media (max-width:1080px){.titul__body{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .titul__name{font-size:clamp(84px,30vw,200px);margin-bottom:-.16em}
+  .titul__body{grid-template-columns:1fr}
+  .titul__img{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){.js .titul__img{animation:none}}
+sup a,.notes a{text-decoration:underline;text-underline-offset:2px}

@@ -108,9 +108,6 @@ button,input,select{font:inherit;color:inherit}
 .hint-m{display:none}
 
 /* ---------- pás ---------- */
-.ticker{overflow:hidden;background:var(--night);color:var(--cream);padding:18px 0;border-block:1px solid rgb(255 255 255/.06)}
-.ticker-in{display:flex;gap:28px;width:max-content;animation:tick 40s linear infinite;font:italic 400 clamp(26px,3.4vw,44px)/1 var(--disp);font-variation-settings:"SOFT" 100,"WONK" 1}
-.ticker i{font-style:normal;color:#F5C451}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* ---------- sekce ---------- */
@@ -315,3 +312,42 @@ button,input,select{font:inherit;color:inherit}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ===== Redesign 12/2026: tištěný lístek z trattorie na otočném podnosu ===== */
+.mo [data-split]{visibility:hidden;animation:mo-show 0s 2.5s forwards}
+@keyframes mo-show{to{visibility:visible}}
+.today{position:absolute;z-index:6;left:var(--pad);right:var(--pad);top:calc(var(--hh) + 6px);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0;font-size:13.5px;font-weight:650;color:var(--ink);transition:color .8s}
+.today span:not(.today-dot){opacity:.85}
+.today-dot{width:9px;height:9px;border-radius:50%;background:#1E8F4E;box-shadow:0 0 0 4px rgb(30 143 78/.25)}
+.ticket{background:#FFF8EE;color:#1F1A2E;padding:clamp(20px,2.2vw,30px) clamp(20px,2.4vw,32px) clamp(22px,2.4vw,30px);border-radius:6px;
+  box-shadow:0 30px 60px -30px rgb(0 0 0/.55),0 2px 0 rgb(0 0 0/.05);
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket::before{content:"";position:absolute;left:clamp(20px,2.4vw,32px);right:clamp(20px,2.4vw,32px);top:50%;border-top:1.5px dashed rgb(31 26 46/.18);pointer-events:none;display:none}
+.ticket .kicker{color:#B4441A;opacity:1}
+.ticket h2{color:#1F1A2E}
+.ticket .price{color:#B4441A}
+.promise{background:var(--night);color:var(--cream);border-block:1px solid rgb(255 255 255/.06)}
+.promise-in{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.promise-in li{padding:clamp(22px,3vw,40px) clamp(12px,2vw,28px);border-left:1px solid rgb(255 255 255/.1)}
+.promise-in li:first-child{border-left:0;padding-left:0}
+.promise-in b{display:block;font:italic 400 clamp(30px,3.6vw,54px)/1 var(--disp);font-variation-settings:"SOFT" 100,"WONK" 1;color:#F5C451}
+.promise-in span{display:block;margin-top:8px;font-size:15px;opacity:.8}
+@media (max-width:899px){
+  .today{font-size:12px;gap:2px 12px}
+  .today span:last-child{display:none}
+  .promise-in{grid-template-columns:1fr}
+  .promise-in li{border-left:0;padding-left:0;border-top:1px solid rgb(255 255 255/.1)}
+  .promise-in li:first-child{border-top:0}
+}
+@media (min-width:900px){.hint{left:auto;right:var(--pad);bottom:calc(14svh + 104px)}}
+@media (max-width:899px){.ticket{background:linear-gradient(to top,#FFF8EE 84%,rgb(255 248 238/0));padding:56px var(--pad) calc(132px + env(safe-area-inset-bottom));-webkit-mask:none;mask:none;border-radius:0;box-shadow:none}.ticket .desc{-webkit-line-clamp:2}.today{top:calc(var(--hh) + 2px)}}
+.ticket .num span,.ticket .tags li{opacity:1;color:#5A5460}
+.ticket .tags li{background:#F3E9DA;box-shadow:none}
+.eyebrow{color:#A8461A}
+.allergens{color:#5E5866}
+.dots button{position:relative;width:24px;height:24px;border:0;background:transparent}
+.dots button::before{content:"";position:absolute;left:6px;right:6px;top:6px;bottom:6px;border-radius:999px;border:1.5px solid currentColor;transition:background-color .3s}
+.dots button[aria-current="true"]{width:40px;background:transparent}
+.dots button[aria-current="true"]::before{background:currentColor}
+.dots{gap:0}

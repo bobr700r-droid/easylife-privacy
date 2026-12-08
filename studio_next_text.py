@@ -167,22 +167,22 @@ H = {
 
 # ---------- ukázky ----------
 DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (principy, ne kopie)
-    dict(id="rastr", name="Rastr", kind="Risografická tiskárna, Ostrava", style="Brutalistní typografie", shop=False, c="#ff48b0",
-         text="Obří písmo proti drobným popiskům, viditelná mřížka a jediná barva risografu. Pohyb skokem, jako když jede tiskový stroj."),
-    dict(id="pomalu", name="Pomalu", kind="Nakladatelství, Olomouc", style="Časopis", shop=True, c="#b5371f",
-         text="E-shop s knihami poskládaný jako tištěný čtvrtletník: obsah se stranami, sloupce, iniciály. Obálky se generují z názvu knihy."),
-    dict(id="propadlo", name="Propadlo", kind="Prohlídky jeskyně", style="Prostor ve 3D", shop=False, c="#ffb15c",
-         text="Celý web je jeden sestup do hloubky 120 metrů. Scroll vede kameru, navigace je hloubkoměr a skálu kreslí vlastní shader."),
+    dict(id="rastr", name="Rastr", kind="Risografická tiskárna, Ostrava", style="Riso soutisk", shop=False, c="#ff48b0",
+         text="Obří písmo, viditelná mřížka a dvě barvy risografu. Při rolování se růžová a modrá rozjedou jako soutisk, který nesedí na milimetr."),
+    dict(id="pomalu", name="Pomalu", kind="Nakladatelství, Olomouc", style="Obálka časopisu", shop=True, c="#b5371f",
+         text="E-shop s knihami poskládaný jako tištěný čtvrtletník: obsah se stranami, sloupce, iniciály. Titul je obálka s linorytem, obálky knih se generují z názvu."),
+    dict(id="propadlo", name="Propadlo", kind="Prohlídky jeskyně", style="Jeskyně ve 2,5D", shop=False, c="#ffb15c",
+         text="Celý web je jeden sestup do hloubky 120 metrů. Úvodní sál má skutečnou hloubku z mapy hloubky, scroll vede kameru a navigace je hloubkoměr."),
     dict(id="vila-lom", name="Vila Lom", kind="Apartmány v lomu, Český ráj", style="Klidný luxus", shop=False, c="#4e5940",
-         text="Velké fotografie, hodně vzduchu a pomalý pohyb. Rezervace sama spočítá noci, snídaně i poplatek obci."),
+         text="Fotka lomu přes celou obrazovku s hloubkou, hodně vzduchu a pomalý pohyb. Rezervace sama spočítá noci, snídaně i poplatek obci."),
     dict(id="bujarka", name="Bujarka", kind="Semínkárna z Hané", style="Hravá ilustrace", shop=True, c="#c62e22",
-         text="Kreslená zelenina sleduje kurzor očima a semínko v košíku vyklíčí. E-shop s kalendářem výsevu a dopravou zdarma nad 500 Kč."),
-    dict(id="lizanda", name="Lízanda", kind="Zmrzlinárna, Kroměříž", style="Barevné bloky", shop=False, c="#ff5fa2",
-         text="Velké kulaté písmo, sytě barevné bloky a pohyb na pružinkách. Kornout si návštěvník složí sám a cena se počítá při každém kopečku."),
-    dict(id="pasticka", name="Pastička", kind="Italské bistro, Plzeň", style="3D podnos z Blenderu", shop=False, c="#F2792F",
-         text="Pět jídel jako fotorealistické 3D rendery z Blenderu na otočném podnosu. Při rolování se podnos točí a s každým jídlem se přebarví celá stránka. Rezervace stolu i objednávka s sebou."),
-    dict(id="odraz", name="Odraz", kind="Běžecké boty", style="360° produkt z Blenderu", shop=True, c="#7A5CF0",
-         text="Bota jako 3D model z Blenderu, kterou otočíte o 360° tažením i rolováním. Pět barev přebarví celou stránku, velikosti podle skladu, košík a bota rozložená na vrstvy."),
+         text="Kreslená zelenina sleduje kurzor očima, pod záhonem při rolování rostou kořeny a semínko v košíku vyklíčí. E-shop s kalendářem výsevu a dopravou zdarma nad 500 Kč."),
+    dict(id="lizanda", name="Lízanda", kind="Zmrzlinárna, Kroměříž", style="Barva dne", shop=False, c="#ff5fa2",
+         text="Velké kulaté písmo a barva dne: vybraná příchuť přelije celé úvodní pole. Kornout si návštěvník složí sám a cena se počítá při každém kopečku."),
+    dict(id="pasticka", name="Pastička", kind="Italské bistro, Plzeň", style="Lístek na 3D podnosu", shop=False, c="#F2792F",
+         text="Pět jídel jako fotorealistické 3D rendery z Blenderu na otočném podnosu. Při rolování se podnos točí a s každým jídlem se přebarví celá stránka. Jídlo popisuje tištěný lístek, otevírací doba je hned nahoře. Rezervace stolu i objednávka s sebou."),
+    dict(id="odraz", name="Odraz", kind="Běžecké boty", style="Noční 360° produkt", shop=True, c="#7A5CF0",
+         text="Bota jako 3D model z Blenderu, kterou otočíte o 360° tažením i rolováním. Na tmavé scéně svítí barva boty, pět barev přebarví celou stránku, velikosti podle skladu, košík a bota rozložená na vrstvy."),
 ]
 
 # ---------- stránky ----------

@@ -389,3 +389,13 @@
   var sc = $('.cal-scroll'), selTh = $('#cal-table th.sel');
   if (sc && selTh && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = Math.max(0, selTh.offsetLeft - $('#cal-table thead .c-name').offsetWidth - 90);
 })();
+
+/* Redesign 12/2026 – kořeny rostou při scrollu, sáčky se zhoupnou */
+(function () {
+  var M = window.M; if (!M) return;
+  var g = M.gsap, rts = document.querySelectorAll('.rt');
+  rts.forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  g.to(rts, { strokeDashoffset: 0, ease: 'none', stagger: 0.06,
+    scrollTrigger: { trigger: '.under', start: 'top 95%', end: 'bottom 35%', scrub: 0.6 } });
+  g.from('.stamps li', { y: 24, rotate: 0, autoAlpha: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.08, delay: 0.5 });
+})();

@@ -13,3 +13,5 @@ img/snidane-*  Brooke Cagle – https://unsplash.com/photos/brown-bread-on-white
 
 Plánky apartmánů a vrstevnicová mapa: vlastní SVG (kreslené ručně / generované v app.js).
 Písma: viz LICENSE-fonts.txt.
+
+Redesign 12/2026: img/lom-hloubka.webp – mapa hloubky z fotky lom-1800 (Depth Anything V2), pro 2,5D pohyb v úvodu.

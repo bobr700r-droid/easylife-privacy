@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-lenis="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="description" content="Odraz Vlna 01, smyšlená běžecká bota v pěti barvách. 360° pohled, výběr velikosti podle skladu, košík a bota rozložená na vrstvy. Vzorový e-shop studia EasyForLife.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://easyforlife.cz/ukazky/odraz/">
-<meta name="theme-color" content="#FF6B3D">
+<meta name="theme-color" content="#0D0B10">
 <meta property="og:type" content="product">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Odraz Vlna 01 – běžecká bota">
@@ -19,10 +19,15 @@
 <link rel="preload" href="/ukazky/odraz/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/odraz/img/seq/lava/00.webp" as="image" media="(min-width: 700px)">
 <link rel="preload" href="/ukazky/odraz/img/seq-s/lava/00.webp" as="image" media="(max-width: 699px)">
-<link rel="stylesheet" href="/ukazky/odraz/style.css?v=3">
+<link rel="stylesheet" href="/ukazky/odraz/style.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231E1726'/%3E%3Cpath d='M7 24c6-9 10 5 16-3s8-3 10-2' stroke='%23FFD23F' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Odraz Vlna 01","brand":{"@type":"Brand","name":"Odraz"},"description":"Smyšlená běžecká bota – ukázka e-shopu studia EasyForLife.","image":"https://easyforlife.cz/ukazky/odraz/img/seq/lava/00.webp","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"126"},"offers":{"@type":"AggregateOffer","priceCurrency":"CZK","lowPrice":"3290","highPrice":"3590","availability":"https://schema.org/InStock"}}</script>
-<script src="/ukazky/odraz/app.js?v=4" defer></script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/SplitText.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/odraz/app.js?v=5" defer></script>
 </head>
 <body>
 <div class="studio" role="note">
@@ -63,7 +68,7 @@
 
     <div class="hero-info">
       <p class="kicker"><span class="badge" id="badge">Novinka</span> Běžecká bota na každý den</p>
-      <h1 id="h1">Odraz Vlna&nbsp;01</h1>
+      <h1 id="h1" data-split>Odraz Vlna&nbsp;01</h1>
       <p class="hero-price"><span id="hprice">3 290 Kč</span><a class="btn btn-a" href="#koupit">Vybrat velikost</a></p>
     </div>
     <div class="hero-colors">
@@ -74,7 +79,14 @@
     <p class="sr-only" id="announce" aria-live="polite"></p>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>248 g</span><i>●</i><span>8 mm drop</span><i>●</i><span>Mezipodešev Pružina</span><i>●</i><span>62 % recyklátu</span><i>●</i><span>Vrácení do 30 dnů</span><i>●</i><span>248 g</span><i>●</i><span>8 mm drop</span><i>●</i><span>Mezipodešev Pružina</span><i>●</i><span>62 % recyklátu</span><i>●</i><span>Vrácení do 30 dnů</span><i>●</i></div></div>
+  <section class="specs" aria-label="Parametry boty">
+    <ul class="wrap specs-in">
+      <li data-rv><b><span class="cnt" data-to="248">248</span>&nbsp;g</b><span>váha ve velikosti 42</span></li>
+      <li data-rv><b><span class="cnt" data-to="8">8</span>&nbsp;mm</b><span>drop pata–špička</span></li>
+      <li data-rv><b><span class="cnt" data-to="78">78</span>&nbsp;%</b><span>energie vrátí pěna Pružina</span></li>
+      <li data-rv><b><span class="cnt" data-to="30">30</span>&nbsp;dní</b><span>na vrácení, i vyběhané</span></li>
+    </ul>
+  </section>
 
   <!-- PRODUKT -->
   <section class="pdp" id="koupit" aria-labelledby="h-pdp">
@@ -119,7 +131,7 @@
     <div class="tech-stage">
       <header class="tech-h wrap">
         <p class="eyebrow">Technologie</p>
-        <h2 id="h-tech">Čtyři vrstvy, <em>jeden odraz</em></h2>
+        <h2 id="h-tech" data-split>Čtyři vrstvy, <em>jeden odraz</em></h2>
       </header>
       <div class="ex" id="ex" aria-hidden="true">
         <img data-l="out" alt="" width="1200" height="800" loading="lazy" decoding="async">

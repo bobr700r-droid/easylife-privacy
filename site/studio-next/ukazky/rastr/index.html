@@ -8,9 +8,14 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="/ukazky/rastr/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ukazky/rastr/style.css">
+<link rel="stylesheet" href="/ukazky/rastr/style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%23ff48b0'/%3E%3C/svg%3E">
-<script src="/ukazky/rastr/app.js" defer></script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/lenis.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/rastr/app.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -66,13 +71,16 @@
     <h1 class="mega reg" id="h-manifest" data-t="RASTR">RASTR</h1>
   </div>
   <div class="hero__grid">
-    <p class="hero__claim">Risografická tiskárna a&nbsp;dílna zinů. Tiskneme plakáty, obaly, zíny a&nbsp;vstupenky barvou, která svítí i&nbsp;pod zářivkou ve zkušebně.</p>
-    <ol class="manifest">
+    <div class="hero__lead">
+      <p class="hero__claim">Risografická tiskárna a&nbsp;dílna zinů. Tiskneme plakáty, obaly, zíny a&nbsp;vstupenky barvou, která svítí i&nbsp;pod zářivkou ve zkušebně.</p>
+      <p class="hero__act"><a class="btn btn--pink" href="#cenik">Spočítat cenu tisku <span aria-hidden="true">[→]</span></a><a class="btn" href="#kontakt">Poslat data</a></p>
+    </div>
+    <ol class="manifest" data-rv>
       <li><span class="lbl">§1</span> Každá barva je jeden průchod strojem. Soutisk nikdy nesedí na milimetr. To není chyba, to je podpis.</li>
       <li><span class="lbl">§2</span> Sójový inkoust, recyklovaný papír, žádné tonery. Stroj spotřebuje míň proudu než rychlovarná konvice.</li>
       <li><span class="lbl">§3</span> Od 50 kusů se vyplatí víc než digitál. Pod 20 kusů vás pošleme do dílny, ať si to vytisknete sami.</li>
     </ol>
-    <dl class="specs">
+    <dl class="specs" data-rv>
       <div><dt>Stroj</dt><dd>Riso MZ 970, rok 2011</dd></div>
       <div><dt>Max. formát</dt><dd>A3, 297 × 420 mm</dd></div>
       <div><dt>Rozlišení</dt><dd>600 dpi, rastr 53 lpi</dd></div>

@@ -1,0 +1,1 @@
+Úvodní sál (img/jeskyne-*): fiktivní ilustrace vygenerovaná lokálně modelem SDXL 1.0 (OpenRAIL++), zvětšená Real-ESRGAN x4plus (BSD-3); mapa hloubky Depth Anything V2. Ukázka studia EasyForLife, 8. 12. 2026.

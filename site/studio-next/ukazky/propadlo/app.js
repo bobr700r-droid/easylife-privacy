@@ -425,3 +425,60 @@
   renderTimes();
   refresh(false);
 })();
+
+/* Redesign 12/2026 – jeskyně ve 2,5D: fotka + mapa hloubky (Depth Anything V2), posun podle myši/náklonu a scrollu */
+(function () {
+  var wrap = document.querySelector('.cave'); if (!wrap) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var img = wrap.querySelector('img'), cv = wrap.querySelector('.cave__gl');
+  var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+  if (!gl) return;
+  var dimg = new Image(); dimg.src = '/ukazky/propadlo/img/jeskyne-hloubka.webp';
+  var VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+  var FS = 'precision mediump float;varying vec2 v;uniform sampler2D C,D;uniform vec2 M,K;uniform float S;' +
+    'void main(){vec2 uv=(v-.5)*K+vec2(.5,.56);float d=texture2D(D,uv).r;' +
+    'uv=(uv-vec2(.5,.62))/(1.+S*(.04+.22*d))+vec2(.5,.62);uv+=M*(d-.35)*.03;' +
+    'vec3 c=texture2D(C,uv).rgb;c*=1.-S*.55;gl_FragColor=vec4(c,1.);}';
+  function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var U = { C: gl.getUniformLocation(pr, 'C'), D: gl.getUniformLocation(pr, 'D'), M: gl.getUniformLocation(pr, 'M'), K: gl.getUniformLocation(pr, 'K'), S: gl.getUniformLocation(pr, 'S') };
+  function tex(unit, im) {
+    var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+  }
+  var mx = 0, my = 0, tx = 0, ty = 0, live = true, raf = 0, ready = false, fine = matchMedia('(pointer:fine)').matches;
+  addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; kick(); }, { passive: true });
+  addEventListener('scroll', kick, { passive: true });
+  function size() {
+    var r = wrap.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.5);
+    cv.width = Math.max(2, Math.round(r.width * k)); cv.height = Math.max(2, Math.round(r.height * k)); gl.viewport(0, 0, cv.width, cv.height);
+    var a = r.width / r.height; // obrázek 1:1 → object-fit: cover
+    gl.uniform2f(U.K, a > 1 ? 1 : a, a > 1 ? 1 / a : 1);
+  }
+  function draw(t) {
+    raf = 0; if (!ready || !live) return;
+    if (!fine) { tx = Math.sin(t / 2600) * .6; ty = Math.cos(t / 3400) * .3; }
+    mx += (tx - mx) * .06; my += (ty - my) * .06;
+    var s = Math.min(1, Math.max(0, scrollY / (wrap.offsetHeight || 1)));
+    gl.uniform2f(U.M, mx, my); gl.uniform1f(U.S, s);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!fine || Math.abs(tx - mx) + Math.abs(ty - my) > .002) kick();
+  }
+  function kick() { if (!raf && ready && live) raf = requestAnimationFrame(draw); }
+  function start() {
+    if (ready || !img.complete || !dimg.complete || !img.naturalWidth || !dimg.naturalWidth) return;
+    try { tex(0, img); tex(1, dimg); } catch (e) { return; }
+    gl.uniform1i(U.C, 0); gl.uniform1i(U.D, 1);
+    ready = true; size(); kick(); requestAnimationFrame(function () { cv.classList.add('on'); });
+  }
+  img.addEventListener('load', start); dimg.addEventListener('load', start); start();
+  addEventListener('resize', function () { if (ready) { size(); kick(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { live = en[0].isIntersecting; kick(); }).observe(wrap);
+})();

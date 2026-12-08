@@ -280,3 +280,26 @@ figcaption{font:400 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:upp
   .clip[data-parallax] img{transform:none!important}
   .js .menu{clip-path:none}
 }
+
+/* ===== Redesign 12/2026: tichý luxus – fotka lomu přes celou obrazovku, hloubka z mapy (Depth Anything), text na kameni ===== */
+.bleed--hero{position:relative;color:#F3EEE4}
+.bleed--hero .clip{height:calc(100svh - 64px - 30px);min-height:540px;max-height:1000px}
+.hero-depth img{transform:scale(1.06)}
+.hero-gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s var(--ease)}
+.hero-gl.on{opacity:1}
+.hero-depth::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(26,25,21,.82) 0%,rgba(26,25,21,.45) 38%,rgba(26,25,21,0) 66%),linear-gradient(90deg,rgba(26,25,21,.35),rgba(26,25,21,0) 60%)}
+.intro__over{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(28px,5vh,64px)}
+.intro__over .idx{color:#E6DECF}
+.intro__over .idx i{color:#C9D1B0}
+.intro__over h1{font-size:clamp(2.9rem,7.4vw,8.2rem);line-height:.94;color:#F6F1E7;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.intro__book{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:clamp(22px,3vw,40px) 0 0;font:400 13px/1.4 var(--sans);letter-spacing:.08em;color:#E6DECF}
+.btn--light{display:inline-flex;align-items:center;background:#F3EEE4;color:var(--stone);text-decoration:none}
+.btn--light:hover{background:#C9D1B0;color:var(--stone)}
+.intro__facts{padding-top:clamp(36px,5vw,80px)}
+@media (max-width:899px){
+  .bleed--hero .clip{height:calc(100svh - 64px - 50px);min-height:560px}
+  .intro__over h1 .ind,.intro__over h1 .ind2{padding-left:0}
+}
+.menu__foot a,.contact a[href^="tel"],a[href^="tel"]{display:inline-block;padding:6px 0}
+.bar{transition:background-color .35s var(--ease-soft),color .35s var(--ease-soft)}

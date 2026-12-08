@@ -1,4 +1,5 @@
-/* RASTR – ukázka EasyForLife. Žádné knihovny. */
+window.REG = { x: 3, y: 2 };
+/* RASTR – ukázka EasyForLife. Vlastní kód; pohyb při scrollu přes sdílené _lib (GSAP). */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -86,12 +87,18 @@
           const dm = Math.hypot(x - mx, y - my);
           if (dm < 130) r = Math.max(r, (1 - dm / 130) * S * .55 + (tick % 2) * .4);
           if (r < .5) continue;
+          // dvě barvy, dva průchody strojem: modrá posunutá o soutisk (--reg) – při scrollu se rozjede
+          ctx.globalCompositeOperation = 'multiply';
+          ctx.fillStyle = '#0078bf';
+          ctx.beginPath(); ctx.arc(x + REG.x, y + REG.y, r * .82, 0, 6.2832); ctx.fill();
           ctx.fillStyle = dm < 130 && r > S * .3 ? '#0a0a0a' : '#ff48b0';
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
         }
       }
     };
     new ResizeObserver(size).observe(cv);
+    window.RASTR_DRAW = draw;
     if (!reduce && matchMedia('(pointer:fine)').matches) {
       const stage = cv.parentElement;
       let last = 0;
@@ -209,4 +216,16 @@
   form.addEventListener('input', calc);
   form.addEventListener('submit', e => e.preventDefault());
   calc();
+})();
+
+/* Redesign 12/2026 – soutisk se při scrollu rozjede (modrá vs. růžová), nadpis dostane registrační posun */
+(function () {
+  var M = window.M; if (!M || !window.RASTR_DRAW) return;
+  var o = { k: 0 }, last = -1;
+  M.gsap.to(o, { k: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+    onUpdate: function () {
+      var k = Math.round(o.k * 8) / 8; if (k === last) return; last = k; // po krocích jako stroj
+      window.REG.x = 3 + k * 26; window.REG.y = 2 + k * 14; window.RASTR_DRAW();
+      document.querySelector('.mega').style.setProperty('--rx', (0.045 + k * .09) + 'em');
+    } });
 })();
