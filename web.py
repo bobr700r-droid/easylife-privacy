@@ -932,7 +932,7 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
 <meta property="og:locale" content="{studio.OG_LOCALE[lang]}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/{og or "og.png"}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#09090b"><meta name="color-scheme" content="dark">
 {studio.FONT_HEAD if studio.ON else GFONT}
 <link rel="stylesheet" href="/site.css?v={zlib.crc32(CSS.encode()):x}">{studio.css_link() if studio.ON else ""}{head}</head>
 <body><a class="skip" href="#main">{t("skip", lang)}</a>
@@ -944,7 +944,7 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
 <p>{t("operator", lang)}: {esc(operator[0 if lang in ("cs", "sk") else 1])}</p>
 {platby.footer_extra(lang, lambda s: url("cs", s) if site_of(lang) == site_of("cs") else full("cs", s))}</div>
 <p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a></p>
-<p>{COPYRIGHT}</p></div></footer>
+<p>{COPYRIGHT}</p></div><p class="rd-word" aria-hidden="true">EasyForLife</p></footer>
 {FOOT_SCRIPT}{studio.foot() if studio.ON else ""}</body></html>
 """
     # Relativní odkazy – web jde otevřít i ze složky (náhled) a z libovolného hostu.

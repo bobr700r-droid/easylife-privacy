@@ -1,0 +1,244 @@
+/* EasyForLife – redesign 2026-12 (návrh). Vrstva nad next.css: tmavý podklad vždy, jeden akcent, obří typografie, pohyb.
+   Bez JS: vše čitelné a statické. prefers-reduced-motion: žádné odhalování, plynulý scroll, kurzor ani shader. */
+:root{--paper:#09090b;--paper2:#111115;--ink:#f3f1ec;--mute:#a1a1aa;--rule:#26262c;--acc:#ff5a2c;--acc2:#3d6bff;--on-acc:#09090b;
+--surface:#141418;--surface2:#1b1b21;--bg:var(--paper);--muted:var(--mute);--line:var(--rule);color-scheme:dark;
+--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.76,0,.24,1);--hdr-h:66px;
+--step-h2:clamp(2.4rem,6vw,5.6rem);--step-h1:clamp(2.8rem,8vw,7rem)}
+html{background:var(--paper)}
+.wrap{max-width:88rem;padding-left:var(--pad-x);padding-right:var(--pad-x)}
+body{background:var(--paper);color:var(--ink)}
+html.rd-ss{scroll-behavior:auto}
+::selection{background:var(--acc);color:var(--on-acc)}
+
+/* ---------- hlavička: přilepená, průhledná nad úvodem, při scrollu sklo; dolů schovat, nahoru ukázat ---------- */
+.wrap:has(>.top){position:sticky;top:0;z-index:60;max-width:none;padding:0;transition:transform .5s var(--ease-out),background .4s,border-color .4s;
+  border-bottom:1px solid transparent;view-transition-name:rd-hdr}
+.wrap>.top{max-width:88rem;margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x);border-bottom:0}
+html:not(.js) .wrap:has(>.top),.scrolled .wrap:has(>.top){background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom-color:var(--rule)}
+.rd-hide .wrap:has(>.top){transform:translateY(-100%)}
+.wrap:has(>.top)::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--prog,0));pointer-events:none}
+.top .brand{font-size:1.25rem}
+.top .logo{transition:transform .8s var(--ease-out)}
+.nav>a:not(.x-btn){color:color-mix(in srgb,var(--ink) 78%,transparent);transition:color .25s}
+.nav>a:not(.x-btn):hover{color:var(--ink)}
+.nav .nav-cta{border-radius:999px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nav .nav-cta:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.langs{border-color:var(--rule)!important;background:transparent!important}
+.langs a{border-radius:999px!important}
+
+/* ---------- společné prvky ---------- */
+.nx h1,.nx h2,.nx h3{letter-spacing:-.045em}
+.x-k{color:var(--mute);letter-spacing:.14em}
+.x-btn{border-radius:999px;padding:15px 24px;transition:background .3s,color .3s,border-color .3s,transform .6s cubic-bezier(.2,1.5,.35,1)}
+.x-btn.rd-acc{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.x-btn.rd-acc:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.x-btn .si{transition:transform .4s var(--ease-out)}
+.x-btn:hover .si{transform:translateX(4px) rotate(-45deg)}
+.rd-mag.is-mag{transition:background .3s,color .3s,border-color .3s,transform .18s linear}
+.x-link{text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);transition:text-decoration-color .25s,color .25s}
+.x-link:hover{text-decoration-color:var(--acc);color:var(--ink)}
+.x-sec{border-top-color:var(--rule)}
+.x-alt{background:var(--paper2)}
+.x-head h2{font-size:var(--step-h2);line-height:.92;font-weight:800;overflow-wrap:break-word}
+.x-split>.x-head h2,.rd-price .x-head h2{font-size:clamp(2.2rem,4.2vw,4.4rem)}
+.x-head .x-k{margin-bottom:18px}
+.x-fixed{border:1px solid var(--rule);border-radius:28px;background:var(--surface)}
+.x-steps li{border-top-color:var(--rule)}
+.x-band{background:var(--acc)}
+.x-band .x-btn.inv{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.x-band .x-btn.inv:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.x-pkg{border-radius:22px}
+.x-top h1{font-size:var(--step-h1);line-height:.9;font-weight:800}
+
+/* slova nadpisů: odhalení zespodu (JS rozdělí jen prosté nadpisy; bez JS se nic neschová) */
+.rd-split .rd-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.rd-split .rd-w>span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .js .rd-split .rd-w>span{transform:translateY(108%) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--ease-out) calc(var(--i,0)*45ms)}
+  .js .in .rd-split .rd-w>span,.js .rd-split.in .rd-w>span{transform:none}
+}
+
+/* ---------- úvod ---------- */
+.rd-home{--c:var(--acc)}
+.rd-hero{position:relative;isolation:isolate;min-height:min(100vh,1100px);min-height:min(100svh,1100px);margin-top:calc(-1*var(--hdr-h));padding:calc(var(--hdr-h) + clamp(40px,8vh,110px)) 0 clamp(40px,7vh,80px);
+  display:flex;align-items:flex-end;overflow:hidden;
+  background:radial-gradient(60% 55% at 78% 28%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 70%),
+             radial-gradient(45% 50% at 95% 75%,color-mix(in srgb,var(--acc2) 30%,transparent),transparent 70%),
+             radial-gradient(40% 40% at 55% 10%,color-mix(in srgb,#8b46d9 22%,transparent),transparent 70%),var(--paper)}
+.rd-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity 1.6s ease}
+.rd-gl.on{opacity:1}
+.rd-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--paper) 80%,transparent) 100%)}
+.rd-hero-in{width:100%}
+.rd-kick{display:flex;align-items:center;gap:12px;color:var(--ink)!important}
+.rd-dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:rd-ping 2.2s ease-out infinite}
+@keyframes rd-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent)}80%,100%{box-shadow:0 0 0 14px transparent}}
+.rd-h1{font:800 clamp(3rem,9.6vw,11.5rem)/.86 var(--disp);letter-spacing:-.055em;margin:0;max-width:13ch;text-wrap:balance;font-variation-settings:"opsz" 96}
+.rd-h1 .rd-w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
+.rd-h1 .rd-w>span{display:inline-block}
+.rd-h1 .acc>span{color:var(--acc)}
+.rd-hero-b{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr);align-items:end;gap:24px clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,56px)}
+.rd-hero-b .x-lead{margin:0;max-width:38ch;color:color-mix(in srgb,var(--ink) 86%,transparent)}
+.rd-hero-b .x-act{margin:0}
+.rd-meta{margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:500 .74rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:right}
+.rd-meta time{color:var(--ink)}
+.rd-down{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:1.5px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:20px}
+.rd-down span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ink);animation:rd-wheel 1.8s var(--ease-io) infinite}
+@keyframes rd-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media (max-width:960px){.rd-hero-b{grid-template-columns:1fr}.rd-meta{align-items:flex-start;text-align:left}.rd-down{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .rd-h1 .rd-w>span{animation:rd-up 1.15s var(--ease-out) both;animation-delay:calc(120ms + var(--i)*70ms)}
+  .rd-kick,.rd-hero-b{animation:rd-fade 1s var(--ease-out) both}
+  .rd-hero-b{animation-delay:calc(250ms + var(--i)*70ms)}
+  @keyframes rd-up{from{transform:translateY(105%) rotate(6deg)}}
+  @keyframes rd-fade{from{opacity:0;transform:translateY(24px)}}
+}
+
+/* ---------- běžící pás služeb ---------- */
+.rd-mq{overflow:hidden;border-block:1px solid var(--rule);padding:clamp(14px,2vw,26px) 0;background:var(--paper);user-select:none}
+.rd-mq-t{display:flex;width:max-content;white-space:nowrap;will-change:transform}
+.rd-mq span{font:800 clamp(2.4rem,6.4vw,6.4rem)/1 var(--disp);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 70%,transparent);padding:0 .35em;transition:color .4s}
+.rd-mq span:nth-of-type(3n+1){color:var(--ink);-webkit-text-stroke:0}
+.rd-mq i{font-style:normal;align-self:center;color:var(--acc);font-size:clamp(1.4rem,3vw,2.6rem)}
+@media (prefers-reduced-motion:no-preference){.rd-mq-t{animation:rd-mq 40s linear infinite}.rd-mq.js-run .rd-mq-t{animation:none}}
+@keyframes rd-mq{to{transform:translateX(-50%)}}
+
+/* ---------- 01 služby ---------- */
+.rd-svc .x-idx{border-top:1px solid var(--ink)}
+.rd-svc .x-idx li{border-bottom-color:var(--rule)}
+.rd-svc .x-idx a{grid-template-columns:3.4rem minmax(0,1.3fr) minmax(0,1fr) 18rem 30px;padding:clamp(20px,2.6vw,34px) 10px;overflow:hidden}
+.rd-svc .x-idx b{font:800 clamp(1.8rem,4.2vw,3.6rem)/1 var(--disp);letter-spacing:-.045em;transition:transform .6s var(--ease-out)}
+.rd-svc .x-idx a:hover b{transform:translateX(14px)}
+.rd-svc .x-idx a::before{transform:translateY(101%);transform-origin:bottom;transition:transform .55s var(--ease-out)}
+.rd-svc .x-idx a:hover::before{transform:none}
+.rd-svc .x-idx a:hover{padding-left:10px;color:#fff}
+.rd-svc .x-idx .si{transition:transform .5s var(--ease-out)}
+.rd-svc .x-idx a:hover .si{transform:rotate(-45deg) scale(1.3)}
+.rd-svc .x-p{font:500 .8rem var(--mono);color:var(--mute);text-align:right}
+.rd-svc .x-idx b{white-space:nowrap}
+@media (max-width:1100px){.rd-svc .x-idx a{grid-template-columns:3rem minmax(0,1fr) minmax(0,1fr) 30px}.rd-svc .x-p{grid-column:3;text-align:left}.rd-svc .x-idx .si{grid-row:1;grid-column:4}}
+@media (max-width:860px){.rd-svc .x-idx a{grid-template-columns:2.4rem 1fr 24px}.rd-svc .x-idx .x-d,.rd-svc .x-idx .x-p{grid-column:2}.rd-svc .x-idx .si{grid-row:1;grid-column:3}}
+
+/* ---------- 02 připnutá vodorovná galerie ---------- */
+.rd-hs{position:relative;background:var(--paper2);border-top:1px solid var(--rule)}
+.rd-hs-pin{padding:var(--sec-y) 0}
+.rd-hs-track{display:flex;align-items:stretch;gap:clamp(18px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad-x) 18px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+.rd-hs-track>*{scroll-snap-align:start;flex:none}
+.rd-hs-intro{width:min(84vw,520px);display:flex;flex-direction:column;justify-content:center;padding-right:clamp(0px,3vw,40px)}
+.rd-hs-intro h2{font:800 clamp(2.6rem,5.6vw,5.4rem)/.9 var(--disp);letter-spacing:-.05em;margin:0}
+.rd-hs-intro>p:not(.x-k){color:var(--mute);font-size:1.08rem;max-width:36ch;margin:22px 0 0}
+.rd-hs-hint{display:none;align-items:center;gap:12px;font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)!important;margin-top:34px!important}
+.rd-hs-hint span{width:46px;height:1px;background:var(--acc);position:relative}
+.rd-hs-hint span::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--acc);border-right:1px solid var(--acc);transform:rotate(45deg)}
+.rd-hs-list{display:flex!important;gap:clamp(18px,2.4vw,36px);grid-template-columns:none!important}
+.rd-hs-list .x-wt{width:min(84vw,560px);flex:none;scroll-snap-align:start}
+.rd-hs .x-wt-win{border-radius:18px;overflow:hidden;border-color:var(--rule);background:var(--surface)}
+.rd-hs .x-wt-bar{background:var(--surface);color:var(--ink);border-bottom-color:var(--rule)}
+.rd-hs .x-wt-bar i{border-color:var(--mute)}
+.rd-hs .x-wt:hover .x-wt-win,.rd-hs .x-wt:focus-within .x-wt-win{transform:translateY(-8px);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--c) 70%,transparent)}
+.rd-hs .x-wt-m img,.rd-hs .x-wt-v{translate:var(--px,0) 0}
+.rd-hs .x-wt-t h3{font-size:clamp(1.8rem,2.6vw,2.4rem)}
+.rd-hs-end{width:min(70vw,320px);aspect-ratio:1;align-self:center;border-radius:50%;background:var(--acc);color:var(--on-acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;font:800 clamp(1.3rem,2vw,1.7rem)/1.05 var(--disp);letter-spacing:-.03em;text-align:center;margin:0 var(--pad-x) 0 clamp(0px,4vw,60px)}
+.rd-hs-end .si{width:30px;height:30px;transition:transform .5s var(--ease-out)}
+.rd-hs-end:hover .si{transform:rotate(-45deg)}
+.rd-hs-bar{display:none}
+/* připnutý režim (JS, širší obrazovky, bez omezeného pohybu) */
+.rd-hs.rd-pin .rd-hs-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hdr-h) + 10px) 0 30px}
+.rd-hs.rd-pin .rd-hs-track{overflow:visible;scroll-snap-type:none;width:max-content;padding-bottom:0;will-change:transform}
+.rd-hs.rd-pin .rd-hs-hint{display:flex}
+.rd-hs.rd-pin .x-wt{width:clamp(380px,36vw,600px)}
+.rd-hs.rd-pin .x-wt-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rd-hs .x-wt-cta{border-radius:999px}
+.rd-hs.rd-pin .rd-hs-bar{display:flex;align-items:center;gap:10px;position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:26px;font:500 .78rem var(--mono);color:var(--mute)}
+.rd-hs-bar b{color:var(--ink);font-weight:600}
+.rd-hs-bar i{flex:1;height:1px;background:var(--rule);margin-left:14px;position:relative;overflow:hidden}
+.rd-hs-bar em{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* ---------- 03 čísla a ceny ---------- */
+.rd-stats{list-style:none;margin:0 0 clamp(60px,9vw,130px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.rd-stats li{padding:26px 20px 0 0;border-right:1px solid var(--rule);margin-right:20px}
+.rd-stats li:last-child{border-right:0}
+.rd-stats b{display:block;font:800 clamp(3.6rem,8.6vw,8.6rem)/.85 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.rd-stats li:first-child b{color:var(--acc)}
+.rd-stats span{display:block;margin-top:14px;color:var(--mute);max-width:18ch}
+@media (max-width:760px){.rd-stats{grid-template-columns:1fr 1fr;gap:30px 0}.rd-stats li:nth-child(2n){border-right:0}}
+.rd-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px clamp(30px,6vw,90px);align-items:start}
+.rd-price .x-head{position:sticky;top:calc(var(--hdr-h) + 20px)}
+@media (max-width:860px){.rd-price{grid-template-columns:1fr}.rd-price .x-head{position:static}}
+.rd-plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rd-plist li{border-bottom:1px solid var(--rule);position:relative}
+.rd-plist a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 4px;text-decoration:none;color:inherit;position:relative;z-index:0}
+.rd-plist a::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c);transform:scale(0);transition:transform .4s var(--ease-out)}
+.rd-plist a:hover::before{transform:scale(1)}
+.rd-plist span{font-weight:600;font-size:1.1rem;transition:transform .4s var(--ease-out)}
+.rd-plist a:hover span{transform:translateX(22px)}
+.rd-plist b{font:800 clamp(1.4rem,3vw,2.4rem)/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- 04 postup: karty se skládají na sebe (CSS sticky) ---------- */
+.rd-stack{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,2vw,24px)}
+.rd-stack li{position:sticky;top:calc(var(--hdr-h) + 24px + var(--k)*18px)}
+.rd-card{border:1px solid var(--rule);border-radius:28px;background:var(--surface);padding:clamp(24px,3.4vw,44px);min-height:clamp(200px,24vw,280px);display:grid;grid-template-columns:auto 1fr;gap:6px clamp(18px,3vw,40px);align-content:start;
+  box-shadow:0 -24px 50px -30px rgb(0 0 0/.9)}
+.rd-card b{grid-row:span 2;font:800 clamp(3rem,6vw,5.4rem)/.85 var(--disp);letter-spacing:-.06em;color:var(--acc)}
+.rd-card h3{font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1.05}
+.rd-card p{margin:6px 0 0;color:var(--mute);font-size:1.05rem;max-width:42ch}
+.rd-stack li:nth-child(2) .rd-card{background:#18181d}.rd-stack li:nth-child(3) .rd-card{background:#1c1c22}.rd-stack li:nth-child(4) .rd-card{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.rd-stack li:nth-child(4) .rd-card b{color:var(--on-acc)}.rd-stack li:nth-child(4) .rd-card p{color:color-mix(in srgb,var(--on-acc) 80%,transparent)}
+.rd-how .x-fixed{margin-top:clamp(50px,7vw,100px)}
+
+/* ---------- appky ---------- */
+.rd-icons a{border-radius:22%;transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
+.rd-icons a:hover{transform:translateY(-10px) rotate(-6deg) scale(1.08)}
+@media (prefers-reduced-motion:no-preference){.js .rd-icons a{opacity:0;transform:translateY(30px) scale(.8);transition:opacity .6s ease calc(var(--k)*40ms),transform .9s cubic-bezier(.2,1.5,.4,1) calc(var(--k)*40ms)}
+  .js .rd-icons.in a{opacity:1;transform:none}.js .rd-icons.in a:hover{transform:translateY(-10px) rotate(-6deg) scale(1.08);transition-delay:0s}}
+
+/* ---------- výzva ---------- */
+.rd-cta{padding:clamp(90px,14vw,200px) 0 clamp(70px,9vw,130px);border-top:1px solid var(--rule);position:relative;overflow:hidden}
+.rd-cta::before{content:"";position:absolute;width:70vw;height:70vw;right:-20vw;top:-10vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 26%,transparent),transparent 65%);pointer-events:none;z-index:-1}
+.rd-cta h2{font:800 clamp(3.2rem,11vw,12rem)/.85 var(--disp);letter-spacing:-.06em;margin:0;max-width:12ch}
+.rd-cta-b{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:clamp(30px,5vw,60px);flex-wrap:wrap}
+.rd-cta-b p{font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:36ch;margin:0;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.rd-ball{width:clamp(170px,17vw,230px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:var(--on-acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  font:800 1.15rem/1.1 var(--disp);text-align:center;padding:20px;transition:background .3s,color .3s,transform .6s cubic-bezier(.2,1.5,.35,1)}
+.rd-ball:hover{background:var(--ink);color:var(--paper)}
+.rd-ball .si{width:26px;height:26px;transition:transform .5s var(--ease-out)}
+.rd-ball:hover .si{transform:rotate(-45deg)}
+.rd-mail{margin:30px 0 0;font-size:1.15rem}
+
+/* ---------- patička: obří značka ---------- */
+footer{border-top:1px solid var(--rule);padding-bottom:0;overflow:hidden}
+.rd-word{margin:clamp(30px,5vw,60px) 0 0!important;font:800 clamp(4rem,19.5vw,22rem)/.74 var(--disp);letter-spacing:-.07em;text-align:center;color:transparent;
+  -webkit-text-stroke:1px color-mix(in srgb,var(--ink) 34%,transparent);white-space:nowrap;user-select:none;transform:translateY(12%)}
+
+/* ---------- vlastní kurzor (jen myš, ne při omezeném pohybu) ---------- */
+.rd-cur,.rd-cur-r{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .3s}
+.rd-cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--acc)}
+.rd-cur-r{width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);display:flex;align-items:center;justify-content:center;
+  transition:opacity .3s,width .45s var(--ease-out),height .45s var(--ease-out),margin .45s var(--ease-out),background .35s,border-color .35s}
+.rd-cur-r em{font:700 .78rem/1 var(--font);font-style:normal;color:var(--on-acc);opacity:0;transition:opacity .2s;white-space:nowrap}
+.rd-cur-on .rd-cur,.rd-cur-on .rd-cur-r{opacity:1}
+.rd-cur-link .rd-cur-r{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.rd-cur-label .rd-cur-r{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--acc);border-color:var(--acc)}
+.rd-cur-label .rd-cur-r em{opacity:1}
+.rd-cur-label .rd-cur,.rd-cur-link .rd-cur{opacity:0}
+.rd-cur-text .rd-cur,.rd-cur-text .rd-cur-r{opacity:0}
+.rd-cur-down .rd-cur-r{width:30px;height:30px;margin:-15px 0 0 -15px}
+/* systémový kurzor schovat jen na úvodu a nikdy ne v textových odkazech a polích */
+html.rd-nocur .rd-home,html.rd-nocur .rd-home :is(a,button,summary){cursor:none}
+html.rd-nocur .rd-home :is(p,li,dd,td) a:not([class]){cursor:pointer}
+
+/* ---------- přechody mezi stránkami (View Transitions, jen podporující prohlížeče) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:rd-vt-out .5s var(--ease-io) both}
+::view-transition-new(root){animation:rd-vt-in .7s var(--ease-out) .08s both}
+::view-transition-group(rd-hdr){animation-duration:0s}
+@keyframes rd-vt-out{to{opacity:0;transform:translateY(-40px) scale(.98)}}
+@keyframes rd-vt-in{from{clip-path:inset(100% 0 0 0);transform:translateY(60px)}to{clip-path:inset(0);transform:none}}
+
+/* ---------- klidná verze ---------- */
+@media (prefers-reduced-motion:reduce){
+  .rd-gl,.rd-cur,.rd-cur-r{display:none}
+  .rd-mq-t{flex-wrap:wrap;width:auto;white-space:normal}.rd-mq-t>:nth-child(n+13){display:none}
+  .rd-stack li{position:static}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
