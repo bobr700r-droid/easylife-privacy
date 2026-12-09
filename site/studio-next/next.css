@@ -429,7 +429,7 @@ footer{border-top:1px solid var(--rule)}
 @keyframes t-draw{to{stroke-dashoffset:0}}
 @keyframes t-in{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){.t-ok circle,.t-ok path{stroke-dashoffset:0}}
-.t-form .chip{background:none;padding:0;border:0;border-radius:0;box-shadow:none;font-size:inherit;color:inherit}
+.t-form .chip,.s-form .chip{display:inline-block;background:none;padding:0;border:0;border-radius:0;box-shadow:none;font-size:inherit;color:inherit}
 .x-act.x-applinks{margin:0 0 clamp(36px,6vw,64px);padding-bottom:4px}
 
 /* ---- ladění 12/2026: mřížka, přechody stránek, odhalování sekcí, hover/focus ---- */
