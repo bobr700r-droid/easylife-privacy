@@ -88,8 +88,8 @@
    "repo": "okenar-releases",
    "file": "Okenar",
    "updates": "sparkle",
-   "version": "1.7.1",
-   "size": 7147125,
+   "version": "1.7.3",
+   "size": 7129538,
    "min": "15.0",
    "arch": "universal",
    "desc": {
