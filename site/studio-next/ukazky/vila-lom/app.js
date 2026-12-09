@@ -195,3 +195,53 @@
     for (let k = 0; k < 9; k++) add(ring(500, 110, 14 + k * 17, 2 + k * .5, .9, 1.2), k % 5 === 4);  // hill to the north-east
   }
 })();
+
+/* Redesign 12/2026 – lom ve 2,5D: mapa hloubky (Depth Anything V2) posouvá bližší skály víc než nebe; pomalý dech + scroll */
+(function () {
+  var wrap = document.querySelector('.hero-depth'); if (!wrap) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var img = wrap.querySelector('img'), cv = wrap.querySelector('.hero-gl');
+  var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+  if (!gl) return;
+  var dimg = new Image(); dimg.src = '/ukazky/vila-lom/img/lom-hloubka.webp';
+  var VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+  var FS = 'precision mediump float;varying vec2 v;uniform sampler2D C,D;uniform vec2 K,M;uniform float S;' +
+    'void main(){vec2 uv=(v-.5)*K/1.06+.5;float d=texture2D(D,uv).r;' +
+    'uv=(uv-vec2(.5,.7))/(1.+S*(.02+.14*d))+vec2(.5,.7);uv+=M*d*.012;' +
+    'gl_FragColor=vec4(texture2D(C,uv).rgb,1.);}';
+  function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var U = {}; ['C', 'D', 'K', 'M', 'S'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+  function tex(unit, im) {
+    var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (w) { gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); });
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+  }
+  var ready = false, live = true, raf = 0, IA = 1800 / 1125;
+  function size() {
+    var r = wrap.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.5), a = r.width / r.height;
+    cv.width = Math.max(2, Math.round(r.width * k)); cv.height = Math.max(2, Math.round(r.height * k)); gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(U.K, a > IA ? 1 : a / IA, a > IA ? IA / a : 1); // object-fit: cover
+  }
+  function draw(t) {
+    raf = 0; if (!ready || !live) return;
+    var r = wrap.getBoundingClientRect(), s = Math.min(1, Math.max(0, -r.top / (r.height || 1)));
+    gl.uniform1f(U.S, s); gl.uniform2f(U.M, Math.sin(t / 5200), Math.cos(t / 7100) * .5);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    raf = requestAnimationFrame(draw);
+  }
+  function start() {
+    if (ready || !img.complete || !dimg.complete || !img.naturalWidth || !dimg.naturalWidth) return;
+    try { tex(0, img); tex(1, dimg); } catch (e) { return; }
+    gl.uniform1i(U.C, 0); gl.uniform1i(U.D, 1); ready = true; size();
+    raf = requestAnimationFrame(draw); setTimeout(function () { cv.classList.add('on'); }, 900);
+  }
+  img.addEventListener('load', start); dimg.addEventListener('load', start); start();
+  addEventListener('resize', function () { if (ready) size(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { live = en[0].isIntersecting; if (live && !raf && ready) raf = requestAnimationFrame(draw); }).observe(wrap);
+})();

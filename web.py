@@ -879,7 +879,8 @@ GFONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 
 def head_script(lang, targets=None):
     """Výběr jazyka: uložená volba, jinak jazyk prohlížeče. Přesměrovává jen z české verze (targets: jazyk → adresa)."""
-    js = "document.documentElement.className+=' js';"
+    js = ("document.documentElement.className+=' js';"
+          "try{var _t=localStorage.getItem('theme');if(_t==='light'||_t==='dark')document.documentElement.setAttribute('data-theme',_t)}catch(e){}")
     if lang == "cs" and targets:
         js += ("(function(){var M=" + json.dumps(targets) + ",s;"
                "try{s=localStorage.getItem('lang')}catch(e){}"
@@ -908,6 +909,25 @@ t.addEventListener('pointerleave',function(){t.style.removeProperty('--rx');t.st
 })();
 </script>"""
 
+THEME_T = {  # vzhled: název skupiny, podle systému, světlý, tmavý
+    "cs": ("Vzhled", "Podle systému", "Světlý", "Tmavý"), "en": ("Appearance", "System", "Light", "Dark"),
+    "sk": ("Vzhľad", "Podľa systému", "Svetlý", "Tmavý"), "de": ("Darstellung", "Wie System", "Hell", "Dunkel"),
+    "es": ("Apariencia", "Según el sistema", "Claro", "Oscuro"), "pl": ("Wygląd", "Jak w systemie", "Jasny", "Ciemny")}
+_TI = {"system": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+       "light": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+       "dark": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}
+
+def hdr_tools(lang, switch):
+    """Přepínač vzhledu (podle systému / světlý / tmavý) a rozevírací výběr jazyka – na všech stránkách."""
+    tt = THEME_T.get(lang, THEME_T["en"])
+    th = "".join(f'<button type="button" data-theme-set="{k}" aria-pressed="{"true" if k == "system" else "false"}" title="{tt[n + 1]}">'
+                 f'<svg viewBox="0 0 24 24" aria-hidden="true">{_TI[k]}</svg><span class="vh">{tt[n + 1]}</span></button>'
+                 for n, k in enumerate(("system", "light", "dark")))
+    chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+    return (f'<div class="hdr-tools"><div class="theme-sw" role="group" aria-label="{tt[0]}">{th}</div>'
+            f'<details class="lsel"><summary><span class="vh">{t("lang", lang)}: </span>{lang.upper()}{chev}</summary>'
+            f'<ul class="langs">{switch}</ul></details></div>')
+
 def page(lang, slug, title, desc, body, operator, relative=True, langs=None, head="", og=None):
     """slug: None (úvod), řetězec, nebo slovník jazyk → slug; langs: jazyky, ve kterých stránka existuje."""
     langs = langs or LANGS
@@ -917,8 +937,8 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
     alts += f'<link rel="alternate" hreflang="x-default" href="{full(xd, _sl(slug, xd))}">'
     targets = {l: here(l) for l in langs}
     BASE = host(lang)
-    switch = "".join(f'<a href="{here(l)}" hreflang="{l}" lang="{l}" title="{LANG_NAMES[l]}"'
-                     f'{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>' for l in langs)
+    switch = "".join(f'<li><a href="{here(l)}" hreflang="{l}" lang="{l}"'
+                     f'{" aria-current=\"true\"" if l == lang else ""}><b>{l.upper()}</b>{LANG_NAMES[l]}</a></li>' for l in langs)
     pol = f'/soukromi.html{"" if lang in ("cs", "sk") else "#en"}'
     doc = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -932,18 +952,18 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
 <meta property="og:locale" content="{studio.OG_LOCALE[lang]}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/{og or "og.png"}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark">
 {studio.FONT_HEAD if studio.ON else GFONT}
 <link rel="stylesheet" href="/site.css?v={zlib.crc32(CSS.encode()):x}">{studio.css_link() if studio.ON else ""}{head}</head>
 <body><a class="skip" href="#main">{t("skip", lang)}</a>
 <div class="wrap"><header class="top"><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a>
 <nav class="nav">{studio.nav(lang, url) if studio.ON else ""}{"" if studio.ON and getattr(studio, "FULL_NAV", False) else f'<a href="{url(lang)}#apps">{t("apps", lang)}</a><a class="n2" href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a><a class="n2" href="{url(lang, sup(lang))}">{t("support", lang)}</a>'}{studio.nav_cta(lang, url) if studio.ON else ""}
-<span class="langs" aria-label="{t("lang", lang)}">{switch}</span></nav></header></div>
+</nav>{hdr_tools(lang, switch)}</header></div>
 <main id="main">{body}</main>
 <footer><div class="wrap row"><div><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a><p>{t("made", lang)}</p>
 <p>{t("operator", lang)}: {esc(operator[0 if lang in ("cs", "sk") else 1])}</p>
 {platby.footer_extra(lang, lambda s: url("cs", s) if site_of(lang) == site_of("cs") else full("cs", s))}</div>
-<p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a></p>
+<p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a>{' · <a href="/pro/">Weby pro obory</a>' if lang == "cs" and studio.ON else ""}</p>
 <p>{COPYRIGHT}</p></div></footer>
 {FOOT_SCRIPT}{studio.foot() if studio.ON else ""}</body></html>
 """
@@ -1813,7 +1833,7 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
         self.copy_icons()
         self.copy_shots()
         self.art(force_art)
-        (self.out / "site.css").write_text(CSS.strip() + "\n", encoding="utf-8")
+        (self.out / "site.css").write_text((studio.theme_css(CSS) if hasattr(studio, "theme_css") else CSS).strip() + "\n", encoding="utf-8")
         shutil.rmtree(DIST, ignore_errors=True)
         urls = {"cz": [], "eu": []}
         stubs = {}  # stará adresa v docs/ (GitHub Pages) → nová

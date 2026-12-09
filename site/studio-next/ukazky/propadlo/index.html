@@ -9,10 +9,17 @@
 <meta name="theme-color" content="#0a1013">
 <link rel="preload" href="/ukazky/propadlo/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/propadlo/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ukazky/propadlo/style.css">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/ukazky/propadlo/img/jeskyne-900.avif 900w, /ukazky/propadlo/img/jeskyne-2000.avif 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/ukazky/propadlo/style.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a1013'/%3E%3Cpath d='M6 4h20l-6 9-4 15-4-15z' fill='%23c9d4da'/%3E%3Ccircle cx='16' cy='24' r='2.5' fill='%23ffb15c'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/ukazky/propadlo/app.js" defer></script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/SplitText.min.js" defer></script>
+<script src="/ukazky/_lib/lenis.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/propadlo/app.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#prohlidky">Přeskočit na prohlídky a rezervaci</a>
@@ -66,16 +73,26 @@
 
 <!-- 0 m -->
 <section class="st st--vstup" id="vstup" data-depth="0" aria-labelledby="h-vstup">
+  <div class="cave" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset="/ukazky/propadlo/img/jeskyne-900.avif 900w, /ukazky/propadlo/img/jeskyne-2000.avif 2000w" sizes="100vw">
+      <img src="/ukazky/propadlo/img/jeskyne-2000.webp" srcset="/ukazky/propadlo/img/jeskyne-900.webp 900w, /ukazky/propadlo/img/jeskyne-2000.webp 2000w" sizes="100vw" width="2000" height="2000" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <canvas class="cave__gl" width="2" height="2"></canvas>
+  </div>
   <p class="mark" aria-hidden="true"><span>0 m</span>Ústí závrtu · 486 m n. m.</p>
   <div class="vstup__body">
     <p class="kicker">Moravský kras · Javorná Lhota</p>
-    <h1 id="h-vstup" class="vstup__title">Propadlo</h1>
+    <h1 id="h-vstup" class="vstup__title" data-split="chars">Propadlo</h1>
     <p class="vstup__lead">Jeskyně, která se neotvírá do skály, ale dolů. Sto dvacet metrů pod loukou, osm stupňů v&nbsp;lednu i&nbsp;v&nbsp;srpnu.</p>
     <p class="vstup__act">
       <a class="go" href="#prohlidky">Vybrat prohlídku</a>
       <span class="vstup__hours">Dnes 9:00–15:30 · poslední vstup 14:30</span>
     </p>
   </div>
+  <ul class="vstup__facts">
+    <li><b>120&nbsp;m</b> pod loukou</li><li><b>8&nbsp;°C</b> celý rok</li><li><b>od 280&nbsp;Kč</b> prohlídka</li>
+  </ul>
   <p class="vstup__hint" aria-hidden="true"><span></span>Scroll = sestup</p>
 </section>
 

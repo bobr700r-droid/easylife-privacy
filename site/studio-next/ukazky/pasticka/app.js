@@ -83,7 +83,7 @@
     $('#num').textContent = String(i + 1).padStart(2, '0');
     $('#dname').textContent = x.name; $('#ddesc').textContent = x.desc; $('#dprice').textContent = kc(x.price);
     $('#dtags').innerHTML = x.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-    if (!first) ['#dname', '#ddesc', '#dprice', '#dtags'].forEach(function (s, k) { var el = $(s); el.classList.remove('swap-a'); void el.offsetWidth; el.style.animationDelay = k * 50 + 'ms'; el.classList.add('swap-a'); });
+    if (!first) ['#dname', '#ddesc', '#dprice'].forEach(function (s, k) { var el = $(s); el.classList.remove('swap-a'); void el.offsetWidth; el.style.animationDelay = k * 50 + 'ms'; el.classList.add('swap-a'); });
     $$('#dots button').forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     $('#trayHit').setAttribute('aria-label', 'Otočit podnos na další jídlo (teď ' + x.name + ')');
     if (!first) say(x.name + ', ' + kc(x.price));

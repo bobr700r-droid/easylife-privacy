@@ -236,7 +236,7 @@ footer{border-top:1px solid var(--rule)}
 .x-catwrap{view-transition-name:x-cats}
 ::view-transition-old(x-cats){animation:x-vt-out .22s ease both}::view-transition-new(x-cats){animation:x-vt-in .38s cubic-bezier(.2,.8,.2,1) both}
 @keyframes x-vt-out{to{opacity:0;transform:translateY(-8px)}}@keyframes x-vt-in{from{opacity:0;transform:translateY(14px)}}
-.x-cat .x-head .x-k{color:var(--c)}
+.x-cat .x-head .x-k{color:color-mix(in oklab,var(--c) 55%,var(--ink))}
 .x-catf{display:flex;flex-wrap:wrap;gap:10px 26px}
 .x-tl{margin:-18px 0 22px;color:var(--muted);max-width:60ch}
 .x-subh{margin-top:clamp(56px,8vw,96px)}
@@ -267,7 +267,7 @@ footer{border-top:1px solid var(--rule)}
 .x-arow{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,3fr);gap:clamp(18px,3vw,44px);align-items:end}
 .x-arow header{align-self:center}
 .x-arow h3{font-family:var(--disp);font-size:clamp(1.45rem,2.6vw,2.05rem);letter-spacing:-.03em;margin:0 0 8px}
-.x-arow em{font-style:normal;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--c);border:1px solid currentColor;border-radius:99px;padding:2px 8px}
+.x-arow em{font-style:normal;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:color-mix(in oklab,var(--c) 55%,var(--ink));border:1px solid currentColor;border-radius:99px;padding:2px 8px}
 .x-arow header p{color:var(--muted);margin:12px 0 0;line-height:1.5}
 .x-trio{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.95fr) minmax(0,2.1fr);gap:clamp(12px,2vw,28px);align-items:end}
 .x-trio .x-app{gap:10px}
@@ -288,7 +288,7 @@ footer{border-top:1px solid var(--rule)}
 @keyframes x-lb{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 /* ---------- galerie vzorových webů (bento, živé smyčky) – Ukázky, Weby a e-shopy, úvod ---------- */
 .x-wg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) clamp(18px,2.4vw,34px)}
-.x-wt{--c:var(--acc);--ct:color-mix(in oklab,var(--c) 72%,var(--ink));position:relative;display:flex;flex-direction:column;grid-column:span 4;min-width:0}
+.x-wt{--c:var(--acc);--ct:color-mix(in oklab,var(--c) 50%,var(--ink));position:relative;display:flex;flex-direction:column;grid-column:span 4;min-width:0}
 .x-wt.z-xl{grid-column:span 8}.x-wt.z-w5{grid-column:span 5}.x-wt.z-w7{grid-column:span 7}
 .x-wt.z-band{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 clamp(26px,4vw,60px);align-items:center}
 .x-wt-win{position:relative;display:flex;flex-direction:column;border:1px solid currentColor;background:var(--paper);color:var(--ink);transition:transform .5s cubic-bezier(.2,1,.3,1),box-shadow .5s cubic-bezier(.2,1,.3,1)}

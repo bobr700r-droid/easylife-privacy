@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-lenis="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,15 @@
 <meta name="theme-color" content="#f6f1e6">
 <link rel="preload" href="/ukazky/pomalu/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/pomalu/fonts/fraunces-latin-ext-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ukazky/pomalu/style.css">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/ukazky/pomalu/img/obalka-640.avif 640w, /ukazky/pomalu/img/obalka-1024.avif 1024w" imagesizes="(max-width: 760px) 100vw, 46vw" fetchpriority="high">
+<link rel="stylesheet" href="/ukazky/pomalu/style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e6'/%3E%3Ctext x='16' y='25' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%231b1915'%3EP%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/ukazky/pomalu/app.js" defer></script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/pomalu/app.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#obsah-stranky">Přeskočit na obsah</a>
@@ -39,10 +44,20 @@
     <p class="titul__price">Číslo 14<br>Zima 2026 · 120&nbsp;Kč</p>
   </div>
   <h1 class="titul__name" id="titul-h" aria-label="Pomalu"><span class="lt" aria-hidden="true">P</span><span class="lt" aria-hidden="true">o</span><span class="lt" aria-hidden="true">m</span><span class="lt" aria-hidden="true">a</span><span class="lt" aria-hidden="true">l</span><span class="lt" aria-hidden="true">u</span></h1>
+  <div class="titul__body">
+  <figure class="titul__art">
+    <div class="titul__img"><picture data-px="-.1" style="display:block;height:100%">
+      <source type="image/avif" srcset="/ukazky/pomalu/img/obalka-640.avif 640w, /ukazky/pomalu/img/obalka-1024.avif 1024w" sizes="(max-width: 760px) 100vw, 46vw">
+      <img src="/ukazky/pomalu/img/obalka-1024.webp" srcset="/ukazky/pomalu/img/obalka-640.webp 640w, /ukazky/pomalu/img/obalka-1024.webp 1024w" sizes="(max-width: 760px) 100vw, 46vw" width="1024" height="1024" alt="Linoryt: červená rybářská chata na zasněženém skalnatém břehu, na moři plachetnice" fetchpriority="high" decoding="async">
+    </picture></div>
+    <figcaption>Na obálce: linoryt k&nbsp;próze <em>Sůl a jalovec</em>, s.&nbsp;7</figcaption>
+  </figure>
   <div class="titul__lines">
     <a class="cl" href="#kniha-zimy"><span class="cl__p">s.&nbsp;7</span><span class="cl__t">Elin Saarvik: <em>Sůl a jalovec</em></span><span class="cl__d">Poslední zima na ostrově u Lofot. První strana k přečtení.</span></a>
     <a class="cl" href="#katalog"><span class="cl__p">s.&nbsp;12</span><span class="cl__t">Deset knih na dlouhé večery</span><span class="cl__d">Eseje, próza, poezie. Od 228&nbsp;Kč, šité, s vůní tiskárny.</span></a>
     <a class="cl" href="#ctvrtletnik"><span class="cl__p">s.&nbsp;24</span><span class="cl__t">Lasák brání tužku</span><span class="cl__d">A Pospíšková nechává sněžit v Hejčíně. Tři krátké texty.</span></a>
+    <p class="titul__buy"><a class="btn" href="#katalog">Vybrat knihu</a><a class="btn btn--line" href="#ctvrtletnik">Předplatit čtvrtletník</a></p>
+  </div>
   </div>
   <div class="titul__foot">
     <p class="titul__date">Vychází 1. prosince 2026 · Ztracená 14, Olomouc</p>

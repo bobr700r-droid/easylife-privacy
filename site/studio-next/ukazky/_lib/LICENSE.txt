@@ -1,0 +1,4 @@
+Sdílené knihovny ukázek (redesign 12/2026)
+- GSAP 3.13+ (gsap, ScrollTrigger, SplitText) – GreenSock "Standard no-charge" licence, https://gsap.com/standard-license
+- Lenis 1.3 – MIT, https://github.com/darkroomengineering/lenis
+- motion.js – vlastní kód EasyForLife

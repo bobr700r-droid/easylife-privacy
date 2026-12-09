@@ -1,8 +1,8 @@
 // Statický web EasyForLife: easyforlife.cz (čeština) a easyforlife.eu (angličtina + další jazyky).
 // Kořen webu podle hostu z dist/routes.json, www → bez www, přesměrování starých adres, gzip, 404 podle webu.
 const http = require("http"), https = require("https"), fs = require("fs"), path = require("path"), zlib = require("zlib"), crypto = require("crypto");
-const VERSION = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "dist", "version.json"), "utf8")).version; } catch { return process.env.WEB_VERSION || "dev"; } })();
-const DIST = path.join(__dirname, "dist");
+const VERSION = (() => { try { return JSON.parse(fs.readFileSync(path.join(process.env.DIST_DIR || path.join(__dirname, "dist"), "version.json"), "utf8")).version; } catch { return process.env.WEB_VERSION || "dev"; } })();
+const DIST = process.env.DIST_DIR || path.join(__dirname, "dist");
 const routes = JSON.parse(fs.readFileSync(path.join(DIST, "routes.json"), "utf8"));
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml",
@@ -33,6 +33,8 @@ function cspFor(html, etag) {
   return csp;
 }
 const isHttps = (req) => /https/.test(String(req.headers["x-forwarded-proto"] || req.headers["cf-visitor"] || ""));
+// Kampaň Váš web: /v/<token>/ a /api/kampan/* (server/kampan.js), data v DATA_DIR/kampan.json
+const kampan = require("./kampan")({ DIST, cspFor, isHttps });
 
 function send(req, res, file, status = 200) {
   const ext = path.extname(file);
@@ -43,7 +45,8 @@ function send(req, res, file, status = 200) {
     "cache-control": ext === ".html" || ext === ".xml" ? "public, max-age=300"
       : /\/img\/atlas\/[^?]+\?v=[\w.-]+$/.test(req.url || "") && status === 200 ? "public, max-age=31536000, immutable" : "public, max-age=86400",
     "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", vary: "accept-encoding", etag,
-    ...(ext === ".html" ? { "content-security-policy": cspFor(body, etag), "x-frame-options": "DENY" } : {}),
+    ...(ext === ".html" ? (/\/vas-web\//.test(file) ? { "content-security-policy": cspFor(body, etag).replace("frame-ancestors 'none'", "frame-ancestors 'self'"), "x-frame-options": "SAMEORIGIN", "x-robots-tag": "noindex" }
+      : { "content-security-policy": cspFor(body, etag), "x-frame-options": "DENY" }) : {}),
     ...(isHttps(req) ? { "strict-transport-security": "max-age=15552000; includeSubDomains" } : {}),
     ...(SPECIAL[path.basename(file)] || {}) };
   if (status === 200 && req.headers["if-none-match"] === etag) { res.writeHead(304, headers); return res.end(); }
@@ -124,11 +127,17 @@ function poptavka(req, res) {
     const str = (v, n) => String(v ?? "").trim().slice(0, n);
     const f = { typ: (Array.isArray(d.typ) ? d.typ : []).map((x) => str(x, 40)).slice(0, 10), rozpocet: str(d.rozpocet, 40), termin: str(d.termin, 40),
       jmeno: str(d.jmeno, 80), email: str(d.email, 120), telefon: str(d.telefon, 30), firma: str(d.firma, 120), zprava: str(d.zprava, 4000), styl: str(d.styl, 80) };
+    // kampaň Váš web: token osobního náhledu, krabice, obor (jen platné hodnoty)
+    const kp = str(d.kampan, 32), kr = str(d.krabice, 20), ob = str(d.obor, 20);
+    if (/^[0-9a-f]{32}$/.test(kp)) f.kampan = kp;
+    if (["start", "poptavky", "eshop"].includes(kr)) f.krabice = kr;
+    if (/^[a-z]{3,20}$/.test(ob)) f.obor = ob;
     const age = now - Number(d.ts || 0);
     if (str(d.website, 200) || !(age > 3000 && age < 86400e3)) return out(200, { ok: true });  // robot: tváříme se, že prošlo
     if (!f.jmeno || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) || f.zprava.length < 5) return out(400, { ok: false, error: "Vyplňte prosím jméno, e-mail a zprávu." });
     h.push(now); HITS.set(ip, h);
     const row = { at: new Date().toISOString(), ...f };
+    if (f.kampan) { const k = kampan.chce(f.kampan, f.krabice); if (k) row.kampanFirma = k.firma; }
     console.log("poptavka", JSON.stringify(row));
     if (!POPTAVKY_FILE) { hubQueue(row); return out(200, { ok: true }); }
     fs.appendFile(POPTAVKY_FILE, JSON.stringify(row) + "\n", (e) => { if (e) return out(500, { ok: false }); hubQueue(row); out(200, { ok: true }); });
@@ -150,7 +159,7 @@ async function hubSend(r) {
     headers: { authorization: `Bearer ${hubToken(process.env.HUB_USER_EMAIL)}`, "x-hub-app": "web", "content-type": "application/json", "user-agent": `EasyForLife-web/${VERSION}` },
     body: JSON.stringify(msg || { event: "new_inquiry", priority: "high", dedupeKey: `poptavka-${r.at}-${r.email}`,
       title: `Nová poptávka: ${r.jmeno}${r.firma ? ` (${r.firma})` : ""}`,
-      body: [r.typ.join(", ") || "typ neuveden", r.rozpocet && `rozpočet ${r.rozpocet}`, r.termin && `termín ${r.termin}`, r.email, r.telefon].filter(Boolean).join(" · ") + ` — ${r.zprava.slice(0, 600)}` }) });
+      body: [r.kampan && `Kampaň Váš web: ${r.kampanFirma || "neznámý náhled"} (${r.krabice || "krabice neuvedena"}, náhled /v/${r.kampan}/)`, r.typ.join(", ") || "typ neuveden", r.rozpocet && `rozpočet ${r.rozpocet}`, r.termin && `termín ${r.termin}`, r.email, r.telefon].filter(Boolean).join(" · ") + ` — ${r.zprava.slice(0, 600)}` }) });
   if (!res.ok) throw new Error(`hub ${res.status}`);
 }
 async function hubFlush() {
@@ -258,6 +267,7 @@ const redirect = (res, to, code = 301) => { res.writeHead(code, { location: to, 
 http.createServer((req, res) => {
   const host = (req.headers.host || "").split(":")[0].toLowerCase();
   const url = new URL(req.url, "http://x");
+  if (kampan.handle(req, res, url)) return;
   if (url.pathname === "/healthz") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true, version: VERSION })); }
   if (url.pathname === "/api/feedback" && req.method === "POST") return feedback(req, res);
   if (url.pathname === "/api/poptavka" && req.method === "POST") return poptavka(req, res);

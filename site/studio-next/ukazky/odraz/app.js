@@ -382,3 +382,16 @@
 
   setColor(0, true); renderCart(); measure(); kick();
 })();
+
+/* Redesign 12/2026 – čísla parametrů dopočítají při příjezdu, nápis VLNA a bota se při scrollu vzdálí */
+(function () {
+  var M = window.M; if (!M) return;
+  var g = M.gsap;
+  document.querySelectorAll('.cnt').forEach(function (el) {
+    var o = { v: 0 }, to = +el.dataset.to;
+    g.to(o, { v: to, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      onUpdate: function () { el.textContent = Math.round(o.v); } });
+  });
+  g.to('.word', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  g.to('.viewer', { scale: .86, yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+})();

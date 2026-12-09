@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-lenis="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,15 @@
 <meta name="theme-color" content="#FBF0DA">
 <link rel="preload" href="/ukazky/bujarka/fonts/bagel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/bujarka/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ukazky/bujarka/style.css?v=5">
+<link rel="stylesheet" href="/ukazky/bujarka/style.css?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 6C30 10 32 26 20 34C8 26 10 10 20 6Z' fill='%23D7352A' stroke='%2324122B' stroke-width='3'/%3E%3C/svg%3E">
-<script src="/ukazky/bujarka/ill.js?v=5" defer></script>
-<script src="/ukazky/bujarka/app.js?v=5" defer></script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/SplitText.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/bujarka/ill.js?v=6" defer></script>
+<script src="/ukazky/bujarka/app.js?v=6" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -40,9 +45,14 @@
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero-copy">
       <p class="kicker">Staré a krajové odrůdy · sáček 49–89&nbsp;Kč</p>
-      <h1 id="h-hero" class="hero-title"><span class="w1">Semínka</span> <span class="w2">s&nbsp;povahou.</span></h1>
+      <h1 id="h-hero" class="hero-title" data-split="chars"><span class="w1">Semínka</span> <span class="w2">s&nbsp;povahou.</span></h1>
       <p class="hero-lead">Rajčata, co voní jako u&nbsp;dědy ve skleníku. Kedlubny, co se nezdřevnatí. Dvanáct odrůd, které na Hané rostou nejmíň tři roky – jinak je do sáčku nedáme.</p>
-      <a class="btn-stamp" href="#seminka">Vyber si semínka <span aria-hidden="true">↓</span></a>
+      <p class="hero-act"><a class="btn-stamp" href="#seminka">Vyber si semínka <span aria-hidden="true">↓</span></a><a class="btn-ghost" href="#kalendar">Co sít teď</a></p>
+      <ul class="stamps" aria-label="Doprava a záruka">
+        <li><b>39&nbsp;Kč</b> dopisem</li>
+        <li><b>0&nbsp;Kč</b> nad 500&nbsp;Kč</li>
+        <li><b>Nevyklíčí?</b> nový sáček</li>
+      </ul>
     </div>
     <div class="bed" id="bed">
       <svg class="sun" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#wob)"><path d="M100 8 L110 40 M162 30 L142 58 M192 92 L160 100 M168 160 L142 140 M100 192 L96 160 M36 166 L58 142 M8 100 L40 104 M34 34 L58 60" fill="none" stroke="#24122B" stroke-width="7" stroke-linecap="round"/><path d="M100 50 C130 48 152 72 150 100 C150 130 128 152 100 150 C70 152 48 128 50 100 C50 72 72 50 100 50Z" fill="#F6C12E" stroke="#24122B" stroke-width="5"/><path d="M80 98 Q86 92 92 98 M108 98 Q114 92 120 98 M88 116 Q100 126 112 116" fill="none" stroke="#24122B" stroke-width="4.5" stroke-linecap="round"/></g></svg>
@@ -54,15 +64,26 @@
       <p class="bubble" id="bubble" aria-live="polite"></p>
     </div>
 
+    <div class="under" aria-hidden="true">
+      <svg class="roots" viewBox="0 0 1200 300" preserveAspectRatio="none">
+        <path class="rt" d="M250 0 C250 60 220 90 240 150 C258 205 210 240 222 300"/>
+        <path class="rt t2" d="M240 70 C200 100 150 110 120 160"/><path class="rt t2" d="M236 150 C280 170 300 200 340 230"/>
+        <path class="rt" d="M560 0 C570 70 600 110 580 170 C560 230 600 260 590 300"/>
+        <path class="rt t2" d="M575 90 C620 110 660 100 700 140"/><path class="rt t2" d="M582 190 C540 210 520 240 470 250"/>
+        <path class="rt" d="M880 0 C870 50 900 100 890 160 C880 210 920 250 905 300"/>
+        <path class="rt t2" d="M884 60 C930 80 960 70 1000 110"/><path class="rt t2" d="M892 170 C850 190 820 180 790 220"/>
+        <g class="pebbles"><ellipse cx="90" cy="120" rx="14" ry="8"/><ellipse cx="420" cy="80" rx="10" ry="6"/><ellipse cx="760" cy="250" rx="16" ry="9"/><ellipse cx="1080" cy="150" rx="12" ry="7"/><ellipse cx="330" cy="270" rx="9" ry="5"/></g>
+      </svg>
+      <p class="under-t"><span>3 sezóny</span> zkoušíme každou odrůdu na poli pod Kosířem, než řekneme „bere se“.</p>
+    </div>
     <svg class="soil" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C60 18 110 40 170 30 C240 18 290 42 360 30 C430 18 480 40 560 28 C630 18 700 40 800 26 L800 90 L0 90Z" fill="#5A3420"/><path d="M0 34 C60 18 110 40 170 30 C240 18 290 42 360 30 C430 18 480 40 560 28 C630 18 700 40 800 26" fill="none" stroke="#24122B" stroke-width="4" stroke-linecap="round"/><g fill="#8A5A3A"><ellipse cx="90" cy="60" rx="9" ry="5"/><ellipse cx="300" cy="72" rx="6" ry="4"/><ellipse cx="520" cy="58" rx="10" ry="5"/><ellipse cx="700" cy="70" rx="7" ry="4"/></g></svg>
   </section>
 
-  <div class="tape" aria-hidden="true"><div class="tape-in"><span>Doprava dopisem 39 Kč</span><span>✿</span><span>Nad 500 Kč zdarma</span><span>✿</span><span>Nevyklíčí? Pošleme nový sáček</span><span>✿</span><span>Sbíráno na Hané</span><span>✿</span><span>Doprava dopisem 39 Kč</span><span>✿</span><span>Nad 500 Kč zdarma</span><span>✿</span><span>Nevyklíčí? Pošleme nový sáček</span><span>✿</span><span>Sbíráno na Hané</span><span>✿</span></div></div>
 
   <!-- 2 / SEMÍNKA -->
   <section class="shop" id="seminka" aria-labelledby="h-shop">
     <div class="sec-head">
-      <h2 id="h-shop" class="h2">Semínka<span class="scrib" aria-hidden="true"></span></h2>
+      <h2 id="h-shop" class="h2" data-split="lines">Semínka<span class="scrib" aria-hidden="true"></span></h2>
       <p class="sec-note">Dvanáct odrůd, každá s&nbsp;vlastní hlavou. Klikni na sáček a dozvíš se víc.</p>
     </div>
     <div class="filters" role="group" aria-label="Filtrovat a řadit">
@@ -88,7 +109,7 @@
   <!-- 3 / SADY -->
   <section class="sets" id="sady" aria-labelledby="h-sets">
     <div class="sec-head inv">
-      <h2 id="h-sets" class="h2">Sady<span class="scrib" aria-hidden="true"></span></h2>
+      <h2 id="h-sets" class="h2" data-split="lines">Sady<span class="scrib" aria-hidden="true"></span></h2>
       <p class="sec-note">Nevíš, kde začít? Dáme ti to dohromady. V&nbsp;krabičce s&nbsp;návodem, který se dá číst i&nbsp;bez brýlí.</p>
     </div>
     <ol class="set-list" id="set-list"></ol>
@@ -97,7 +118,7 @@
   <!-- 4 / KALENDÁŘ -->
   <section class="cal" id="kalendar" aria-labelledby="h-cal">
     <div class="sec-head">
-      <h2 id="h-cal" class="h2">Kalendář výsevu<span class="scrib" aria-hidden="true"></span></h2>
+      <h2 id="h-cal" class="h2" data-split="lines">Kalendář výsevu<span class="scrib" aria-hidden="true"></span></h2>
       <p class="sec-note">Ťukni na měsíc a uvidíš, co se zrovna děje. Na odrůdu a otevře se ti sáček.</p>
     </div>
     <div class="cal-ctrl">
@@ -118,17 +139,17 @@
   <!-- 5 / Z HANÉ -->
   <section class="story" id="hana" aria-labelledby="h-story">
     <div class="story-big">
-      <h2 id="h-story" class="h2">Z&nbsp;Hané, ne z&nbsp;katalogu.</h2>
+      <h2 id="h-story" class="h2" data-split="lines">Z&nbsp;Hané, ne z&nbsp;katalogu.</h2>
     </div>
     <div class="story-cols">
-      <p class="story-p1">Bujarku vede Jarmila Bujárková se synem Tondou. Semínka nám posílá 31&nbsp;zahrádkářů od Kojetína po Litovel – a&nbsp;my je tři sezóny pěstujeme na vlastním poli pod Kosířem, než řekneme „bere se“.</p>
-      <ul class="facts">
+      <p class="story-p1" data-rv>Bujarku vede Jarmila Bujárková se synem Tondou. Semínka nám posílá 31&nbsp;zahrádkářů od Kojetína po Litovel – a&nbsp;my je tři sezóny pěstujeme na vlastním poli pod Kosířem, než řekneme „bere se“.</p>
+      <ul class="facts" data-rv>
         <li><b>31</b> zahrádkářů, co nám šetří semínka</li>
         <li><b>3</b> roky zkoušíme každou odrůdu</li>
         <li><b>87&nbsp;%</b> klíčivost – a když ne, pošleme nový sáček</li>
         <li><b>0</b> hybridů F1. Ze svých plodů si další rok nasbíráš sám.</li>
       </ul>
-      <figure class="story-fig">
+      <figure class="story-fig" data-rv>
         <span class="ill-slot" data-ill="sunflower"></span>
         <figcaption>Dlouhán z&nbsp;Dub. Loni 3,4&nbsp;m, letos jen 2,9. Byl smutný.</figcaption>
       </figure>

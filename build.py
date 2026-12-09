@@ -1595,9 +1595,10 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:600 18px var(--display)}
 .brand b{font:600 1.35rem var(--display)}
-.lang{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang{display:flex}
 .lang button{border:0;background:none;color:var(--muted);font:600 .8rem var(--body);letter-spacing:.05em;padding:6px 14px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lang select{font:600 .85rem/1 var(--body);color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 30px 8px 14px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.lang select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1{font:600 clamp(1.8rem,5vw,2.4rem)/1.15 var(--display);margin:0 0 6px;text-wrap:balance}
 .meta{color:var(--muted);font-size:.9rem;margin:0 0 24px}
 .summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;margin-bottom:28px}
@@ -1610,9 +1611,9 @@ ul.apps small{display:block;color:var(--muted)}
 """
 
 SCRIPT = """<script>
-(function(){var b=document.querySelectorAll('.lang button'),a=document.querySelectorAll('[data-lang]');
-function show(l){a.forEach(function(e){e.hidden=e.dataset.lang!==l});b.forEach(function(e){e.setAttribute('aria-pressed',String(e.dataset.for===l))});document.documentElement.lang=l}
-b.forEach(function(e){e.addEventListener('click',function(){show(e.dataset.for)})});
+(function(){var b=document.querySelector('.lang select'),a=document.querySelectorAll('[data-lang]');
+function show(l){a.forEach(function(e){e.hidden=e.dataset.lang!==l});if(b)b.value=l;document.documentElement.lang=l}
+if(b)b.addEventListener('change',function(){show(b.value)});
 var n=(navigator.language||'cs').toLowerCase();var h=location.hash;show(h.indexOf('#en')===0?'en':h==='#cs'||h==='#newsletter'||h==='#platby'||h==='#testovani'?'cs':(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en');var t=h.length>3&&document.getElementById(h.slice(1));if(t)t.scrollIntoView()})();
 </script>"""
 
@@ -1622,7 +1623,7 @@ def page(title, inner, color="#0b7d70", mark="E", brand="EasyForLife", home="ind
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
 <style>{CSS}:root{{--accent:{color}}}</style></head><body><div class="wrap">
 <header><a class="brand" href="{home}"><span class="mark" style="background:{color}">{mark}</span><b>{html.escape(brand)}</b></a>
-<div class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-for="cs" aria-pressed="true">ČESKY</button><button type="button" data-for="en" aria-pressed="false">ENGLISH</button></div></header>
+<div class="lang"><select aria-label="Jazyk / Language"><option value="cs" lang="cs">Čeština</option><option value="en" lang="en">English</option></select></div></header>
 {inner}<footer>EasyForLife · <a href="index.html">všechny aplikace / all apps</a></footer></div>{SCRIPT}</body></html>"""
 
 def app_page(app):

@@ -1,0 +1,29 @@
+/* Weby pro obory /pro/ (kampaň Váš web, 9. 12. 2026) – živá ukázka v okně prohlížeče, krabice, rozcestník oborů */
+.pro-top .x-k a{color:inherit}
+.pro-demo .x-head{margin-bottom:var(--head-gap)}
+.pro-win{margin:0;border:1.5px solid var(--ink);background:var(--surface);overflow:hidden}
+.pro-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper2)}
+.pro-bar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
+.pro-bar em{font:500 .78rem var(--mono);font-style:normal;color:var(--mute);margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* bez JS: iframe přes celou šířku (web sám přepne na mobilní rozložení); s JS: zmenšený desktop 1280 px */
+.pro-frame{display:block;position:relative;height:min(640px,52vw);min-height:420px;overflow:hidden}
+.pro-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.pro-frame.js iframe{position:absolute;left:0;top:0;width:1280px;height:calc(100% / var(--s,1));transform:scale(var(--s,1));transform-origin:0 0}
+.pro-boxes{align-items:stretch}
+.pro-box{position:relative}
+.pro-box .x-btn{margin-top:auto;align-self:flex-start}
+.pro-box-1 .x-pkg-h h3::after{content:"Nejlevnější";display:inline-block;margin-left:10px;vertical-align:middle;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;
+  padding:2px 8px;border:1.5px solid currentColor}
+.pro-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pro-chips a{display:inline-block;padding:8px 14px;border:1.5px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:600}
+.pro-chips a:hover{border-color:var(--ink)}
+.pro-chips a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pro-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px}
+.pro-cards a{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none;height:100%}
+.pro-card-i{display:block;aspect-ratio:16/9;overflow:hidden;border:1.5px solid var(--ink);margin-bottom:8px;background:var(--paper2)}
+.pro-card-i img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
+.pro-cards a:hover .pro-card-i img{transform:scale(1.04)}
+.pro-cards b{font:800 1.35rem/1.15 var(--disp);letter-spacing:-.02em}
+.pro-cards span:last-child{color:var(--mute)}
+@media (max-width:760px){.pro-frame{height:560px}}
+@media (prefers-reduced-motion:reduce){.pro-cards a:hover .pro-card-i img{transform:none}}

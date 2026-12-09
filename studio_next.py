@@ -1,7 +1,8 @@
 """Web 1.12.0: učesaný úvod a služby (Co děláme → Ukázky → Ceník → Poptávka, appky zvlášť), 5 nových vzorových webů, ceník na jednom místě.
 LIVE = False → ostrý web zůstává na studio.py, tato verze jen jako náhled na studio.PREVIEW_HOST (dist/nahled).
 Naostro: EFL_NEXT=1 (nebo LIVE = True) – web.py pak místo studio použije tento modul."""
-import os, pathlib, re, shutil, zlib
+import json, os, pathlib, re, shutil, sys, zlib
+import kampan as K
 import studio as S
 import studio_next_text as X
 import studio_next_apps as A
@@ -18,10 +19,12 @@ def _v(p):
     return f"{zlib.crc32(p.read_bytes()):x}"
 
 def css_link():
-    return f'<link rel="stylesheet" href="/s/next.css?v={_v(SRC / "next.css")}">'
+    return (f'<link rel="stylesheet" href="/s/next.css?v={_v(SRC / "next.css")}">'
+            f'<link rel="stylesheet" href="/s/rd.css?v={_v(SRC / "rd.css")}">')
 
 def foot():
-    return f'<script src="/s/studio.js?v={_v(S.SRC / "studio.js")}" defer></script>'
+    return (f'<script src="/s/studio.js?v={_v(S.SRC / "studio.js")}" defer></script>'
+            f'<script src="/s/rd.js?v={_v(SRC / "rd.js")}" defer></script>')
 
 def tl(key, lang):
     return X.H[key][LANGS.index(lang)]
@@ -47,6 +50,10 @@ def copy_assets(root):
     S.copy_assets(root)
     shutil.copytree(SRC, root / "s", dirs_exist_ok=True, ignore=shutil.ignore_patterns("ukazky", "*.md", ".DS_Store"))
     shutil.copytree(SRC / "ukazky", root / "ukazky", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.md", ".DS_Store"))
+    for f in (root / "s").glob("*.css"):  # ruční světlý/tmavý režim: tmavá pravidla jen bez data-theme=light
+        t = f.read_text(encoding="utf-8")
+        if "prefers-color-scheme:dark" in t:
+            f.write_text(theme_css(t), encoding="utf-8")
 
 AR = ico("arrow", "si ar")
 
@@ -84,6 +91,10 @@ def svc_price(sid):
 def nb(t):
     return re.sub(r"(\d) (\d)", "\\1\u00a0\\2", esc(t))
 
+def vl(t):
+    """Česká typografie: jednopísmenné předložky a spojky nenechat na konci řádku."""
+    return re.sub(r"(?<![\w\u00C0-\u017F])([AIKOSUVZaikosuvz]) ", "\\1\u00a0", esc(t))
+
 def packages(keys, sid):
     out = ""
     for key in keys:
@@ -105,10 +116,10 @@ def steps():
 # pořadí a velikost dlaždic v mřížce; ukázky, které tu nejsou, se přidají na konec jako „m“
 WG_ORDER = [("odraz", "xl"), ("pasticka", "tall"), ("propadlo", "m"), ("lizanda", "m"), ("bujarka", "m"),
             ("rastr", "w5"), ("vila-lom", "w7"), ("pomalu", "band")]
-WG_TECH = {  # technologie podle skutečného kódu ukázky
-    "rastr": ["Canvas 2D", "Mřížka a typografie"], "pomalu": ["Košík", "Obálky generované z názvu"],
-    "propadlo": ["WebGL shader", "Kamera řízená scrollem"], "vila-lom": ["Kalkulačka rezervace", "Pomalý pohyb"],
-    "bujarka": ["SVG ilustrace", "Košík", "Kalendář výsevu"], "lizanda": ["Pružinové animace", "Konfigurátor kornoutu"],
+WG_TECH = {  # technologie podle skutečného kódu ukázky (redesign 12/2026)
+    "rastr": ["Canvas 2D ve dvou barvách", "Soutisk řízený scrollem"], "pomalu": ["Košík", "Obálka z linorytu"],
+    "propadlo": ["Mapa hloubky + WebGL", "Kamera řízená scrollem"], "vila-lom": ["Fotka s hloubkou (WebGL)", "Kalkulačka rezervace"],
+    "bujarka": ["SVG ilustrace", "Košík", "Kořeny rostou scrollem"], "lizanda": ["View Transitions", "Konfigurátor kornoutu"],
     "pasticka": ["3D rendery z Blenderu", "Rezervace stolu"], "odraz": ["360° model z Blenderu", "Košík a sklad"],
 }
 WG_LOOP = SRC / "img" / "loop"
@@ -272,6 +283,8 @@ def p_service(site, s):
     extra = ""
     if sid == "webdesign":
         extra = f'<section class="x-sec x-alt" id="ukazky"><div class="wrap">{head("Ukázky", X.H["demo_h"][0], X.H["demo_p"][0])}{demos("grid", True)}</div></section>'
+        extra += (f'<section class="x-sec" id="obory"><div class="wrap">{head("Weby z krabice", "Weby pro váš obor", "Hotové vzorové weby pro řemeslníky a živnostníky. Naplníme je vaším názvem, texty, barvou a fotkami, Web z krabice " + nb(X.PRICES["webdesign"][0]["price"]) + ".")}'
+                  f'{K.tiles()}<p class="x-more"><a class="x-link" href="/pro/">Všechny obory {AR}</a></p></div></section>')
     if sid == "aplikace":
         shots = "".join(f'<figure class="rv"><img src="/shots/{a}/{m}.webp" alt="{esc(alt)}" width="460" height="996" loading="lazy" decoding="async"><figcaption>{esc(alt)}</figcaption></figure>'
                         for a, m, alt in S.X.APP_SHOTS)
@@ -455,6 +468,12 @@ def p_testovani(site, s):
 
 def p_poptavka(site, s):
     body, schema = S.p_poptavka(site, s)
+    # kampaň Váš web (9. 12.): ?kampan=<token>&krabice=…&obor=… → skrytá pole + předvyplněná zpráva (site/studio/studio.js)
+    kr = {b["slug"]: f'{b["name"]} ({b["price"]})' for b in K.krabice_data()}
+    ob = {k: o["nazev"] for k, o in K.OBORY.items()}
+    hid = ('<input type="hidden" name="kampan" value=""><input type="hidden" name="krabice" value=""><input type="hidden" name="obor" value="">')
+    body = body.replace('<input type="hidden" name="styl" value="">', '<input type="hidden" name="styl" value="">' + hid, 1)
+    body = body.replace('data-action="/api/poptavka"', f'data-action="/api/poptavka" data-krabice="{esc(json.dumps(kr, ensure_ascii=False))}" data-obory="{esc(json.dumps(ob, ensure_ascii=False))}"', 1)
     return body.replace('class="s-top"', 'class="s-top x-top"'), schema
 
 TOOL_CSS = {"animace": ["anim", "logo"], "3d": ["plan3d"], "data": ["dash"], "automatizace": ["auto"], "ukazky": ["anim", "logo", "plan3d", "dash", "auto"]}
@@ -475,14 +494,99 @@ def write_pages(site, lang, root, pre, page):
         schema.append(crumbs((s["name"], f'/{s["slug"]}/')))
         c = next((x["c"] for x in X.SERVICES if x["id"] == s["id"]), "#e4572e")
         doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"],
-                   head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])))
+                   head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])) + (f'<link rel="stylesheet" href="/s/pro.css?v={_v(SRC / "pro.css")}">' if s["id"] == "webdesign" else ""))
         site.write(f'{s["slug"]}/index.html', doc, root)
         out.append((lang, s["slug"], ["cs"]))
+    out += K.write(site, root, page, sys.modules[__name__], AR, ld, crumbs, CZ, ORG, _v(SRC / "vw.css"))  # /pro/, /vas-web/, šablony /v/
     # stará adresa /reference/ → /ukazky/#reference
     t = "/ukazky/#reference"
     site.write("reference/index.html", f'<!doctype html><meta charset="utf-8"><title>EasyForLife</title><link rel="canonical" href="{CZ}/ukazky/">'
                                        f'<meta http-equiv="refresh" content="0;url={t}"><a href="{t}">{t}</a>\n', root)
     return out
+
+def theme_css(css):
+    """@media (prefers-color-scheme:dark){…} → platí jen bez ruční volby světlého režimu + kopie pro html[data-theme=dark]."""
+    out, i, key = [], 0, "@media (prefers-color-scheme:dark){"
+    while True:
+        j = css.find(key, i)
+        if j < 0:
+            out.append(css[i:]); break
+        out.append(css[i:j])
+        k, depth = j + len(key), 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(css[k], 0); k += 1
+        inner = css[j + len(key):k - 1]
+        rules = re.findall(r"([^{}]+)\{([^{}]*)\}", inner)
+        def pre(sel, x):
+            res = []
+            for s in sel.split(","):
+                s = s.strip()
+                if s.startswith(":root"):
+                    res.append(":root" + x + s[5:])
+                elif s.startswith("html"):
+                    res.append("html" + x + s[4:])
+                else:
+                    res.append("html" + x + " " + s)
+            return ",".join(res)
+        out.append(key + "".join(f"{pre(s, ':not([data-theme=light])')}{{{b}}}" for s, b in rules) + "}")
+        out.append("".join(f"{pre(s, '[data-theme=dark]')}{{{b}}}" for s, b in rules))
+        i = k
+    return "".join(out)
+
+RD = {  # texty redesignu (cs, en, sk, de, es, pl)
+    "steps": [["Mřížka", "Drátěný model", "Text", "Obrázky", "Barvy a pohyb"], ["Grid", "Wireframe", "Type", "Images", "Colour & motion"],
+              ["Mriežka", "Drôtený model", "Text", "Obrázky", "Farby a pohyb"], ["Raster", "Wireframe", "Text", "Bilder", "Farbe & Bewegung"],
+              ["Retícula", "Wireframe", "Texto", "Imágenes", "Color y movimiento"], ["Siatka", "Makieta", "Tekst", "Obrazy", "Kolor i ruch"]],
+    "replay": ["Přehrát znovu", "Replay", "Prehrať znova", "Nochmal abspielen", "Repetir", "Odtwórz ponownie"],
+    "all": ["Všechny ukázky", "All showcases", "Všetky ukážky", "Alle Beispiele", "Todos los ejemplos", "Wszystkie przykłady"],
+}
+
+def rd(key, lang):
+    return RD[key][LANGS.index(lang)]
+
+BUILD_IMGS = ["rastr", "lizanda", "vila-lom"]
+
+def build_hero(T, lang):
+    """Signature úvodu „Od prázdné stránky“: titulek na prázdném listu → mřížka → drátěný model → text → obrázky → barvy a pohyb.
+    Přehraje se sám za ~3 s (rd.js), bez JS a v klidné verzi hotový stav."""
+    specs = ["kicker · mono 12/1.3", "H1 · Bricolage 800 · 0.86", "perex · 20/1.5 · max 38ch", "CTA · 52 px"]
+    blocks = [f'<p class="x-k rd-kick">{esc(T("kick"))}</p>', f'<h1 class="rd-h1" id="rd-h1">{mark(T("h1"), T("h1_hl"))}</h1>',
+              f'<p class="x-lead">{vl(T("lead"))}</p>',
+              f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="#ukazky">{esc(T("nav_demo"))}</a></p>']
+    if lang == "cs":
+        pr = " · ".join(f'{n} <b>{nb(X.START[k].replace("od ", ""))}</b>' for n, k in (("web od", "webdesign"), ("e-shop od", "eshop"), ("aplikace od", "aplikace")))
+        blocks.append(f'<p class="rd-from"><a href="/cenik/">{pr}</a></p>'); specs.append("ceny · mono 13")
+    txt = "".join(f'<div class="rd-blk rd-tb{" rd-th" if k == 1 else ""}" style="--k:{k}" data-spec="{sp}">{b}</div>' for k, (b, sp) in enumerate(zip(blocks, specs)))
+    ims = "".join(f'<figure class="rd-blk rd-im i{k}" style="--k:{k}" data-spec="{d}.cz · 960 × 675"><span class="rd-x"></span><span class="rd-bar"><i></i><i></i><i></i></span>'
+                  f'<span class="rd-im-m">{pic("demo-" + d, "", sizes="(max-width: 760px) 30vw, 30vw")}</span></figure>' for k, d in enumerate(BUILD_IMGS))
+    cols = "".join(f'<i style="--k:{k}"></i>' for k in range(12))
+    steps = "".join(f'<li data-n="{k + 1:02d}" data-l="{esc(s)}"></li>' for k, s in enumerate(rd("steps", lang)))
+    return (f'<section class="rd-b" data-build data-replay="{esc(rd('replay', lang))}" aria-labelledby="rd-h1"><div class="rd-b-stick"><div class="rd-sheet">'
+            f'<div class="rd-grid" aria-hidden="true">{cols}</div>'
+            f'<div class="rd-comp"><div class="rd-txt">{txt}</div><div class="rd-imgs" aria-hidden="true">{ims}</div></div>'
+            f'<ol class="rd-steps" aria-hidden="true">{steps}</ol></div></div></section>')
+
+def showcase(lang):
+    """Ukázky na úvodu: každá celá – okno prohlížeče + telefon. Desktop s JS: text vlevo, okno se přepíná v přilepené scéně vpravo."""
+    go, want = WG_L.get(lang, ("View", "I want something similar"))
+    items = _wg_items()[:3]
+    out = ""
+    for k, (d, _z) in enumerate(items):
+        did = d["id"]
+        kind = "E-shop" if d["shop"] else "Web"
+        tags = "".join(f"<li>{esc(t)}</li>" for t in WG_TECH.get(did, []))
+        ask = f'/poptavka/?sluzba=webdesign&amp;styl={esc("Jako ukázka " + d["name"])}' if lang == "cs" else ask_url(lang)
+        phone = SRC / "img" / f"demo-{did}-phone.webp"
+        ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic("demo-" + did + "-phone", "", 390, 844, sizes="(max-width: 760px) 24vw, 110px")}</span></span>'
+              if phone.exists() else "")
+        out += (f'<li class="rd-si" style="--c:{d["c"]}">'
+                f'<figure class="rd-fr" aria-hidden="true"><span class="rd-win"><span class="rd-bar"><i></i><i></i><i></i><em>{did}.cz</em></span>'
+                f'<span class="rd-win-m">{pic("demo-" + did, "", sizes="(max-width: 760px) 80vw, 28vw")}</span></span>{ph}</figure>'
+                f'<div class="rd-si-t"><p class="x-wt-k"><span>{k + 1:02d}</span>{kind} · {esc(d["style"])}</p>'
+                f'<h3><a href="/ukazky/{did}/">{esc(d["name"])}</a></h3><p class="x-wt-o">{esc(d["kind"])}</p>'
+                f'<p class="x-wt-d">{vl(d["text"])}</p>'
+                f'<p class="rd-si-l"><a class="x-link" href="/ukazky/{did}/">{go}<span class="vh"> {esc(d["name"])}</span></a><a class="x-link" href="{ask}">{want}</a></p></div></li>')
+    return f'<ol class="rd-show3">{out}</ol>'
 
 def home(site, lang, rest, page):
     T = lambda k: tl(k, lang)
@@ -490,29 +594,44 @@ def home(site, lang, rest, page):
     n = len([a for a in site.apps if not a.get("separate")])
     rows = "".join(
         f'<li class="rv" style="--c:{s["c"]};--rd:{k * 50}ms"><a href="/{s["slug"]}/"{"" if cs else " hreflang=cs"}><span class="x-n">{k + 1:02d}</span>'
-        f'<b>{esc(X.SVC_T[s["id"]][i][0])}</b><span class="x-d">{esc(X.SVC_T[s["id"]][i][1])}</span>'
-        f'<span class="x-p">{esc(svc_price(s["id"])) if cs else ""}</span>{AR}</a></li>' for k, s in enumerate(X.SERVICES))
-    stack = "".join(f'<a class="x-card c{k}" href="/ukazky/{d["id"]}/" style="--c:{d["c"]}" tabindex="-1" aria-hidden="true">{pic("demo-" + d["id"], "", lazy=k > 0, sizes="(max-width: 760px) 62vw, 330px")}</a>'
-                    for k, d in enumerate(X.DEMOS[:3]))
-    how = (f'<section class="x-sec x-alt"><div class="wrap">{head("Postup", X.H["how_h"][0])}{steps()}{fixed_box()}'
-           f'<p class="x-more">{btn("Celý ceník", "/cenik/")}</p></div></section>') if cs else ""
+        f'<b>{esc(X.SVC_T[s["id"]][i][0])}</b><span class="x-d">{vl(X.SVC_T[s["id"]][i][1])}</span>'
+        f'<span class="x-p">{esc(svc_price(s["id"])).replace(" · ", "<br>").replace("e-shop", "e\u2011shop") if cs else ""}</span>{AR}</a></li>' for k, s in enumerate(X.SERVICES))
+    nums = ""
+    if cs:
+        stats = [(str(n), "vlastních aplikací v provozu"), (str(len(X.DEMOS)), "vzorových webů, každý jiný"),
+                 (str(len(X.SERVICES)), "služeb pod jednou střechou"), ("2", "pracovní dny na pevnou nabídku")]
+        st = "".join(f'<li><b data-count>{v}</b><span>{esc(t)}</span></li>' for v, t in stats)
+        nums = f'<ul class="rd-stats">{st}</ul>'
+    more = (f'<p class="rd-all"><a class="x-btn sm" href="/ukazky/"{"" if cs else " hreflang=cs"}>{esc(rd("all", lang))} ({len(X.DEMOS)}) {AR}</a></p>')
+    gallery = (f'<section class="x-sec rd-show" id="ukazky"><div class="wrap"><div class="rd-hrow">{head("02 / " + esc(T("nav_demo")), esc(T("demo_h")), esc(T("demo_p")))}{more}</div>'
+               f'{showcase(lang)}{nums}</div></section>')
+    how = ""
+    if cs:
+        cards = "".join(f'<li style="--k:{k}"><div class="rd-card"><b>{k + 1:02d}</b><h3>{vl(t)}</h3><p>{vl(p)}</p></div></li>' for k, (t, p) in enumerate(X.STEPS))
+        how = (f'<section class="x-sec rd-how"><div class="wrap">{head("03 / Postup", X.H["how_h"][0])}<ol class="rd-flow">{cards}</ol></div>'
+               f'<div class="wrap"><p class="rd-fixed-n"><b>{esc(X.FIXED[0][0])}.</b> {vl(X.FIXED[0][1])} <a class="x-link" href="/cenik/#pevna-cena">Co znamená pevná cena</a></p></div></section>')
+    faqs = []
+    if cs:
+        Q = {k: v[3] for k, v in X.SVC.items()}
+        faqs = [Q["webdesign"][0], Q["webdesign"][1], Q["aplikace"][2], Q["automatizace"][0], Q["data"][1]]
     apps = (f'<section class="x-sec x-apps" id="apps"><div class="wrap x-split">{head(esc(T("apps_k").format(n=n)), esc(T("apps_h")), esc(T("apps_p")))}'
-            f'<div class="x-icons rv">' + "".join(f'<a href="/{a["id"]}/" title="{esc(a["name"])}">{site.app_icon(a, 72)}</a>' for a in [a for a in site.all_apps if site.has_icon(a) and not a.get("separate")][:15])
+            f'<div class="x-icons rd-icons rv">' + "".join(f'<a href="/{a["id"]}/" title="{esc(a["name"])}" style="--k:{k}">{site.app_icon(a, 72)}</a>' for k, a in enumerate([a for a in site.all_apps if site.has_icon(a) and not a.get("separate")][:15]))
             + f'</div><p class="x-more">{btn("Všechny appky", "/appky/")}</p></div></section>') if cs else rest
     _REST[lang] = rest
-    body = (f'<div class="studio nx"><section class="x-hero"><div class="wrap x-hero-g"><div class="x-hero-t"><p class="x-k">{esc(T("kick"))}</p>'
-            f'<h1>{mark(T("h1"), T("h1_hl"))}</h1><p class="x-lead">{esc(T("lead"))}</p>'
-            f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang))}<a class="x-link" href="#ukazky">{esc(T("nav_demo"))}</a></p></div>'
-            f'<div class="x-stack">{stack}</div></div></section>'
-            f'<section class="x-sec" id="sluzby"><div class="wrap">{head("01", esc(T("svc_h")))}<ol class="x-idx">{rows}</ol>'
-            + ("" if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
-            + f'<section class="x-sec x-ink" id="ukazky"><div class="wrap">{head("02", esc(T("demo_h")), esc(T("demo_p")))}</div><div class="x-rail">{demos("rail", lang=lang)}</div>'
-            + (f'<div class="wrap"><p class="x-more"><a class="x-link inv" href="/ukazky/">Všechny ukázky a reference</a></p></div>' if cs else "") + "</section>"
-            + how + "</div>" + (f'<div class="studio nx">{apps}</div>' if cs else rest)
-            + f'<div class="studio nx"><section class="x-band"><div class="wrap"><h2>{esc(T("band_h"))}</h2><p>{esc(T("band_p"))}</p>'
-            f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "inv")}<a class="x-link inv" href="mailto:{MAIL}">{MAIL}</a></p></div></section></div>')
+    cta = (f'<section class="rd-cta"><div class="wrap"><p class="x-k">{"05 / " if cs else ""}{esc(T("cta"))}</p><h2>{esc(T("band_h"))}</h2>'
+           f'<div class="rd-cta-b"><p>{esc(T("band_p"))}</p><a class="rd-ball rd-mag" href="{ask_url(lang)}"><span>{esc(T("cta_long"))}</span>{AR}</a></div>'
+           f'<p class="rd-mail"><a class="x-link" href="mailto:{MAIL}">{MAIL}</a></p></div></section>')
+    body = (f'<div class="studio nx rd-home">' + build_hero(T, lang)
+            + f'<section class="x-sec rd-svc" id="sluzby"><div class="wrap">{head(("01 / " + esc(T("nav")) + " a ceny") if cs else esc(T("nav")), esc(T("svc_h")), f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} {X.VAT}" if cs else "")}<ol class="x-idx">{rows}</ol>'
+            + (f'<p class="x-more pro-home"><a class="x-link" href="/pro/">Hotové weby pro řemeslníky a živnostníky {AR}</a></p>' if cs else "")
+            + (f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p>' if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
+            + gallery
+            + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + (f'<div class="studio nx">{apps}</div>' if cs else rest)
+            + f'<div class="studio nx">{cta}</div>')
     cat = {"@type": "OfferCatalog", "name": "Služby EasyForLife", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": X.SVC_T[s["id"]][0][0], "url": f'{CZ}/{s["slug"]}/'}} for s in X.SERVICES]}
     schema = [{"@context": "https://schema.org", **ORG, "@type": ["Organization", "ProfessionalService"], "description": X.H["desc"][0], "hasOfferCatalog": cat},
               {"@context": "https://schema.org", "@type": "WebSite", "name": "EasyForLife", "url": CZ + "/", "inLanguage": LANGS, "publisher": {"@id": CZ + "/#org"}}]
+    if faqs:
+        schema.append(faq_ld(faqs))
     return page(lang, None, T("title"), T("desc"), body, site.operator, head=ld(*schema) if cs else "")

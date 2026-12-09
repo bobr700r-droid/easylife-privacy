@@ -11,8 +11,12 @@
 <link rel="preload" href="/ukazky/vila-lom/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/vila-lom/img/lom-800.avif" as="image" type="image/avif" imagesrcset="/ukazky/vila-lom/img/lom-800.avif 800w, /ukazky/vila-lom/img/lom-1800.avif 1800w" imagesizes="100vw" fetchpriority="high">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/ukazky/vila-lom/style.css">
-<script src="/ukazky/vila-lom/app.js" defer></script>
+<link rel="stylesheet" href="/ukazky/vila-lom/style.css?v=2">
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/lenis.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/vila-lom/app.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -60,22 +64,24 @@
 
 <!-- 00 ÚVOD -->
 <section class="intro" aria-labelledby="h-intro">
-  <div class="intro__head wrap">
-    <p class="idx"><i>00</i> Lom Hlubočky, Český ráj · 342 m n. m.</p>
-    <h1 id="h-intro" class="lines">
-      <span><span>Kámen se tu</span></span>
-      <span><span>lámal devadesát</span></span>
-      <span class="ind"><span>let. Teď tu</span></span>
-      <span class="ind2"><span>odpočívá.</span></span>
-    </h1>
-  </div>
   <figure class="bleed bleed--hero" data-tone="dark">
-    <div class="clip clip--hero" data-parallax="0.12">
+    <div class="clip clip--hero hero-depth">
       <picture>
         <source type="image/avif" srcset="/ukazky/vila-lom/img/lom-800.avif 800w, /ukazky/vila-lom/img/lom-1800.avif 1800w" sizes="100vw">
         <img src="/ukazky/vila-lom/img/lom-1800.webp" srcset="/ukazky/vila-lom/img/lom-800.webp 800w, /ukazky/vila-lom/img/lom-1800.webp 1800w" sizes="100vw" width="1800" height="1125" alt="Pískovcové věže nad podzimním lesem pod šedým nebem" fetchpriority="high" decoding="async">
       </picture>
+      <canvas class="hero-gl" width="2" height="2" aria-hidden="true"></canvas>
     </div>
+    <div class="intro__over wrap">
+      <p class="idx"><i>00</i> Lom Hlubočky, Český ráj · 342 m n. m.</p>
+      <h1 id="h-intro" class="lines">
+        <span><span>Kámen se tu</span></span>
+        <span><span>lámal devadesát</span></span>
+        <span class="ind"><span>let. Teď tu</span></span>
+        <span class="ind2"><span>odpočívá.</span></span>
+      </h1>
+        <p class="intro__book"><a class="btn btn--light" href="#rezervace">Ověřit volný termín</a><span>Noc od 4&nbsp;200&nbsp;Kč · min. 2 noci · Praha 1&nbsp;h&nbsp;10&nbsp;min</span></p>
+      </div>
   </figure>
   <div class="wrap intro__facts">
     <p class="lead">Pět apartmánů a&nbsp;sauna na dně bývalého pískovcového lomu. Stěna vysoká 23&nbsp;metrů drží ticho i&nbsp;vítr.</p>
