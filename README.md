@@ -17,4 +17,33 @@ Dokud easyforlife.eu nemíří na Fly, běží všechny jazyky na .cz pod `/<lan
   - `GET /api/kampan/stav?tokeny=a,b` → `{"stav": {"<token>": {otevreno, prvni, posledni, chce, krabice}}}` (neznámé tokeny ve výsledku chybí)
   - `DELETE /api/kampan/nahledy/<token>` → `{"smazano": true|false}`
 - **Místně:** `KAMPAN_SECRET=$(cat ~/.easylife-nas/secrets/kampan) DIST_DIR=dist DATA_DIR=/tmp/kampan PORT=8830 node server/server.js` (po `python3 build.py`).
-- **Při nasazení na NAS (zatím NEnasazeno):** do secrets kontejneru `nas-web` přidat `KAMPAN_SECRET` = obsah `~/.easylife-nas/secrets/kampan` (stejný klíč používá Projektník); `DATA_DIR` není potřeba, server bere `/data` (svazek s poptávkami, v nočních zálohách → `kampan.json`). Obraz kopíruje i `server/kampan.js` (Dockerfile).
+- **Cena provozu** u Webu z krabice (od 490 Kč/měs.) = balíček provozu „Základ 490 Kč“ (`CARE` ve `studio_text.py`), stejně jako u ostatních webů.
+
+## Kampaň – nasazení (připraveno, NEspuštěno)
+Web běží na NASu v kontejneru `nas-web` (Cloudflare tunel). Nasazuje se jen z **origin/main** tohoto repa (`easylife-privacy`) skriptem repa EasyLife aplikace `nas/deploy.sh web` (build.py proběhne tam, `nas/apps.tsv`), obal je `scripts/deploy.sh` tady (`./deploy.sh`). Spouští Vedení.
+1. Sloučit větev `redesign-2026-12` do `main` a pushnout `origin/main`.
+2. Klíč do secrets webu (mimo git, jen jednou): přidat řádek do `~/.easylife-nas/secrets/web.env`
+   ```bash
+   echo "KAMPAN_SECRET=$(cat ~/.easylife-nas/secrets/kampan)" >> ~/.easylife-nas/secrets/web.env
+   ```
+   (stejný klíč čte Projektník ze `~/.easylife-nas/secrets/kampan`). `DATA_DIR` nenastavovat – server použije svazek `/data` (`/data/kampan.json`, noční zálohy).
+3. Nasazení (z worktree EasyLife aplikace na origin/main):
+   ```bash
+   cd ~/wt/vedeni-main && git fetch -q origin && git checkout -q --detach origin/main && NAS_MODE=prod nas/deploy.sh web && curl -fsS https://easyforlife.cz/healthz
+   ```
+4. Kontrola po nasazení (testovací token, na konci smazat):
+   ```bash
+   B=https://easyforlife.cz; S=$(cat ~/.easylife-nas/secrets/kampan); T=$(openssl rand -hex 16)
+   curl -s -o /dev/null -w "%{http_code}\n" $B/pro/fotograf/            # 200
+   curl -s -o /dev/null -w "%{http_code}\n" $B/vas-web/fotograf/        # 200
+   BODY='{"nahledy":[{"barva":"#1d6fb8","firma":"Test kampaně","mesto":"Kutná Hora","obor":"automechanik","platnost":"'$(date -v+7d +%F)'","token":"'$T'"}]}'
+   C=$(date +%s); P=$(printf '%s\n%s' "$C" "$BODY" | openssl dgst -sha256 -hmac "$S" -hex | awk '{print $NF}')
+   curl -s -X POST $B/api/kampan/nahledy -H 'content-type: application/json' -H "X-Kampan-Cas: $C" -H "X-Kampan-Podpis: $P" --data-binary "$BODY"   # {"ulozeno":1}
+   curl -s -D - -o /dev/null $B/v/$T/ | grep -i "HTTP/\|x-robots"    # 200 + noindex
+   Q="/api/kampan/stav?tokeny=$T"; C=$(date +%s); P=$(printf '%s\nGET %s' "$C" "$Q" | openssl dgst -sha256 -hmac "$S" -hex | awk '{print $NF}')
+   curl -s "$B$Q" -H "X-Kampan-Cas: $C" -H "X-Kampan-Podpis: $P"       # otevreno: 1
+   Q="/api/kampan/nahledy/$T"; C=$(date +%s); P=$(printf '%s\nDELETE %s' "$C" "$Q" | openssl dgst -sha256 -hmac "$S" -hex | awk '{print $NF}')
+   curl -s -X DELETE "$B$Q" -H "X-Kampan-Cas: $C" -H "X-Kampan-Podpis: $P"   # {"smazano":true}
+   curl -s -o /dev/null -w "%{http_code}\n" $B/v/$T/                   # 404 (Odkaz vypršel)
+   ```
+   Bez klíče v secrets vrací API 503 – pak chybí krok 2.

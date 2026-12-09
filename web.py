@@ -963,7 +963,7 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
 <footer><div class="wrap row"><div><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a><p>{t("made", lang)}</p>
 <p>{t("operator", lang)}: {esc(operator[0 if lang in ("cs", "sk") else 1])}</p>
 {platby.footer_extra(lang, lambda s: url("cs", s) if site_of(lang) == site_of("cs") else full("cs", s))}</div>
-<p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a></p>
+<p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a>{' · <a href="/pro/">Weby pro obory</a>' if lang == "cs" and studio.ON else ""}</p>
 <p>{COPYRIGHT}</p></div></footer>
 {FOOT_SCRIPT}{studio.foot() if studio.ON else ""}</body></html>
 """

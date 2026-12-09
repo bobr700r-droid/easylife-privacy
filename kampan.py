@@ -179,14 +179,18 @@ def pro_page(slug, S, AR):
             f'<section class="x-sec x-alt"><div class="wrap x-split">{S.head("Pro " + esc(o["pro"]), "Co váš web umí")}<dl class="x-dl">{pts}</dl></div></section>'
             f'<section class="x-sec"><div class="wrap">{S.head("Další obory", "Weby pro další řemesla")}<ul class="pro-chips">{others}</ul></div></section>')
 
+def tiles():
+    """Dlaždice oborů (rozcestník /pro/ a sekce na /webdesign/)."""
+    return '<ul class="pro-cards">' + "".join(
+        f'<li><a href="/pro/{s}/"><span class="pro-card-i">{img(s, 0, "", 1344, 768, sizes="(max-width: 760px) 92vw, 30vw")}</span>'
+        f'<b>{esc(o["nazev"])}</b><span>{esc(o["claim"])}</span></a></li>' for s, o in OBORY.items()) + "</ul>"
+
 def pro_index(S, AR):
-    cards = "".join(f'<li><a href="/pro/{s}/" style="--c:{colors(o["barva"])["ct"]}"><span class="pro-card-i">{img(s, 0, "", 1344, 768, sizes="(max-width: 760px) 92vw, 30vw")}</span>'
-                    f'<b>{esc(o["nazev"])}</b><span>{esc(o["claim"])}</span></a></li>' for s, o in OBORY.items())
     start = X.PRICES["webdesign"][0]["price"]
     return (f'<section class="x-top pro-top"><div class="wrap"><p class="x-k">Weby pro obory</p><h1>Web pro řemeslo, hotový za pár dní</h1>'
             f'<p class="x-lead">Vyberte svůj obor a podívejte se, jak by mohl vypadat váš web. Vzorovou šablonu naplníme vaším názvem, texty, barvou a fotkami. Web z krabice {nb(start)}.</p>'
             f'<p class="x-act">{S.btn("Napsat poptávku", ask("", "start"), "rd-acc")}<a class="x-link" href="/cenik/#webdesign">Ceník webů</a></p></div></section>'
-            f'<section class="x-sec"><div class="wrap"><ul class="pro-cards">{cards}</ul></div></section>')
+            f'<section class="x-sec"><div class="wrap">{tiles()}</div></section>')
 
 def write(site, root, page, S, AR, ld, crumbs, CZ, ORG, v_css):
     """Zapíše /pro/, /pro/<obor>/, /vas-web/<obor>/ (dist/cz) a šablony dist/kampan/<obor>.html. Vrací položky sitemap."""

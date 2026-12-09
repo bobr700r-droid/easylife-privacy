@@ -283,6 +283,8 @@ def p_service(site, s):
     extra = ""
     if sid == "webdesign":
         extra = f'<section class="x-sec x-alt" id="ukazky"><div class="wrap">{head("Ukázky", X.H["demo_h"][0], X.H["demo_p"][0])}{demos("grid", True)}</div></section>'
+        extra += (f'<section class="x-sec" id="obory"><div class="wrap">{head("Weby z krabice", "Weby pro váš obor", "Hotové vzorové weby pro řemeslníky a živnostníky. Naplníme je vaším názvem, texty, barvou a fotkami, Web z krabice " + nb(X.PRICES["webdesign"][0]["price"]) + ".")}'
+                  f'{K.tiles()}<p class="x-more"><a class="x-link" href="/pro/">Všechny obory {AR}</a></p></div></section>')
     if sid == "aplikace":
         shots = "".join(f'<figure class="rv"><img src="/shots/{a}/{m}.webp" alt="{esc(alt)}" width="460" height="996" loading="lazy" decoding="async"><figcaption>{esc(alt)}</figcaption></figure>'
                         for a, m, alt in S.X.APP_SHOTS)
@@ -492,7 +494,7 @@ def write_pages(site, lang, root, pre, page):
         schema.append(crumbs((s["name"], f'/{s["slug"]}/')))
         c = next((x["c"] for x in X.SERVICES if x["id"] == s["id"]), "#e4572e")
         doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"],
-                   head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])))
+                   head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])) + (f'<link rel="stylesheet" href="/s/pro.css?v={_v(SRC / "pro.css")}">' if s["id"] == "webdesign" else ""))
         site.write(f'{s["slug"]}/index.html', doc, root)
         out.append((lang, s["slug"], ["cs"]))
     out += K.write(site, root, page, sys.modules[__name__], AR, ld, crumbs, CZ, ORG, _v(SRC / "vw.css"))  # /pro/, /vas-web/, šablony /v/
@@ -621,6 +623,7 @@ def home(site, lang, rest, page):
            f'<p class="rd-mail"><a class="x-link" href="mailto:{MAIL}">{MAIL}</a></p></div></section>')
     body = (f'<div class="studio nx rd-home">' + build_hero(T, lang)
             + f'<section class="x-sec rd-svc" id="sluzby"><div class="wrap">{head(("01 / " + esc(T("nav")) + " a ceny") if cs else esc(T("nav")), esc(T("svc_h")), f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} {X.VAT}" if cs else "")}<ol class="x-idx">{rows}</ol>'
+            + (f'<p class="x-more pro-home"><a class="x-link" href="/pro/">Hotové weby pro řemeslníky a živnostníky {AR}</a></p>' if cs else "")
             + (f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p>' if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
             + gallery
             + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + (f'<div class="studio nx">{apps}</div>' if cs else rest)
