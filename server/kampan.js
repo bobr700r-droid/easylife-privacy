@@ -27,7 +27,8 @@ function toward(h, target, bg, need = 4.6) {
 }
 function colors(barva) {
   barva = barva.toLowerCase();
-  return { c: barva, on: contrast(barva, "#ffffff") >= contrast(barva, "#000000") ? "#ffffff" : "#000000",
+  const [cb, on] = contrast(barva, "#ffffff") >= 4.5 ? [barva, "#ffffff"] : contrast(barva, "#000000") >= 7 ? [barva, "#000000"] : [toward(barva, "#000000", "#ffffff"), "#ffffff"];
+  return { c: barva, cb, on,
     ct: toward(barva, "#000000", BG_LIGHT), ctd: toward(barva, "#ffffff", BG_DARK) };
 }
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
@@ -47,7 +48,7 @@ function renderVzor(tpl, d) {
     web: web.replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, ""), web_url: webUrl, mesto_url: quote(d.mesto), kampan: d.kampan || "" };
   const on = { telefon: !!tel, web: !!web, kampan: !!vals.kampan };
   for (const [k, yes] of Object.entries(on)) tpl = tpl.replace(new RegExp(`<!--\\?${k}-->([\\s\\S]*?)<!--/\\?${k}-->`, "g"), (_, x) => (yes ? x : ""));
-  tpl = tpl.split("{{styl}}").join(`--c:${c.c};--on:${c.on};--ct:${c.ct};--ctd:${c.ctd}`);
+  tpl = tpl.split("{{styl}}").join(`--c:${c.c};--cb:${c.cb};--on:${c.on};--ct:${c.ct};--ctd:${c.ctd}`);
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => esc(vals[k] ?? ""));
 }
 

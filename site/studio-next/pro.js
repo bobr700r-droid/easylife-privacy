@@ -3,7 +3,7 @@
   document.querySelectorAll('[data-pro-frame]').forEach(function (box) {
     var f = box.querySelector('iframe');
     function fit() {
-      var w = box.clientWidth, base = w < 560 ? w : 1280;
+      var w = box.clientWidth, base = w < 560 ? w : Math.max(1280, w);
       f.style.width = base + 'px';
       box.style.setProperty('--s', Math.min(1, w / base).toFixed(4));
     }

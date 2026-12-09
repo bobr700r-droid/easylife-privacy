@@ -38,7 +38,14 @@ BG_LIGHT, BG_DARK = "#f1efe9", "#1f232a"  # nejhorší pozadí textu v vw.css (-
 
 def colors(barva):
     barva = barva.lower()
-    return {"c": barva, "on": "#ffffff" if contrast(barva, "#ffffff") >= contrast(barva, "#000000") else "#000000",
+    # tlačítko: bílý text, když stačí kontrast; světlé barvy (žlutá) černý text; jinak barvu ztmavit pod bílý text
+    if contrast(barva, "#ffffff") >= 4.5:
+        cb, on = barva, "#ffffff"
+    elif contrast(barva, "#000000") >= 7:
+        cb, on = barva, "#000000"
+    else:
+        cb, on = _toward(barva, "#000000", "#ffffff"), "#ffffff"
+    return {"c": barva, "cb": cb, "on": on,
             "ct": _toward(barva, "#000000", BG_LIGHT), "ctd": _toward(barva, "#ffffff", BG_DARK)}
 
 def zkratka(firma):
@@ -97,7 +104,7 @@ def template(slug, v):
 <title>{{{{firma}}}} – {esc(o["nazev"])} | {{{{mesto}}}}</title><meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Vzorový web oboru {esc(o["nazev"].lower())} od EasyForLife."><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/s/vw.css?v={v}">
-<style>:root{{{{styl}}}}</style></head>
+<style>:root{{{{{{styl}}}}}}</style></head>
 <body class="vw"><a class="vw-skip" href="#obsah">Přeskočit na obsah</a>
 <!--?kampan--><div class="vw-pruh" role="region" aria-label="Osobní náhled"><div class="vw-w"><p><span class="vw-pruh-l">EasyForLife</span> Takhle by mohl vypadat web firmy <b>{{{{firma}}}}</b></p>
 <a class="vw-pruh-b" href="{ask(slug, "start", "{{kampan}}")}">Chci ho</a></div></div><!--/?kampan-->
@@ -145,7 +152,7 @@ def fill(tpl, d):
     on = {"telefon": bool(tel), "web": bool(web), "kampan": bool(vals["kampan"])}
     for k, yes in on.items():
         tpl = re.sub(rf"<!--\?{k}-->(.*?)<!--/\?{k}-->", (lambda m: m.group(1)) if yes else "", tpl, flags=re.S)
-    tpl = tpl.replace("{{styl}}", f'--c:{c["c"]};--on:{c["on"]};--ct:{c["ct"]};--ctd:{c["ctd"]}')
+    tpl = tpl.replace("{{styl}}", f'--c:{c["c"]};--cb:{c["cb"]};--on:{c["on"]};--ct:{c["ct"]};--ctd:{c["ctd"]}')
     return re.sub(r"\{\{(\w+)\}\}", lambda m: esc(vals[m.group(1)]), tpl)
 
 # ---------- stránky /pro/ ----------

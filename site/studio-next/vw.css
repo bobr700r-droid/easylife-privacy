@@ -30,20 +30,20 @@ p{margin:0 0 1em}
 @media (max-width:560px){.vw-pruh .vw-w{flex-wrap:nowrap}.vw-pruh p{font-size:.86rem;line-height:1.35}.vw-pruh-l{display:none}.vw-pruh-b{padding:0 16px}}
 /* hlavička firmy */
 .vw-top{background:var(--bg);border-bottom:1px solid var(--line)}
-.vw-top .vw-w{display:flex;align-items:center;gap:14px 24px;min-height:70px;flex-wrap:wrap;padding:10px 0}
-.vw-brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:800;font-size:1.12rem;letter-spacing:-.01em;margin-right:auto;min-width:0}
-.vw-mark{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--c);color:var(--on);font-size:.95rem;font-weight:800}
+.vw-top .vw-w{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px 24px;min-height:70px;padding:10px 0}
+.vw-brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:800;font-size:1.12rem;line-height:1.2;letter-spacing:-.01em;min-width:0}
+.vw-mark{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--cb);color:var(--on);font-size:.95rem;font-weight:800}
 .vw-nav{display:flex;gap:4px 18px;flex-wrap:wrap}
 .vw-nav a{color:var(--fg);text-decoration:none;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}
 .vw-nav a:hover{border-color:var(--c)}
-.vw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--c);color:var(--on);
-  font-weight:700;text-decoration:none;border:2px solid var(--c);font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.vw-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px -10px var(--c)}
+.vw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--cb);color:var(--on);
+  font-weight:700;text-decoration:none;border:2px solid var(--cb);font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.vw-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px -10px var(--cb)}
 .vw-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 .vw-btn-s{min-height:40px;padding:0 16px;border-radius:10px}
 .vw-btn-g{background:transparent;color:#fff;border-color:rgb(255 255 255/.8)}
 .vw-btn-g:hover{background:rgb(255 255 255/.12)}
-@media (max-width:640px){.vw-nav{order:3;width:100%;gap:4px 16px;font-size:.95rem}}
+@media (max-width:640px){.vw-top .vw-w{grid-template-columns:minmax(0,1fr) auto}.vw-nav{order:3;grid-column:1/-1;gap:4px 16px;font-size:.95rem}}
 /* úvod přes fotku */
 .vw-hero{position:relative;isolation:isolate;color:#fff;min-height:clamp(460px,72vh,680px);display:flex;align-items:flex-end;overflow:hidden}
 .vw-hero-i{position:absolute;inset:0;z-index:-1}
@@ -117,6 +117,6 @@ p{margin:0 0 1em}
 .vw-gone h1{font-size:clamp(2rem,5vw,3rem);font-weight:850}
 .vw-gone p{color:var(--mute)}
 .vw-gone .vw-act{justify-content:center}
-.vw-gone .vw-btn{--c:#17181b;--on:#fff}
+.vw-gone .vw-btn{--cb:#17181b;--on:#fff}
 .vw-gone .vw-btn-g{color:var(--fg);border-color:var(--line);background:transparent}
-@media (prefers-color-scheme:dark){.vw-gone .vw-btn{--c:#eef0f3;--on:#16181d}}
+@media (prefers-color-scheme:dark){.vw-gone .vw-btn{--cb:#eef0f3;--on:#16181d}}

@@ -114,7 +114,7 @@ test("upsert, náhled /v/, počítání otevření, escapování a hlavičky", a
   assert.ok(html.includes(`kampan=${a.token}`) && html.includes("krabice=start"));
   assert.ok(html.includes('href="tel:+420777123456"') && html.includes("https://novak-truhlar.cz"));
   assert.ok(!/\{\{\w+\}\}|<!--[?/]/.test(html), "zůstalo zástupné pole");
-  assert.match(html, /--c:#e0a100;--on:#000000;--ct:#[0-9a-f]{6};--ctd:#[0-9a-f]{6}/);
+  assert.match(html, /:root{--c:#e0a100;--cb:#e0a100;--on:#000000;--ct:#[0-9a-f]{6};--ctd:#[0-9a-f]{6}/);
 
   const rb = await (await fetch(`${BASE}/v/${b.token}/`)).text();
   assert.ok(!rb.includes("tel:") && rb.includes("Malíř Pepa"));
