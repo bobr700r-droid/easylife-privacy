@@ -432,7 +432,7 @@ def p_cenik(site, s):
         keys = ["webdesign", "eshop"] if x["id"] == "webdesign" else [x["id"]]
         groups += (f'<section class="x-grp" id="{x["id"]}" style="--c:{x["c"]}"><header class="x-grp-h rv"><h2>{esc(X.SVC_T[x["id"]][0][0])}</h2>'
                    f'<span class="x-grp-l"><a class="x-link" href="/ukazky/#{CAT_OF[x["id"]]}">Ukázky</a><a class="x-link" href="/{x["slug"]}/">Co přesně děláme</a></span></header>{packages(keys, x["id"])}</section>')
-    care = "".join(f'<tr><th scope="row">{esc(n)}</th><td class="x-amt">{esc(p)}<small>/měs.</small></td><td>{esc(", ".join(i))}</td></tr>' for n, p, i in X.CARE)
+    care = "".join(f'<tr><th scope="row">{esc(n)}</th><td class="x-amt">{esc(p)}<small>/měs.</small></td><td>{esc(", ".join(i[:1] + [x[:1].lower() + x[1:] for x in i[1:]]))}</td></tr>' for n, p, i in X.CARE)
     body = (top("Ceník", "Všechny ceny na jednom místě.",
                 "Částky jsou spodní hranice balíčků. " + X.AI_NOTE + " Přesnou pevnou cenu za váš rozsah dostanete v nabídce do dvou pracovních dnů. " + X.VAT, "", "na jednom místě.")
             + f'<div class="wrap"><nav class="x-jump" aria-label="Služby v ceníku">{jump}<a href="#pevna-cena">Pevná cena</a><a href="#provoz">Provoz</a></nav></div>'
@@ -604,7 +604,7 @@ def build_hero(T, lang):
               f'<p class="x-lead">{vl(T("lead"))}</p>',
               f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="rd-ghost" href="#ukazky">{esc(T("nav_demo"))}</a></p>']
     if lang == "cs":
-        pr = "".join(f'<li><a href="/{u}/"><span>{n}</span><b>od {nb(X.START[k].replace("od ", ""))}</b></a></li>'
+        pr = "".join(f'<li><a href="/{u}/"><span>{n}</span><b><i>od </i>{nb(X.START[k].replace("od ", ""))}</b></a></li>'
                      for n, k, u in (("Web", "webdesign", "webdesign"), ("E-shop", "eshop", "webdesign"), ("Aplikace", "aplikace", "aplikace")))
         blocks.append(f'<ul class="rd-from" aria-label="Ceny od">{pr}</ul><p class="rd-from-n"><a class="x-link" href="/cenik/">Celý ceník</a></p>'); specs.append("ceny · 3 dlaždice")
     txt = "".join(f'<div class="rd-blk rd-tb{" rd-th" if k == 1 else ""}" style="--k:{k}" data-spec="{sp}">{b}</div>' for k, (b, sp) in enumerate(zip(blocks, specs)))

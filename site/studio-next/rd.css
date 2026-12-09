@@ -55,7 +55,7 @@ html:not(.js) .theme-sw{display:none}
 .lsel .langs a:hover,.lsel .langs a:focus-visible{background:var(--surface2)}
 .lsel .langs a[aria-current]{background:var(--ink);color:var(--paper)}
 .lsel .langs a[aria-current] b{color:inherit}
-@media (max-width:860px){.wrap>.top{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}.nav{order:3;flex:1 1 100%;justify-content:space-between;flex-wrap:wrap!important;overflow:visible!important;margin:0 -6px!important;width:auto!important}.nav>a{padding:6px!important;font-size:.84rem!important}.hdr-tools{margin-left:auto}}
+@media (max-width:1000px){.wrap>.top{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}.nav{order:3;flex:1 1 100%;justify-content:space-between;flex-wrap:wrap!important;overflow:visible!important;margin:0 -6px!important;width:auto!important}.nav>a{padding:6px!important;font-size:.84rem!important}.hdr-tools{margin-left:auto}}
 @media (max-width:380px){.theme-sw button{width:27px;height:27px}}
 @media (max-width:560px){.nav .n-dl{display:none!important}.nav .nav-cta{padding:6px 13px!important;font-size:.8rem!important;margin-left:4px}}
 @media (max-width:380px){.nav>a:not(.nav-cta){padding:6px 4px!important}.nav .nav-cta{padding:6px 11px!important;margin-left:0}.top .brand{font-size:1.08rem}.top .brand svg{width:26px;height:26px}.hdr-tools{gap:6px}}
@@ -519,3 +519,25 @@ main h1,main h2,main h3{text-wrap:balance}
 .link-row{align-items:flex-start}
 /* spodní přechod hlavičky stránky (page-top::after) ležel přes obsah – 404 tlačítko a odkazy, „Odebírat přes RSS“ byly zašedlé */
 .page-top>.wrap{position:relative;z-index:1}
+/* chybová hláška platby v tmavém režimu: tmavě červená na černé neprošla kontrastem */
+:root[data-theme=dark] .pay-msg.bad{color:#ff7b6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pay-msg.bad{color:#ff7b6b}}
+/* ceny na úvodu: na mobilu „od“ vždy nad cenou ve všech třech dlaždicích (dřív se zalomilo jen u delších cen) */
+.rd-from b i{font-style:normal}
+@media (max-width:520px){.rd-from b{white-space:nowrap}.rd-from b i{display:block;font-size:.72rem;font-weight:600;color:var(--mute)}}
+@media (max-width:560px){.nav.nav-sl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}}
+/* patička na mobilu: odkaz „Dodací a platební podmínky“ se nesmí lámat uprostřed */
+footer p a{white-space:nowrap}
+/* Appky: nadpis rodiny (ikona + název) seděl přímo na dlaždicích – .nx h3{margin:0} přebil mezeru ze site.css */
+.nx .fam-title{margin:0 0 20px}
+/* vodorovně posuvné řádky: přechod na straně, kam jde ještě posunout (třídy nastavuje rd.js) */
+.sc-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.sc-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.sc-fl.sc-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+/* textový odkaz vedle tlačítka: bez vodorovného odsazení, jinak po zalomení na mobilu odskočí o 6 px od levé hrany */
+.actions>.ghost{padding-inline:0}.actions>*+.ghost{margin-left:8px}
+@media (max-width:560px){.actions>*+.ghost{margin-left:0}}
+/* 1001–1180 px (iPad na šířku); do 1000 px menu ve druhém řádku: menu se nevešlo a Poptávka spadla pod něj do druhého řádku */
+@media (min-width:1001px) and (max-width:1180px){.wrap>.top .nav{flex-wrap:nowrap}.wrap>.top .nav>a{padding-inline:7px}.wrap>.top .nav>a.nav-cta{padding-inline:14px;margin-left:4px}}
+/* dvouřádková hlavička: Poptávka lícuje vpravo s přepínačem jazyka (menu má záporný okraj kvůli textu vlevo) */
+@media (max-width:1000px){.wrap>.top .nav>a.nav-cta{margin-right:6px}}

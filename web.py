@@ -943,6 +943,7 @@ def typo(html):
             continue
         t = re.sub(r"(?<![\w\u00C0-\u017F&#;])([AIKOSUVZaikosuvz]) (?=[\w\u00C0-\u017F\d„(<]|$)", "\\1\u00a0", t)
         t = re.sub(r"(?<=[\w\u00C0-\u017F\d.)]) (–)(?= )", "\u00a0\\1", t)
+        t = re.sub(r"(?<=\d) (?=\d|Kč\b)", "\u00a0", t)  # PSČ, telefon, tisíce a „490 Kč“ se nerozdělí
         parts[i] = t
     return "".join(parts)
 

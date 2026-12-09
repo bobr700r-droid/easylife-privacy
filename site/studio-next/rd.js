@@ -270,3 +270,8 @@ if(!t&&(document.querySelector(".app-top")||/\/(apps|appky|support|podpora)\/$/.
 if(!t)return;document.querySelectorAll(".nav a").forEach(function(a){var h=a.getAttribute("href")||"";if((t instanceof RegExp?t.test(h):h.indexOf(t)>-1)&&!a.hasAttribute("aria-current"))a.setAttribute("aria-current","page")});})();
 /* Mobil: aktuální položka menu posunout do viditelné části řádku */
 (function(){var a=document.querySelector(".nav a[aria-current]:not(.nav-cta)"),n=document.querySelector(".nav");if(!a||!n||n.scrollWidth<=n.clientWidth)return;var c=n.querySelector(".nav-cta"),w=c?c.offsetWidth:0;n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-w-a.offsetWidth)/2);})();
+/* Mobil: posunutý řádek menu dostane vlevo měkký přechod, aby první položka nebyla useknutá ostrou hranou */
+(function(){var n=document.querySelector(".nav");if(!n)return;var f=function(){n.classList.toggle("nav-sl",n.scrollLeft>2)};n.addEventListener("scroll",f,{passive:true});f();})();
+/* Vodorovně posuvné řádky (filtry ukázek, přehled dat): na kraji měkký přechod místo ostře useknutého tlačítka */
+(function(){var S=".x-cats-in,.b-f,.b-cats,.cfg-row,.b-scroll";var up=function(e){var m=e.scrollWidth-e.clientWidth;e.classList.toggle("sc-fr",m>2&&e.scrollLeft<m-2);e.classList.toggle("sc-fl",m>2&&e.scrollLeft>2)};
+var all=function(){document.querySelectorAll(S).forEach(up)};var q=0;document.addEventListener("scroll",function(ev){var t=ev.target;if(t&&t.matches&&t.matches(S))up(t);else if(!q)q=requestAnimationFrame(function(){q=0;all()})},{capture:true,passive:true});addEventListener("resize",all);addEventListener("load",all);setTimeout(all,600);all();})();
