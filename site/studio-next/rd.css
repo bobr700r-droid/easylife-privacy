@@ -375,3 +375,22 @@ footer{border-top:1px solid var(--rule)}
 /* stavba v noci na tmavém listu (9. 12.) */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sheet:#141418;--sheet-ink:#f3f1ec}}
 :root[data-theme=dark]{--sheet:#141418;--sheet-ink:#f3f1ec}
+/* výzva Poptávka: tlačítko hned vedle textu, větší, se září a pulzujícím kruhem – ne schované v rohu (9. 12.) */
+.rd-cta-b{justify-content:flex-start;gap:clamp(36px,6vw,96px)}
+.rd-cta .rd-ball{position:relative;width:clamp(168px,13vw,200px);font-size:1.15rem;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 24px 70px -12px color-mix(in srgb,var(--acc) 70%,transparent)}
+.rd-cta .rd-ball::before,.rd-cta .rd-ball::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--acc);pointer-events:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .rd-cta .rd-ball::before{animation:rd-ring 2.8s cubic-bezier(.2,.7,.3,1) infinite}
+  .rd-cta .rd-ball::after{animation:rd-ring 2.8s cubic-bezier(.2,.7,.3,1) 1.4s infinite}
+  .rd-cta .rd-ball:hover::before,.rd-cta .rd-ball:hover::after{animation-play-state:paused;opacity:0}
+}
+@keyframes rd-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.rd-cta::before{right:auto;left:30vw;top:0}
+@media (max-width:640px){.rd-cta-b{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){
+  .rd-cta .rd-ball{width:100%;aspect-ratio:auto;border-radius:999px;flex-direction:row;gap:12px;padding:20px 28px;font-size:1.1rem;margin:4px 0 8px}
+  .rd-cta .rd-ball::before,.rd-cta .rd-ball::after{border-radius:999px;animation-name:rd-ring-s}
+  .rd-cta .rd-ball br{display:none}
+}
+@keyframes rd-ring-s{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.06,1.35)}}

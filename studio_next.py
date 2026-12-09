@@ -593,7 +593,7 @@ def home(site, lang, rest, page):
         st = "".join(f'<li><b data-count>{v}</b><span>{esc(t)}</span></li>' for v, t in stats)
         nums = f'<ul class="rd-stats">{st}</ul>'
     more = (f'<p class="rd-all"><a class="x-btn sm" href="/ukazky/"{"" if cs else " hreflang=cs"}>{esc(rd("all", lang))} ({len(X.DEMOS)}) {AR}</a></p>')
-    gallery = (f'<section class="x-sec rd-show" id="ukazky"><div class="wrap"><div class="rd-hrow">{head("01 / " + esc(T("nav_demo")), esc(T("demo_h")), esc(T("demo_p")))}{more}</div>'
+    gallery = (f'<section class="x-sec rd-show" id="ukazky"><div class="wrap"><div class="rd-hrow">{head("02 / " + esc(T("nav_demo")), esc(T("demo_h")), esc(T("demo_p")))}{more}</div>'
                f'{showcase(lang)}{nums}</div></section>')
     how = ""
     if cs:
@@ -612,9 +612,9 @@ def home(site, lang, rest, page):
            f'<div class="rd-cta-b"><p>{esc(T("band_p"))}</p><a class="rd-ball rd-mag" href="{ask_url(lang)}"><span>{esc(T("cta_long"))}</span>{AR}</a></div>'
            f'<p class="rd-mail"><a class="x-link" href="mailto:{MAIL}">{MAIL}</a></p></div></section>')
     body = (f'<div class="studio nx rd-home">' + build_hero(T, lang)
-            + gallery
-            + f'<section class="x-sec rd-svc" id="sluzby"><div class="wrap">{head(("02 / " + esc(T("nav")) + " a ceny") if cs else esc(T("nav")), esc(T("svc_h")), f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} {X.VAT}" if cs else "")}<ol class="x-idx">{rows}</ol>'
+            + f'<section class="x-sec rd-svc" id="sluzby"><div class="wrap">{head(("01 / " + esc(T("nav")) + " a ceny") if cs else esc(T("nav")), esc(T("svc_h")), f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} {X.VAT}" if cs else "")}<ol class="x-idx">{rows}</ol>'
             + (f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p>' if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
+            + gallery
             + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + (f'<div class="studio nx">{apps}</div>' if cs else rest)
             + f'<div class="studio nx">{cta}</div>')
     cat = {"@type": "OfferCatalog", "name": "Služby EasyForLife", "itemListElement": [
