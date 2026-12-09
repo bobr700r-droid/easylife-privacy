@@ -71,7 +71,7 @@ PRICES = {
     ],
 }
 # od-cena služby na úvodu = první balíček
-START = {k: v[0]["price"] for k, v in PRICES.items()}
+START = {k: (v[0]["price"] if v[0]["price"].startswith(("od ", "individ")) or len(v) == 1 else "od " + v[0]["price"]) for k, v in PRICES.items()}  # nejnižší balíček; víc balíčků = „od“
 
 FIXED = [  # „Co znamená pevná cena“
     ("Cenu znáte dopředu", "V nabídce je jedna částka za přesně popsaný rozsah. Tu zaplatíte, i kdyby nám práce trvala déle, než jsme čekali. Hodiny nepočítáme."),
@@ -91,7 +91,7 @@ SERVICES = [  # pořadí = úvod a menu
     dict(id="aplikace", slug="aplikace", c="#3d5afe", price="aplikace"),
     dict(id="animace", slug="animace", c="#d81b60", price="animace"),
     dict(id="3d", slug="3d-pudorysy", c="#ef8a17", price="3d"),
-    dict(id="data", slug="firemni-data", c="#138a5b", price="data"),
+    dict(id="data", slug="firemni-data", c="#0f7d52", price="data"),
     dict(id="automatizace", slug="automatizace", c="#0f7c8c", price="automatizace"),
 ]
 # název, jedna věta: cs, en, sk, de, es, pl

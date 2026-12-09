@@ -104,7 +104,7 @@
   // ---------- úvod „Od prázdné stránky“: etapy .st1–.st5 se samy přehrají (~3 s), scroll / klávesa / dotyk je přeskočí ----------
   // Jen přepínání tříd v časovačích, animují CSS přechody (opacity/transform) – žádná práce v každém snímku.
   var B = d.querySelector('[data-build]');
-  if (B && !RM && innerHeight >= 520) {
+  if (B && !RM && innerHeight >= 520 && innerWidth >= 760) { // na mobilu bez stavby: text hned čitelný, obrázky jen krátce najedou (CSS)
     var steps = qa('.rd-steps li', B), AT = [120, 560, 1000, 1500, 2100, 2800], timers = [], run = false;
     var stage = function (n) {
       for (var i = 1; i <= 5; i++) B.classList.toggle('st' + i, i <= n);
@@ -263,7 +263,8 @@
   requestAnimationFrame(loop);
 })();
 /* Menu: zvýraznit sekci, ve které jsem (služby → Co děláme, obory/vzorové weby → Ukázky) */
-(function(){var p=location.pathname.replace(/index\.html$/,""),m=[["/ukazky/","/ukazky/"],["/pro/","/ukazky/"],["/vas-web/","/ukazky/"],["/cenik/","/cenik/"],["/appky/","/appky/"],["/testovani/","/appky/"],["/ke-stazeni/","ke-stazeni"],["/podpora/","ke-stazeni"]],
+(function(){var p=location.pathname.replace(/index\.html$/,""),m=[["/ukazky/","/ukazky/"],["/pro/","#sluzby"],["/vas-web/","#sluzby"],["/cenik/","/cenik/"],["/appky/","/appky/"],["/testovani/","/appky/"],["/ke-stazeni/","ke-stazeni"],["/podpora/","/appky/"]],
 svc=["/webdesign/","/aplikace/","/animace/","/3d-pudorysy/","/firemni-data/","/automatizace/"],t=null;
 if(svc.some(function(s){return p.indexOf(s)===0}))t="#sluzby";else m.some(function(x){if(p.indexOf(x[0])===0){t=x[1];return true}});
-if(!t)return;document.querySelectorAll(".nav a").forEach(function(a){var h=a.getAttribute("href")||"";if(h.indexOf(t)>-1&&!a.hasAttribute("aria-current"))a.setAttribute("aria-current","page")});})();
+if(!t&&(document.querySelector(".app-top")||/\/(apps|appky|support|podpora)\/$/.test(p)))t=/\/(appky|apps)\/$/;
+if(!t)return;document.querySelectorAll(".nav a").forEach(function(a){var h=a.getAttribute("href")||"";if((t instanceof RegExp?t.test(h):h.indexOf(t)>-1)&&!a.hasAttribute("aria-current"))a.setAttribute("aria-current","page")});})();

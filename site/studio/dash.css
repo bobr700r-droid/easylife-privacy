@@ -1,5 +1,5 @@
 /* Firemní přehled (kolo 2) – filtry, metriky, proklik, porovnání s loňskem */
-.t-dash{--b1:var(--c,#2563eb);--b2:#e08a2e;--b3:#14a3b8;--b-ly:color-mix(in oklab,var(--ink) 22%,transparent);--b-up:#1f8f4e;--b-down:#d33a3a;position:relative;display:grid;gap:14px}
+.t-dash{--b1:var(--c,#2563eb);--b2:#e08a2e;--b3:#14a3b8;--b-ly:color-mix(in oklab,var(--ink) 22%,transparent);--b-up:#187a42;--b-down:#d33a3a;position:relative;display:grid;gap:14px}
 @media (prefers-color-scheme:dark){.t-dash{--b2:#f0a24c;--b3:#3cc4d8;--b-up:#3fcf7a;--b-down:#f2716d}}
 .b-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 18px}
 .b-f{display:flex;flex-wrap:wrap;gap:8px 14px}
@@ -51,10 +51,10 @@
 .b-svg .hit.sel .bg{fill:color-mix(in oklab,var(--c) 14%,transparent)}
 .b-svg .hit.sel .b.cu{filter:brightness(1.12) saturate(1.2)}
 .b-svg .dl{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}.b-svg .dl.up{fill:var(--b-up)}.b-svg .dl.down{fill:var(--b-down)}
-.b-svg .avg{stroke:color-mix(in oklab,var(--ink) 40%,transparent);stroke-dasharray:5 5}.b-svg .avg-t{font-weight:600}
+.b-svg .avg{stroke:color-mix(in oklab,var(--ink) 40%,transparent);stroke-dasharray:5 5}.b-svg .avg-t{font-weight:600;paint-order:stroke;stroke:var(--surface,#fff);stroke-width:4px;stroke-linejoin:round}
 .b-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:.76rem;color:var(--muted)}
 .b-leg .k::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.b-leg .cu::before{background:var(--c)}.b-leg .ly::before{background:var(--b-ly)}
+.b-leg .cu::before{background:var(--c)}.b-leg .ly::before{background:var(--b-ly)}.b-leg .avg::before{width:16px;height:0;border-radius:0;border-top:2px dashed color-mix(in oklab,var(--ink) 40%,transparent);vertical-align:3px}
 .b-tip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 14px));pointer-events:none;opacity:0;transition:opacity .15s;background:var(--ink);color:var(--bg,#fff);border-radius:12px;padding:9px 12px;font-size:.78rem;line-height:1.35;display:grid;grid-template-columns:auto auto;gap:2px 14px;box-shadow:0 10px 30px -10px rgb(0 0 0/.45);white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
 .b-tip.on{opacity:1}.b-tip b{grid-column:1/-1;text-transform:capitalize}.b-tip span:nth-of-type(even){text-align:right;font-weight:650}
 .b-tip em{grid-column:1/-1;font-style:normal;opacity:.65;font-size:.7rem;margin-top:3px}
@@ -106,6 +106,7 @@
 .b-tbl thead th:first-child button,.b-tbl thead th:nth-child(2) button{justify-content:flex-start}
 .b-tbl thead button:hover{color:var(--ink)}
 .b-tbl thead [aria-sort=ascending] button,.b-tbl thead [aria-sort=descending] button{color:var(--c)}
+@media (prefers-color-scheme:dark){.b-tbl thead [aria-sort=ascending] button,.b-tbl thead [aria-sort=descending] button{color:color-mix(in oklab,var(--c) 55%,#fff)}}
 .b-tbl thead i{font-style:normal;font-size:.8rem;opacity:.8}
 .b-tbl tbody tr[data-j]{cursor:pointer;transition:background .2s}
 .b-tbl tbody tr[data-j]:hover,.b-tbl tbody tr[data-j]:focus-visible{background:color-mix(in oklab,var(--c) 6%,transparent);outline:none}

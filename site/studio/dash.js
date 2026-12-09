@@ -134,7 +134,7 @@
     var hi = Math.max.apply(0, cv.concat(S.cmp ? lv : [])) * 1.08, st = nice(hi / 4), top = Math.ceil(hi / st) * st;
     var Y = function (v) { return pt + (1 - v / top) * (H - pt - pb); }, gw = (W - pl - pr) / n, X = function (j) { return pl + gw * j + gw / 2; };
     host.innerHTML = '';
-    var sv = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'b-svg', role: 'img', 'aria-label': MET[S.met][0] + ' za ' + n + ' měsíců' + (S.cmp ? ' s porovnáním s loňskem' : '') }, host);
+    var sv = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'b-svg', role: 'group', 'aria-label': MET[S.met][0] + ' za ' + n + ' měsíců' + (S.cmp ? ' s porovnáním s loňskem' : '') }, host);
     for (var v = 0; v <= top + st / 2; v += st) { el('line', { x1: pl, x2: W - pr, y1: Y(v), y2: Y(v), class: v ? 'grid' : 'zero' }, sv); el('text', { x: pl - 8, y: Y(v) + 4, class: 'ax', 'text-anchor': 'end' }, sv).textContent = S.met === 'ord' ? nf.format(v) : ax(v); }
     var bw = Math.min(34, gw * (S.cmp ? .36 : .58));
     C.forEach(function (k, j) {
@@ -150,14 +150,15 @@
       var go = function () { hideTip(); S.open = S.open === k ? -1 : k; main(false); detail(true); };
       g.addEventListener('click', go); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
+    var avgT = '';
     if (!S.cmp) {
       var line = C.map(function (k, j) { return X(j).toFixed(1) + ',' + (Y(cv[j]) - 0).toFixed(1); });
       var avg = cv.reduce(function (a, b) { return a + b; }, 0) / n, ay = Y(avg);
       el('line', { x1: pl, x2: W - pr, y1: ay, y2: ay, class: 'avg' }, sv);
-      el('text', { x: W - pr, y: ay - 6, class: 'ax avg-t', 'text-anchor': 'end' }, sv).textContent = 'průměr ' + (S.met === 'ord' ? nf.format(avg) : ax(avg));
+      avgT = 'průměr ' + (S.met === 'ord' ? nf.format(avg) : ax(avg)); // popisek v legendě, ne v grafu (překrýval sloupce)
     }
     var lg = document.createElement('p'); lg.className = 'b-leg';
-    lg.innerHTML = '<span class="k cu">' + MET[S.met][0] + ' ' + (M[C[0]].y === M[C[n - 1]].y ? M[C[0]].y : M[C[0]].y + '/' + String(M[C[n - 1]].y).slice(2)) + '</span>' + (S.cmp ? '<span class="k ly">Stejné období loni</span>' : '');
+    lg.innerHTML = '<span class="k cu">' + MET[S.met][0] + ' ' + (M[C[0]].y === M[C[n - 1]].y ? M[C[0]].y : M[C[0]].y + '/' + String(M[C[n - 1]].y).slice(2)) + '</span>' + (S.cmp ? '<span class="k ly">Stejné období loni</span>' : '<span class="k avg">' + avgT + '</span>');
     host.appendChild(lg);
     $('b-mt').textContent = MET[S.met][0] + ' po měsících';
   }

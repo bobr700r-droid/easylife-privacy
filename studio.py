@@ -76,7 +76,7 @@ def words(text, hl=""):
     out, i = [], 0
     a, _, b = text.partition(hl) if hl else (text, "", "")
     for part, cls in ((a, ""), (hl if _ else "", " g"), (b, "")):
-        for w in part.split():
+        for w in [x for x in part.split(" ") if x]:  # jen mezera: nezlomitelná mezera drží slova u sebe
             sp = "" if not out or w[0] in ".,!?:;…" else " "
             out.append(f'{sp}<span class="w{cls}" style="--i:{i}">{esc(w)}</span>')
             i += 1
@@ -85,8 +85,10 @@ def words(text, hl=""):
 def pic(name, alt, w, h, cls="", lazy=True):
     """Obrázek ze site/studio/img: AVIF + WebP, rozměry kvůli CLS."""
     l = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return (f'<picture><source srcset="/s/img/{name}.avif?v=2" type="image/avif">'
-            f'<img src="/s/img/{name}.webp?v=2" alt="{esc(alt)}" width="{w}" height="{h}"{l}{f" class={cls}" if cls else ""}></picture>')
+    f = SRC / "img" / f"{name}.webp"
+    v = f"{zlib.crc32(f.read_bytes()):x}" if f.exists() else "2"  # verze podle obsahu, ať se nový snímek neschová v cache
+    return (f'<picture><source srcset="/s/img/{name}.avif?v={v}" type="image/avif">'
+            f'<img src="/s/img/{name}.webp?v={v}" alt="{esc(alt)}" width="{w}" height="{h}"{l}{f" class={cls}" if cls else ""}></picture>')
 
 def ld(*objs):
     return "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>' for o in objs)
@@ -358,7 +360,7 @@ def p_poptavka(site, s):
     side = ('<div class="s-side rv"><h2>Co bude následovat</h2><ol><li><b>Do 2 pracovních dnů</b> se ozveme, případně se doptáme na podrobnosti.</li>'
             '<li><b>Pošleme nabídku</b> s pevnou cenou, rozsahem a termínem.</li><li><b>Po odsouhlasení</b> začínáme. Průběh vidíte na testovací adrese.</li></ol>'
             f'<p>Raději e-mailem? <a href="mailto:{MAIL}">{MAIL}</a></p><p class="s-fine">Údaje z formuláře použijeme jen k odpovědi na vaši poptávku a přípravě nabídky. Nikomu je nepředáváme a na požádání je smažeme. Poptávka je nezávazná.</p></div>')
-    body = (f'<section class="s-top"><div class="wrap"><p class="s-kick"><span class="dot"></span>Nezávazná poptávka</p><h1 class="s-h1">{words("Řekněte nám o svém projektu", "o svém projektu")}</h1>'
+    body = (f'<section class="s-top"><div class="wrap"><p class="s-kick"><span class="dot"></span>Nezávazná poptávka</p><h1 class="s-h1">{words("Řekněte nám o\u00a0svém projektu", "o\u00a0svém projektu")}</h1>'
             '<p class="s-lead">Pár vět stačí. Ozveme se do dvou pracovních dnů s návrhem řešení, pevnou cenou a termínem.</p></div></section>'
             f'<section class="s-sec"><div class="wrap"><div class="s-form-grid">{form}{side}</div></div></section>')
     return body, [{"@context": "https://schema.org", "@type": "ContactPage", "name": s["title"], "url": f"{CZ}/poptavka/", "about": ORG}]

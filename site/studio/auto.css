@@ -1,5 +1,5 @@
 /* Automatizace (kolo 2) – interaktivní scénáře */
-.t-auto{--a-ok:#1f8f4e;--a-warn:#c27a0e;--a-bad:#d33a3a;display:grid;gap:16px;min-width:0}
+.t-auto{--a-ok:#187a42;--a-warn:#c27a0e;--a-bad:#d33a3a;display:grid;gap:16px;min-width:0}
 @media (prefers-color-scheme:dark){.t-auto{--a-ok:#3fcf7a;--a-warn:#f0b44c;--a-bad:#f2716d}}
 .t-auto svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .a-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}

@@ -231,11 +231,11 @@ LINKS = [
 ]
 
 HUB_FEEDS = ["rodinka", "karticky", "rozpocet", "kucharka", "nakupy", "garaz", "predplatne", "lekarnicka", "zaruky", "darky", "mazlicek", "odecty", "salonky", "cestovnicek", "fotoplan"]
-HUB_TEXT = d("Termíny z {a} uvidíš v EasyForLife Hubu spolu s ostatními.", "Upcoming items from {a} show up in EasyForLife Hub with everything else.",
-             "Termíny z {a} uvidíš v EasyForLife Hube spolu s ostatnými.", "Termine aus {a} siehst du im EasyForLife Hub zusammen mit allem anderen.",
-             "Lo pendiente de {a} aparece en EasyForLife Hub junto con todo lo demás.", "Terminy z {a} zobaczysz w EasyForLife Hub razem z resztą.")
-HUB_IN = d("Ukáže v přehledu termíny z {a}.", "Shows upcoming items from {a} in your overview.", "Ukáže v prehľade termíny z {a}.",
-           "Zeigt Termine aus {a} in der Übersicht.", "Muestra lo pendiente de {a} en el resumen.", "Pokazuje w przeglądzie terminy z {a}.")
+HUB_TEXT = d("Termíny z appky {a} uvidíš ve Strojovně spolu s ostatními.", "Upcoming items from {a} show up in Strojovna with everything else.",
+             "Termíny z appky {a} uvidíš v Strojovni spolu s ostatnými.", "Termine aus {a} siehst du in Strojovna zusammen mit allem anderen.",
+             "Lo pendiente de {a} aparece en Strojovna junto con todo lo demás.", "Terminy z aplikacji {a} zobaczysz w Strojovna razem z resztą.")
+HUB_IN = d("Ukáže v přehledu termíny z appky {a}.", "Shows upcoming items from {a} in your overview.", "Ukáže v prehľade termíny z appky {a}.",
+           "Zeigt Termine aus {a} in der Übersicht.", "Muestra lo pendiente de {a} en el resumen.", "Pokazuje w przeglądzie terminy z aplikacji {a}.")
 
 EXAMPLES = [("jidelnik", "navigace"), ("navigace", "jidelnik"), ("mazlicek", "navigace"), ("garaz", "zaruky"), ("cestovnicek", "vyrovnano")]
 

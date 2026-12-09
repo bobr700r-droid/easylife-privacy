@@ -97,8 +97,8 @@ T = {
   "shots": ["Ukázky", "Screenshots", "Ukážky", "Screenshots", "Capturas", "Zrzuty ekranu"],
   "back": ["Všechny aplikace", "All apps", "Všetky aplikácie", "Alle Apps", "Todas las apps", "Wszystkie aplikacje"],
   "operator": ["Provozovatel", "Operator", "Prevádzkovateľ", "Betreiber", "Responsable", "Operator"],
-  "made": ["Malé appky pro telefon, vyrobené v Česku.", "Small phone apps, made in Czechia.", "Malé aplikácie pre telefón, vyrobené v Česku.",
-           "Kleine Smartphone-Apps, gemacht in Tschechien.", "Pequeñas apps para el móvil, hechas en Chequia.", "Małe aplikacje na telefon, stworzone w Czechach."],
+  "made": ["Studio pro weby, aplikace, animace a firemní data. Z\u00a0Česka.", "A studio for websites, apps, animation and business data. Made in Czechia.", "Štúdio pre weby, aplikácie, animácie a firemné dáta. Z\u00a0Česka.",
+           "Studio für Websites, Apps, Animationen und Unternehmensdaten. Aus Tschechien.", "Estudio de webs, apps, animación y datos de empresa. Desde Chequia.", "Studio stron, aplikacji, animacji i danych firmowych. Z Czech."],
   "lang": ["Jazyk", "Language", "Jazyk", "Sprache", "Idioma", "Język"],
   "hero_hl": ['ulehčí život', 'life easier', 'uľahčia život', 'leichter', 'más fácil', 'ułatwiają życie'],
   "count": ['{n} aplikací pro telefon, Mac a web', '{n} apps for phone, Mac and web', '{n} aplikácií pre telefón, Mac a web', '{n} Apps für Smartphone, Mac und Web', '{n} apps para móvil, Mac y web', '{n} aplikacji na telefon, Maca i web'],
@@ -963,7 +963,8 @@ def page(lang, slug, title, desc, body, operator, relative=True, langs=None, hea
 <footer><div class="wrap row"><div><a class="brand" href="{url(lang)}">{LOGO}EasyForLife</a><p>{t("made", lang)}</p>
 <p>{t("operator", lang)}: {esc(operator[0 if lang in ("cs", "sk") else 1])}</p>
 {platby.footer_extra(lang, lambda s: url("cs", s) if site_of(lang) == site_of("cs") else full("cs", s))}</div>
-<p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a>{' · <a href="/pro/">Weby pro obory</a>' if lang == "cs" and studio.ON else ""}</p>
+{studio.footer_cols(lang, url, [(t("support", lang), url(lang, sup(lang))), (t("dl_title", lang), url(lang, dl_slug(lang))), (t("news_title", lang), url(lang, news_slug(lang)))], [(t("policy", lang), pol), (TERMS[lang][0], url(lang, terms_slug(lang)))]) if studio.ON and hasattr(studio, "footer_cols") else
+f'<p><a href="{url(lang, sup(lang))}">{t("support", lang)}</a> · <a href="{url(lang, dl_slug(lang))}">{t("dl_title", lang)}</a> · <a href="{url(lang, news_slug(lang))}">{t("news_title", lang)}</a> · <a href="{pol}">{t("policy", lang)}</a> · <a href="{url(lang, terms_slug(lang))}">{TERMS[lang][0]}</a></p>'}
 <p>{COPYRIGHT}</p></div></footer>
 {FOOT_SCRIPT}{studio.foot() if studio.ON else ""}</body></html>
 """
@@ -1375,7 +1376,10 @@ class Site:
     def support(self, lang):
         i = LANGS.index(lang)
         mail = f"mailto:{CONTACT}?subject=EasyForLife"
-        faq = "".join(f'<details class="faq rv"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in T["faq"][i])
+        if studio.ON:  # stejný styl jako otázky na úvodu studia (+ ikona, stejné mezery)
+            faq = '<div class="x-faq sup-faq">' + "".join(f'<details class="rv"><summary>{esc(q)}<i></i></summary><p>{esc(a)}</p></details>' for q, a in T["faq"][i]) + "</div>"
+        else:
+            faq = "".join(f'<details class="faq rv"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in T["faq"][i])
         body = (f'<section class="page-top"><div class="blobs"><i></i><i></i><i></i></div><div class="wrap"><div class="detail">'
                 f'<h1>{t("support_title", lang)}</h1><p class="lead">{t("support_lead", lang)}</p>'
                 f'<p class="actions"><a class="btn big" href="{mail}">{t("support_mail", lang)} <span>→</span></a><a class="ghost" href="{mail}">{CONTACT}</a></p>'
@@ -1755,8 +1759,9 @@ class Site:
         return (f'<section class="page-top"><div class="wrap"><div class="detail"><h1>404</h1><p class="lead">{t("nf", lang)}</p>'
                 f'<p><input class="nf-q" type="search" placeholder="{t("nf_search", lang)}" aria-label="{t("nf_search", lang)}" autocomplete="off"></p>'
                 f'<div class="links nf-res"></div><p class="note nf-none" hidden>{t("nf_none", lang)}</p>'
-                f'<p class="actions"><a class="btn big" href="{url(lang)}">{t("back", lang)} <span>→</span></a><a class="ghost" href="{url(lang, sup(lang))}">{t("support", lang)}</a></p>'
-                '</div></div></section><script>(function(){var A=' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + """,
+                + (studio.nf_links(lang, url) if studio.ON and hasattr(studio, "nf_links") else
+                   f'<p class="actions"><a class="btn big" href="{url(lang)}">{t("back", lang)} <span>→</span></a><a class="ghost" href="{url(lang, sup(lang))}">{t("support", lang)}</a></p>')
+                + '</div></div></section><script>(function(){var A=' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + """,
 q=document.querySelector(".nf-q"),r=document.querySelector(".nf-res"),no=document.querySelector(".nf-none"),
 f=function(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")},
 e=function(s){return s.replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})},
@@ -1785,10 +1790,11 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                 if p else f'{icon("shield")}<span>{t("policy_soon", lang)}</span>')
         mac_a = self.mac_of(a["id"])
         mac = self.mac_block(mac_a, lang) + MAC_SCRIPT if mac_a else ""
+        back_u = studio.apps_url(lang, url) if studio.ON and hasattr(studio, "apps_url") else url(lang)  # zpět do katalogu appek, ne na úvod studia
         body = (f'<section class="app-top" style="--c:{c}" data-par><div class="blobs"><i></i><i></i><i></i></div>'
                 f'<div class="fly-layer small" aria-hidden="true">{fly}</div><div class="wrap">'
-                f'<a class="back" href="{url(lang)}#{anchor}">{icon("arrow-left")}{t("back", lang)}</a>'
-                f'<div class="app-head"><div><a class="fam-chip" style="--fc:{fc}" href="{url(lang)}#{anchor}">{icon(a["family"])}{fam_name}</a>'
+                f'<a class="back" href="{back_u}#{anchor}">{icon("arrow-left")}{t("back", lang)}</a>'
+                f'<div class="app-head"><div><a class="fam-chip" style="--fc:{fc}" href="{back_u}#{anchor}">{icon(a["family"])}{fam_name}</a>'
                 f'<h1>{esc(a["name"])}</h1><p class="tag">{esc(a["tagline"][lang])}</p><div class="actions">{self.web_btn(a, lang)}{self.status(a, lang)}{self.sep_chip(a, lang)}{self.account(a, lang)}{web}{self.test_link(a, lang, "btn tstb")}</div>{self.stores(a, lang)}{mac}{plats}</div>'
                 f'<div class="hero-icon">{self.app_icon(a, 300).replace(" loading=\"lazy\" decoding=\"async\"", " fetchpriority=\"high\"")}</div></div></div></section>')
         body += f'<div class="wrap" style="--c:{c}"><article class="detail"><div class="desc rv">{desc}</div>'

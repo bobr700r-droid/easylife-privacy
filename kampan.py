@@ -174,10 +174,10 @@ def pro_page(slug, S, AR):
             f'<figure class="pro-win"><span class="pro-bar" aria-hidden="true"><i></i><i></i><i></i><em>{esc(slug)}-ukazka.cz</em></span>'
             f'<span class="pro-frame" data-pro-frame><iframe src="/vas-web/{slug}/" title="Ukázka webu: {esc(o["firma"])}" loading="lazy"></iframe></span></figure>'
             f'<p class="x-more"><a class="x-link" href="/vas-web/{slug}/">Otevřít ukázku na celé obrazovce</a></p></div></section>'
-            f'<section class="x-sec" id="krabice"><div class="wrap">{S.head("Krabice", "Vyberte si krabici", "Ceny jsou orientační spodní hranice. " + X.VAT)}'
+            f'<section class="x-sec" id="krabice"><div class="wrap">{S.head("Krabice", "Vyberte si krabici", "Ceny jsou spodní hranice balíčků. " + X.VAT)}'
             f'<div class="x-pkgs pro-boxes">{boxes}</div><p class="x-more"><a class="x-link" href="/cenik/#webdesign">Celý ceník webů</a></p></div></section>'
             f'<section class="x-sec x-alt"><div class="wrap x-split">{S.head("Pro " + esc(o["pro"]), "Co váš web umí")}<dl class="x-dl">{pts}</dl></div></section>'
-            f'<section class="x-sec"><div class="wrap">{S.head("Další obory", "Weby pro další řemesla")}<ul class="pro-chips">{others}</ul></div></section>')
+            f'<section class="x-sec"><div class="wrap">{S.head("Další obory", "Weby pro další řemesla")}<ul class="pro-chips">{others}</ul></div></section>' + S.cta_sec())
 
 def tiles():
     """Dlaždice oborů (rozcestník /pro/ a sekce na /webdesign/)."""
@@ -190,7 +190,7 @@ def pro_index(S, AR):
     return (f'<section class="x-top pro-top"><div class="wrap"><p class="x-k">Weby pro obory</p><h1>Web pro řemeslo, hotový za pár dní</h1>'
             f'<p class="x-lead">Vyberte svůj obor a podívejte se, jak by mohl vypadat váš web. Vzorovou šablonu naplníme vaším názvem, texty, barvou a fotkami. Web z krabice {nb(start)}.</p>'
             f'<p class="x-act">{S.btn("Napsat poptávku", ask("", "start"), "rd-acc")}<a class="x-link" href="/cenik/#webdesign">Ceník webů</a></p></div></section>'
-            f'<section class="x-sec"><div class="wrap">{tiles()}</div></section>')
+            f'<section class="x-sec"><div class="wrap">{tiles()}</div></section>' + S.cta_sec())
 
 def write(site, root, page, S, AR, ld, crumbs, CZ, ORG, v_css):
     """Zapíše /pro/, /pro/<obor>/, /vas-web/<obor>/ (dist/cz) a šablony dist/kampan/<obor>.html. Vrací položky sitemap."""

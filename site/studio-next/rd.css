@@ -57,7 +57,8 @@ html:not(.js) .theme-sw{display:none}
 .lsel .langs a[aria-current] b{color:inherit}
 @media (max-width:860px){.wrap>.top{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}.nav{order:3;flex:1 1 100%;justify-content:space-between;flex-wrap:wrap!important;overflow:visible!important;margin:0 -6px!important;width:auto!important}.nav>a{padding:6px!important;font-size:.84rem!important}.hdr-tools{margin-left:auto}}
 @media (max-width:380px){.theme-sw button{width:27px;height:27px}}
-@media (max-width:560px){.nav .nav-cta{display:none}}
+@media (max-width:560px){.nav .n-dl{display:none!important}.nav .nav-cta{padding:6px 13px!important;font-size:.8rem!important;margin-left:4px}}
+@media (max-width:380px){.nav>a:not(.nav-cta){padding:6px 4px!important}.nav .nav-cta{padding:6px 11px!important;margin-left:0}.top .brand{font-size:1.08rem}.top .brand svg{width:26px;height:26px}.hdr-tools{gap:6px}}
 
 /* ---------- společné prvky ---------- */
 .nx h1,.nx h2,.nx h3{letter-spacing:-.045em}
@@ -80,11 +81,10 @@ html:not(.js) .theme-sw{display:none}
 .x-steps li{border-top-color:var(--rule)}
 .x-band .x-btn.inv{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .x-band .x-btn.inv:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.x-pkg{border-radius:22px}
 .x-top h1{font-size:var(--step-h1);line-height:.9;font-weight:800}
 .x-hl path{stroke:var(--acc)}
 /* náhledy ukázek všude celé: poměr screenshotu 960 × 675, bez ořezu a bez zvětšení */
-.x-wt-m{aspect-ratio:960/675}
+.x-wt-m{aspect-ratio:960/675}.x-rf .x-wt-m{aspect-ratio:16/10}
 .x-wt-m img{scale:1!important;object-fit:contain}
 .x-wt-v{object-fit:contain;object-position:50% 0;scale:1!important}
 /* dlaždice s živým videem (16:10): rámeček v poměru videa, statický náhled zarovnaný nahoru – nic se neořízne do stran */
@@ -214,8 +214,8 @@ html:not(.js) .theme-sw{display:none}
 /* ---------- 01 služby ---------- */
 .rd-svc .x-idx{border-top:1px solid var(--ink)}
 .rd-svc .x-idx li{border-bottom-color:var(--rule)}
-.rd-svc .x-idx a{grid-template-columns:3rem minmax(0,19rem) minmax(0,1fr) 15rem 24px;align-items:center;padding:clamp(14px,1.6vw,22px) 10px;overflow:hidden}
-.rd-svc .x-idx b{font:800 clamp(1.5rem,2.8vw,2.5rem)/1 var(--disp);letter-spacing:-.045em;transition:transform .6s var(--ease-out);white-space:nowrap}
+.rd-svc .x-idx a{grid-template-columns:3rem minmax(0,24rem) minmax(0,1fr) 15rem 24px;align-items:center;padding:clamp(14px,1.6vw,22px) 10px;overflow:hidden}
+.rd-svc .x-idx b{font:800 clamp(1.5rem,2.8vw,2.5rem)/1 var(--disp);letter-spacing:-.045em;transition:transform .6s var(--ease-out);text-wrap:balance}
 .rd-svc .x-idx a:hover b{transform:translateX(14px)}
 .rd-svc .x-idx a::before{transform:translateY(101%);transform-origin:bottom;transition:transform .55s var(--ease-out)}
 .rd-svc .x-idx a:hover::before{transform:none}
@@ -318,6 +318,10 @@ html:not(.js) .theme-sw{display:none}
 .rd-home .x-head>p:last-child:not(.x-k){text-wrap:pretty}
 .rd-home .x-split{align-items:start}
 .rd-faq .x-faq summary{padding-block:16px}
+.sticker[style*="--orange"]{color:#0d0d10}.sticker[style*="--pink"]{background:#d6336c}.sticker[style*="--green"]{background:#0b8455}.sticker p{opacity:1!important}.sticker[style*="--orange"] .ico{background:rgb(0 0 0/.08)}
+@media (max-width:759px) and (prefers-reduced-motion:no-preference){.rd-b:not(.on) .rd-im{animation:rd-m-in .7s var(--ease-out) calc(.15s + var(--k,0)*.12s) both}}
+@keyframes rd-m-in{from{opacity:0;transform:translateY(16px)}}
+.sup-faq{margin:0 0 28px}.sup-faq details:first-child{border-top-width:1px;border-top-color:var(--rule)}.sup-faq summary{padding-block:16px}
 .rd-cta{padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,64px)}
 .rd-cta h2{font-size:clamp(2.5rem,5vw,4.5rem);max-width:none;text-wrap:balance}
 .rd-cta .rd-ball{width:clamp(136px,11vw,160px);font-size:1rem}
@@ -326,6 +330,16 @@ html:not(.js) .theme-sw{display:none}
 
 /* ---------- patička ---------- */
 footer{border-top:1px solid var(--rule)}
+footer .row:has(.f-cols){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+footer .row:has(.f-cols)>p{grid-column:1/-1;margin:0}
+.f-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
+.f-h{font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin:0 0 12px!important}
+.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.f-col a{font-weight:600;text-decoration:none;transition:color .25s}
+.f-col a:hover{color:var(--acc-t)}
+footer .f-legal{border-top:1px solid var(--rule);padding-top:20px!important}
+footer .f-legal a{font-weight:500;color:var(--mute)}
+@media (max-width:700px){footer .row:has(.f-cols){grid-template-columns:1fr}}
 
 /* ---------- přechody mezi stránkami (View Transitions) ---------- */
 @view-transition{navigation:auto}
@@ -417,5 +431,9 @@ footer{border-top:1px solid var(--rule)}
 .rd-from-n{margin:10px 0 0;font-size:.9rem}
 .rd-ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none;transition:background .2s,color .2s}
 .rd-ghost:hover{background:var(--ink);color:var(--paper)}
-@media (max-width:520px){.rd-from{gap:6px}.rd-from a{padding:10px 10px;border-radius:12px}.rd-from b{font-size:.92rem}}
+@media (max-width:520px){.rd-from{gap:6px}.rd-from a{padding:10px 10px;border-radius:12px}.rd-from b{font-size:.92rem;white-space:normal}}
 .rd-b .rd-txt .x-lead{margin-top:clamp(20px,2.2vw,30px)}
+
+/* ---------- detail appky, podpora, ke stažení: obsah vystředěný (hlavička i text ve stejném sloupci) ---------- */
+:is(.app-top,.page-top)>.wrap,:is(.app-top,.page-top)~.wrap{max-width:calc(60rem + 2*var(--pad-x));margin-inline:auto}
+:is(.app-top,.page-top)~.wrap>.detail{max-width:none}
