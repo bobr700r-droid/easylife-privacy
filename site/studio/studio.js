@@ -22,6 +22,12 @@ var f=q('#poptavka');
 if(f){var t0=Date.now(),p=new URLSearchParams(location.search),sl=p.get('sluzba'),sy=p.get('styl');
 f.ts.value=t0;if(sy)f.styl.value=sy.slice(0,80);
 if(sl){var ch=q('input[data-id="'+sl.replace(/[^a-z0-9-]/g,'')+'"]',f);if(ch)ch.checked=true}
+// kampaň Váš web (9. 12.): ?kampan=<token>&krabice=start|poptavky|eshop&obor=<slug> → skrytá pole a předvyplněná zpráva
+var kp=p.get('kampan')||'',kr=p.get('krabice')||'',ob=p.get('obor')||'',KR={},OB={};try{KR=JSON.parse(f.dataset.krabice||'{}');OB=JSON.parse(f.dataset.obory||'{}')}catch(e){}
+if(f.kampan&&/^[0-9a-f]{32}$/.test(kp))f.kampan.value=kp;
+if(f.krabice&&KR.hasOwnProperty(kr)){f.krabice.value=kr;f.styl.value=('Krabice: '+KR[kr]).slice(0,80)}
+if(f.obor&&OB.hasOwnProperty(ob))f.obor.value=ob;
+if((f.krabice&&f.krabice.value||f.obor&&f.obor.value)&&!f.zprava.value)f.zprava.value=(f.kampan.value?'Chci web podle osobního náhledu':'Mám zájem o web')+(f.krabice.value?' – '+KR[kr]:'')+(f.obor.value?', obor '+OB[ob].toLowerCase():'')+'.\n';
 var msg=q('.s-fmsg',f),btn=q('button[type=submit]',f);
 var say=function(t,ok){msg.textContent=t;msg.className='s-fmsg '+(ok?'ok':'err')};
 f.addEventListener('submit',function(e){e.preventDefault();
@@ -29,7 +35,7 @@ var bad=qa('[required]',f).filter(function(x){return x.type==='checkbox'?!x.chec
 qa('[aria-invalid]',f).forEach(function(x){x.removeAttribute('aria-invalid')});
 if(bad.length){bad.forEach(function(x){x.setAttribute('aria-invalid','true')});bad[0].focus();return say('Doplňte prosím zvýrazněná pole.',false)}
 var data={typ:qa('input[name=typ]:checked',f).map(function(x){return x.value}),ts:t0};
-['rozpocet','termin','jmeno','email','telefon','firma','zprava','website','styl'].forEach(function(n){data[n]=f[n].value.trim()});
+['rozpocet','termin','jmeno','email','telefon','firma','zprava','website','styl'].forEach(function(n){data[n]=f[n].value.trim()});['kampan','krabice','obor'].forEach(function(n){if(f[n])data[n]=f[n].value});
 btn.disabled=true;btn.classList.add('busy');say('Odesílám…',true);
 fetch(f.dataset.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),credentials:'omit'})
 .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;return j})})

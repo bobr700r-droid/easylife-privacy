@@ -1,7 +1,8 @@
 """Web 1.12.0: učesaný úvod a služby (Co děláme → Ukázky → Ceník → Poptávka, appky zvlášť), 5 nových vzorových webů, ceník na jednom místě.
 LIVE = False → ostrý web zůstává na studio.py, tato verze jen jako náhled na studio.PREVIEW_HOST (dist/nahled).
 Naostro: EFL_NEXT=1 (nebo LIVE = True) – web.py pak místo studio použije tento modul."""
-import os, pathlib, re, shutil, zlib
+import json, os, pathlib, re, shutil, sys, zlib
+import kampan as K
 import studio as S
 import studio_next_text as X
 import studio_next_apps as A
@@ -465,6 +466,12 @@ def p_testovani(site, s):
 
 def p_poptavka(site, s):
     body, schema = S.p_poptavka(site, s)
+    # kampaň Váš web (9. 12.): ?kampan=<token>&krabice=…&obor=… → skrytá pole + předvyplněná zpráva (site/studio/studio.js)
+    kr = {b["slug"]: f'{b["name"]} ({b["price"]})' for b in K.krabice_data()}
+    ob = {k: o["nazev"] for k, o in K.OBORY.items()}
+    hid = ('<input type="hidden" name="kampan" value=""><input type="hidden" name="krabice" value=""><input type="hidden" name="obor" value="">')
+    body = body.replace('<input type="hidden" name="styl" value="">', '<input type="hidden" name="styl" value="">' + hid, 1)
+    body = body.replace('data-action="/api/poptavka"', f'data-action="/api/poptavka" data-krabice="{esc(json.dumps(kr, ensure_ascii=False))}" data-obory="{esc(json.dumps(ob, ensure_ascii=False))}"', 1)
     return body.replace('class="s-top"', 'class="s-top x-top"'), schema
 
 TOOL_CSS = {"animace": ["anim", "logo"], "3d": ["plan3d"], "data": ["dash"], "automatizace": ["auto"], "ukazky": ["anim", "logo", "plan3d", "dash", "auto"]}
@@ -488,6 +495,7 @@ def write_pages(site, lang, root, pre, page):
                    head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])))
         site.write(f'{s["slug"]}/index.html', doc, root)
         out.append((lang, s["slug"], ["cs"]))
+    out += K.write(site, root, page, sys.modules[__name__], AR, ld, crumbs, CZ, ORG, _v(SRC / "vw.css"))  # /pro/, /vas-web/, šablony /v/
     # stará adresa /reference/ → /ukazky/#reference
     t = "/ukazky/#reference"
     site.write("reference/index.html", f'<!doctype html><meta charset="utf-8"><title>EasyForLife</title><link rel="canonical" href="{CZ}/ukazky/">'

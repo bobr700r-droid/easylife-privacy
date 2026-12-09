@@ -11,6 +11,10 @@ AI_NOTE = "Díky vývoji s pomocí AI jsou balíčky hotové rychleji a levněji
 # balíček: name, price, term, inc = co je v ceně, extra = co stojí navíc
 PRICES = {
     "webdesign": [
+        # 9. 12. 2026: nejlevnější krabicová varianta = vzorová šablona oboru (/pro/<obor>/, kampaň Váš web /v/<token>/)
+        dict(name="Web z krabice", price="od 3 990 Kč", term="do týdne od dodání podkladů",
+             inc=["jednostránkový web ze vzorové šablony vašeho oboru", "váš název, texty, barva a fotky", "kontakt a mapa", "mobil, tablet i počítač", "pomoc s doménou"],
+             extra="Vlastní grafický návrh není v ceně, ten má Web – prezentace. Provoz od 490 Kč/měs."),
         dict(name="Web – prezentace", price="od 7 900 Kč", term="3–5 pracovních dnů od dodání podkladů",
              inc=["1–5 stran", "grafika navržená pro vaši firmu, žádná koupená šablona", "mobil, tablet i počítač", "kontaktní formulář", "základní SEO a měření rychlosti", "1 kolo připomínek"],
              extra="Texty, fotky a další jazyky. Provoz od 490 Kč/měs."),
@@ -188,7 +192,7 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
 # ---------- stránky ----------
 PAGES = [
     dict(id="webdesign", slug="webdesign", name="Weby a e-shopy", title="Tvorba webů a e-shopů – EasyForLife",
-         desc="Weby a e-shopy s vlastní grafikou. Prezentace od 7 900 Kč, firemní web od 14 900 Kč, vlastní e-shop na míru od 39 000 Kč. Pevná cena a termín předem."),
+         desc="Weby a e-shopy s vlastní grafikou. Web z krabice od 3 990 Kč, prezentace od 7 900 Kč, firemní web od 14 900 Kč, vlastní e-shop na míru od 39 000 Kč. Pevná cena a termín předem."),
     dict(id="aplikace", slug="aplikace", name="Aplikace", title="Vývoj aplikací pro iPhone, iPad, Mac a Android – EasyForLife",
          desc="Aplikace pro iPhone, iPad, Mac a Android. První verze (MVP) od 19 900 Kč, plnohodnotná aplikace od 49 000 Kč. Ukázky z našich vlastních aplikací."),
     dict(id="animace", slug="animace", name="Animace", title="Animace loga a vysvětlující videa – EasyForLife",
@@ -202,7 +206,7 @@ PAGES = [
     dict(id="ukazky", slug="ukazky", name="Ukázky", title="Ukázky: weby, aplikace, animace, 3D, data a automatizace – EasyForLife",
          desc="Ukázky všeho, co děláme: osm vzorových webů, obrazovky aplikací, animace textu, 3D z půdorysu, firemní přehled a automatizace. Většinu si vyzkoušíte v prohlížeči."),
     dict(id="cenik", slug="cenik", name="Ceník", title="Ceník a jak spolupracujeme – EasyForLife",
-         desc="Všechny ceny na jednom místě: weby od 7 900 Kč, e-shopy od 39 000 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
+         desc="Všechny ceny na jednom místě: weby od 3 990 Kč, e-shopy od 39 000 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
     dict(id="appky", slug="appky", name="Appky", title="Aplikace EasyForLife pro iPhone, iPad a Mac",
          desc="Vlastní aplikace EasyForLife pro každý den: rozpočet, cesty, recepty, léky, garáž a další. Pro iPhone, iPad, Mac a Apple Watch."),
     dict(id="testovani", slug="testovani", name="Testování", title="Přihláška k testování aplikací – EasyForLife",

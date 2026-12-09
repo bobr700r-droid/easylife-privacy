@@ -1,0 +1,122 @@
+/* Vzorový web řemeslníka (kampaň Váš web, 9. 12. 2026): /vas-web/<obor>/ a osobní náhled /v/<token>/.
+   Barvy firmy z :root (--c tlačítko, --on text na něm, --ct čitelný akcent na světlém, --ctd na tmavém) – počítá kampan.py / server/kampan.js. */
+:root{--bg:#fbfaf7;--bg2:#f1efe9;--fg:#17181b;--mute:#555a62;--line:#dedad1;--card:#fff;--a:var(--ct);
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#16181d;--bg2:#1d2027;--fg:#eef0f3;--mute:#a9afb9;--line:#2e333c;--card:#1f232a;--a:var(--ctd);color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--font);overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--a)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.vw-w{width:min(1160px,100% - 40px);margin-inline:auto}
+.vw-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vw-skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px}
+.vw-skip:focus{top:12px}
+/* pruh osobního náhledu (jen /v/<token>/) */
+.vw-pruh{position:sticky;top:0;z-index:10;background:#111214;color:#fff;font-size:.95rem;box-shadow:0 1px 0 rgb(255 255 255/.08)}
+.vw-pruh .vw-w{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:10px 0;flex-wrap:wrap}
+.vw-pruh p{margin:0;min-width:0}
+.vw-pruh-l{display:inline-block;font:700 .72rem/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;border:1px solid rgb(255 255 255/.45);
+  padding:4px 7px;border-radius:4px;margin-right:8px;vertical-align:1px}
+.vw-pruh-b{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:#ff6a3d;color:#111214;
+  font-weight:800;text-decoration:none;transition:transform .2s}
+.vw-pruh-b:hover{transform:translateY(-1px)}
+@media (max-width:560px){.vw-pruh .vw-w{flex-wrap:nowrap}.vw-pruh p{font-size:.86rem;line-height:1.35}.vw-pruh-l{display:none}.vw-pruh-b{padding:0 16px}}
+/* hlavička firmy */
+.vw-top{background:var(--bg);border-bottom:1px solid var(--line)}
+.vw-top .vw-w{display:flex;align-items:center;gap:14px 24px;min-height:70px;flex-wrap:wrap;padding:10px 0}
+.vw-brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:800;font-size:1.12rem;letter-spacing:-.01em;margin-right:auto;min-width:0}
+.vw-mark{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--c);color:var(--on);font-size:.95rem;font-weight:800}
+.vw-nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.vw-nav a{color:var(--fg);text-decoration:none;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}
+.vw-nav a:hover{border-color:var(--c)}
+.vw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--c);color:var(--on);
+  font-weight:700;text-decoration:none;border:2px solid var(--c);font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.vw-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px -10px var(--c)}
+.vw-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.vw-btn-s{min-height:40px;padding:0 16px;border-radius:10px}
+.vw-btn-g{background:transparent;color:#fff;border-color:rgb(255 255 255/.8)}
+.vw-btn-g:hover{background:rgb(255 255 255/.12)}
+@media (max-width:640px){.vw-nav{order:3;width:100%;gap:4px 16px;font-size:.95rem}}
+/* úvod přes fotku */
+.vw-hero{position:relative;isolation:isolate;color:#fff;min-height:clamp(460px,72vh,680px);display:flex;align-items:flex-end;overflow:hidden}
+.vw-hero-i{position:absolute;inset:0;z-index:-1}
+.vw-hero-i img{width:100%;height:100%;object-fit:cover}
+.vw-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(10 11 14/.25) 0%,rgb(10 11 14/.62) 45%,rgb(10 11 14/.86) 100%)}
+.vw-hero-t{padding:90px 0 48px}
+.vw-kick{display:inline-block;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;background:rgb(0 0 0/.45);padding:5px 10px;border-radius:6px;margin-bottom:18px}
+.vw-hero h1{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:850;max-width:16ch;margin-bottom:.35em}
+.vw-lead{font-size:clamp(1.05rem,1.8vw,1.3rem);max-width:46ch;color:#f1f2f4}
+.vw-act{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.vw-usp{list-style:none;margin:0;padding:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 26px;border-top:1px solid rgb(255 255 255/.28);font-weight:600}
+.vw-usp li::before{content:"✓";margin-right:8px;color:#fff;font-weight:800}
+/* sekce */
+.vw-sec{padding:clamp(56px,8vw,96px) 0}
+.vw-alt{background:var(--bg2)}
+.vw-k{font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.vw-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 56px;align-items:start}
+.vw-svc{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.vw-svc li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.vw-svc p{margin:0;color:var(--mute)}
+.vw-ic{width:44px;height:44px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);stroke:var(--a);stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.vw-gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:30px}
+.vw-gal figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.vw-gal img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.vw-gal figure:hover img{transform:scale(1.03)}
+.vw-gal figcaption{padding:12px 16px;font-weight:600}
+.vw-ref{display:grid;gap:18px}
+.vw-ref blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:20px 22px}
+.vw-ref blockquote p{font-size:1.08rem;margin-bottom:10px}
+.vw-ref footer{color:var(--mute);font-weight:600}
+.vw-cen{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vw-cen th,.vw-cen td{padding:16px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vw-cen tr:last-child>*{border-bottom:0}
+.vw-cen th{font-weight:600}
+.vw-cen td{text-align:right;font-weight:800;white-space:nowrap;color:var(--a)}
+.vw-kon{margin:24px 0 28px;display:grid;gap:14px}
+.vw-kon div{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.vw-kon dt{color:var(--mute)}
+.vw-kon dd{margin:0;font-weight:700;min-width:0}
+@media (max-width:480px){.vw-kon div{grid-template-columns:1fr;gap:0}}
+.vw-form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.vw-form label{display:grid;gap:6px;font-weight:600}
+.vw-form input,.vw-form textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid #8a8f98;border-radius:10px;padding:11px 12px;width:100%}
+.vw-form .vw-btn{justify-self:start}
+.vw-note{margin:0;color:var(--mute);font-size:.9rem}
+.vw-map{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;position:sticky;top:20px}
+.vw-map svg{display:block;width:100%;height:auto}
+.vw-map span{display:block;padding:14px 18px;font-weight:700}
+.vw-map span::after{content:" ↗"}
+.vw-map .m0{fill:#e9e6dd}.vw-map .m1{fill:#cfe3c4}.vw-map .m2{stroke:#fff;stroke-width:9;fill:none}.vw-map .m3{stroke:#9cc3e6;stroke-width:14;fill:none}
+.vw-map .m4 circle:first-child{fill:color-mix(in srgb,var(--c) 25%,transparent)}.vw-map .m4 circle:last-child{fill:var(--c);stroke:#fff;stroke-width:3}
+@media (prefers-color-scheme:dark){.vw-map .m0{fill:#252a31}.vw-map .m1{fill:#253428}.vw-map .m2{stroke:#3a4049}.vw-map .m3{stroke:#2d4a63}}
+/* nabídka EasyForLife (jen v osobním náhledu) */
+.vw-krab{background:#111214;color:#f3f3f3}
+.vw-krab .vw-k{color:#ff8a65}
+.vw-krab>.vw-w>p{color:#c9cdd3;max-width:60ch}
+.vw-kr{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.vw-kr>li{display:flex;flex-direction:column;background:#1b1d21;border:1px solid #33363d;border-radius:16px;padding:24px}
+.vw-kr>li:first-child{border-color:#ff6a3d}
+.vw-k-p{font-size:1.8rem;font-weight:850;letter-spacing:-.02em;color:#fff;margin:0 0 12px}
+.vw-kr ul{margin:0 0 20px;padding-left:1.1em;color:#c9cdd3}
+.vw-kr ul li{margin-bottom:4px}
+.vw-k-b{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#ff6a3d;color:#111214;font-weight:800;text-decoration:none}
+.vw-foot{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}
+.vw-foot .vw-w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.vw-foot p{margin:0}
+/* stránka „Odkaz vypršel“ */
+.vw-gone{min-height:100vh;display:grid;place-items:center;padding:40px 20px;text-align:center}
+.vw-gone>div{max-width:34rem}
+.vw-gone h1{font-size:clamp(2rem,5vw,3rem);font-weight:850}
+.vw-gone p{color:var(--mute)}
+.vw-gone .vw-act{justify-content:center}
+.vw-gone .vw-btn{--c:#17181b;--on:#fff}
+.vw-gone .vw-btn-g{color:var(--fg);border-color:var(--line);background:transparent}
+@media (prefers-color-scheme:dark){.vw-gone .vw-btn{--c:#eef0f3;--on:#16181d}}
