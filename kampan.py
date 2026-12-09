@@ -96,7 +96,7 @@ def template(slug, v):
     ref = "".join(f'<blockquote><p>„{esc(q)}“</p><footer>{esc(a)}</footer></blockquote>' for q, a in o["reference"])
     boxes = "".join(
         f'<li><h3>{esc(b["name"])}</h3><p class="vw-k-p">{nb(b["price"])}</p><ul>' + "".join(f"<li>{nb(x)}</li>" for x in b["inc"])
-        + f'</ul><a class="vw-k-b" href="{ask(slug, b["slug"], "{{kampan}}")}">Chci {esc(b["name"].lower() if b["slug"] != "eshop" else "e-shop")}</a></li>'
+        + f'</ul><a class="vw-k-b" href="{ask(slug, b["slug"], "{{kampan}}")}">Vybrat<span class="vw-vh"> {esc(b["name"])}</span></a></li>'
         for b in krabice_data())
     tel_btn = '<!--?telefon--><a class="vw-btn vw-btn-s" href="tel:{{tel}}">Zavolat</a><!--/?telefon-->'
     return f"""<!doctype html>

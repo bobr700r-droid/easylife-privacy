@@ -16,5 +16,5 @@ Dokud easyforlife.eu nemíří na Fly, běží všechny jazyky na .cz pod `/<lan
   - `POST /api/kampan/nahledy` `{"nahledy":[{token(32 hex malými), firma, obor, mesto, barva #rrggbb, telefon?, web?, platnost YYYY-MM-DD}]}` → `{"ulozeno": n}` (upsert podle tokenu, max 1000 v dávce, 10 000 celkem)
   - `GET /api/kampan/stav?tokeny=a,b` → `{"stav": {"<token>": {otevreno, prvni, posledni, chce, krabice}}}` (neznámé tokeny ve výsledku chybí)
   - `DELETE /api/kampan/nahledy/<token>` → `{"smazano": true|false}`
-- **Místně:** `KAMPAN_SECRET=$(cat ~/.easylife-nas/secrets/kampan) DATA_DIR=/tmp/kampan PORT=8830 node server/server.js` (po `python3 build.py`).
+- **Místně:** `KAMPAN_SECRET=$(cat ~/.easylife-nas/secrets/kampan) DIST_DIR=dist DATA_DIR=/tmp/kampan PORT=8830 node server/server.js` (po `python3 build.py`).
 - **Při nasazení na NAS (zatím NEnasazeno):** do secrets kontejneru `nas-web` přidat `KAMPAN_SECRET` = obsah `~/.easylife-nas/secrets/kampan` (stejný klíč používá Projektník); `DATA_DIR` není potřeba, server bere `/data` (svazek s poptávkami, v nočních zálohách → `kampan.json`). Obraz kopíruje i `server/kampan.js` (Dockerfile).
