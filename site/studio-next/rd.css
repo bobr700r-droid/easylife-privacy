@@ -541,3 +541,8 @@ footer p a{white-space:nowrap}
 @media (min-width:1001px) and (max-width:1180px){.wrap>.top .nav{flex-wrap:nowrap}.wrap>.top .nav>a{padding-inline:7px}.wrap>.top .nav>a.nav-cta{padding-inline:14px;margin-left:4px}}
 /* dvouřádková hlavička: Poptávka lícuje vpravo s přepínačem jazyka (menu má záporný okraj kvůli textu vlevo) */
 @media (max-width:1000px){.wrap>.top .nav>a.nav-cta{margin-right:6px}}
+/* Hlavička: obsah pod ní neprosvítá (text pod menu působil jako překryv) */
+.wrap:has(>.top){background:color-mix(in srgb,var(--paper) 98%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+/* Odkaz s šipkou: šipka hned za textem i po zalomení */
+.pro-home .x-link{display:inline;}
+.pro-home .x-link svg{display:inline-block;vertical-align:-.15em;margin-left:.3em}
