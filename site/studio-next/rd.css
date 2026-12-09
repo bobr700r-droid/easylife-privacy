@@ -372,3 +372,6 @@ footer{border-top:1px solid var(--rule)}
 .rd-im .rd-x{background:linear-gradient(100deg,transparent 30%,var(--shim,rgb(255 255 255/.55)) 50%,transparent 70%) 0 0/250% 100%,color-mix(in srgb,var(--gridl) 35%,transparent)}
 /* telefon: tlačítko Přehrát znovu by překrylo ukázky – schované (9. 12.) */
 @media (max-width:860px){.rd-replay{display:none}}
+/* stavba v noci na tmavém listu (9. 12.) */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sheet:#141418;--sheet-ink:#f3f1ec}}
+:root[data-theme=dark]{--sheet:#141418;--sheet-ink:#f3f1ec}
