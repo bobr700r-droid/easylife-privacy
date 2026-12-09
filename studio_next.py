@@ -552,10 +552,11 @@ def build_hero(T, lang):
     specs = ["kicker · mono 12/1.3", "H1 · Bricolage 800 · 0.86", "perex · 20/1.5 · max 38ch", "CTA · 52 px"]
     blocks = [f'<p class="x-k rd-kick">{esc(T("kick"))}</p>', f'<h1 class="rd-h1" id="rd-h1">{mark(T("h1"), T("h1_hl"))}</h1>',
               f'<p class="x-lead">{vl(T("lead"))}</p>',
-              f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="#ukazky">{esc(T("nav_demo"))}</a></p>']
+              f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="rd-ghost" href="#ukazky">{esc(T("nav_demo"))}</a></p>']
     if lang == "cs":
-        pr = " · ".join(f'{n} <b>{nb(X.START[k].replace("od ", ""))}</b>' for n, k in (("web od", "webdesign"), ("e-shop od", "eshop"), ("aplikace od", "aplikace")))
-        blocks.append(f'<p class="rd-from"><a href="/cenik/">{pr}</a></p>'); specs.append("ceny · mono 13")
+        pr = "".join(f'<li><a href="/{u}/"><span>{n}</span><b>od {nb(X.START[k].replace("od ", ""))}</b></a></li>'
+                     for n, k, u in (("Web", "webdesign", "webdesign"), ("E-shop", "eshop", "webdesign"), ("Aplikace", "aplikace", "aplikace")))
+        blocks.append(f'<ul class="rd-from" aria-label="Ceny od">{pr}</ul><p class="rd-from-n"><a class="x-link" href="/cenik/">Celý ceník</a></p>'); specs.append("ceny · 3 dlaždice")
     txt = "".join(f'<div class="rd-blk rd-tb{" rd-th" if k == 1 else ""}" style="--k:{k}" data-spec="{sp}">{b}</div>' for k, (b, sp) in enumerate(zip(blocks, specs)))
     ims = "".join(f'<figure class="rd-blk rd-im i{k}" style="--k:{k}" data-spec="{d}.cz · 960 × 675"><span class="rd-x"></span><span class="rd-bar"><i></i><i></i><i></i></span>'
                   f'<span class="rd-im-m">{pic("demo-" + d, "", sizes="(max-width: 760px) 30vw, 30vw")}</span></figure>' for k, d in enumerate(BUILD_IMGS))
