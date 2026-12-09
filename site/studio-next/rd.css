@@ -21,7 +21,7 @@ html.rd-ss{scroll-behavior:auto}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- hlavička: přilepená, sklo, průběh čtení ---------- */
-.wrap:has(>.top){position:sticky;top:0;z-index:60;max-width:none;padding:0;background:color-mix(in srgb,var(--paper) 82%,transparent);
+.wrap:has(>.top){position:sticky;top:0;z-index:60;max-width:none;padding:0;background:color-mix(in srgb,var(--paper) 93%,transparent);
   -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--rule);view-transition-name:rd-hdr}
 .wrap>.top{max-width:88rem;margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x);border-bottom:0;flex-wrap:nowrap}
 .wrap:has(>.top)::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--prog,0));pointer-events:none}
@@ -86,7 +86,12 @@ html:not(.js) .theme-sw{display:none}
 /* náhledy ukázek všude celé: poměr screenshotu 960 × 675, bez ořezu a bez zvětšení */
 .x-wt-m{aspect-ratio:960/675}
 .x-wt-m img{scale:1!important;object-fit:contain}
-.x-wt-v{object-fit:contain;scale:1!important}
+.x-wt-v{object-fit:contain;object-position:50% 0;scale:1!important}
+/* dlaždice s živým videem (16:10): rámeček v poměru videa, statický náhled zarovnaný nahoru – nic se neořízne do stran */
+.x-wt-m:has(.x-wt-v),.z-tall .x-wt-m:has(.x-wt-v){aspect-ratio:16/10}
+.x-wt-m:has(.x-wt-v) img{object-fit:cover;object-position:50% 0}
+/* vysoká dlaždice se neroztahuje nad poměr náhledu – jinak prázdný pruh pod obrázkem (9. 12.) */
+.z-tall .x-wt-win{flex:none}.z-tall .x-wt-m{flex:none;aspect-ratio:960/675;min-height:0}
 .x-wt-win{border-radius:14px;overflow:hidden}
 
 /* slova nadpisů sekcí: odhalení zespodu (JS rozdělí jen prosté nadpisy) */
@@ -334,3 +339,5 @@ footer{border-top:1px solid var(--rule)}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+/* lišta kategorií se lepí POD hlavičku, ne za ni (9. 12.) */
+.x-cats{top:var(--hdr-h,66px)}
