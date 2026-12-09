@@ -547,3 +547,44 @@ footer p a{white-space:nowrap}
 .pro-home .x-link{display:inline;}
 .pro-home .x-link svg{display:inline-block;vertical-align:-.15em;margin-left:.3em}
 .rd-im-m img{object-fit:cover;object-position:50% 0}
+/* Úvod 9. 12.: plovoucí zařízení – monitor, prohlížeč s webem, tablet, telefon */
+.rd-imgs.rd-dev{display:block;position:relative;aspect-ratio:1.12/1}
+.rd-dev .rd-im{position:absolute;transform:none}
+.rd-dev .dv-mon{top:0;right:0;width:72%;z-index:1;box-shadow:none}
+.rd-dev .dv-web{left:0;top:33%;width:56%;z-index:2}
+.rd-dev .dv-tab{right:13%;top:43%;width:25%;z-index:3;box-shadow:none}
+.rd-dev .dv-ph{right:0;top:52%;width:13.5%;z-index:4;box-shadow:none}
+.rd-dev .dv-web{transform:rotate(-2deg)}
+.rd-dev .dv-tab{transform:rotate(3deg)}
+.rd-dev .dv-ph{transform:rotate(-4deg)}
+.rd-b.on:not(.st5) .rd-dev .rd-im{transform:none}
+.rd-dev .dv-mon .rd-im-m,.rd-dev .dv-tab .rd-im-m,.rd-dev .dv-ph .rd-im-m{border:6px solid #17171b;background:#17171b;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),var(--shadow)}
+.rd-dev .dv-mon .rd-im-m{aspect-ratio:960/675;border-radius:10px;border-bottom-width:14px;clip-path:inset(-40px round 10px)}
+.rd-dev .dv-tab .rd-im-m{aspect-ratio:3/4;border-width:7px;border-radius:18px;clip-path:inset(-40px round 18px)}
+.rd-dev .dv-ph .rd-im-m{aspect-ratio:600/1304;border-width:4px;border-radius:20px;clip-path:inset(-40px round 20px)}
+.rd-dev .dv-mon .rd-im-m img,.rd-dev .dv-tab .rd-im-m img,.rd-dev .dv-ph .rd-im-m img{border-radius:4px}
+.rd-dev .dv-tab .rd-im-m img{border-radius:10px}.rd-dev .dv-ph .rd-im-m img{border-radius:16px}
+.rd-b.on:not(.st4) .rd-dev .rd-im .rd-im-m{clip-path:inset(100% 0 0 0 round 10px)}
+.rd-dev .rd-stand{display:block;margin:0 auto;width:20%;height:clamp(16px,2.6vw,34px);background:linear-gradient(180deg,#2b2b31,#1d1d22);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);position:relative;transition:opacity .6s ease .3s}
+.rd-dev .rd-stand::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-5px;height:6px;border-radius:3px;background:#2b2b31}
+.rd-dev .rd-stand{overflow:visible;clip-path:none;background:none}
+.rd-dev .rd-stand::before{content:"";position:absolute;inset:0 0 4px;background:linear-gradient(180deg,#26262b,#3a3a41);clip-path:polygon(24% 0,76% 0,90% 100%,10% 100%)}
+.rd-dev .rd-stand::after{left:0;right:0;bottom:0;height:5px;background:#3a3a41}
+.rd-b.on:not(.st4) .rd-dev .rd-stand{opacity:0}
+@media (max-width:860px){
+  .rd-imgs.rd-dev{display:block;width:auto;height:clamp(140px,26svh,260px);justify-self:center;max-width:100%}
+  .rd-dev .rd-im.i0{grid-column:auto}
+}
+.rd-imgs.rd-dev{aspect-ratio:1/.93}
+.rd-dev .dv-mon{top:0;left:12%;right:auto;width:80%}
+.rd-dev .dv-web{left:0;top:50%;width:50%}
+.rd-dev .dv-tab{left:58%;right:auto;top:54%;width:28%}
+.rd-dev .dv-ph{right:0;top:62%;width:14.5%}
+@media (max-width:860px){.rd-imgs.rd-dev{height:clamp(120px,21svh,210px)}}
+@media (max-width:860px){
+  .rd-imgs.rd-dev{height:clamp(120px,22svh,300px)}
+  .rd-dev .dv-mon .rd-im-m{border-width:3px;border-bottom-width:7px;border-radius:6px}
+  .rd-dev .dv-tab .rd-im-m{border-width:3px;border-radius:9px}.rd-dev .dv-tab .rd-im-m img{border-radius:6px}
+  .rd-dev .dv-ph .rd-im-m{border-width:2px;border-radius:9px}.rd-dev .dv-ph .rd-im-m img{border-radius:7px}
+  .rd-dev .rd-stand{height:9px}
+}
