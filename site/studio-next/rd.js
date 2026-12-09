@@ -263,8 +263,10 @@
   requestAnimationFrame(loop);
 })();
 /* Menu: zvýraznit sekci, ve které jsem (služby → Co děláme, obory/vzorové weby → Ukázky) */
-(function(){var p=location.pathname.replace(/index\.html$/,""),m=[["/ukazky/","/ukazky/"],["/pro/","#sluzby"],["/vas-web/","#sluzby"],["/cenik/","/cenik/"],["/appky/","/appky/"],["/testovani/","/appky/"],["/ke-stazeni/","ke-stazeni"],["/podpora/","/appky/"]],
+(function(){var p=location.pathname.replace(/index\.html$/,""),m=[["/ukazky/","/ukazky/"],["/pro/","#sluzby"],["/vas-web/","#sluzby"],["/cenik/","/cenik/"],["/appky/","/appky/"],["/testovani/","/testovani/"],["/ke-stazeni/","ke-stazeni"],["/podpora/","/appky/"]],
 svc=["/webdesign/","/aplikace/","/animace/","/3d-pudorysy/","/firemni-data/","/automatizace/"],t=null;
 if(svc.some(function(s){return p.indexOf(s)===0}))t="#sluzby";else m.some(function(x){if(p.indexOf(x[0])===0){t=x[1];return true}});
 if(!t&&(document.querySelector(".app-top")||/\/(apps|appky|support|podpora)\/$/.test(p)))t=/\/(appky|apps)\/$/;
 if(!t)return;document.querySelectorAll(".nav a").forEach(function(a){var h=a.getAttribute("href")||"";if((t instanceof RegExp?t.test(h):h.indexOf(t)>-1)&&!a.hasAttribute("aria-current"))a.setAttribute("aria-current","page")});})();
+/* Mobil: aktuální položka menu posunout do viditelné části řádku */
+(function(){var a=document.querySelector(".nav a[aria-current]:not(.nav-cta)"),n=document.querySelector(".nav");if(!a||!n||n.scrollWidth<=n.clientWidth)return;var c=n.querySelector(".nav-cta"),w=c?c.offsetWidth:0;n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-w-a.offsetWidth)/2);})();

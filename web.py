@@ -1608,13 +1608,15 @@ class Site:
         win, mac = [a for a in apps if a["platform"] == "windows"], [a for a in apps if a["platform"] == "mac"]
         mail = f"mailto:{CONTACT}?subject=EasyForLife%20%E2%80%93%20testov%C3%A1n%C3%AD"
         body = (f'<section class="x-top"><div class="wrap"><p class="x-k">{t("dl_k", lang)}</p><h1>{t("dl_title", lang)}</h1><p class="x-lead">{t("dl_lead", lang)}</p>'
-                f'<p class="x-act">{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
+                f'<p class="x-act">{'<a class="x-btn" href="#testovat">Přihlásit se k testování <span aria-hidden="true">→</span></a>' if lang == "cs" else ""}{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
                 f'<a class="x-link" href="#podpora">{t("sup_t", lang)}</a>{'<a class="x-link" href="#karta">Podpořit kartou</a>' if lang == "cs" else ""}</p></div></section>'
-                f'<section class="x-sec x-tight"><div class="wrap">{grp("Windows", win)}{grp("Mac", mac)}'
+                + (f'<section class="x-sec x-tight t-sec" id="testovat"><div class="wrap"><div class="x-head"><p class="x-k">Testování</p><h2>Chcete appky zkoušet dřív než ostatní?</h2>'
+                   f'<p>iPhone, iPad a Mac přes TestFlight, Windows a Android odkazem. Vyplňte přihlášku, pozvánka vám přijde e-mailem.</p></div>{studio_next.tester_block(self)}</div></section>' if lang == "cs" else "")
+                + f'<section class="x-sec x-tight"><div class="wrap">{grp("Windows", win)}{grp("Mac", mac)}'
                 f'<p class="x-note">{t("dl_gk", lang)}</p></div></section>'
                 + self.support_block(lang)
-                + f'<section class="x-sec"><div class="wrap x-split"><div class="x-head"><h2>{t("dl_beta_t", lang)}</h2></div><div><p class="x-lead">{t("dl_beta", lang)}</p>'
-                  f'<p class="x-act"><a class="x-btn" href="{mail}">{t("dl_beta_btn", lang)} <span aria-hidden="true">→</span></a><a class="x-link" href="{mail}">{CONTACT}</a></p></div></div></section>'
+                + ("" if lang == "cs" else f'<section class="x-sec"><div class="wrap x-split"><div class="x-head"><h2>{t("dl_beta_t", lang)}</h2></div><div><p class="x-lead">{t("dl_beta", lang)}</p>'
+                  f'<p class="x-act"><a class="x-btn" href="{mail}">{t("dl_beta_btn", lang)} <span aria-hidden="true">→</span></a><a class="x-link" href="{mail}">{CONTACT}</a></p></div></div></section>')
                 + DL_SCRIPT + MAC_SCRIPT + COPY_SCRIPT)
         return page(lang, {l: dl_slug(l) for l in LANGS}, f'{t("dl_title", lang)} – Windows {"a" if lang in ("cs", "sk") else "&"} Mac | EasyForLife',
                     t("dl_lead", lang), body, self.operator)

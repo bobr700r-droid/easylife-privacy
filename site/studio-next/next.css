@@ -165,7 +165,7 @@ footer{border-top:1px solid var(--rule)}
 .nx .s-sec{padding:0 0 clamp(56px,8vw,100px)}
 .s-form-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
 @media (max-width:860px){.s-form-grid{grid-template-columns:1fr}}
-.s-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:24px}
+.s-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:560px){.s-form{grid-template-columns:1fr}}
 .s-form .wide{grid-column:1/-1}
 .s-form label{display:block;font-weight:600;font-size:.92rem}.s-form label>:is(input,select,textarea):not([type=checkbox]){display:block;margin-top:6px}

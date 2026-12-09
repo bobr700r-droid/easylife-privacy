@@ -36,8 +36,10 @@ def nav(lang, url):
     if cs:
         items.append((tl("nav_price", lang), "/cenik/"))
     items.append((tl("nav_apps", lang), apps_url(lang, url)))
+    if cs:
+        items.append(("Testování", "/testovani/"))
     items.append((tl("nav_dl", lang), url(lang, "ke-stazeni" if lang in ("cs", "sk") else "download")))
-    return "".join(f'<a href="{u}"{" class=n-dl" if k == len(items) - 1 else ""}>{esc(n)}</a>' for k, (n, u) in enumerate(items))  # Ke stažení na mobilu jen v patičce
+    return "".join(f'<a href="{u}">{esc(n)}</a>' for n, u in items)  # na mobilu se řádek menu posouvá do strany
 
 def apps_slug(lang):
     return "appky" if lang in ("cs", "sk") else "apps"
@@ -467,7 +469,8 @@ def tester_apps(site):
     out += [(x["id"], x["name"], "#5d5850") for x in extra]
     return sorted(out, key=lambda x: x[1].lower())
 
-def p_testovani(site, s):
+def tester_block(site):
+    """Přihláška k testování (formulář + jak to probíhá) – /testovani/ a nahoře na /ke-stazeni/."""
     plats = "".join(f'<label class="chip"><input type="checkbox" name="platformy" value="{v}"><span>{l}</span></label>' for v, l in T_PLATFORMS)
     apps = "".join(f'<label class="chip t-app" data-n="{esc(n.lower())}" style="--c:{c}"><input type="checkbox" name="appky" value="{esc(i)}" data-name="{esc(n)}"><span>{esc(n)}</span></label>'
                    for i, n, c in tester_apps(site))
@@ -498,8 +501,11 @@ def p_testovani(site, s):
             '<li><b>Zkoušíte a hlásíte,</b> co nefunguje nebo co by se hodilo. Přímo z TestFlightu, nebo e-mailem.</li></ol>'
             f'<p>Dotaz? <a href="mailto:{MAIL}">{MAIL}</a></p><p class="s-fine">Údaje použijeme jen k pozvání do testování a ke komunikaci o testovacích verzích. '
             'Nikomu je neprodáváme, přihlášku na požádání smažeme. Testování je zdarma a kdykoli ho můžete ukončit.</p></div>')
+    return f'<div class="s-form-grid"><div class="t-main">{form}{thanks}</div>{side}</div>'
+
+def p_testovani(site, s):
     body = (top("Testování", "Zkoušejte nové verze jako první.", "Přihlaste se k testování aplikací EasyForLife. Nové funkce dostanete dřív než ostatní a vaše připomínky rozhodnou, co vyjde.", "", "jako první.")
-            + f'<section class="x-sec t-sec"><div class="wrap"><div class="s-form-grid"><div class="t-main">{form}{thanks}</div>{side}</div></div></section>')
+            + f'<section class="x-sec t-sec"><div class="wrap">{tester_block(site)}</div></section>')
     return body, [{"@context": "https://schema.org", "@type": "WebPage", "name": s["title"], "url": f"{CZ}/testovani/", "publisher": ORG}]
 
 def p_poptavka(site, s):

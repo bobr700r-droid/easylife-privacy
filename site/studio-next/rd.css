@@ -437,3 +437,21 @@ footer .f-legal a{font-weight:500;color:var(--mute)}
 /* ---------- detail appky, podpora, ke stažení: obsah vystředěný (hlavička i text ve stejném sloupci) ---------- */
 :is(.app-top,.page-top)>.wrap,:is(.app-top,.page-top)~.wrap{max-width:calc(60rem + 2*var(--pad-x));margin-inline:auto}
 :is(.app-top,.page-top)~.wrap>.detail{max-width:none}
+/* Ukázky na úvodu: odkazy všech tří v jedné rovině, okna vyplněná */
+.rd-show3>.rd-si{height:100%}
+.rd-si-t{display:flex;flex-direction:column;flex:1}
+.rd-si-l{margin-top:auto;padding-top:16px}
+.rd-win-m img,.rd-ph-m img{object-fit:cover;object-position:50% 0}
+/* Naše appky: přilepený nadpis nesmí sjet přes tlačítko pod ním */
+.x-apps .x-split>.x-head{position:static}
+.x-apps .x-split>.x-more{grid-column:1;margin-top:0}
+/* Mobil: celé menu včetně Testování a Ke stažení, řádek se posouvá do strany, Poptávka zůstává vpravo */
+@media (max-width:560px){
+  .nav .n-dl{display:inline-flex!important}
+  .nav{flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%!important;min-width:0!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav>a{flex:none;white-space:nowrap}
+  .nav .nav-cta{position:sticky;right:0;box-shadow:-30px 0 18px -2px var(--paper)}
+}
+.t-form .t-app span{padding-left:28px}
+#testovat .x-head{margin-bottom:clamp(24px,3vw,40px)}#testovat .x-head h2{font-size:clamp(2rem,3.6vw,3.4rem)}
