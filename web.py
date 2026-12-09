@@ -52,7 +52,7 @@ HIDDEN = set()
 FOLDERS = {"kulturnik": "Vyrazime", "easylife": "EasyForLifeHub", "cestovnicek": "Cestovnicek/apple", "prehled": "PrehledDne",
            "govee": "GoveeOvladac", "naskino": str(pathlib.Path.home() / "Documents/NAS Kino/MobileSources"), "stahovacek": "Stahovacek/App", "apppad": str(pathlib.Path.home() / "Documents/AppPad"),
            "kalendarhub": str(pathlib.Path.home() / "Documents/Kalendář Hub"), "adimacrm": str(pathlib.Path.home() / "Documents/Adima CRM")}
-CONTACT = "info@luksafoto.cz"  # kontakt podpory, dokud easyforlife.eu nemá vlastní e-mail
+CONTACT = "info@easyforlife.eu"  # jediný kontakt webu (9. 12. 2026)
 FAMILY_COLORS = {"easylife": "#2563eb", "cestovani": "#2563eb", "foto": "#e8731c", "domacnost": "#0f9a62", "volny-cas": "#8b46d9",
                  "navigace": "#0e9aa7", "zdravi": "#e8457a", "kancelar": "#6366f1", "firmy": "#d9480f"}
 WORK = ["kancelar", "firmy"]  # rodiny v sekci „Pro práci“ (tmavý blok na konci)

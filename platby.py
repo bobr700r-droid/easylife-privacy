@@ -10,7 +10,7 @@ from html import escape as esc
 SELLER = "Lukáš Ochrana"
 ICO = "76420515"
 ADDRESS = "Rápošov 9, 284 01 Zbraslavice"
-EMAIL = "info@luksafoto.cz"
+EMAIL = "info@easyforlife.eu"
 PHONE = "+420 776 883 331"
 CZ = "https://easyforlife.cz"
 EFFECTIVE = "Účinné od 3. 12. 2026"
