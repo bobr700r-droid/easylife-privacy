@@ -144,7 +144,7 @@ H = {
              "Conoces el precio y la fecha de antemano. Ves el trabajo crecer en una dirección de prueba. Tras el lanzamiento, lo cuidamos.",
              "Cenę i termin znasz z góry. Postęp pracy widzisz na adresie testowym. Po starcie dalej się wszystkim zajmujemy."],
     "svc_h": ["Co děláme", "What we do", "Čo robíme", "Was wir machen", "Qué hacemos", "Co robimy"],
-    "demo_h": ["Osm ukázek, osm rukopisů", "Eight demos, eight hands", "Osem ukážok, osem rukopisov", "Acht Demos, acht Handschriften", "Ocho demos, ocho estilos", "Osiem dem, osiem charakterów"],
+    "demo_h": ["Osm ukázek, osm rukopisů", "Eight demos, eight styles", "Osem ukážok, osem rukopisov", "Acht Demos, acht Handschriften", "Ocho demos, ocho estilos", "Osiem dem, osiem charakterów"],
     "demo_p": ["Smyšlené značky, skutečné weby. Každý jinak: písmo, barvy, navigace i pohyb. Otevřete si je i na mobilu.",
                "Fictional brands, real websites. Each one different: type, colour, navigation and motion.",
                "Vymyslené značky, skutočné weby. Každý inak: písmo, farby, navigácia aj pohyb.",

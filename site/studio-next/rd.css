@@ -455,3 +455,67 @@ footer .f-legal a{font-weight:500;color:var(--mute)}
 }
 .t-form .t-app span{padding-left:28px}
 #testovat .x-head{margin-bottom:clamp(24px,3vw,40px)}#testovat .x-head h2{font-size:clamp(2rem,3.6vw,3.4rem)}
+
+/* ===== Kontrola detailů 9. 12. (kolo 2): konflikty se starým site.css a drobnosti ===== */
+/* úvod: globální section{padding:20px 0 70px} dělal nad živým pozadím pruh papíru s ostrou hranou a 70 px prázdna pod ním */
+.rd-b{padding:0}
+/* záře se vždy dotáhne do nuly uvnitř svého boxu – žádná ostrá hrana na okraji sekce nebo karty */
+.rd-cta::before{background:radial-gradient(ellipse 44% 40% at 50% 54%,color-mix(in srgb,var(--acc) 20%,transparent),color-mix(in srgb,var(--acc) 6%,transparent) 60%,transparent 100%)}
+.t-cta::before{inset:0 0 0 auto;width:min(480px,62%);height:auto;border-radius:0;background:radial-gradient(closest-side at 62% 55%,color-mix(in srgb,var(--acc) 20%,transparent),transparent);transform:none!important;opacity:.85;transition:opacity .5s}
+.t-cta:hover::before{opacity:1}
+/* nadpisy bez osamoceného slova na posledním řádku */
+.nx h1,.nx h2,.nx h3,.t-cta h2,.x-head h2,.page-top h1,.app-top h1{text-wrap:balance}
+.nx p,.nx li,.nx dd{text-wrap:pretty}
+/* ukázky: v řadě dlaždic stojí odkazy „Prohlédnout / Chci něco podobného“ vždy v jedné rovině (dole) */
+.x-wt>.x-wt-t{flex:1 1 auto;display:flex;flex-direction:column;gap:4px}
+.x-wt>.x-wt-t>.x-wt-f{margin-top:auto;padding-top:16px}
+/* animace: podnadpisy nástrojů měly nulové okraje (přebité) – „Animovaný nápis“ se lepil na náhled loga */
+.nx .x-subt{margin:clamp(48px,5.5vw,80px) 0 6px;font-size:clamp(1.25rem,2.2vw,1.6rem)}
+.nx .x-head+.x-subt,.nx .x-subt:first-child{margin-top:0}
+.nx .x-subp{margin:0 0 18px;color:var(--mute)}
+.nx .x-subt+.s-tool{margin-top:16px}
+/* 3D: nativní „Choose File / No file chosen“ nahrazeno tlačítkem ve stylu ostatních */
+.t-file{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.t-file>span{font-size:.82rem;color:var(--mute)}
+.t-file label{position:relative;cursor:pointer}
+.t-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.t-file label:focus-within{outline:2px solid var(--acc);outline-offset:3px}
+/* přilepené nadpisy sekcí (Co dostanete, Časté otázky…) se lepily 24 px od horního okraje – tedy POD hlavičku, která je usekla */
+.x-split>.x-head{top:calc(var(--hdr-h) + 34px)}
+/* oranžový pás výzvy na konci stránky: patička navazuje hned, bez 30px proužku papíru a linky pod pásem */
+main:has(>.studio>.x-band:last-child)+footer,main:has(>.studio>.x-band:last-child)~footer{margin-top:0;border-top:0}
+/* výběr barvy: jen jeden rámeček – vnitřní hranatý rámeček prohlížeče pryč, vzorek zaoblený */
+.t-ctl input[type=color]{padding:4px;-webkit-appearance:none;appearance:none;background:var(--paper2)}
+.t-ctl input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.t-ctl input[type=color]::-webkit-color-swatch{border:0;border-radius:8px}
+.t-ctl input[type=color]::-moz-color-swatch{border:0;border-radius:8px}
+.t-ctl input[type=checkbox]{accent-color:var(--c,var(--acc));width:18px;height:18px}
+/* ceník: spodní linka balíčků + horní linka další skupiny 10 px pod ní = dvojitá linka; skupiny odděluje jen mezera */
+.x-grp+.x-grp{border-top:0;padding-top:clamp(56px,6vw,88px)}
+/* podtržení tahem (x-hl) přečnívá pod nadpis – perex pod ním potřebuje víc místa, jinak se ho tah skoro dotýká */
+.x-top h1:has(.x-hl)+.x-lead,.x-top h1:has(.x-hl)+p{margin-top:clamp(36px,3.6vw,52px)}
+/* appky: velká dlaždice měla dole 28 px místo 20 px – „Soukromí / Chci testovat“ seděly o 8 px výš než u sousedů */
+@media (min-width:561px){.bento .t-big{padding-bottom:20px}}
+/* celý web: žádné osamocené slovo na posledním řádku odstavce, nadpisy vyvážené */
+main p,main li,main dd,main figcaption,footer p{text-wrap:pretty}
+main h1,main h2,main h3{text-wrap:balance}
+/* ke stažení: tlačítko Kopírovat bylo jediné hranaté tlačítko na webu */
+.x-copy{border-radius:999px;padding:6px 14px}
+/* testování: sekce s formulářem měla linku nahoře a nulový odsazení – popisky i karta „Jak testování probíhá“ se lepily na linku */
+.x-sec.t-sec{border-top:0}
+/* menu: na stránce Poptávka je zvýrazněné i tlačítko Poptávka (akcentová barva, bez podtržení) */
+.nav .nav-cta[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);text-decoration:none;font-weight:700}
+/* QR Platba: zaoblená karta jako zbytek redesignu (byla jediná hranatá) */
+.x-qr{border-radius:22px;border-color:var(--rule);box-shadow:var(--shadow)}
+/* podpora: bloky Podpořte vývoj / Podpořit kartou ve stejném sloupci jako hlavička a otázky (levá hrana o 100 px vedle) */
+:is(.app-top,.page-top)~.nx .wrap{max-width:calc(60rem + 2*var(--pad-x));margin-inline:auto}
+/* formuláře: výběr (select) byl o 4–5 px nižší než textová pole vedle a měl systémovou šipku – stejná výška, vlastní šipka */
+.s-form select{-webkit-appearance:none;appearance:none;min-height:48px;padding-right:42px;line-height:1.4;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2388888f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
+.s-form input:not([type=checkbox]):not([type=radio]){min-height:48px}
+.t-ctl select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2388888f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+/* karty odkazů (Co je nového, Spolupracuje s): obsah nahoře, aby nadpisy v jedné řadě stály v jedné rovině */
+.link-row{align-items:flex-start}
+/* spodní přechod hlavičky stránky (page-top::after) ležel přes obsah – 404 tlačítko a odkazy, „Odebírat přes RSS“ byly zašedlé */
+.page-top>.wrap{position:relative;z-index:1}

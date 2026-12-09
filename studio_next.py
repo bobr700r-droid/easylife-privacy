@@ -74,8 +74,8 @@ def nf_links(lang, url):
     cs, h = lang == "cs", url(lang)
     links = [(tl("nav_demo", lang), "/ukazky/" if cs else f"{h}#ukazky")] + ([(tl("nav_price", lang), "/cenik/")] if cs else [])
     links += [(APPS_ALL[lang], apps_url(lang, url)), (tl("cta", lang), ask_url(lang))]
-    return (f'<p class="actions nf-act"><a class="btn big" href="{h}">{esc(NF_HOME[lang])} <span>→</span></a>'
-            + "".join(f'<a class="ghost" href="{u}">{esc(n)}</a>' for n, u in links) + "</p>")
+    return (f'<p class="x-act nf-act"><a class="x-btn" href="{h}">{esc(NF_HOME[lang])} {AR}</a>'
+            + "".join(f'<a class="x-link" href="{u}">{esc(n)}</a>' for n, u in links) + "</p>")
 
 def ask_url(lang, sluzba=""):
     return S.ask_url(lang, sluzba)
@@ -275,7 +275,7 @@ def _toy(kind):
                 '<fieldset class="wide"><legend>Podlahy</legend>'
                 + seg("p3-floor", "Podlahy", (("auto", "Podle místností"), ("wood", "Dřevo"), ("tile", "Dlažba"), ("carpet", "Koberec"), ("conc", "Stěrka")), "auto")
                 + '</fieldset><label>Výška stěn<input type="range" id="p3-h" min="1.2" max="3.2" step="0.1" value="2.6"></label><label>Barva stěn<input type="color" id="p3-col" value="#ece6da"></label>'
-                '<label class="wide">Vlastní půdorys jako podklad (zůstane jen ve vašem prohlížeči)<input type="file" id="p3-file" accept="image/*"></label>'
+                '<div class="wide t-file"><span>Vlastní půdorys jako podklad (zůstane jen ve vašem prohlížeči)</span><label class="s-btn sm line"><input type="file" id="p3-file" accept="image/*">Nahrát obrázek půdorysu</label></div>'
                 '<div class="t-btns wide"><button type="button" class="s-btn sm line" id="p3-furn" aria-pressed="true">Nábytek</button><button type="button" class="s-btn sm line" id="p3-cut" aria-pressed="true">Řez stěn</button><button type="button" class="s-btn sm line" id="p3-spin" aria-pressed="false">Otáčet</button>'
                 '<button type="button" class="s-btn sm line" id="p3-undo">Zpět</button><button type="button" class="s-btn sm line" id="p3-clear">Smazat vše</button></div>'
                 '<p class="t-msg wide" id="p3-msg" role="status" aria-live="polite"></p></div></div>',
@@ -633,6 +633,15 @@ def showcase(lang):
         dict(c="#0f7d52", img="demo-data", ph="demo-data-phone", bar="prehled-firmy.cz", k="Firemní data · přehled na jedné obrazovce",
              name="Přehled firmy", sub="Obrat, zisk a prodejní kanály na jedné obrazovce", text=data[4], href="/ukazky/#data", ask=q("data", "Přehled jako ukázka pražírny")),
     ]
+    if not cs:  # cizí jazyky: popisky ukázek anglicky (dřív zůstávala čeština – „Běžecké boty“ na /en/)
+        en = [dict(k=("Shop" if d["shop"] else "Website") + " · night-time 360° product", sub="Running shoes",
+                   text="A shoe as a 3D model from Blender that you spin 360° by dragging or scrolling. Its colour glows on a dark stage, five colours recolour the whole page, sizes follow stock, plus a cart and an exploded view of the shoe."),
+              dict(k="App · iPhone, iPad and Mac", sub="Our app for businesses",
+                   text="Invoices, payments, costs and reminders. The whole company on one screen – sales, unpaid documents and Czech National Bank exchange rates."),
+              dict(k="Business data · one-screen overview", name="Company overview", sub="Revenue, profit and sales channels on one screen",
+                   text="A fictional coffee roastery with three channels. Filter the period, channel and category, switch metrics, drill into a month or product and compare with last year.")]
+        for it, tr in zip(items, en):
+            it.update(tr)
     out = ""
     for k, it in enumerate(items):
         ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic(it["ph"], "", 390, 844, sizes="(max-width: 760px) 24vw, 110px")}</span></span>'

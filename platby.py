@@ -33,7 +33,9 @@ def logos(cls="pay-logos"):
 
 def footer_extra(lang, cs_url):
     """Kontakt, odkazy na obchodní podmínky (česky, i z cizojazyčných stránek) a loga plateb do patičky."""
-    links = " · ".join(f'<a href="{cs_url(s)}">{n}</a>' for s, n in LEGAL_LINKS)
+    en = {"obchodni-podminky": "Terms of sale", "reklamacni-rad": "Complaints policy", "dodaci-a-platebni-podminky": "Delivery and payment"}
+    cz = lang in ("cs", "sk")
+    links = " · ".join(f'<a href="{cs_url(s)}" hreflang="cs">{n if cz else en[s]}</a>' for s, n in LEGAL_LINKS) + ("" if cz else " <small>(in Czech)</small>")
     contact = {"cs": "Kontakt", "sk": "Kontakt", "de": "Kontakt", "pl": "Kontakt", "es": "Contacto"}.get(lang, "Contact")
     return (f'<p>{contact}: <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a></p>'
             f'<p>{links}</p>' + logos())

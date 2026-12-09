@@ -341,7 +341,7 @@
 
   // ---------- hlavička, odhalování, čísla ----------
   var top = $('#top'), hero = $('#hero'), word = $('#word'), solid = null;
-  function onSc(y) { var v = y > heroH - 80; if (v !== solid) { solid = v; top.classList.toggle('solid', v); } }
+  function onSc(y) { var v = y > heroH - 80; if (v !== solid) { solid = v; top.classList.toggle('solid', v); } top.classList.toggle('dim', !v && y > 24); }
   // jediný pasivní posluchač rolování; práce až v rAF (nejdřív čtení, pak zápisy)
   var scq = 0;
   function scrollWork() { scq = 0; var y = scrollY; onSc(y); exScroll(y); }

@@ -1,7 +1,7 @@
 /* Weby pro obory /pro/ (kampaň Váš web, 9. 12. 2026) – živá ukázka v okně prohlížeče, krabice, rozcestník oborů */
 .pro-top .x-k a{color:inherit}
 .pro-demo .x-head{margin-bottom:var(--head-gap)}
-.pro-win{margin:0;border:1.5px solid var(--ink);background:var(--surface);overflow:hidden}
+.pro-win{margin:0;border:1.5px solid var(--ink);border-radius:14px;background:var(--surface);overflow:hidden}
 .pro-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper2)}
 .pro-bar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
 .pro-bar em{font:500 .78rem var(--mono);font-style:normal;color:var(--mute);margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -13,7 +13,7 @@
 .pro-box{position:relative}
 .pro-box .x-btn{margin-top:auto;align-self:flex-start}
 .pro-box-1 .x-pkg-h h3::after{content:"Nejlevnější";display:inline-block;margin-left:10px;vertical-align:middle;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;
-  padding:2px 8px;border:1.5px solid currentColor}
+  padding:3px 10px;border:1.5px solid currentColor;border-radius:999px}
 .pro-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pro-chips a{display:inline-block;padding:8px 15px;border:1.5px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
 .pro-chips a:hover{border-color:var(--ink)}

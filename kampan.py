@@ -164,7 +164,7 @@ def pro_page(slug, S, AR):
         li = "".join(f"<li>{nb(x)}</li>" for x in b["inc"])
         boxes += (f'<article class="x-pkg rv pro-box{" pro-box-1" if k == 0 else ""}" style="--rd:{k * 60}ms"><div class="x-pkg-h"><h3>{esc(b["name"])}</h3>'
                   f'<p class="x-amt">{nb(b["price"])}</p><p class="x-term">{esc(b["term"])}</p></div><ul>{li}</ul>'
-                  f'<a class="x-btn{" rd-acc" if k == 0 else " sm"}" href="{ask(slug, b["slug"])}">Chci {esc(b["name"].lower() if b["slug"] != "eshop" else "e-shop")} {AR}</a></article>')
+                  f'<a class="x-btn sm{" rd-acc" if k == 0 else ""}" href="{ask(slug, b["slug"])}">Chci {esc(b["name"].lower() if b["slug"] != "eshop" else "e-shop")} {AR}</a></article>')
     pts = "".join(f'<div class="rv"><dt>{esc(t)}</dt><dd>{esc(p)}</dd></div>' for t, p in o["body"])
     others = "".join(f'<li><a href="/pro/{s}/"{" aria-current=page" if s == slug else ""}>{esc(x["nazev"])}</a></li>' for s, x in OBORY.items())
     return (f'<section class="x-top pro-top"><div class="wrap"><p class="x-k"><a href="/pro/">Weby pro obory</a> / {esc(o["nazev"])}</p>'

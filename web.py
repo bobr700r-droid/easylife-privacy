@@ -10,7 +10,7 @@ tady se jen odkazují. Obsah detailů appek je v site/apps/<id>.json (popis, fun
 webu ve slovníku T. Ikony se kopírují z <App>/…/AppIcon.appiconset do docs/icons/ (sips + cwebp),
 favicon a OG obrázek kreslí site/art.swift (jen když chybí; vynutit: python3 build.py --art).
 """
-import datetime, email.utils, hashlib, html, urllib.parse, json, math, os, pathlib, shutil, socket, subprocess, sys, zlib
+import datetime, re, email.utils, hashlib, html, urllib.parse, json, math, os, pathlib, shutil, socket, subprocess, sys, zlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "site"))
 import eco  # site/eco.py – jak spolu appky spolupracují
 import studio  # studio.py – služby studia (weby, aplikace, animace…), nový úvod; studio.LIVE = ostře, jinak jen náhled
@@ -928,6 +928,24 @@ def hdr_tools(lang, switch):
             f'<details class="lsel"><summary><span class="vh">{t("lang", lang)}: </span>{lang.upper()}{chev}</summary>'
             f'<ul class="langs">{switch}</ul></details></div>')
 
+_TYPO_SKIP = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<pre\b.*?</pre>|<code\b.*?</code>|<[^>]+>)", re.S | re.I)
+_TYPO_LANG = re.compile(r'<html[^>]*\blang="(cs|sk)"')
+
+def typo(html):
+    """Česká a slovenská typografie v textu stránky (ne v atributech a skriptech): jednopísmenné předložky
+    a spojky nezůstanou na konci řádku a pomlčka nezačne nový řádek."""
+    if not _TYPO_LANG.search(html[:400]):
+        return html
+    parts = _TYPO_SKIP.split(html)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        if not t.strip():
+            continue
+        t = re.sub(r"(?<![\w\u00C0-\u017F&#;])([AIKOSUVZaikosuvz]) (?=[\w\u00C0-\u017F\d„(<]|$)", "\\1\u00a0", t)
+        t = re.sub(r"(?<=[\w\u00C0-\u017F\d.)]) (–)(?= )", "\u00a0\\1", t)
+        parts[i] = t
+    return "".join(parts)
+
 def page(lang, slug, title, desc, body, operator, relative=True, langs=None, head="", og=None):
     """slug: None (úvod), řetězec, nebo slovník jazyk → slug; langs: jazyky, ve kterých stránka existuje."""
     langs = langs or LANGS
@@ -1505,12 +1523,12 @@ class Site:
 
     def support_block(self, lang):
         """Podpořte vývoj: stejná QR Platba jako v Herně (/s/podpora-qr.svg) + IBAN."""
-        return (f'<section class="x-sec x-sup" id="podpora"><div class="wrap x-sup-g"><div><p class="x-k">{t("sup_k", lang)}</p>'
+        return (f'<div class="nx"><section class="x-sec x-sup" id="podpora"><div class="wrap x-sup-g"><div><p class="x-k">{t("sup_k", lang)}</p>'
                 f'<h2>{t("sup_t", lang)}</h2><p class="x-lead">{t("sup_p", lang)}</p>'
                 f'<dl class="x-dl"><div><dt>{t("sup_acc", lang)}</dt><dd>{SUPPORT_IBAN}</dd></div><div><dt>{t("sup_to", lang)}</dt><dd>Lukáš Ochrana</dd></div></dl>'
                 f'<p class="x-note">{t("sup_thx", lang)}</p></div>'
                 f'<figure class="x-qr rv"><img src="{self.on_cz("/s/podpora-qr.svg", lang)}" alt="QR Platba" width="260" height="260"><figcaption>QR Platba</figcaption></figure></div></section>'
-                + (platby.card_block() if lang == "cs" else ""))
+                + (platby.card_block() if lang == "cs" else "") + '</div>')
 
     CIF_FACES = [("vrchol", "Vrchol", "Vlajkový – velký čas se sekundovou kometou, hřeben hor a všechna data: tep, počasí, teplota zápěstí, výška, setmění."),
                  ("manufaktura", "Manufaktura", "Luxusní analog – guilloché, aplikované indexy, okénko data a rezerva chodu."),
@@ -1607,7 +1625,8 @@ class Site:
         grp = lambda h, xs: (f'<div class="x-grp"><div class="x-grp-h"><h2>{h}</h2></div><div class="x-gets">{"".join(card(a, k) for k, a in enumerate(xs))}</div></div>') if xs else ""
         win, mac = [a for a in apps if a["platform"] == "windows"], [a for a in apps if a["platform"] == "mac"]
         mail = f"mailto:{CONTACT}?subject=EasyForLife%20%E2%80%93%20testov%C3%A1n%C3%AD"
-        body = (f'<section class="x-top"><div class="wrap"><p class="x-k">{t("dl_k", lang)}</p><h1>{t("dl_title", lang)}</h1><p class="x-lead">{t("dl_lead", lang)}</p>'
+        body = (f'<div class="nx">'
+                f'<section class="x-top"><div class="wrap"><p class="x-k">{t("dl_k", lang)}</p><h1>{t("dl_title", lang)}</h1><p class="x-lead">{t("dl_lead", lang)}</p>'
                 f'<p class="x-act">{'<a class="x-btn" href="#testovat">Přihlásit se k testování <span aria-hidden="true">→</span></a>' if lang == "cs" else ""}{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
                 f'<a class="x-link" href="#podpora">{t("sup_t", lang)}</a>{'<a class="x-link" href="#karta">Podpořit kartou</a>' if lang == "cs" else ""}</p></div></section>'
                 + (f'<section class="x-sec x-tight t-sec" id="testovat"><div class="wrap"><div class="x-head"><p class="x-k">Testování</p><h2>Chcete appky zkoušet dřív než ostatní?</h2>'
@@ -1617,7 +1636,7 @@ class Site:
                 + self.support_block(lang)
                 + ("" if lang == "cs" else f'<section class="x-sec"><div class="wrap x-split"><div class="x-head"><h2>{t("dl_beta_t", lang)}</h2></div><div><p class="x-lead">{t("dl_beta", lang)}</p>'
                   f'<p class="x-act"><a class="x-btn" href="{mail}">{t("dl_beta_btn", lang)} <span aria-hidden="true">→</span></a><a class="x-link" href="{mail}">{CONTACT}</a></p></div></div></section>')
-                + DL_SCRIPT + MAC_SCRIPT + COPY_SCRIPT)
+                + '</div>' + DL_SCRIPT + MAC_SCRIPT + COPY_SCRIPT)
         return page(lang, {l: dl_slug(l) for l in LANGS}, f'{t("dl_title", lang)} – Windows {"a" if lang in ("cs", "sk") else "&"} Mac | EasyForLife',
                     t("dl_lead", lang), body, self.operator)
 
@@ -1769,7 +1788,7 @@ f=function(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]
 e=function(s){return s.replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})},
 go=function(){var v=f(q.value.trim());var m=v?A.filter(function(a){return f(a.n+" "+a.t).indexOf(v)>=0}).slice(0,8):[];
 r.innerHTML=m.map(function(a){return '<div class="link-row">'+a.i+'<div><a href="'+a.u+'"><b>'+e(a.n)+'</b></a><span>'+e(a.t)+'</span></div></div>'}).join("");no.hidden=!v||m.length>0};
-var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||"";q.value=w.replace(/\\.html?$/,"").replace(/[-_]/g," ");q.addEventListener("input",go);go()})();</script>""")
+var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||"";q.value=/^404(\\.html?)?$/.test(w)?"":w.replace(/\\.html?$/,"").replace(/[-_]/g," ");q.addEventListener("input",go);go()})();</script>""")
 
     def detail(self, a, lang):
         s, c, fam = a["site"], self.color(a), self.families[a["family"]]
@@ -1832,6 +1851,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
     def write(self, rel, text, root=None):
         p = (root or self.out) / rel
         p.parent.mkdir(parents=True, exist_ok=True)
+        if rel.endswith(".html"):
+            text = typo(text)
         p.write_text(text, encoding="utf-8")
 
     def build(self, force_art=False):
