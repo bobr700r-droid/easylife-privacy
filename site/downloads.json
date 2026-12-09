@@ -71,8 +71,8 @@
    "repo": "dosah-releases",
    "file": "DosahHostitel",
    "updates": "sparkle",
-   "version": "0.9.0",
-   "size": 5415403,
+   "version": "0.9.1",
+   "size": 5516689,
    "min": "14.0",
    "arch": "universal",
    "desc": {
@@ -237,6 +237,148 @@
    },
    "privacy": "prostor",
    "ownVersion": true
+  },
+  {
+   "id": "fotovyber",
+   "name": "FotoVýběr",
+   "platform": "mac",
+   "repo": "fotovyber-releases",
+   "file": "FotoVyber",
+   "updates": "sparkle",
+   "version": "0.38.0",
+   "size": 65670727,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Výběr fotek s pomocí AI a srovnání vyvážení bílé a expozice přímo v Lightroom Classic. Vše běží lokálně v Macu.",
+    "en": "Full Mac version (outside TestFlight). AI-assisted photo culling plus white balance and exposure matching right inside Lightroom Classic. Everything runs locally on your Mac."
+   },
+   "req": {
+    "cs": "Lightroom Classic",
+    "en": "Lightroom Classic"
+   }
+  },
+  {
+   "id": "strizna",
+   "name": "Střižna",
+   "platform": "mac",
+   "repo": "strizna-releases",
+   "file": "Strizna",
+   "updates": "sparkle",
+   "version": "0.18.0",
+   "size": 33814344,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Střih a barvení videa s AI: magnetická časová osa, střih na hudbu, barvy z log/RAW, záběry 360° a ovládání z Claude Code.",
+    "en": "Full Mac version (outside TestFlight). AI video editing and grading: magnetic timeline, cut to music, log/RAW color, 360° footage and Claude Code control."
+   },
+   "privacy": "strizna"
+  },
+  {
+   "id": "naskino",
+   "name": "NAS Kino",
+   "platform": "mac",
+   "repo": "nas-kino-releases",
+   "file": "NASKino",
+   "updates": "sparkle",
+   "version": "1.13.11",
+   "size": 55485728,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Knihovna filmů a seriálů na NASu – třídění do žánrů, plakáty a přehrávání; na Apple TV pak vše uvidíte jako v kině.",
+    "en": "Full Mac version (outside TestFlight). A film and series library on your NAS – sort into genres, add posters and play; then watch it all on Apple TV like a cinema."
+   },
+   "req": {
+    "cs": "NAS se sdílenou složkou (SMB)",
+    "en": "A NAS with a shared folder (SMB)"
+   }
+  },
+  {
+   "id": "spoust",
+   "name": "Spoušť",
+   "platform": "mac",
+   "repo": "spoust-releases",
+   "file": "Spoust",
+   "updates": "sparkle",
+   "version": "0.7.1",
+   "size": 6317810,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Dálkové ovládání a tethering Sony A7 IV, A7R V a FX3: spoušť, záznam, zoom, USB tethering a ovládání z Claude Code.",
+    "en": "Full Mac version (outside TestFlight). Remote control and tethering for Sony A7 IV, A7R V and FX3: shutter, recording, zoom, USB tethering and Claude Code control."
+   }
+  },
+  {
+   "id": "hudebnicek",
+   "name": "Hudebníček",
+   "platform": "mac",
+   "repo": "hudebnicek-releases",
+   "file": "Hudebnicek",
+   "updates": "sparkle",
+   "version": "0.4.2",
+   "size": 10049803,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Přehrávač hudby z vlastního NASu – import alb, přehled „Co mi chybí“ a převod playlistů mezi hudebními službami.",
+    "en": "Full Mac version (outside TestFlight). A music player for your own NAS – album import, a “What am I missing” list and playlist transfer between music services."
+   },
+   "req": {
+    "cs": "NAS se serverem Navidrome",
+    "en": "A NAS running Navidrome"
+   }
+  },
+  {
+   "id": "navodnik",
+   "name": "Návodník",
+   "platform": "mac",
+   "repo": "navodnik-releases",
+   "file": "Navodnik",
+   "updates": "sparkle",
+   "version": "0.4.0",
+   "size": 7661143,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Nahraje postup na obrazovce a sám z něj udělá návod s kroky, zvýrazněnými kliky a skrytými citlivými údaji – export do PDF, HTML, Wordu i videa.",
+    "en": "Full Mac version (outside TestFlight). Records what you do on screen and turns it into a step-by-step guide with highlighted clicks and hidden sensitive data – export to PDF, HTML, Word or video."
+   }
+  },
+  {
+   "id": "apppad",
+   "name": "AppPad",
+   "platform": "mac",
+   "repo": "apppad-releases",
+   "file": "AppPad",
+   "updates": "sparkle",
+   "version": "1.7.5",
+   "size": 5512092,
+   "min": "14.0",
+   "arch": "arm64",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Mřížka všech aplikací na celou obrazovku jako dřívější Launchpad – složky, skrývání appek a instalačky na jednom místě.",
+    "en": "Full Mac version (outside TestFlight). A full-screen grid of all your apps like the old Launchpad – folders, hidden apps and installers in one place."
+   }
+  },
+  {
+   "id": "navidesk",
+   "name": "NaviDesk",
+   "platform": "mac",
+   "repo": "navidesk-mac-releases",
+   "file": "NaviDesk",
+   "page": "/navidesk/",
+   "updates": "vlastni",
+   "version": "2026.11.5.1",
+   "size": 109612583,
+   "min": "13.0",
+   "arch": "arm64",
+   "desc": {
+    "cs": "Plná verze pro Mac (mimo TestFlight). Plánovač motorkářských tras na velký monitor – offline mapy, noclehy, roadbook a odeslání trasy do Navigace v iPhonu.",
+    "en": "Full Mac version (outside TestFlight). A motorbike route planner for the big screen – offline maps, overnight stops, a roadbook and sending the route to Navigace on iPhone."
+   }
   }
  ]
 }
