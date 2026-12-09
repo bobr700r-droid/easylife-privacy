@@ -105,7 +105,7 @@
   // Jen přepínání tříd v časovačích, animují CSS přechody (opacity/transform) – žádná práce v každém snímku.
   var B = d.querySelector('[data-build]');
   if (B && !RM && innerHeight >= 520) {
-    var steps = qa('.rd-steps li', B), AT = [150, 650, 1150, 1750, 2450, 3100], timers = [], run = false;
+    var steps = qa('.rd-steps li', B), AT = [120, 560, 1000, 1500, 2100, 2800], timers = [], run = false;
     var stage = function (n) {
       for (var i = 1; i <= 5; i++) B.classList.toggle('st' + i, i <= n);
       steps.forEach(function (li, i) { li.classList.toggle('cur', i === n - 1); li.classList.toggle('done', i < n - 1); });
@@ -189,8 +189,8 @@
     requestAnimationFrame(loop);
   }
 
-  // ---------- noční pozadí úvodu: živý shader reagující na myš (z kola 1, 9. 12.) ----------
-  // Jen v tmavém režimu a po dostavění úvodu. Dotyk: vlní se samo, 30 snímků/s, nižší rozlišení; mimo obraz pauza.
+  // ---------- živé pozadí úvodu: shader reagující na myš (z kola 1, 9. 12.) ----------
+  // Den pastelově na papíře, noc tmavě (plynulý přechod při přepnutí); objeví se po dostavění úvodu. Dotyk: vlní se samo, 30 snímků/s, nižší rozlišení; mimo obraz pauza.
   var sheet = d.querySelector('.rd-b .rd-sheet');
   var SAVE = !!(navigator.connection && navigator.connection.saveData);
   if (sheet && !RM && !SAVE) {
@@ -205,7 +205,7 @@
     if (!gl) return;
     var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     var fs = [
-      'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;',
+      'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;uniform float l;',
       'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
       'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}',
       'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}',
@@ -219,7 +219,14 @@
       'col+=vec3(1.,.4,.2)*.3*exp(-dm*4.);',
       'float v=smoothstep(1.25,.15,length((uv-vec2(.78,.68))*vec2(1.,1.25)));col*=.22+.78*v;',
       'col*=1.-s*.75;col+=(h(gl_FragCoord.xy+fract(t))-.5)*.04;',
-      'gl_FragColor=vec4(col,1.);}'
+      // den: pastelová verze na papíře – broskev, nebeská modř, levandule; záře u myši teplá, text vlevo zůstává na čistém papíře
+      'vec3 pa=vec3(.965,.965,.953);vec3 lc=pa;',
+      'lc=mix(lc,vec3(.62,.74,1.),smoothstep(.34,.8,f)*.85);',
+      'lc=mix(lc,vec3(1.,.66,.5),smoothstep(.48,.9,f+w.x*.3)*.9);',
+      'lc=mix(lc,vec3(.8,.7,1.),smoothstep(.5,.95,w.y)*.5);',
+      'lc=mix(lc,vec3(1.,.6,.42),.45*exp(-dm*4.));',
+      'lc=mix(pa,lc,.25+.75*v);lc=mix(lc,pa,s*.75);lc+=(h(gl_FragCoord.xy+fract(t))-.5)*.02;',
+      'gl_FragColor=vec4(mix(col,lc,l),1.);}'
     ].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
     var a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return;
@@ -229,7 +236,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm'), uS = gl.getUniformLocation(pr, 's');
+    var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm'), uS = gl.getUniformLocation(pr, 's'), uL = gl.getUniformLocation(pr, 'l');
     var box = sheet, scale = FINE ? .5 : .35, vis = true, tm = 0, pmx = .72, pmy = .6, tmx = .72, tmy = .6, auto = !FINE;
     function size() { cv.width = Math.max(1, Math.round(box.clientWidth * scale)); cv.height = Math.max(1, Math.round(box.clientHeight * scale)); gl.viewport(0, 0, cv.width, cv.height); }
     size(); W.addEventListener('resize', size);
@@ -238,18 +245,18 @@
       if (e.pointerType !== 'mouse') return; auto = false;
       var r = box.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = 1 - (e.clientY - r.top) / r.height;
     }, { passive: true });
-    var shown = false, acc = 0;
+    var shown = false, acc = 0, uLv = isDark() ? 0 : 1;
     frames.push(function (dt) {
-      var dark = isDark();
-      if (shown !== dark) { shown = dark; cv.classList.toggle('on', dark); }
-      if (!dark || !vis || d.hidden) return;
+      if (!vis || d.hidden) return;
+      var lt = isDark() ? 0 : 1; uLv += (lt - uLv) * .08;
       acc += dt; if (!FINE && acc < 33) return;
       tm += acc / 1000; acc = 0;
       if (auto) { tmx = .7 + Math.sin(tm * .3) * .18; tmy = .62 + Math.cos(tm * .23) * .16; }
       pmx += (tmx - pmx) * .05; pmy += (tmy - pmy) * .05;
       gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, tm + 12.); gl.uniform2f(uM, pmx, pmy);
-      gl.uniform1f(uS, clamp(sy / (box.offsetHeight || 1), 0, 1));
+      gl.uniform1f(uS, clamp(sy / (box.offsetHeight || 1), 0, 1)); gl.uniform1f(uL, uLv);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!shown) { shown = true; cv.classList.add('on'); }
     });
   }
 
