@@ -567,25 +567,32 @@ def build_hero(T, lang):
             f'<ol class="rd-steps" aria-hidden="true">{steps}</ol></div></div></section>')
 
 def showcase(lang):
-    """Ukázky na úvodu: každá celá – okno prohlížeče + telefon. Desktop s JS: text vlevo, okno se přepíná v přilepené scéně vpravo."""
+    """Ukázky na úvodu: jeden web, jedna aplikace, jedna analýza dat – každá v okně + telefonu."""
     go, want = WG_L.get(lang, ("View", "I want something similar"))
-    items = _wg_items()[:3]
+    cs = lang == "cs"
+    d, _z = _wg_items()[0]
+    app = A.APP_ROWS[0]
+    data = next(c for c in CATS if c[0] == "data")
+    q = lambda sl, st: f'/poptavka/?sluzba={sl}&amp;styl={esc(st)}' if cs else ask_url(lang)
+    items = [
+        dict(c=d["c"], img="demo-" + d["id"], ph="demo-" + d["id"] + "-phone", bar=d["id"] + ".cz", k=("E-shop" if d["shop"] else "Web") + " · " + d["style"],
+             name=d["name"], sub=d["kind"], text=d["text"], href=f'/ukazky/{d["id"]}/', ask=q("webdesign", "Jako ukázka " + d["name"])),
+        dict(c=app["c"], img="apps/" + app["id"] + "-mac", ph="apps/" + app["id"] + "-iphone", bar=app["app"], k="Aplikace · iPhone, iPad a Mac",
+             name=app["app"], sub="Naše aplikace pro firmy", text=app["lead"], href="/ukazky/#aplikace", ask=q("aplikace", "Aplikace jako " + app["app"])),
+        dict(c="#138a5b", img="demo-data", ph="demo-data-phone", bar="prehled-firmy.cz", k="Firemní data · přehled na jedné obrazovce",
+             name="Přehled firmy", sub="Obrat, zisk a prodejní kanály na jedné obrazovce", text=data[4], href="/ukazky/#data", ask=q("data", "Přehled jako ukázka pražírny")),
+    ]
     out = ""
-    for k, (d, _z) in enumerate(items):
-        did = d["id"]
-        kind = "E-shop" if d["shop"] else "Web"
-        tags = "".join(f"<li>{esc(t)}</li>" for t in WG_TECH.get(did, []))
-        ask = f'/poptavka/?sluzba=webdesign&amp;styl={esc("Jako ukázka " + d["name"])}' if lang == "cs" else ask_url(lang)
-        phone = SRC / "img" / f"demo-{did}-phone.webp"
-        ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic("demo-" + did + "-phone", "", 390, 844, sizes="(max-width: 760px) 24vw, 110px")}</span></span>'
-              if phone.exists() else "")
-        out += (f'<li class="rd-si" style="--c:{d["c"]}">'
-                f'<figure class="rd-fr" aria-hidden="true"><span class="rd-win"><span class="rd-bar"><i></i><i></i><i></i><em>{did}.cz</em></span>'
-                f'<span class="rd-win-m">{pic("demo-" + did, "", sizes="(max-width: 760px) 80vw, 28vw")}</span></span>{ph}</figure>'
-                f'<div class="rd-si-t"><p class="x-wt-k"><span>{k + 1:02d}</span>{kind} · {esc(d["style"])}</p>'
-                f'<h3><a href="/ukazky/{did}/">{esc(d["name"])}</a></h3><p class="x-wt-o">{esc(d["kind"])}</p>'
-                f'<p class="x-wt-d">{vl(d["text"])}</p>'
-                f'<p class="rd-si-l"><a class="x-link" href="/ukazky/{did}/">{go}<span class="vh"> {esc(d["name"])}</span></a><a class="x-link" href="{ask}">{want}</a></p></div></li>')
+    for k, it in enumerate(items):
+        ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic(it["ph"], "", 390, 844, sizes="(max-width: 760px) 24vw, 110px")}</span></span>'
+              if (SRC / "img" / f'{it["ph"]}.webp').exists() else "")
+        out += (f'<li class="rd-si" style="--c:{it["c"]}">'
+                f'<figure class="rd-fr" aria-hidden="true"><span class="rd-win"><span class="rd-bar"><i></i><i></i><i></i><em>{esc(it["bar"])}</em></span>'
+                f'<span class="rd-win-m">{pic(it["img"], "", sizes="(max-width: 760px) 80vw, 28vw")}</span></span>{ph}</figure>'
+                f'<div class="rd-si-t"><p class="x-wt-k"><span>{k + 1:02d}</span>{esc(it["k"])}</p>'
+                f'<h3><a href="{it["href"]}">{esc(it["name"])}</a></h3><p class="x-wt-o">{esc(it["sub"])}</p>'
+                f'<p class="x-wt-d">{vl(it["text"])}</p>'
+                f'<p class="rd-si-l"><a class="x-link" href="{it["href"]}">{go}<span class="vh"> {esc(it["name"])}</span></a><a class="x-link" href="{it["ask"]}">{want}</a></p></div></li>')
     return f'<ol class="rd-show3">{out}</ol>'
 
 def home(site, lang, rest, page):
@@ -602,8 +609,8 @@ def home(site, lang, rest, page):
                  (str(len(X.SERVICES)), "služeb pod jednou střechou"), ("2", "pracovní dny na pevnou nabídku")]
         st = "".join(f'<li><b data-count>{v}</b><span>{esc(t)}</span></li>' for v, t in stats)
         nums = f'<ul class="rd-stats">{st}</ul>'
-    more = (f'<p class="rd-all"><a class="x-btn sm" href="/ukazky/"{"" if cs else " hreflang=cs"}>{esc(rd("all", lang))} ({len(X.DEMOS)}) {AR}</a></p>')
-    gallery = (f'<section class="x-sec rd-show" id="ukazky"><div class="wrap"><div class="rd-hrow">{head("02 / " + esc(T("nav_demo")), esc(T("demo_h")), esc(T("demo_p")))}{more}</div>'
+    more = (f'<p class="rd-all"><a class="x-btn sm" href="/ukazky/"{"" if cs else " hreflang=cs"}>{esc(rd("all", lang))} {AR}</a></p>')
+    gallery = (f'<section class="x-sec rd-show" id="ukazky"><div class="wrap"><div class="rd-hrow">{head("02 / " + esc(T("nav_demo")), "Web, aplikace i data", "Ukázka z každého, co děláme: web pro smyšlenou značku, naše aplikace a přehled firemních dat. Další najdete v přehledu ukázek.") if cs else head(esc(T("nav_demo")), esc(T("demo_h")), esc(T("demo_p")))}{more}</div>'
                f'{showcase(lang)}{nums}</div></section>')
     how = ""
     if cs:
@@ -616,7 +623,10 @@ def home(site, lang, rest, page):
         faqs = [Q["webdesign"][0], Q["webdesign"][1], Q["aplikace"][2], Q["automatizace"][0], Q["data"][1]]
     apps = (f'<section class="x-sec x-apps" id="apps"><div class="wrap x-split">{head(esc(T("apps_k").format(n=n)), esc(T("apps_h")), esc(T("apps_p")))}'
             f'<div class="x-icons rd-icons rv">' + "".join(f'<a href="/{a["id"]}/" title="{esc(a["name"])}" style="--k:{k}">{site.app_icon(a, 72)}</a>' for k, a in enumerate([a for a in site.all_apps if site.has_icon(a) and not a.get("separate")][:15]))
-            + f'</div><p class="x-more">{btn("Všechny appky", "/appky/")}</p></div></section>') if cs else rest
+            + f'</div><p class="x-more">{btn("Všechny appky", "/appky/")}</p></div>'
+            + '<div class="wrap"><div class="t-cta rv"><div><p class="x-k">Testování</p><h2>Chcete appky zkoušet dřív než ostatní?</h2>'
+              '<p>Přihlaste se k testování. Na iPhonu, iPadu a Macu přes TestFlight, na Windows a Androidu odkazem ke stažení.</p></div>'
+            + f'{btn("Přihlásit se k testování", "/testovani/", "t-big")}</div></div></section>') if cs else rest
     _REST[lang] = rest
     cta = (f'<section class="rd-cta"><div class="wrap"><p class="x-k">{"05 / " if cs else ""}{esc(T("cta"))}</p><h2>{esc(T("band_h"))}</h2>'
            f'<div class="rd-cta-b"><p>{esc(T("band_p"))}</p><a class="rd-ball rd-mag" href="{ask_url(lang)}"><span>{esc(T("cta_long"))}</span>{AR}</a></div>'

@@ -402,3 +402,8 @@ footer{border-top:1px solid var(--rule)}
 .rd-cta .rd-mail{margin-top:clamp(28px,3vw,40px)}
 .rd-cta::before{width:min(80vw,900px);height:min(80vw,900px);left:50%;right:auto;top:auto;bottom:-28%;translate:-50% 0}
 @media (max-width:640px){.rd-cta .wrap{align-items:stretch}.rd-cta-b{align-items:stretch}}
+/* Poptávka: záře celá uvnitř sekce, žádná ostrá hrana dole */
+.rd-cta::before{inset:0;width:auto;height:auto;left:0;right:0;top:0;bottom:0;translate:none;border-radius:0;background:radial-gradient(ellipse 42% 46% at 50% 62%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 100%)}
+/* Menu: aktuální sekce */
+.nav a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--acc)}
+.x-apps .t-cta{margin-top:clamp(28px,4vw,48px)}

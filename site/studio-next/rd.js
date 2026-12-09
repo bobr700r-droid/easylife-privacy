@@ -262,3 +262,8 @@
 
   requestAnimationFrame(loop);
 })();
+/* Menu: zvýraznit sekci, ve které jsem (služby → Co děláme, obory/vzorové weby → Ukázky) */
+(function(){var p=location.pathname.replace(/index\.html$/,""),m=[["/ukazky/","/ukazky/"],["/pro/","/ukazky/"],["/vas-web/","/ukazky/"],["/cenik/","/cenik/"],["/appky/","/appky/"],["/testovani/","/appky/"],["/ke-stazeni/","ke-stazeni"],["/podpora/","ke-stazeni"]],
+svc=["/webdesign/","/aplikace/","/animace/","/3d-pudorysy/","/firemni-data/","/automatizace/"],t=null;
+if(svc.some(function(s){return p.indexOf(s)===0}))t="#sluzby";else m.some(function(x){if(p.indexOf(x[0])===0){t=x[1];return true}});
+if(!t)return;document.querySelectorAll(".nav a").forEach(function(a){var h=a.getAttribute("href")||"";if(h.indexOf(t)>-1&&!a.hasAttribute("aria-current"))a.setAttribute("aria-current","page")});})();
