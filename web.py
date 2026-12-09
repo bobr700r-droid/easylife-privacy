@@ -1628,10 +1628,8 @@ class Site:
         mail = f"mailto:{CONTACT}?subject=EasyForLife%20%E2%80%93%20testov%C3%A1n%C3%AD"
         body = (f'<div class="nx">'
                 f'<section class="x-top"><div class="wrap"><p class="x-k">{t("dl_k", lang)}</p><h1>{t("dl_title", lang)}</h1><p class="x-lead">{t("dl_lead", lang)}</p>'
-                f'<p class="x-act">{'<a class="x-btn" href="#testovat">Přihlásit se k testování <span aria-hidden="true">→</span></a>' if lang == "cs" else ""}{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
+                f'<p class="x-act">{'<a class="x-btn" href="/testovani/">Přihlásit se k testování <span aria-hidden="true">→</span></a>' if lang == "cs" else ""}{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
                 f'<a class="x-link" href="#podpora">{t("sup_t", lang)}</a>{'<a class="x-link" href="#karta">Podpořit kartou</a>' if lang == "cs" else ""}</p></div></section>'
-                + (f'<section class="x-sec x-tight t-sec" id="testovat"><div class="wrap"><div class="x-head"><p class="x-k">Testování</p><h2>Chcete appky zkoušet dřív než ostatní?</h2>'
-                   f'<p>iPhone, iPad a Mac přes TestFlight, Windows a Android odkazem. Vyplňte přihlášku, pozvánka vám přijde e-mailem.</p></div>{studio_next.tester_block(self)}</div></section>' if lang == "cs" else "")
                 + f'<section class="x-sec x-tight"><div class="wrap">{grp("Windows", win)}{grp("Mac", mac)}'
                 f'<p class="x-note">{t("dl_gk", lang)}</p></div></section>'
                 + self.support_block(lang)
