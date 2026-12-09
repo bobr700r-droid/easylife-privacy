@@ -188,5 +188,70 @@
     for (var i = 0; i < frames.length; i++) frames[i](dt);
     requestAnimationFrame(loop);
   }
+
+  // ---------- noční pozadí úvodu: živý shader reagující na myš (z kola 1, 9. 12.) ----------
+  // Jen v tmavém režimu a po dostavění úvodu. Dotyk: vlní se samo, 30 snímků/s, nižší rozlišení; mimo obraz pauza.
+  var sheet = d.querySelector('.rd-b .rd-sheet');
+  var SAVE = !!(navigator.connection && navigator.connection.saveData);
+  if (sheet && !RM && !SAVE) {
+    var cv = d.createElement('canvas'); cv.className = 'rd-gl'; cv.setAttribute('aria-hidden', 'true');
+    sheet.insertBefore(cv, sheet.firstChild);
+    var startGL = function () { setTimeout(function () { (W.requestIdleCallback || function (f) { f(); })(initGL); }, 300); };
+    if (d.readyState === 'complete') startGL(); else W.addEventListener('load', startGL);
+  }
+  function isDark() { var t = de.getAttribute('data-theme'); return t === 'dark' || (t !== 'light' && mm('(prefers-color-scheme: dark)')); }
+  function initGL() {
+    var gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs = [
+      'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}',
+      'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}',
+      'void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 p=vec2(uv.x*ar,uv.y);vec2 q=vec2(m.x*ar,m.y);float dm=length(p-q);',
+      'vec2 w=vec2(fb(p*1.5+t*.045),fb(p*1.5+vec2(5.2,1.3)-t*.038));w+=(q-p)*.55*exp(-dm*2.2);',
+      'float f=fb(p*1.3+w*1.9+vec2(0.,t*.02));',
+      'vec3 col=vec3(.035,.035,.043);',
+      'col=mix(col,vec3(.16,.3,1.)*.7,smoothstep(.36,.8,f)*.9);',
+      'col=mix(col,vec3(1.,.35,.17),smoothstep(.5,.92,f+w.x*.3)*.95);',
+      'col=mix(col,vec3(.55,.27,.85)*.7,smoothstep(.55,.95,w.y)*.3);',
+      'col+=vec3(1.,.4,.2)*.3*exp(-dm*4.);',
+      'float v=smoothstep(1.25,.15,length((uv-vec2(.78,.68))*vec2(1.,1.25)));col*=.22+.78*v;',
+      'col*=1.-s*.75;col+=(h(gl_FragCoord.xy+fract(t))-.5)*.04;',
+      'gl_FragColor=vec4(col,1.);}'
+    ].join('\n');
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+    var a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return;
+    var pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm'), uS = gl.getUniformLocation(pr, 's');
+    var box = sheet, scale = FINE ? .5 : .35, vis = true, tm = 0, pmx = .72, pmy = .6, tmx = .72, tmy = .6, auto = !FINE;
+    function size() { cv.width = Math.max(1, Math.round(box.clientWidth * scale)); cv.height = Math.max(1, Math.round(box.clientHeight * scale)); gl.viewport(0, 0, cv.width, cv.height); }
+    size(); W.addEventListener('resize', size);
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(box);
+    box.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return; auto = false;
+      var r = box.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = 1 - (e.clientY - r.top) / r.height;
+    }, { passive: true });
+    var shown = false, acc = 0;
+    frames.push(function (dt) {
+      var dark = isDark();
+      if (shown !== dark) { shown = dark; cv.classList.toggle('on', dark); }
+      if (!dark || !vis || d.hidden) return;
+      acc += dt; if (!FINE && acc < 33) return;
+      tm += acc / 1000; acc = 0;
+      if (auto) { tmx = .7 + Math.sin(tm * .3) * .18; tmy = .62 + Math.cos(tm * .23) * .16; }
+      pmx += (tmx - pmx) * .05; pmy += (tmy - pmy) * .05;
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, tm + 12.); gl.uniform2f(uM, pmx, pmy);
+      gl.uniform1f(uS, clamp(sy / (box.offsetHeight || 1), 0, 1));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+  }
+
   requestAnimationFrame(loop);
 })();

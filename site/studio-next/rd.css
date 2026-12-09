@@ -341,3 +341,8 @@ footer{border-top:1px solid var(--rule)}
 }
 /* lišta kategorií se lepí POD hlavičku, ne za ni (9. 12.) */
 .x-cats{top:var(--hdr-h,66px)}
+/* noční živé pozadí úvodu (shader z kola 1): jen tmavý režim a až po dostavění, za obsahem (9. 12.) */
+.rd-sheet{isolation:isolate}
+.rd-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;pointer-events:none;transition:opacity 1.6s ease;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.rd-b.st5 .rd-gl.on,.rd-b:not(.on) .rd-gl.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.rd-gl{display:none}}
