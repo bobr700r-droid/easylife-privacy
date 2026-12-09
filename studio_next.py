@@ -594,7 +594,7 @@ RD = {  # texty redesignu (cs, en, sk, de, es, pl)
 def rd(key, lang):
     return RD[key][LANGS.index(lang)]
 
-BUILD_IMGS = ["rastr", "lizanda", "vila-lom"]
+BUILD_IMGS = [("demo-rastr", "rastr.cz"), ("apps/fakturant-mac", "Fakturant"), ("demo-data", "prehled-firmy.cz")]  # web, appka, data (9. 12.)
 
 def build_hero(T, lang):
     """Signature úvodu „Od prázdné stránky“: titulek na prázdném listu → mřížka → drátěný model → text → obrázky → barvy a pohyb.
@@ -608,8 +608,8 @@ def build_hero(T, lang):
                      for n, k, u in (("Web", "webdesign", "webdesign"), ("E-shop", "eshop", "webdesign"), ("Aplikace", "aplikace", "aplikace")))
         blocks.append(f'<ul class="rd-from" aria-label="Ceny od">{pr}</ul><p class="rd-from-n"><a class="x-link" href="/cenik/">Celý ceník</a></p>'); specs.append("ceny · 3 dlaždice")
     txt = "".join(f'<div class="rd-blk rd-tb{" rd-th" if k == 1 else ""}" style="--k:{k}" data-spec="{sp}">{b}</div>' for k, (b, sp) in enumerate(zip(blocks, specs)))
-    ims = "".join(f'<figure class="rd-blk rd-im i{k}" style="--k:{k}" data-spec="{d}.cz · 960 × 675"><span class="rd-x"></span><span class="rd-bar"><i></i><i></i><i></i></span>'
-                  f'<span class="rd-im-m">{pic("demo-" + d, "", sizes="(max-width: 760px) 30vw, 30vw")}</span></figure>' for k, d in enumerate(BUILD_IMGS))
+    ims = "".join(f'<figure class="rd-blk rd-im i{k}" style="--k:{k}" data-spec="{b} · 960 × 675"><span class="rd-x"></span><span class="rd-bar"><i></i><i></i><i></i></span>'
+                  f'<span class="rd-im-m">{pic(d, "", sizes="(max-width: 760px) 30vw, 30vw")}</span></figure>' for k, (d, b) in enumerate(BUILD_IMGS))
     cols = "".join(f'<i style="--k:{k}"></i>' for k in range(12))
     steps = "".join(f'<li data-n="{k + 1:02d}" data-l="{esc(s)}"></li>' for k, s in enumerate(rd("steps", lang)))
     return (f'<section class="rd-b" data-build data-replay="{esc(rd('replay', lang))}" aria-labelledby="rd-h1"><div class="rd-b-stick"><div class="rd-sheet">'

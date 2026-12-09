@@ -546,3 +546,4 @@ footer p a{white-space:nowrap}
 /* Odkaz s šipkou: šipka hned za textem i po zalomení */
 .pro-home .x-link{display:inline;}
 .pro-home .x-link svg{display:inline-block;vertical-align:-.15em;margin-left:.3em}
+.rd-im-m img{object-fit:cover;object-position:50% 0}
