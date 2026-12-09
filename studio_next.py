@@ -594,8 +594,8 @@ RD = {  # texty redesignu (cs, en, sk, de, es, pl)
 def rd(key, lang):
     return RD[key][LANGS.index(lang)]
 
-BUILD_IMGS = [("demo-rastr", "web", "Web · rastr.cz", "960/675"), ("apps/fakturant-mac", "mon", "Monitor · Fakturant", "1400/954"),
-              ("apps/plakatnik-ipad", "tab", "Tablet · Plakátník", "1000/1333"), ("apps/casomira-iphone", "ph", "Telefon · Časomíra", "600/1298")]  # web největší, pod ním monitor, tablet, telefon (9. 12.)
+BUILD_IMGS = [("demo-rastr", "web", "Web · rastr.cz", "960/675", "ukazky/rastr", "Rastr"), ("apps/fakturant-mac", "mon", "Monitor · Fakturant", "1400/954", "fakturant", "Fakturant"),
+              ("apps/plakatnik-ipad", "tab", "Tablet · Plakátník", "1000/1333", "plakatnik", "Plakátník"), ("apps/casomira-iphone", "ph", "Telefon · Časomíra", "600/1298", "casomira", "Časomíra")]  # web největší, pod ním monitor, tablet, telefon; klikací (9. 12.)
 
 def build_hero(T, lang):
     """Signature úvodu „Od prázdné stránky“: titulek na prázdném listu → mřížka → drátěný model → text → obrázky → barvy a pohyb.
@@ -609,15 +609,16 @@ def build_hero(T, lang):
                      for n, k, u in (("Web", "webdesign", "webdesign"), ("E-shop", "eshop", "webdesign"), ("Aplikace", "aplikace", "aplikace")))
         blocks.append(f'<ul class="rd-from" aria-label="Ceny od">{pr}</ul><p class="rd-from-n"><a class="x-link" href="/cenik/">Celý ceník</a></p>'); specs.append("ceny · 3 dlaždice")
     txt = "".join(f'<div class="rd-blk rd-tb{" rd-th" if k == 1 else ""}" style="--k:{k}" data-spec="{sp}">{b}</div>' for k, (b, sp) in enumerate(zip(blocks, specs)))
-    ims = "".join(f'<figure class="rd-blk rd-im i{k} dv-{t}" style="--k:{k}" data-spec="{b}"><span class="rd-x"></span>'
-                  + ('<span class="rd-bar"><i></i><i></i><i></i></span>' if t == "web" else "")
+    pre = "" if lang == "cs" else f"/{lang}"
+    ims = "".join(f'<a class="rd-blk rd-im i{k} dv-{t}" style="--k:{k}" data-spec="{b}" href="{"/" + u if u.startswith("ukazky") else pre + "/" + u}/" aria-label="{esc(n)}"><span class="rd-x" aria-hidden="true"></span>'
+                  + ('<span class="rd-bar" aria-hidden="true"><i></i><i></i><i></i></span>' if t == "web" else "")
                   + f'<span class="rd-im-m" style="aspect-ratio:{r}">{pic(d, "", sizes="(max-width: 760px) 40vw, 24vw")}</span>'
-                  + ('<span class="rd-stand"></span>' if t == "mon" else "") + '</figure>' for k, (d, t, b, r) in enumerate(BUILD_IMGS))
+                  + ('<span class="rd-stand" aria-hidden="true"></span>' if t == "mon" else "") + '</a>' for k, (d, t, b, r, u, n) in enumerate(BUILD_IMGS))
     cols = "".join(f'<i style="--k:{k}"></i>' for k in range(12))
     steps = "".join(f'<li data-n="{k + 1:02d}" data-l="{esc(s)}"></li>' for k, s in enumerate(rd("steps", lang)))
     return (f'<section class="rd-b" data-build data-replay="{esc(rd('replay', lang))}" aria-labelledby="rd-h1"><div class="rd-b-stick"><div class="rd-sheet">'
             f'<div class="rd-grid" aria-hidden="true">{cols}</div>'
-            f'<div class="rd-comp"><div class="rd-txt">{txt}</div><div class="rd-imgs rd-dev" aria-hidden="true">{ims}</div></div>'
+            f'<div class="rd-comp"><div class="rd-txt">{txt}</div><div class="rd-imgs rd-dev">{ims}</div></div>'
             f'<ol class="rd-steps" aria-hidden="true">{steps}</ol></div></div></section>')
 
 def showcase(lang):
