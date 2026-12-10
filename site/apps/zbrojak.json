@@ -1,0 +1,18 @@
+{
+ "status": "dev",
+ "description": {
+  "cs": [
+   "Zbrojáček vás připraví na teoretickou část zkoušky odborné způsobilosti k zbrojnímu oprávnění. Obsahuje všech 837 otázek z veřejného souboru testových otázek Ministerstva vnitra ČR (stav 15. 12. 2025) – beze změn, včetně obrázků a správných odpovědí.",
+   "Učení po okruzích s okamžitou zpětnou vazbou, chytré opakování, kartičky a zkušební testy s vyhodnocením. Funguje offline, bez účtu a bez reklam. Zbrojáček není oficiální aplikace Ministerstva vnitra ani Policie ČR."
+  ]
+ },
+ "features": {
+  "cs": [
+   "Všech 837 otázek z 5 okruhů, lekce po 20 otázkách",
+   "Chytré opakování, kartičky, chybné a označené otázky",
+   "Zkušební test 15–100 otázek s časovým limitem a vyhodnocením",
+   "Přehled úspěšnosti po okruzích a ukazatel připravenosti",
+   "Hledání v otázkách, synchronizace přes soukromý iCloud"
+  ]
+ }
+}

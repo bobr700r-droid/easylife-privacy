@@ -28,42 +28,48 @@
  },
  "features": {
   "cs": [
-   "Obrázek z Fotek, Souborů, schránky nebo z 24 předloh",
+   "Obrázek z Fotek, Souborů, schránky nebo z 12 předloh",
+   "Prosvětlovací deska: obkreslování bez kamery přímo z displeje",
    "Průhlednost, mřížka, zrcadlení, černobíle, kresba a obrysy",
    "Kalibrace na A6–A3 a plátna ve skutečné velikosti",
    "Režim AR: obrázek „přilepený“ na stole",
    "Svítilna, zámek obrazovky a galerie oblíbených"
   ],
   "en": [
-   "Pictures from Photos, Files, the clipboard or 24 templates",
+   "Pictures from Photos, Files, the clipboard or 12 templates",
+   "Light box: trace straight from the screen, no camera needed",
    "Opacity, grid, mirroring, black & white, sketch and outlines",
    "Real-size calibration for A6–A3 paper and canvases",
    "AR mode: the picture “stuck” to the table",
    "Torch, screen lock and a gallery of favourites"
   ],
   "sk": [
-   "Obrázok z Fotiek, Súborov, schránky alebo z 24 predlôh",
+   "Obrázok z Fotiek, Súborov, schránky alebo z 12 predlôh",
+   "Presvetľovacia doska: obkresľovanie bez kamery priamo z displeja",
    "Priehľadnosť, mriežka, zrkadlenie, čiernobielo, kresba a obrysy",
    "Kalibrácia na A6–A3 a plátna v skutočnej veľkosti",
    "Režim AR: obrázok „prilepený“ na stole",
    "Baterka, zámok obrazovky a galéria obľúbených"
   ],
   "de": [
-   "Bilder aus Fotos, Dateien, der Zwischenablage oder 24 Vorlagen",
+   "Bilder aus Fotos, Dateien, der Zwischenablage oder 12 Vorlagen",
+   "Leuchttisch: direkt vom Display abpausen, ohne Kamera",
    "Transparenz, Raster, Spiegeln, Schwarzweiß, Skizze und Konturen",
    "Kalibrierung in Originalgröße für A6–A3 und Leinwände",
    "AR-Modus: das Bild „klebt“ auf dem Tisch",
    "Taschenlampe, Bildschirmsperre und Favoriten-Galerie"
   ],
   "es": [
-   "Imágenes de Fotos, Archivos, el portapapeles o 24 plantillas",
+   "Imágenes de Fotos, Archivos, el portapapeles o 12 plantillas",
+   "Caja de luz: calca directamente desde la pantalla, sin cámara",
    "Transparencia, cuadrícula, espejo, blanco y negro, boceto y contornos",
    "Calibración a tamaño real para A6–A3 y lienzos",
    "Modo AR: la imagen «pegada» a la mesa",
    "Linterna, bloqueo de pantalla y galería de favoritos"
   ],
   "pl": [
-   "Obrazki ze Zdjęć, Plików, schowka lub 24 wzorów",
+   "Obrazki ze Zdjęć, Plików, schowka lub z 12 wzorów",
+   "Podświetlany stolik: odrysowuj prosto z ekranu, bez aparatu",
    "Przezroczystość, siatka, lustro, czarno-białe, szkic i kontury",
    "Kalibracja w rzeczywistym rozmiarze dla A6–A3 i płócien",
    "Tryb AR: obrazek „przyklejony” do stołu",
