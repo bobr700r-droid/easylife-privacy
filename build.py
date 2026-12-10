@@ -1569,6 +1569,22 @@ APPS = [
        ("Tahák smažeš přímo v aplikaci (smaže se i z iCloudu). Smazáním aplikace zmizí data ze zařízení; data v iCloudu odstraníš v Nastavení iPhonu → [tvé jméno] → iCloud → Spravovat úložiště → Tahák.",
         "Delete a note right in the app (it is removed from iCloud too). Deleting the app removes data from the device; remove iCloud data in iPhone Settings → [your name] → iCloud → Manage Storage → Tahák.")),
     ]),
+  dict(slug="zbrojak", name="Zbrojáček", mark="◎", color="#3f6b3a",
+    tagline=("Příprava na teoretickou část zkoušky odborné způsobilosti (zbrojní oprávnění) z veřejného souboru otázek MV ČR.",
+             "Preparation for the theory part of the Czech firearms licence exam, based on the public question set of the Czech Ministry of the Interior."),
+    summary=("Zbrojáček nemá server, účty, reklamy ani analytiku a nesbírá žádné osobní údaje. Otázky jsou přímo v aplikaci a fungují offline. Nic neprodáváme a k tvým datům nemáme přístup.",
+             "Zbrojáček has no server, no accounts, ads or analytics and collects no personal data. The questions are built into the app and work offline. We sell nothing and have no access to your data."),
+    sections=[
+      (("Co aplikace ukládá", "What the app stores"),
+       ("Pokrok v učení: zodpovězené a označené otázky, výsledky zkušebních testů a nastavení (vzhled, cíl úspěšnosti, míchání odpovědí). Jen v zařízení; smazáním aplikace nebo tlačítkem Smazat veškerý pokrok se smaže.",
+        "Learning progress: answered and starred questions, practice test results and settings (appearance, target score, answer shuffling). Only on your device; deleted with the app or with Delete all progress.")),
+      (("iCloud", "iCloud"),
+       ("Když v Nastavení zapneš synchronizaci, pokrok se přenáší mezi tvými zařízeními přes tvůj soukromý iCloud (Apple CloudKit, kontejner iCloud.cz.ochrana.zbrojak). My k němu přístup nemáme. Data v iCloudu odstraníš v Nastavení iPhonu → [tvé jméno] → iCloud → Spravovat úložiště → Zbrojáček.",
+        "If you turn on sync in Settings, progress is transferred between your devices via your private iCloud (Apple CloudKit, container iCloud.cz.ochrana.zbrojak). We have no access to it. Remove iCloud data in iPhone Settings → [your name] → iCloud → Manage Storage → Zbrojáček.")),
+      (("Původ otázek", "Source of the questions"),
+       ("Otázky, odpovědi a obrázky jsou převzaté beze změn z veřejně dostupného souboru testových otázek Ministerstva vnitra ČR. Zbrojáček není oficiální aplikace Ministerstva vnitra ani Policie ČR a není s nimi nijak spojen.",
+        "Questions, answers and pictures are taken unchanged from the publicly available question set of the Czech Ministry of the Interior. Zbrojáček is not an official app of the Ministry of the Interior or the Police of the Czech Republic and is not affiliated with them.")),
+    ]),
 ]
 
 EXTERNAL = []
