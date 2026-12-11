@@ -607,18 +607,13 @@ footer p a{white-space:nowrap}
 @media (max-width:420px){.ra-picks{grid-template-columns:1fr}}
 
 /* kdo za tím je (11. 12. 2026) */
-.rd-who-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
-.rd-who-f{margin:0;position:sticky;top:96px}
-.rd-who-f img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;filter:grayscale(.15)}
-.rd-who-f figcaption{margin-top:10px;font:600 .78rem/1.3 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rd-who-g{max-width:860px}
 .rd-who-t>p{max-width:62ch;font-size:1.08rem;line-height:1.6}
 .rd-who-p{list-style:none;margin:28px 0 8px;padding:0;border-top:1px solid var(--rule)}
 .rd-who-p li{border-bottom:1px solid var(--rule)}
 .rd-who-p a{display:grid;grid-template-columns:minmax(150px,2fr) 5fr;gap:6px 24px;padding:16px 0;color:inherit;text-decoration:none;transition:padding .25s cubic-bezier(.2,.8,.2,1)}
 .rd-who-p a:hover{padding-left:10px}.rd-who-p a:active{opacity:.7}
 .rd-who-p b{font:800 1.15rem/1.2 var(--disp);letter-spacing:-.01em}.rd-who-p span{color:var(--mute);line-height:1.5}
-@media (max-width:760px){.rd-who-g{grid-template-columns:1fr}.rd-who-f{position:static;max-width:320px}.rd-who-p a{grid-template-columns:1fr}}
-.ra-who{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-size:.95rem;color:color-mix(in srgb,var(--paper) 78%,transparent)}
-.ra-who img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+@media (max-width:760px){.rd-who-g{grid-template-columns:1fr}.ra-who{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-size:.95rem;color:color-mix(in srgb,var(--paper) 78%,transparent)}
 .ra-who a{color:var(--paper);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--paper) 40%,transparent)}
 .ra-who a:hover{border-color:var(--paper)}

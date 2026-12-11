@@ -703,8 +703,7 @@ def cta_sec(lang="cs", num="", sid=""):
         facts = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{esc(t)}</li>'
                         for t in ("Nabídka do 2 pracovních dnů", "Pevná cena a termín předem", "Osobně v Kutné Hoře a okolí"))
         facts = (f'<ul class="ra-facts">{facts}</ul>'
-                 '<p class="ra-who"><img src="/s/img/lukas-portret-680.webp" alt="" width="44" height="44" loading="lazy" decoding="async">'
-                 '<span>Odpovídá Lukáš Ochrana, <a href="tel:+420776883331">+420 776 883 331</a></span></p>')
+                 '<p class="ra-who"><span>Odpovídá Lukáš Ochrana, <a href="tel:+420776883331">+420 776 883 331</a></span></p>')
         opts = [("Web", "webdesign"), ("E-shop", "webdesign"), ("Aplikace", "aplikace"), ("Animace", "animace"),
                 ("3D z půdorysu", "3d"), ("Firemní data", "data"), ("Automatizace", "automatizace"), ("Něco jiného", "")]
         picks = "".join(f'<a class="ra-pick" style="--k:{k}" href="{ask_url(lang, sl)}">{esc(n)}{AR}</a>' for k, (n, sl) in enumerate(opts))
@@ -732,9 +731,6 @@ _WHO_PROJ = [("motobaterie.cz", "https://motobaterie.cz/", "Vlastní e-shop s au
              ("luksafoto.cz", "https://luksafoto.cz/", "Můj web svatebního fotografa. Fotky jsou hlavní, na Googlu 5,0 ze 75 recenzí."),
              ("fotodesk.cz", "https://fotodesk.cz/", "Systém pro fotografy: zakázky, galerie, smlouvy, faktury a web na jednom místě.")]
 WHO = ('<section class="x-sec rd-who" id="kdo"><div class="wrap rd-who-g">'
-       '<figure class="rd-who-f rv"><picture><source type="image/avif" srcset="/s/img/lukas-portret-680.avif">'
-       '<img src="/s/img/lukas-portret-680.webp" alt="Lukáš Ochrana" width="680" height="680" loading="lazy" decoding="async"></picture>'
-       '<figcaption>Lukáš Ochrana, Kutná Hora</figcaption></figure>'
        '<div class="rd-who-t">' + head("Kdo za tím je", "Za EasyForLife stojí jeden člověk.") +
        '<p>Jsem Lukáš Ochrana. Podnikám pod svým jménem od roku 2009, většinu té doby v obchodě s auty a autodíly. Od roku 2022 fotím svatby jako luksafoto.cz.</p>'
        '<p>Weby a aplikace přišly samy: štvalo mě dělat pořád dokola stejnou práci ručně. Objednávky, faktury, e-maily a reporty jsem nechal běžet samy. Pod značkou EasyForLife teď totéž stavím pro další firmy. Na poptávku odpovídám já, ne obchodník.</p>'
