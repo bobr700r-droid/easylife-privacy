@@ -883,6 +883,7 @@ def head_script(lang, targets=None):
           "try{var _t=localStorage.getItem('theme');if(_t==='light'||_t==='dark')document.documentElement.setAttribute('data-theme',_t)}catch(e){}")
     if lang == "cs" and targets:
         js += ("(function(){var M=" + json.dumps(targets) + ",s;"
+               "if(/bot|crawl|spider|slurp|google|bing|seznam|lighthouse|yandex|duckduck|facebookexternalhit/i.test(navigator.userAgent))return;"
                "try{s=localStorage.getItem('lang')}catch(e){}"
                "if(!s){var n=navigator.languages||[navigator.language||'cs'];s='en';"
                "for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(M[c]){s=c;break}}}"

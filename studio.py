@@ -96,7 +96,9 @@ def ld(*objs):
 ORG = {"@type": "Organization", "@id": CZ + "/#org", "name": "EasyForLife", "url": CZ + "/", "logo": CZ + "/apple-touch-icon.png", "email": MAIL,
        "founder": {"@type": "Person", "name": "Lukáš Ochrana"},
        "address": {"@type": "PostalAddress", "streetAddress": "Rápošov 9", "postalCode": "284 01", "addressLocality": "Kutná Hora", "addressCountry": "CZ"},
-       "areaServed": "CZ", "knowsLanguage": LANGS}
+       "areaServed": [{"@type": "City", "name": n} for n in ("Kutná Hora", "Kolín", "Čáslav", "Uhlířské Janovice", "Zruč nad Sázavou")]
+                     + [{"@type": "AdministrativeArea", "name": "Středočeský kraj"}, {"@type": "Country", "name": "Česko"}],
+       "sameAs": ["https://www.facebook.com/profile.php?id=61597373541650"], "knowsLanguage": LANGS}
 
 def crumbs(*items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

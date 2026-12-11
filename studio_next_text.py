@@ -125,9 +125,9 @@ H = {
     "nav_dl": ["Ke stažení", "Download", "Na stiahnutie", "Download", "Descargas", "Do pobrania"],
     "cta": ["Poptávka", "Get in touch", "Dopyt", "Anfrage", "Contacto", "Zapytanie"],
     "cta_long": ["Napsat poptávku", "Tell us about your project", "Napísať dopyt", "Anfrage senden", "Cuéntanos tu proyecto", "Napisz zapytanie"],
-    "title": ["EasyForLife – weby, e-shopy, aplikace a animace", "EasyForLife – websites, apps and animation", "EasyForLife – weby, e-shopy, aplikácie a animácie",
+    "title": ["Tvorba webových stránek, e-shopů a aplikací Kutná Hora – EasyForLife", "EasyForLife – websites, apps and animation", "EasyForLife – weby, e-shopy, aplikácie a animácie",
               "EasyForLife – Websites, Shops, Apps und Animation", "EasyForLife – webs, tiendas, apps y animación", "EasyForLife – strony, sklepy, aplikacje i animacje"],
-    "desc": ["Malé studio z Kutné Hory: weby, e-shopy, aplikace pro iPhone, Mac i Android, animace, 3D z půdorysu, firemní přehledy a automatizace. Cena a termín předem.",
+    "desc": ["Tvorba webových stránek, e-shopů a aplikací v Kutné Hoře a okolí. Malé studio Lukáše Ochrany: weby, e-shopy, appky pro iPhone i Android, animace a firemní přehledy. Pevná cena a termín předem.",
              "A small studio from Kutná Hora, Czechia: websites, shops, apps for iPhone, Mac and Android, animation, 3D floor plans, dashboards and automation. Plus our own apps.",
              "Malé štúdio z Kutnej Hory: weby, e-shopy, aplikácie pre iPhone, Mac aj Android, animácie, 3D z pôdorysu, firemné prehľady a automatizácia.",
              "Ein kleines Studio aus Kutná Hora: Websites, Shops, Apps für iPhone, Mac und Android, Animation, 3D aus Grundrissen, Dashboards und Automatisierung.",
@@ -191,8 +191,10 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
 
 # ---------- stránky ----------
 PAGES = [
-    dict(id="webdesign", slug="webdesign", name="Weby a e-shopy", title="Tvorba webů a e-shopů – EasyForLife",
+    dict(id="webdesign", slug="webdesign", name="Weby a e-shopy", title="Tvorba webových stránek a e-shopů na míru – EasyForLife Kutná Hora",
          desc="Weby a e-shopy s vlastní grafikou. Web z krabice od 3 990 Kč, prezentace od 7 900 Kč, firemní web od 14 900 Kč, vlastní e-shop na míru od 39 000 Kč. Pevná cena a termín předem."),
+    dict(id="kutnahora", slug="tvorba-webu-kutna-hora", name="Tvorba webů Kutná Hora", title="Tvorba webových stránek Kutná Hora, Kolín a Čáslav – EasyForLife",
+         desc="Webové stránky a e-shopy pro firmy a živnostníky z Kutné Hory a okolí. Osobní schůzka, vlastní grafika, rychlý web, péče o Google. Web od 3 990 Kč, pevná cena předem."),
     dict(id="aplikace", slug="aplikace", name="Aplikace", title="Vývoj aplikací pro iPhone, iPad, Mac a Android – EasyForLife",
          desc="Aplikace pro iPhone, iPad, Mac a Android. První verze (MVP) od 19 900 Kč, plnohodnotná aplikace od 49 000 Kč. Ukázky z našich vlastních aplikací."),
     dict(id="animace", slug="animace", name="Animace", title="Animace loga a vysvětlující videa – EasyForLife",

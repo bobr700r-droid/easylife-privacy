@@ -341,6 +341,39 @@ def p_service(site, s):
               "provider": ORG, "areaServed": "CZ", "offers": offers}
     return body, [schema, faq_ld(qa)]
 
+def p_kutnahora(site, s):
+    """Místní stránka pro hledání „tvorba webových stránek Kutná Hora“ (11. 12. 2026)."""
+    feats = [("Osobně, ne přes call centrum", "Sídlíme v Kutné Hoře. Na schůzku přijedeme k vám do firmy nebo se potkáme ve městě, v Kolíně či Čáslavi."),
+             ("Grafika na míru", "Žádná šablona z katalogu. Web kreslíme pro vaši značku, s animacemi a fotkami, které dávají smysl."),
+             ("Rychlý a vidět v Googlu", "Rychlé načítání na mobilu, správné titulky a popisy, mapa, strukturovaná data a napojení na Profil firmy na Googlu a Firmy.cz."),
+             ("Pevná cena předem", f"Web z krabice od {X.PRICES['webdesign'][0]['price']}, firemní web i e-shop s cenou a termínem v nabídce do dvou pracovních dnů."),
+             ("Úpravy zvládnete sami", "Novinky, ceník nebo fotky upravíte bez programátora. Když nebudete mít čas, uděláme to za vás."),
+             ("Hosting a péče", "Web běží na našem serveru v Česku. Zálohy, zabezpečení a aktualizace hlídáme my.")]
+    dl = "".join(f'<div class="rv"><dt>{esc(t)}</dt><dd>{esc(p)}</dd></div>' for t, p in feats)
+    refs = [("motobaterie.cz", "https://motobaterie.cz/", "E-shop s bateriemi pro motorky: vlastní řešení, import dodavatelů, hlídání cen."),
+            ("motokoutek.cz", "https://motokoutek.cz/", "E-shop s díly: výběr značka → objem → rok → model."),
+            ("luksafoto.cz", "https://luksafoto.cz/", "Web fotografa Lukáše Ochrany s portfoliem svateb, portrétů a firemních fotek.")]
+    rl = "".join(f'<div class="rv"><dt><a class="x-link" href="{u}" rel="noopener">{esc(n)}</a></dt><dd>{esc(t)}</dd></div>' for n, u, t in refs)
+    area = "Kutná Hora, Kolín, Čáslav, Uhlířské Janovice, Zruč nad Sázavou, Sedlec, Malín, Nové Dvory, Zbraslavice a další obce Kutnohorska a Kolínska"
+    qa = [("Děláte weby jen pro Kutnou Horu?", "Ne, pracujeme pro celé Česko. Pro firmy z Kutné Hory, Kolína a Čáslavi ale rádi přijedeme osobně."),
+          ("Kolik stojí webová stránka?", f"Web z krabice pro řemeslníky a živnostníky od {X.PRICES['webdesign'][0]['price']}. Firemní web a e-shop podle rozsahu, vždy s pevnou cenou předem. Podrobnosti najdete v ceníku."),
+          ("Jak dlouho tvorba webu trvá?", "Web z krabice obvykle do týdne od dodání podkladů, firemní web několik týdnů. Přesný termín je v nabídce."),
+          ("Pomůžete i s Googlem a Mapami?", "Ano. Nastavíme Profil firmy na Googlu, zápis na Firmy.cz a web připravíme tak, aby ho vyhledávače dobře četly.")]
+    body = (top("Kutná Hora a okolí", "Tvorba webových stránek v Kutné Hoře", "Webové stránky a e-shopy pro firmy, řemeslníky a živnostníky z Kutné Hory, Kolína a Čáslavi. Vlastní grafika, rychlý web a pevná cena předem.", "webdesign")
+            + f'<section class="x-sec"><div class="wrap x-split">{head("Proč my", "Web od souseda z Kutné Hory")}<dl class="x-dl">{dl}</dl></div></section>'
+            + f'<section class="x-sec x-alt" id="ukazky"><div class="wrap">{head("Ukázky", "Vzorové weby", "Každý vzorový web má jinou grafiku. Podobně postavíme i ten váš.")}{demos("grid", True)}'
+            + f'<p class="x-more"><a class="x-link" href="/ukazky/">Všechny ukázky {AR}</a></p></div></section>'
+            + f'<section class="x-sec"><div class="wrap x-split">{head("Reference", "Naše weby a e-shopy v provozu")}<dl class="x-dl">{rl}</dl></div></section>'
+            + f'<section class="x-sec x-alt"><div class="wrap">{head("Weby z krabice", "Hotové weby pro váš obor", "Instalatér, elektrikář, kadeřnictví, truhlář… Vzorový web naplníme vaším názvem, texty a fotkami.")}{K.tiles()}'
+            + f'<p class="x-more"><a class="x-link" href="/pro/">Všechny obory {AR}</a></p></div></section>'
+            + f'<section class="x-sec" id="cenik"><div class="wrap">{head("Ceník", "Kolik to stojí", f"Ceny jsou spodní hranice balíčků. Přesnou pevnou cenu dostanete v nabídce. {X.VAT}")}'
+            + packages(["webdesign", "eshop"], "webdesign") + '<p class="x-more"><a class="x-link" href="/webdesign/">Vše o tvorbě webů a e-shopů</a></p></div></section>'
+            + f'<section class="x-sec x-alt"><div class="wrap">{head("Kde působíme", "Kutnohorsko, Kolínsko a celé Česko", area + ".")}</div></section>'
+            + faq(qa) + band("webdesign"))
+    schema = {"@context": "https://schema.org", "@type": "Service", "name": "Tvorba webových stránek Kutná Hora", "serviceType": "Tvorba webových stránek",
+              "description": s["desc"], "url": f'{CZ}/{s["slug"]}/', "provider": ORG, "areaServed": ORG["areaServed"]}
+    return body, [schema, faq_ld(qa)]
+
 CAT_OF = {"webdesign": "weby", "aplikace": "aplikace", "animace": "animace", "3d": "3d", "data": "data", "automatizace": "automatizace"}
 CATS = [  # id kotvy, služba, krátký název, nadpis, popis
     ("weby", "webdesign", "Weby a e-shopy", "Každý web jinak. Žádná šablona.",
@@ -525,7 +558,7 @@ def tool_css(names):
         return ""
     return "".join(f'<link rel="stylesheet" href="/s/{n}.css?v={_v(S.SRC / (n + ".css"))}">' for n in ["tools", *names])
 
-PAGES = {"ukazky": p_ukazky, "cenik": p_cenik, "appky": p_appky, "poptavka": p_poptavka, "testovani": p_testovani}
+PAGES = {"kutnahora": p_kutnahora, "ukazky": p_ukazky, "cenik": p_cenik, "appky": p_appky, "poptavka": p_poptavka, "testovani": p_testovani}
 
 def write_pages(site, lang, root, pre, page):
     if lang != "cs":  # katalog appek na vlastní stránce /<jazyk>/apps/
@@ -544,7 +577,7 @@ def write_pages(site, lang, root, pre, page):
         schema.append(crumbs((s["name"], f'/{s["slug"]}/')))
         c = next((x["c"] for x in X.SERVICES if x["id"] == s["id"]), "#e4572e")
         doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"],
-                   head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])) + (f'<link rel="stylesheet" href="/s/pro.css?v={_v(SRC / "pro.css")}">' if s["id"] == "webdesign" else ""))
+                   head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])) + (f'<link rel="stylesheet" href="/s/pro.css?v={_v(SRC / "pro.css")}">' if s["id"] in ("webdesign", "kutnahora") else ""))
         site.write(f'{s["slug"]}/index.html', doc, root)
         out.append((lang, s["slug"], ["cs"]))
     out += K.write(site, root, page, sys.modules[__name__], AR, ld, crumbs, CZ, ORG, _v(SRC / "vw.css"))  # /pro/, /vas-web/, šablony /v/
@@ -713,7 +746,7 @@ def home(site, lang, rest, page):
     cta = cta_sec(lang, "05 / " if cs else "")
     body = (f'<div class="studio nx rd-home">' + build_hero(T, lang)
             + f'<section class="x-sec rd-svc" id="sluzby"><div class="wrap">{head(("01 / " + esc(T("nav")) + " a ceny") if cs else esc(T("nav")), esc(T("svc_h")), f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} {X.VAT}" if cs else "")}<ol class="x-idx">{rows}</ol>'
-            + (f'<p class="x-more pro-home"><a class="x-link" href="/pro/">Hotové weby pro řemeslníky a živnostníky {AR}</a></p>' if cs else "")
+            + (f'<p class="x-more pro-home"><a class="x-link" href="/pro/">Hotové weby pro řemeslníky a živnostníky {AR}</a> <a class="x-link" href="/tvorba-webu-kutna-hora/">Tvorba webů v Kutné Hoře a okolí {AR}</a></p>' if cs else "")
             + (f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p>' if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
             + gallery
             + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + f'<div class="studio nx">{apps}</div>'
