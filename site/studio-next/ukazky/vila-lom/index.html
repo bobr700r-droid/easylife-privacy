@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Vila Lom – vzorový web | EasyForLife</title>
+<title>Vila Lom&nbsp;– vzorový web | EasyForLife</title>
 <meta name="description" content="Smyšlená Vila Lom – pět apartmánů a sauna v bývalém pískovcovém lomu v Českém ráji – ukázka webu od EasyForLife.">
-<meta name="theme-color" content="#ECE5D8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ECE5D8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1c19" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/ukazky/vila-lom/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/ukazky/vila-lom/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/vila-lom/img/lom-800.avif" as="image" type="image/avif" imagesrcset="/ukazky/vila-lom/img/lom-800.avif 800w, /ukazky/vila-lom/img/lom-1800.avif 1800w" imagesizes="100vw" fetchpriority="high">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/ukazky/vila-lom/style.css?v=2">
+<link rel="stylesheet" href="/ukazky/vila-lom/style.css?v=4">
 <script src="/ukazky/_lib/gsap.min.js" defer></script>
 <script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
 <script src="/ukazky/_lib/lenis.min.js" defer></script>
 <script src="/ukazky/_lib/motion.js" defer></script>
-<script src="/ukazky/vila-lom/app.js?v=2" defer></script>
+<script src="/ukazky/vila-lom/app.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -41,19 +43,19 @@
         <li><a href="#sauna" data-img="2"><i>03</i>Sauna</a></li>
         <li><a href="#snidane" data-img="3"><i>04</i>Snídaně</a></li>
         <li><a href="#rezervace" data-img="4"><i>05</i>Rezervace</a></li>
-        <li><a href="#cesta" data-img="5"><i>06</i>Cesta k nám</a></li>
+        <li><a href="#cesta" data-img="5"><i>06</i>Cesta k&nbsp;nám</a></li>
         <li><a href="#kontakt" data-img="0"><i>07</i>Kontakt</a></li>
       </ol>
     </nav>
     <div class="menu__photo" aria-hidden="true">
-      <img src="/ukazky/vila-lom/img/stezka-700.webp" alt="" width="700" height="1050" loading="lazy" class="is-on">
-      <img src="/ukazky/vila-lom/img/interier-700.webp" alt="" width="700" height="933" loading="lazy">
-      <img src="/ukazky/vila-lom/img/sauna-800.webp" alt="" width="800" height="533" loading="lazy">
-      <img src="/ukazky/vila-lom/img/snidane-800.webp" alt="" width="800" height="533" loading="lazy">
-      <img src="/ukazky/vila-lom/img/lom-800.webp" alt="" width="800" height="500" loading="lazy">
-      <img src="/ukazky/vila-lom/img/mlha-800.webp" alt="" width="800" height="450" loading="lazy">
+      <picture><source type="image/avif" srcset="/ukazky/vila-lom/img/stezka-700.avif"><img src="/ukazky/vila-lom/img/stezka-700.webp" alt="" width="700" height="1050" loading="lazy" class="is-on"></picture>
+      <picture><source type="image/avif" srcset="/ukazky/vila-lom/img/interier-700.avif"><img src="/ukazky/vila-lom/img/interier-700.webp" alt="" width="700" height="933" loading="lazy"></picture>
+      <picture><source type="image/avif" srcset="/ukazky/vila-lom/img/sauna-800.avif"><img src="/ukazky/vila-lom/img/sauna-800.webp" alt="" width="800" height="533" loading="lazy"></picture>
+      <picture><source type="image/avif" srcset="/ukazky/vila-lom/img/snidane-800.avif"><img src="/ukazky/vila-lom/img/snidane-800.webp" alt="" width="800" height="533" loading="lazy"></picture>
+      <picture><source type="image/avif" srcset="/ukazky/vila-lom/img/lom-800.avif"><img src="/ukazky/vila-lom/img/lom-800.webp" alt="" width="800" height="500" loading="lazy"></picture>
+      <picture><source type="image/avif" srcset="/ukazky/vila-lom/img/mlha-800.avif"><img src="/ukazky/vila-lom/img/mlha-800.webp" alt="" width="800" height="450" loading="lazy"></picture>
     </div>
-    <p class="menu__foot">Pod Lomem 14 · Rovensko pod Troskami<br><a href="tel:+420481622014">+420 481 622 014</a></p>
+    <p class="menu__foot">Pod Lomem&nbsp;14 · Rovensko pod Troskami<br><a href="tel:+420481622014">+420&nbsp;481&nbsp;622&nbsp;014</a></p>
     <button class="menu__close" type="button" id="menuClose">Zavřít</button>
   </div>
 </div>
@@ -73,23 +75,23 @@
       <canvas class="hero-gl" width="2" height="2" aria-hidden="true"></canvas>
     </div>
     <div class="intro__over wrap">
-      <p class="idx"><i>00</i> Lom Hlubočky, Český ráj · 342 m n. m.</p>
+      <p class="idx"><i>00</i> Lom Hlubočky, Český ráj · 342&nbsp;m n. m.</p>
       <h1 id="h-intro" class="lines">
         <span><span>Kámen se tu</span></span>
         <span><span>lámal devadesát</span></span>
         <span class="ind"><span>let. Teď tu</span></span>
         <span class="ind2"><span>odpočívá.</span></span>
       </h1>
-        <p class="intro__book"><a class="btn btn--light" href="#rezervace">Ověřit volný termín</a><span>Noc od 4&nbsp;200&nbsp;Kč · min. 2 noci · Praha 1&nbsp;h&nbsp;10&nbsp;min</span></p>
+        <p class="intro__book"><a class="btn btn--light" href="#rezervace">Ověřit volný termín</a><span>Noc od 4&nbsp;200&nbsp;Kč · min. 2&nbsp;noci · Praha 1&nbsp;h&nbsp;10&nbsp;min</span></p>
       </div>
   </figure>
   <div class="wrap intro__facts">
     <p class="lead">Pět apartmánů a&nbsp;sauna na dně bývalého pískovcového lomu. Stěna vysoká 23&nbsp;metrů drží ticho i&nbsp;vítr.</p>
     <dl class="facts">
       <div><dt>Apartmány</dt><dd>5</dd></div>
-      <div><dt>Noc od</dt><dd>4 200 Kč</dd></div>
-      <div><dt>Pobyt</dt><dd>min. 2 noci</dd></div>
-      <div><dt>Praha</dt><dd>1 h 10 min</dd></div>
+      <div><dt>Noc od</dt><dd>4&nbsp;200&nbsp;Kč</dd></div>
+      <div><dt>Pobyt</dt><dd>min. 2&nbsp;noci</dd></div>
+      <div><dt>Praha</dt><dd>1&nbsp;h 10&nbsp;min</dd></div>
     </dl>
   </div>
 </section>
@@ -108,7 +110,7 @@
     </div>
     <ol class="timeline">
       <li><b>1871</b> první zářez do stěny</li>
-      <li><b>1924</b> lanovka na kvádry, 14 lamačů</li>
+      <li><b>1924</b> lanovka na kvádry, 14&nbsp;lamačů</li>
       <li><b>1962</b> lom uzavřen</li>
       <li><b>2026</b> první hosté</li>
     </ol>
@@ -131,7 +133,7 @@
       <img src="/ukazky/vila-lom/img/mlha-1800.webp" srcset="/ukazky/vila-lom/img/mlha-800.webp 800w, /ukazky/vila-lom/img/mlha-1800.webp 1800w" sizes="100vw" width="1800" height="1012" alt="Skalní hrana nad údolím zahaleným mlhou, smrky na svahu" loading="lazy" decoding="async">
     </picture>
   </div>
-  <figcaption class="bleed__cap">Listopad, 7.40 ráno. Mlha leží v&nbsp;lomu do deseti.</figcaption>
+  <figcaption class="bleed__cap">Listopad, 7.40&nbsp;ráno. Mlha leží v&nbsp;lomu do deseti.</figcaption>
 </figure>
 
 <!-- 02 APARTMÁNY -->
@@ -161,7 +163,7 @@
           <rect x="10" y="10" width="200" height="100"/><line x1="70" y1="10" x2="70" y2="70"/><line x1="10" y1="70" x2="52" y2="70"/>
           <rect class="f" x="150" y="28" width="46" height="62"/><path d="M70 70 a18 18 0 0 1 18 18"/><line x1="100" y1="110" x2="140" y2="110" class="win"/>
         </svg>
-        <dl class="apt__data"><div><dt>Plocha</dt><dd>32 m²</dd></div><div><dt>Hosté</dt><dd>2</dd></div><div><dt>Noc</dt><dd>4 200 Kč</dd></div></dl>
+        <dl class="apt__data"><div><dt>Plocha</dt><dd>32&nbsp;m²</dd></div><div><dt>Hosté</dt><dd>2</dd></div><div><dt>Noc</dt><dd>4&nbsp;200&nbsp;Kč</dd></div></dl>
         <p>Bývalá kovárna. Jedna místnost, výheň přestavěná na kamna, okno přímo na stěnu lomu.</p>
       </li>
       <li class="apt">
@@ -170,7 +172,7 @@
           <rect x="10" y="10" width="200" height="100"/><line x1="120" y1="10" x2="120" y2="80"/><rect class="f" x="140" y="26" width="52" height="60"/>
           <rect x="22" y="22" width="40" height="18" rx="9"/><path d="M120 80 a20 20 0 0 1 20 20"/><line x1="40" y1="110" x2="90" y2="110" class="win"/>
         </svg>
-        <dl class="apt__data"><div><dt>Plocha</dt><dd>38 m²</dd></div><div><dt>Hosté</dt><dd>2</dd></div><div><dt>Noc</dt><dd>5 100 Kč</dd></div></dl>
+        <dl class="apt__data"><div><dt>Plocha</dt><dd>38&nbsp;m²</dd></div><div><dt>Hosté</dt><dd>2</dd></div><div><dt>Noc</dt><dd>5&nbsp;100&nbsp;Kč</dd></div></dl>
         <p>Volně stojící vana pod oknem do kapradí. Severní strana, nejtišší ze všech.</p>
       </li>
       <li class="apt">
@@ -180,7 +182,7 @@
           <rect class="f" x="20" y="30" width="40" height="56"/><rect class="f" x="160" y="24" width="20" height="40"/><rect class="f" x="184" y="24" width="20" height="40"/>
           <circle cx="110" cy="60" r="14"/><line x1="90" y1="10" x2="130" y2="10" class="win"/>
         </svg>
-        <dl class="apt__data"><div><dt>Plocha</dt><dd>54 m²</dd></div><div><dt>Hosté</dt><dd>2 + 2</dd></div><div><dt>Noc</dt><dd>6 400 Kč</dd></div></dl>
+        <dl class="apt__data"><div><dt>Plocha</dt><dd>54&nbsp;m²</dd></div><div><dt>Hosté</dt><dd>2 + 2</dd></div><div><dt>Noc</dt><dd>6&nbsp;400&nbsp;Kč</dd></div></dl>
         <p>Dělnický domek s&nbsp;původní kamennou podlahou. Dvě ložnice, kulatý stůl na dlouhé večeře.</p>
       </li>
       <li class="apt">
@@ -190,7 +192,7 @@
           <rect class="f" x="24" y="18" width="50" height="34"/><rect class="f" x="24" y="68" width="50" height="34"/>
           <rect class="hatch" x="160" y="10" width="50" height="100"/><path d="M210 10 v100" class="rock"/>
         </svg>
-        <dl class="apt__data"><div><dt>Plocha</dt><dd>61 m² + terasa</dd></div><div><dt>Hosté</dt><dd>4</dd></div><div><dt>Noc</dt><dd>7 900 Kč</dd></div></dl>
+        <dl class="apt__data"><div><dt>Plocha</dt><dd>61&nbsp;m² + terasa</dd></div><div><dt>Hosté</dt><dd>4</dd></div><div><dt>Noc</dt><dd>7&nbsp;900&nbsp;Kč</dd></div></dl>
         <p>Terasa se opírá přímo o&nbsp;skálu. V&nbsp;létě v&nbsp;ní drží chlad, v&nbsp;září teplo z&nbsp;odpoledne.</p>
       </li>
       <li class="apt">
@@ -200,7 +202,7 @@
           <rect class="f" x="160" y="16" width="40" height="24"/><rect class="f" x="160" y="51" width="40" height="22"/><rect class="f" x="160" y="84" width="40" height="22"/>
           <path d="M20 96 h60 M20 88 h60 M20 80 h60 M20 72 h60"/><rect x="88" y="40" width="34" height="50"/>
         </svg>
-        <dl class="apt__data"><div><dt>Plocha</dt><dd>86 m²</dd></div><div><dt>Hosté</dt><dd>6</dd></div><div><dt>Noc</dt><dd>9 800 Kč</dd></div></dl>
+        <dl class="apt__data"><div><dt>Plocha</dt><dd>86&nbsp;m²</dd></div><div><dt>Hosté</dt><dd>6</dd></div><div><dt>Noc</dt><dd>9&nbsp;800&nbsp;Kč</dd></div></dl>
         <p>Vážnice, kde se kvádry vážily před odvozem. Galerie pod trámy a&nbsp;stůl z&nbsp;jednoho kusu dubu pro osm.</p>
       </li>
     </ol>
@@ -212,7 +214,7 @@
   <div class="wrap sauna__head">
     <p class="idx"><i>03</i> Sauna</p>
     <h2 id="h-sauna" class="lines">
-      <span><span>90 °C, potom</span></span>
+      <span><span>90&nbsp;°C, potom</span></span>
       <span class="ind"><span>jedenáct kroků</span></span>
       <span class="ind2"><span>do jezírka.</span></span>
     </h2>
@@ -226,12 +228,12 @@
     </div>
   </figure>
   <div class="wrap sauna__cols">
-    <p class="lead">Finská sauna z&nbsp;olšového dřeva, okno do lesa a&nbsp;jezírko napájené pramenem ze stěny. Voda má celý rok mezi 6 a&nbsp;9&nbsp;°C.</p>
+    <p class="lead">Finská sauna z&nbsp;olšového dřeva, okno do lesa a&nbsp;jezírko napájené pramenem ze stěny. Voda má celý rok mezi 6&nbsp;a&nbsp;9&nbsp;°C.</p>
     <ol class="ritual">
       <li><span>16.00–22.00</span> vždy jen jeden apartmán, dvě hodiny denně v&nbsp;ceně</li>
-      <li><span>15 min</span> pára, březové metličky z&nbsp;lomu</li>
-      <li><span>40 s</span> jezírko, žebřík z&nbsp;modřínu</li>
-      <li><span>20 min</span> deka a&nbsp;čaj z&nbsp;lesních jahod na lavici pod stěnou</li>
+      <li><span>15&nbsp;min</span> pára, březové metličky z&nbsp;lomu</li>
+      <li><span>40&nbsp;s</span> jezírko, žebřík z&nbsp;modřínu</li>
+      <li><span>20&nbsp;min</span> deka a&nbsp;čaj z&nbsp;lesních jahod na lavici pod stěnou</li>
     </ol>
   </div>
 </section>
@@ -259,7 +261,7 @@
       <li><span>Med lesní</span><span>včelař Kříž, Troskovice</span></li>
       <li><span>Jablka, mošt</span><span>sad pod Kozákovem</span></li>
     </ul>
-    <p class="small">8.00–10.30 · 340 Kč za osobu · objednáte do 20.00 předchozího dne</p>
+    <p class="small">8.00–10.30 · 340&nbsp;Kč za osobu · objednáte do 20.00&nbsp;předchozího dne</p>
   </div>
 </section>
 
@@ -282,11 +284,11 @@
       </fieldset>
       <fieldset class="book__apts">
         <legend>Apartmán</legend>
-        <label><input type="radio" name="apt" value="kvadr" data-price="4200" data-cap="2" checked><span>Kvádr</span><em>4 200 Kč</em></label>
-        <label><input type="radio" name="apt" value="mechova" data-price="5100" data-cap="2"><span>Mechová</span><em>5 100 Kč</em></label>
-        <label><input type="radio" name="apt" value="lamacska" data-price="6400" data-cap="4"><span>Lamačská</span><em>6 400 Kč</em></label>
-        <label><input type="radio" name="apt" value="podstenou" data-price="7900" data-cap="4"><span>Pod stěnou</span><em>7 900 Kč</em></label>
-        <label><input type="radio" name="apt" value="vaha" data-price="9800" data-cap="6"><span>Stará váha</span><em>9 800 Kč</em></label>
+        <label><input type="radio" name="apt" value="kvadr" data-price="4200" data-cap="2" checked><span>Kvádr</span><em>4&nbsp;200&nbsp;Kč</em></label>
+        <label><input type="radio" name="apt" value="mechova" data-price="5100" data-cap="2"><span>Mechová</span><em>5&nbsp;100&nbsp;Kč</em></label>
+        <label><input type="radio" name="apt" value="lamacska" data-price="6400" data-cap="4"><span>Lamačská</span><em>6&nbsp;400&nbsp;Kč</em></label>
+        <label><input type="radio" name="apt" value="podstenou" data-price="7900" data-cap="4"><span>Pod stěnou</span><em>7&nbsp;900&nbsp;Kč</em></label>
+        <label><input type="radio" name="apt" value="vaha" data-price="9800" data-cap="6"><span>Stará váha</span><em>9&nbsp;800&nbsp;Kč</em></label>
       </fieldset>
       <fieldset class="book__more">
         <legend>Hosté</legend>
@@ -296,14 +298,14 @@
           <button type="button" id="gPlus" aria-label="Přidat hosta">+</button>
           <span class="stepper__cap" id="gCap">max. 2</span>
         </div>
-        <label class="check"><input type="checkbox" id="fBreak" checked> Snídaně ke dveřím (340 Kč / os. / den)</label>
+        <label class="check"><input type="checkbox" id="fBreak" checked> Snídaně ke dveřím (340&nbsp;Kč / os. / den)</label>
       </fieldset>
       <div class="sum" aria-live="polite">
         <dl>
-          <div><dt id="sNightsLbl">2 noci × 4 200 Kč</dt><dd id="sStay">8 400 Kč</dd></div>
-          <div><dt id="sBreakLbl">Snídaně</dt><dd id="sBreak">1 360 Kč</dd></div>
-          <div><dt>Poplatek obci 30 Kč / os. / noc</dt><dd id="sFee">120 Kč</dd></div>
-          <div class="sum__total"><dt>Celkem</dt><dd id="sTotal">9 880 Kč</dd></div>
+          <div><dt id="sNightsLbl">2&nbsp;noci × 4&nbsp;200&nbsp;Kč</dt><dd id="sStay">8&nbsp;400&nbsp;Kč</dd></div>
+          <div><dt id="sBreakLbl">Snídaně</dt><dd id="sBreak">1&nbsp;360&nbsp;Kč</dd></div>
+          <div><dt>Poplatek obci 30&nbsp;Kč / os. / noc</dt><dd id="sFee">120&nbsp;Kč</dd></div>
+          <div class="sum__total"><dt>Celkem</dt><dd id="sTotal">9&nbsp;880&nbsp;Kč</dd></div>
         </dl>
         <p class="sum__err" id="sErr" role="alert"></p>
         <button type="submit" class="btn">Poslat poptávku</button>
@@ -322,23 +324,23 @@
       <span class="ind"><span>po štěrku.</span></span>
     </h2>
     <dl class="routes">
-      <div><dt>Autem z&nbsp;Prahy</dt><dd>D10 na Turnov, sjezd 71, pak 14&nbsp;km přes Rovensko. Za kapličkou doleva k&nbsp;lomu. 1&nbsp;h 10&nbsp;min.</dd></div>
+      <div><dt>Autem z&nbsp;Prahy</dt><dd>D10&nbsp;na Turnov, sjezd 71, pak 14&nbsp;km přes Rovensko. Za kapličkou doleva k&nbsp;lomu. 1&nbsp;h 10&nbsp;min.</dd></div>
       <div><dt>Vlakem</dt><dd>Do Turnova přímo z&nbsp;Prahy za 1&nbsp;h 35&nbsp;min. Z&nbsp;nádraží vás vyzvedneme, 350&nbsp;Kč.</dd></div>
       <div><dt>Pěšky</dt><dd>Ze Hruboskalska po červené 9&nbsp;km. Batoh vám odvezeme dopředu.</dd></div>
-      <div><dt>GPS</dt><dd>50.5338 N, 15.2794 E</dd></div>
+      <div><dt>GPS</dt><dd>50.5338&nbsp;N, 15.2794&nbsp;E</dd></div>
     </dl>
   </div>
   <figure class="way__map">
     <svg id="contour" viewBox="0 0 600 600" role="img" aria-labelledby="mapT">
-      <title id="mapT">Schematická vrstevnicová mapa: lom leží v údolí jihovýchodně od Turnova, 14 km silnicí přes Rovensko pod Troskami</title>
+      <title id="mapT">Schematická vrstevnicová mapa: lom leží v&nbsp;údolí jihovýchodně od Turnova, 14&nbsp;km silnicí přes Rovensko pod Troskami</title>
       <g id="contourLines"></g>
       <path class="road" d="M40 120 C 140 160, 200 140, 260 210 S 330 330, 352 352"/>
       <circle class="pin" cx="352" cy="352" r="6"/>
       <text x="368" y="348">Vila Lom</text>
-      <text x="40" y="104" class="t-small">Turnov 14 km</text>
+      <text x="40" y="104" class="t-small">Turnov 14&nbsp;km</text>
       <text x="198" y="236" class="t-small">Rovensko</text>
     </svg>
-    <figcaption>Vrstevnice po 5 m · dno lomu 318 m n. m.</figcaption>
+    <figcaption>Vrstevnice po 5&nbsp;m · dno lomu 318&nbsp;m n. m.</figcaption>
   </figure>
 </section>
 
@@ -350,13 +352,13 @@
       <span><span><a href="mailto:pobyt@vilalom.cz">pobyt@vilalom.cz</a></span></span>
     </h2>
     <div class="contact__cols">
-      <p>Vila Lom<br>Pod Lomem 14<br>512 63 Rovensko pod Troskami</p>
-      <p><a href="tel:+420481622014">+420 481 622 014</a><br>Telefon bereme 9.00–18.00.<br>Klára a Ondřej Pešinovi</p>
-      <p>Zavřeno 6.–31. ledna.<br>Stěnu v té době čistíme od ledu.</p>
+      <p>Vila Lom<br>Pod Lomem&nbsp;14<br>512&nbsp;63&nbsp;Rovensko pod Troskami</p>
+      <p><a href="tel:+420481622014">+420&nbsp;481&nbsp;622&nbsp;014</a><br>Telefon bereme 9.00–18.00.<br>Klára a&nbsp;Ondřej Pešinovi</p>
+      <p>Zavřeno 6.–31. ledna.<br>Stěnu v&nbsp;té době čistíme od ledu.</p>
     </div>
   </div>
   <footer class="foot wrap">
-    <span>© 2026 Vila Lom (smyšlená značka)</span>
+    <span>© 2026&nbsp;Vila Lom (smyšlená značka)</span>
     <span>Fotografie: Unsplash · <a href="/ukazky/vila-lom/ZDROJE.txt">zdroje</a></span>
     <a href="#obsah">Nahoru ↑</a>
   </footer>

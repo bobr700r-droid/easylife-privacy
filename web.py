@@ -1976,6 +1976,11 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             routes["hosts"][studio.PREVIEW_HOST] = ["nahled", "cz"]
             studio.ON = False
             studio = live
+        nu = HERE / "site" / "ukazky-nahled"  # nové verze vzorových webů ke schválení: jen na test-web, ostrý /ukazky/ beze změny
+        if nu.is_dir() and any(nu.iterdir()):
+            shutil.copytree(nu, DIST / "nahled" / "ukazky", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.md", ".DS_Store"))
+            (DIST / "nahled" / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+            routes["hosts"][studio.PREVIEW_HOST] = ["nahled", "cz"]
         if EU_LIVE:  # staré adresy jazyků na .cz → .eu
             routes["redirects"] += [{"host": "easyforlife.cz", "prefix": f"/{l}/", "to": EU + prefix(l) + "/"} for l in LANGS if l != "cs"]
         else:  # .eu zatím bez vlastního webu → anglická verze na .cz

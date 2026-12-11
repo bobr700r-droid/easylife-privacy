@@ -11,20 +11,20 @@
 
   var D = [
     { id: 'carbonara', word: 'Carbonara', name: 'Spaghetti alla carbonara', short: 'Guanciale, žloutky, pecorino, pepř', price: 239,
-      desc: 'Guanciale, žloutky, pecorino a čerstvě mletý pepř. Žádná smetana: krémové je to jen z vajec a sýra, jak se to dělá v Římě.', tags: ['guanciale', 'žloutky', 'pecorino', 'pepř'],
-      c: { bg: '#F2792F', wordc: '#F7995B', ink: '#1F1A2E', acc: '#1F1A2E', accInk: '#FFF8EE' }, ing: ['egg', 'pepper', 'cheese', 'garlic', 'egg', 'pepper'] },
+      desc: 'Guanciale, žloutky, pecorino a čerstvě mletý pepř. Žádná smetana: krémové je to jen z vajec a sýra, jak se to dělá v Římě.', tags: ['guanciale', 'žloutky', 'pecorino', 'pepř'],
+      c: { bg: '#F2792F', wordc: '#F7995B', ink: '#1F1A2E', acc: '#1F1A2E', accInk: '#FFF8EE' }, cd: { bg: '#6E3A20', wordc: '#83482A', ink: '#FBEBDD', acc: '#F2A36B', accInk: '#2A160C' }, ing: ['egg', 'pepper', 'cheese', 'garlic', 'egg', 'pepper'] },
     { id: 'basilico', word: 'Basilico', name: 'Pizza Basilico', short: 'San Marzano, fior di latte, bazalka', price: 219,
-      desc: 'Neapolské těsto, které zraje 48 hodin, rajčata San Marzano, fior di latte a hrst bazalky až po upečení. V peci 90 vteřin.', tags: ['San Marzano', 'fior di latte', 'bazalka'],
-      c: { bg: '#3E9D55', wordc: '#58B26D', ink: '#0F2416', acc: '#FFF8EE', accInk: '#0F2416' }, ing: ['basil', 'tomato', 'mozz', 'basil', 'tomato', 'garlic'] },
+      desc: 'Neapolské těsto, které zraje 48 hodin, rajčata San Marzano, fior di latte a hrst bazalky až po upečení. V peci 90 vteřin.', tags: ['San Marzano', 'fior di latte', 'bazalka'],
+      c: { bg: '#3E9D55', wordc: '#58B26D', ink: '#0F2416', acc: '#FFF8EE', accInk: '#0F2416' }, cd: { bg: '#24492F', wordc: '#2F5A3B', ink: '#EAF3EC', acc: '#A6D7B0', accInk: '#0F2416' }, ing: ['basil', 'tomato', 'mozz', 'basil', 'tomato', 'garlic'] },
     { id: 'funghi', word: 'Funghi', name: 'Risotto ai funghi', short: 'Carnaroli, hříbky, parmazán, petržel', price: 259,
-      desc: 'Rýže carnaroli, sušené i čerstvé hříbky, máslo a parmazán zrající 24 měsíců. Mícháme ho na objednávku, 18 minut.', tags: ['carnaroli', 'hříbky', 'parmazán'],
-      c: { bg: '#1F3557', wordc: '#2C4A78', ink: '#FFF8EE', acc: '#F5C451', accInk: '#1F1A2E' }, ing: ['mushroom', 'garlic', 'cheese', 'mushroom', 'basil', 'pepper'] },
-    { id: 'lasagne', word: 'Lasagne', name: 'Lasagne della nonna', short: 'Ragù z hovězího, bešamel, parmazán', price: 249,
-      desc: 'Pět vrstev domácích těstovin, ragù z hovězího dušené přes noc, bešamel a zapečený parmazán s křupavou kůrčičkou.', tags: ['ragù', 'bešamel', 'parmazán'],
-      c: { bg: '#EDB531', wordc: '#F4C65A', ink: '#1F1A2E', acc: '#B8321F', accInk: '#FFFFFF' }, ing: ['tomato', 'chilli', 'cheese', 'basil', 'tomato', 'garlic'] },
+      desc: 'Rýže carnaroli, sušené i čerstvé hříbky, máslo a parmazán zrající 24 měsíců. Mícháme ho na objednávku, 18 minut.', tags: ['carnaroli', 'hříbky', 'parmazán'],
+      c: { bg: '#1F3557', wordc: '#2C4A78', ink: '#FFF8EE', acc: '#F5C451', accInk: '#1F1A2E' }, cd: { bg: '#18243A', wordc: '#22324F', ink: '#EEF0F6', acc: '#E6C47A', accInk: '#1F1A2E' }, ing: ['mushroom', 'garlic', 'cheese', 'mushroom', 'basil', 'pepper'] },
+    { id: 'lasagne', word: 'Lasagne', name: 'Lasagne della nonna', short: 'Ragù z hovězího, bešamel, parmazán', price: 249,
+      desc: 'Pět vrstev domácích těstovin, ragù z hovězího dušené přes noc, bešamel a zapečený parmazán s křupavou kůrčičkou.', tags: ['ragù', 'bešamel', 'parmazán'],
+      c: { bg: '#EDB531', wordc: '#F4C65A', ink: '#1F1A2E', acc: '#B8321F', accInk: '#FFFFFF' }, cd: { bg: '#5E4A1E', wordc: '#735B27', ink: '#FBF0D9', acc: '#E8907E', accInk: '#2A0F08' }, ing: ['tomato', 'chilli', 'cheese', 'basil', 'tomato', 'garlic'] },
     { id: 'tiramisu', word: 'Tiramisù', name: 'Tiramisù', short: 'Mascarpone, piškoty, espresso, kakao', price: 119,
-      desc: 'Piškoty namočené v espressu, krém z mascarpone a vajec, kakao navrch. Dělá ho každé ráno Giulia a vždycky ho je málo.', tags: ['mascarpone', 'espresso', 'kakao'],
-      c: { bg: '#A63C64', wordc: '#BA5280', ink: '#FFF8EE', acc: '#FFE3A3', accInk: '#3A0F22' }, ing: ['coffee', 'biscuit', 'mint', 'coffee', 'egg', 'biscuit'] }
+      desc: 'Piškoty namočené v espressu, krém z mascarpone a vajec, kakao navrch. Dělá ho každé ráno Giulia a vždycky ho je málo.', tags: ['mascarpone', 'espresso', 'kakao'],
+      c: { bg: '#A63C64', wordc: '#BA5280', ink: '#FFF8EE', acc: '#FFE3A3', accInk: '#3A0F22' }, cd: { bg: '#4F2236', wordc: '#642B45', ink: '#F9E8EF', acc: '#F0D39A', accInk: '#3A0F22' }, ing: ['coffee', 'biscuit', 'mint', 'coffee', 'egg', 'biscuit'] }
   ];
   var N = D.length, STEP = 360 / N, cur = -1;
 
@@ -70,14 +70,18 @@
   // ---------- tečky ----------
   $('#dots').innerHTML = D.map(function (x, i) { return '<li><button type="button" data-k="' + i + '" aria-label="' + esc(x.name) + '"></button></li>'; }).join('');
 
-  function applyColors(c) {
+  var DARK = matchMedia('(prefers-color-scheme: dark)');
+  function applyColors(x) {
+    var c = DARK.matches ? x.cd : x.c;
     for (var k in c) root.style.setProperty('--' + k, c[k]);
-    var m = $('meta[name="theme-color"]'); if (m) m.content = c.bg;
+    $$('meta[name="theme-color"]').forEach(function (m) { m.content = /dark/.test(m.media) ? x.cd.bg : x.c.bg; });
   }
+  var onScheme = function () { if (cur >= 0) applyColors(D[cur]); };
+  if (DARK.addEventListener) DARK.addEventListener('change', onScheme); else if (DARK.addListener) DARK.addListener(onScheme);
   function setDish(i, first) {
     if (i === cur) return; cur = i;
     var x = D[i];
-    applyColors(x.c);
+    applyColors(x);
     setWord(x.word, first);
     setFloats(i, first);
     $('#num').textContent = String(i + 1).padStart(2, '0');
@@ -165,12 +169,13 @@
   // ---------- menu (bento) ----------
   var bento = $('#bento');
   bento.innerHTML = D.map(function (x, i) {
-    return '<li class="card rv' + (i === 0 ? ' big' : '') + '" style="--c:' + x.c.bg + ';--ci:' + x.c.ink + ';transition-delay:' + (i % 3) * 70 + 'ms">' +
+    var sz = i === 0 ? '(min-width: 900px) 56vw, 92vw' : '(min-width: 900px) 28vw, 92vw';
+    return '<li class="card rv' + (i === 0 ? ' big' : '') + '" style="--c:' + x.c.bg + ';--ci:' + x.c.ink + ';--cd:' + x.cd.bg + ';--cid:' + x.cd.ink + ';transition-delay:' + (i % 3) * 70 + 'ms">' +
       '<span class="no">0' + (i + 1) + '</span><button class="look" type="button" data-k="' + i + '">Na podnos ↺</button>' +
-      '<div class="pic"><img src="' + IMG + 'dish-' + x.id + '-720.webp" srcset="' + IMG + 'dish-' + x.id + '-720.webp 720w, ' + IMG + 'dish-' + x.id + '-1200.webp 1200w" sizes="' + (i === 0 ? '(min-width: 900px) 56vw, 92vw' : '(min-width: 900px) 28vw, 92vw') + '" width="1200" height="900" alt="' + esc(x.name) + ' na talíři" loading="lazy" decoding="async"></div>' +
+      '<div class="pic"><picture><source type="image/avif" srcset="' + IMG + 'dish-' + x.id + '-720.avif 720w, ' + IMG + 'dish-' + x.id + '-1200.avif 1200w" sizes="' + sz + '"><img src="' + IMG + 'dish-' + x.id + '-720.webp" srcset="' + IMG + 'dish-' + x.id + '-720.webp 720w, ' + IMG + 'dish-' + x.id + '-1200.webp 1200w" sizes="' + sz + '" width="1200" height="900" alt="' + esc(x.name) + ' na talíři" loading="lazy" decoding="async"></picture></div>' +
       '<div class="meta"><div><h3>' + esc(x.name) + '</h3><p>' + esc(x.short) + '</p></div><b class="pr">' + kc(x.price) + '</b>' +
       '<button class="add" type="button" data-k="' + i + '" aria-label="Přidat ' + esc(x.name) + ' do objednávky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></li>';
-  }).join('') + '<li class="card info-tile rv"><div><h3>Celý stůl pro partu?</h3><p>Od šesti lidí uděláme degustaci všech pěti jídel za 890 Kč na osobu. Stačí napsat do rezervace.</p></div><button class="btn btn-a" type="button" data-res style="--acc:#F5C451;--accInk:#1F1A2E">Rezervovat stůl</button></li>';
+  }).join('') + '<li class="card info-tile rv"><div><h3>Celý stůl pro partu?</h3><p>Od šesti lidí uděláme degustaci všech pěti jídel za 890 Kč na osobu. Stačí napsat do&nbsp;rezervace.</p></div><button class="btn btn-a" type="button" data-res style="--acc:#F5C451;--accInk:#1F1A2E">Rezervovat stůl</button></li>';
   bento.addEventListener('click', function (e) {
     var a = e.target.closest('.add'), l = e.target.closest('.look');
     if (a) { addToBag(+a.dataset.k, a); }
@@ -178,42 +183,44 @@
   });
 
   // ---------- spíž ----------
-  var PANTRY = [['tomato', 'Rajčata San Marzano', 'Sarno, Kampánie', '#C7352A', '#FFF8EE'], ['basil', 'Bazalka', 'z našeho dvorku', '#3E9D55', '#FFF8EE'], ['cheese', 'Parmigiano 24 měs.', 'Reggio Emilia', '#EDB531', '#1F1A2E'],
-    ['mushroom', 'Hříbky', 'Šumava, v sezóně', '#1F3557', '#FFF8EE'], ['chilli', 'Chilli', 'Kalábrie', '#F2792F', '#1F1A2E'], ['coffee', 'Espresso', 'pražírna Kafe Kult', '#A63C64', '#FFF8EE']];
+  var PANTRY = [['tomato', 'Rajčata San Marzano', 'Sarno, Kampánie', '#C7352A', '#FFF8EE', '#6A2420', '#F6E6DF'], ['basil', 'Bazalka', 'z našeho dvorku', '#3E9D55', '#FFF8EE', '#24492F', '#EAF3EC'], ['cheese', 'Parmigiano 24\u00a0měs.', 'Reggio Emilia', '#EDB531', '#1F1A2E', '#5E4A1E', '#FBF0D9'],
+    ['mushroom', 'Hříbky', 'Šumava, v\u00a0sezóně', '#1F3557', '#FFF8EE', '#18243A', '#EEF0F6'], ['chilli', 'Chilli', 'Kalábrie', '#F2792F', '#1F1A2E', '#6E3A20', '#FBEBDD'], ['coffee', 'Espresso', 'pražírna Kafe Kult', '#A63C64', '#FFF8EE', '#4F2236', '#F9E8EF']];
   $('#pantry').innerHTML = PANTRY.map(function (p, i) {
-    return '<li class="rv" style="--c:' + p[3] + ';--ci:' + p[4] + ';transition-delay:' + i * 60 + 'ms"><img src="' + IMG + 'ing-' + p[0] + '.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></li>';
+    return '<li class="rv" style="--c:' + p[3] + ';--ci:' + p[4] + ';--cd:' + p[5] + ';--cid:' + p[6] + ';transition-delay:' + i * 60 + 'ms"><img src="' + IMG + 'ing-' + p[0] + '.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></li>';
   }).join('');
 
   // ---------- objednávka ----------
   var bag = {}, bagEl = $('#bag'), bagBtn = $('#bag-btn'), scrim = $('#scrim');
+  // změna stavu košíku jako View Transition (jen když prohlížeč umí a uživatel nechce omezit pohyb)
+  var vt = function (fn) { if (d.startViewTransition && !RM && !d.hidden) d.startViewTransition(fn); else fn(); };
   function renderBag() {
     var n = 0, sum = 0, html = '';
     D.forEach(function (x, i) {
       var q = bag[i]; if (!q) return; n += q; sum += q * x.price;
-      html += '<li><img src="' + IMG + 'dish-' + x.id + '-720.webp" alt="" width="64" height="48"><div><b>' + esc(x.name) + '</b><small>' + kc(x.price) + '</small></div><div class="qty"><button type="button" data-q="-1" data-k="' + i + '" aria-label="Ubrat ' + esc(x.name) + '">−</button><span>' + q + '</span><button type="button" data-q="1" data-k="' + i + '" aria-label="Přidat ' + esc(x.name) + '">+</button></div></li>';
+      html += '<li style="view-transition-name:bag-' + x.id + '"><img src="' + IMG + 'dish-' + x.id + '-720.webp" alt="" width="64" height="48"><div><b>' + esc(x.name) + '</b><small>' + kc(x.price) + '</small></div><div class="qty"><button type="button" data-q="-1" data-k="' + i + '" aria-label="Ubrat ' + esc(x.name) + '">−</button><span>' + q + '</span><button type="button" data-q="1" data-k="' + i + '" aria-label="Přidat ' + esc(x.name) + '">+</button></div></li>';
     });
     $('#bag-list').innerHTML = html; $('#bag-empty').hidden = n > 0; $('#bag-sum').textContent = kc(sum);
     $('#bag-n').textContent = n; $('#bag-send').disabled = !n;
   }
   function openBag(o) { bagEl.hidden = !o; scrim.hidden = !o; bagBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) $('#bag-x').focus(); }
   function addToBag(k, btn) {
-    bag[k] = (bag[k] || 0) + 1; renderBag();
+    bag[k] = (bag[k] || 0) + 1; vt(renderBag);
     bagBtn.classList.remove('pop'); void bagBtn.offsetWidth; bagBtn.classList.add('pop');
     if (btn && btn.id === 'order') { var s = $('span', btn); btn.classList.add('ok'); s.textContent = 'Přidáno ✓'; setTimeout(function () { btn.classList.remove('ok'); s.textContent = 'Objednat s sebou'; }, 1400); }
     else if (btn) { btn.animate && btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3) rotate(90deg)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.34,1.45,.5,1)' }); }
-    toast(D[k].name + ' je v objednávce');
+    toast(D[k].name + ' je v objednávce');
   }
   bagBtn.addEventListener('click', function () { openBag(bagEl.hidden); });
   $('#bag-x').addEventListener('click', function () { openBag(false); bagBtn.focus(); });
   scrim.addEventListener('click', function () { openBag(false); });
   $('#bag-list').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-q]'); if (!b) return;
-    var k = +b.dataset.k; bag[k] = Math.max(0, (bag[k] || 0) + +b.dataset.q); if (!bag[k]) delete bag[k]; renderBag();
+    var k = +b.dataset.k; vt(function () { bag[k] = Math.max(0, (bag[k] || 0) + +b.dataset.q); if (!bag[k]) delete bag[k]; renderBag(); });
   });
   $('#order').addEventListener('click', function () { addToBag(cur, this); });
   $('#bag-send').addEventListener('click', function () {
     var b = this; b.disabled = true; b.textContent = 'Odesílám…';
-    setTimeout(function () { bag = {}; renderBag(); b.textContent = 'Odeslat objednávku'; openBag(false); toast('Ukázka: objednávka se nikam neodeslala. Jinak hotovo za 20 minut.'); }, 800);
+    setTimeout(function () { bag = {}; renderBag(); b.textContent = 'Odeslat objednávku'; openBag(false); toast('Ukázka: objednávka se nikam neodeslala. Jinak hotovo za 20 minut.'); }, 800);
   });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bagEl.hidden) { openBag(false); bagBtn.focus(); } });
 
@@ -273,9 +280,19 @@
   (function () {
     var n = new Date(), dw = n.getDay(), h = n.getHours() + n.getMinutes() / 60, span = dw === 1 ? null : dw === 0 ? [12, 21] : dw >= 5 ? [11, 23] : [11, 22];
     var open = span && h >= span[0] && h < span[1];
-    $('#now span').textContent = !span ? 'Dnes je pondělí, máme zavřeno. Zítra od 11 h.' : open ? 'Teď máme otevřeno, do ' + span[1] + ' h.' : h < span[0] ? 'Dnes otevíráme v ' + span[0] + ' h.' : 'Dnes už máme zavřeno. Zítra se těšíme.';
+    $('#now span').textContent = !span ? 'Dnes je pondělí, máme zavřeno. Zítra od 11 h.' : open ? 'Teď máme otevřeno, do ' + span[1] + ' h.' : h < span[0] ? 'Dnes otevíráme v ' + span[0] + ' h.' : 'Dnes už máme zavřeno. Zítra se těšíme.';
     $('#now').classList.toggle('open', !!open);
   })();
+
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    var id = a.getAttribute('href').slice(1), t = id && d.getElementById(id); if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+  });
 
   measure(); setDish(0, true); kick();
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(measure);

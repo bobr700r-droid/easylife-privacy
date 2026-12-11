@@ -1,9 +1,26 @@
 window.REG = { x: 3, y: 2 };
+/* Programové scrollování (12/2026): číselné scrollTo/scroll skočí hned (i přes CSS smooth) a s Lenisem se srovná i jeho cíl,
+   jinak Lenis stránku dotáhne zpět doprostřed. Vnitřní volání Lenisu ({behavior:'instant'}) jdou rovnou do prohlížeče. */
+(function () {
+  var nat = window.scrollTo.bind(window);
+  function go(a, b) {
+    var o = a && typeof a === 'object' ? a : { left: a, top: b };
+    var x = o.left != null ? +o.left : scrollX, y = o.top != null ? +o.top : scrollY;
+    if (o.behavior === 'instant') return nat({ left: x, top: y, behavior: 'instant' });
+    var L = window.M && window.M.lenis;
+    if (L && o.behavior === 'smooth') return L.scrollTo(y);
+    nat({ left: x, top: y, behavior: o.behavior === 'smooth' ? 'smooth' : 'instant' });
+    if (L) L.scrollTo(y, { immediate: true, force: true });
+  }
+  window.scrollTo = window.scroll = go;
+})();
 /* RASTR – ukázka EasyForLife. Vlastní kód; pohyb při scrollu přes sdílené _lib (GSAP). */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* změna stavu přes View Transitions, bez podpory / při omezeném pohybu rovnou */
+  const vt = fn => (!reduce && document.startViewTransition) ? document.startViewTransition(fn) : (fn(), null);
 
   /* ---------- MENU / rejstřík ---------- */
   const btn = $('#menuBtn'), idx = $('#rejstrik'), close = $('#menuClose');
@@ -69,6 +86,15 @@ window.REG = { x: 3, y: 2 };
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, mx = -999, my = -999, tick = 0, pending = false;
     const S = 12;
+    const cs = getComputedStyle(document.documentElement);
+    let pal = {};
+    const readPal = () => {
+      const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      pal = { a: cs.getPropertyValue('--pink').trim() || '#ff48b0', b: cs.getPropertyValue('--blue').trim() || '#0078bf',
+        k: cs.getPropertyValue('--ink').trim() || '#0a0a0a', op: dark ? 'screen' : 'multiply' };
+    };
+    readPal();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readPal(); draw(); });
     const size = () => {
       const r = cv.getBoundingClientRect();
       dpr = Math.min(devicePixelRatio || 1, 2);
@@ -88,10 +114,10 @@ window.REG = { x: 3, y: 2 };
           if (dm < 130) r = Math.max(r, (1 - dm / 130) * S * .55 + (tick % 2) * .4);
           if (r < .5) continue;
           // dvě barvy, dva průchody strojem: modrá posunutá o soutisk (--reg) – při scrollu se rozjede
-          ctx.globalCompositeOperation = 'multiply';
-          ctx.fillStyle = '#0078bf';
+          ctx.globalCompositeOperation = pal.op;
+          ctx.fillStyle = pal.b;
           ctx.beginPath(); ctx.arc(x + REG.x, y + REG.y, r * .82, 0, 6.2832); ctx.fill();
-          ctx.fillStyle = dm < 130 && r > S * .3 ? '#0a0a0a' : '#ff48b0';
+          ctx.fillStyle = dm < 130 && r > S * .3 ? pal.k : pal.a;
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
           ctx.globalCompositeOperation = 'source-over';
         }
@@ -162,7 +188,7 @@ window.REG = { x: 3, y: 2 };
   };
   const altKind = { circles: 'halftone', stripes: 'circles', halftone: 'stripes', blocks: 'halftone', waves: 'circles' };
 
-  const paint = (fig, round) => {
+  const paint = (fig, round, now) => {
     const box = $('.poster__art', fig);
     const r = rng(+fig.dataset.seed * 97 + round * 7919);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true', focusable: 'false' });
@@ -180,7 +206,7 @@ window.REG = { x: 3, y: 2 };
     const s = el('text', { x: 14, y: H - 16, 'font-family': 'JetBrains Mono, monospace', 'font-size': 11, fill: '#0a0a0a' }, svg);
     s.textContent = fig.dataset.sub.toUpperCase();
     el('text', { x: W - 14, y: 22, 'text-anchor': 'end', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9, fill: '#0a0a0a' }, svg).textContent = `RASTR / ${String(round + 1).padStart(3, '0')}`;
-    if (reduce) { box.replaceChildren(svg); return; }
+    if (reduce || now) { box.replaceChildren(svg); return; }
     // tvrdé „průchody strojem“: nejdřív 1. barva, pak 2., pak text
     B.style.visibility = T.style.visibility = 'hidden';
     box.replaceChildren(svg);
@@ -195,7 +221,14 @@ window.REG = { x: 3, y: 2 };
     if (es.some(e => e.isIntersecting)) { paintAll(); pIO.disconnect(); }
   }, { rootMargin: '400px 0px' });
   pIO.observe($('#posters'));
-  $('#reprint').addEventListener('click', () => { round++; paintAll(); });
+  $('#reprint').addEventListener('click', () => {
+    round++;
+    if (reduce || !document.startViewTransition) return paintAll();
+    // přetisk jako výměna archu: každý plakát vlastní přechod, nový arch se vykreslí naráz
+    figs.forEach((f, i) => (f.style.viewTransitionName = 'rastr-p' + i));
+    const t = document.startViewTransition(() => figs.forEach(f => paint(f, round, true)));
+    t.finished.finally(() => figs.forEach(f => (f.style.viewTransitionName = '')));
+  });
 
   /* ---------- kalkulačka ---------- */
   const P = { A5: [90, .9, .6], A4: [90, 1.4, 1.2], A3: [140, 2.6, 2.4] };
@@ -213,7 +246,7 @@ window.REG = { x: 3, y: 2 };
     per.textContent = (bad ? `počítáme s ${q} ks · ` : '') +
       `${(total / q).toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Kč / kus · hotovo do ${days} pracovních dnů`;
   };
-  form.addEventListener('input', calc);
+  form.addEventListener('input', e => (e.target.type === 'radio' ? vt(calc) : calc()));
   form.addEventListener('submit', e => e.preventDefault());
   calc();
 })();

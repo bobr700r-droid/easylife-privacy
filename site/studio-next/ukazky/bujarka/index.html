@@ -6,10 +6,12 @@
 <title>Bujarka – vzorový web | EasyForLife</title>
 <meta name="description" content="Smyšlená semínkárna Bujarka z Hané – staré a krajové odrůdy zeleniny, bylinek a květin. Ukázka webu od EasyForLife.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FBF0DA">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF0DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1622" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/ukazky/bujarka/fonts/bagel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ukazky/bujarka/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ukazky/bujarka/style.css?v=6">
+<link rel="stylesheet" href="/ukazky/bujarka/style.css?v=7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 6C30 10 32 26 20 34C8 26 10 10 20 6Z' fill='%23D7352A' stroke='%2324122B' stroke-width='3'/%3E%3C/svg%3E">
 <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
 <script src="/ukazky/_lib/gsap.min.js" defer></script>
@@ -17,7 +19,7 @@
 <script src="/ukazky/_lib/SplitText.min.js" defer></script>
 <script src="/ukazky/_lib/motion.js" defer></script>
 <script src="/ukazky/bujarka/ill.js?v=6" defer></script>
-<script src="/ukazky/bujarka/app.js?v=6" defer></script>
+<script src="/ukazky/bujarka/app.js?v=7" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -44,7 +46,7 @@
   <!-- 1 / ÚVOD -->
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero-copy">
-      <p class="kicker">Staré a krajové odrůdy · sáček 49–89&nbsp;Kč</p>
+      <p class="kicker">Staré a krajové odrůdy · sáček 49–89&nbsp;Kč</p>
       <h1 id="h-hero" class="hero-title" data-split="chars"><span class="w1">Semínka</span> <span class="w2">s&nbsp;povahou.</span></h1>
       <p class="hero-lead">Rajčata, co voní jako u&nbsp;dědy ve skleníku. Kedlubny, co se nezdřevnatí. Dvanáct odrůd, které na Hané rostou nejmíň tři roky – jinak je do sáčku nedáme.</p>
       <p class="hero-act"><a class="btn-stamp" href="#seminka">Vyber si semínka <span aria-hidden="true">↓</span></a><a class="btn-ghost" href="#kalendar">Co sít teď</a></p>
@@ -74,7 +76,7 @@
         <path class="rt t2" d="M884 60 C930 80 960 70 1000 110"/><path class="rt t2" d="M892 170 C850 190 820 180 790 220"/>
         <g class="pebbles"><ellipse cx="90" cy="120" rx="14" ry="8"/><ellipse cx="420" cy="80" rx="10" ry="6"/><ellipse cx="760" cy="250" rx="16" ry="9"/><ellipse cx="1080" cy="150" rx="12" ry="7"/><ellipse cx="330" cy="270" rx="9" ry="5"/></g>
       </svg>
-      <p class="under-t"><span>3 sezóny</span> zkoušíme každou odrůdu na poli pod Kosířem, než řekneme „bere se“.</p>
+      <p class="under-t"><span>3 sezóny</span> zkoušíme každou odrůdu na poli pod Kosířem, než řekneme „bere se“.</p>
     </div>
     <svg class="soil" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C60 18 110 40 170 30 C240 18 290 42 360 30 C430 18 480 40 560 28 C630 18 700 40 800 26 L800 90 L0 90Z" fill="#5A3420"/><path d="M0 34 C60 18 110 40 170 30 C240 18 290 42 360 30 C430 18 480 40 560 28 C630 18 700 40 800 26" fill="none" stroke="#24122B" stroke-width="4" stroke-linecap="round"/><g fill="#8A5A3A"><ellipse cx="90" cy="60" rx="9" ry="5"/><ellipse cx="300" cy="72" rx="6" ry="4"/><ellipse cx="520" cy="58" rx="10" ry="5"/><ellipse cx="700" cy="70" rx="7" ry="4"/></g></svg>
   </section>
@@ -84,7 +86,7 @@
   <section class="shop" id="seminka" aria-labelledby="h-shop">
     <div class="sec-head">
       <h2 id="h-shop" class="h2" data-split="lines">Semínka<span class="scrib" aria-hidden="true"></span></h2>
-      <p class="sec-note">Dvanáct odrůd, každá s&nbsp;vlastní hlavou. Klikni na sáček a dozvíš se víc.</p>
+      <p class="sec-note">Dvanáct odrůd, každá s&nbsp;vlastní hlavou. Klikni na sáček a dozvíš se víc.</p>
     </div>
     <div class="filters" role="group" aria-label="Filtrovat a řadit">
       <div class="chips" role="group" aria-label="Druh">
@@ -119,7 +121,7 @@
   <section class="cal" id="kalendar" aria-labelledby="h-cal">
     <div class="sec-head">
       <h2 id="h-cal" class="h2" data-split="lines">Kalendář výsevu<span class="scrib" aria-hidden="true"></span></h2>
-      <p class="sec-note">Ťukni na měsíc a uvidíš, co se zrovna děje. Na odrůdu a otevře se ti sáček.</p>
+      <p class="sec-note">Ťukni na měsíc a uvidíš, co se zrovna děje. Na odrůdu a otevře se ti sáček.</p>
     </div>
     <div class="cal-ctrl">
       <div class="legend" role="group" aria-label="Co ukázat">
@@ -146,7 +148,7 @@
       <ul class="facts" data-rv>
         <li><b>31</b> zahrádkářů, co nám šetří semínka</li>
         <li><b>3</b> roky zkoušíme každou odrůdu</li>
-        <li><b>87&nbsp;%</b> klíčivost – a když ne, pošleme nový sáček</li>
+        <li><b>87&nbsp;%</b> klíčivost – a když ne, pošleme nový sáček</li>
         <li><b>0</b> hybridů F1. Ze svých plodů si další rok nasbíráš sám.</li>
       </ul>
       <figure class="story-fig" data-rv>
@@ -159,8 +161,8 @@
 
 <footer class="foot">
   <div class="foot-logo">Bujarka</div>
-  <address>Bujarka s.r.o. · Pod Kosířem 7, 783&nbsp;42 Slatinice<br>Výdej osobně st 15–18 h · <a href="tel:+420585111049">+420 585 111 049</a> · <a href="mailto:jarmila@bujarka.example">jarmila@bujarka.example</a></address>
-  <p class="foot-small">Všechna jména, odrůdy, ceny a adresa jsou smyšlené. Ilustrace nakreslilo studio EasyForLife.</p>
+  <address>Bujarka s.r.o. · Pod Kosířem 7, 783&nbsp;42 Slatinice<br>Výdej osobně st 15–18 h · <a href="tel:+420585111049">+420 585 111 049</a> · <a href="mailto:jarmila@bujarka.example">jarmila@bujarka.example</a></address>
+  <p class="foot-small">Všechna jména, odrůdy, ceny a adresa jsou smyšlené. Ilustrace nakreslilo studio EasyForLife.</p>
 </footer>
 
 <!-- plovoucí navigace – samolepky -->

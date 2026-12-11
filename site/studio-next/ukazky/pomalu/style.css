@@ -386,3 +386,33 @@ body.locked{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.js .titul__img{animation:none}}
 sup a,.notes a{text-decoration:underline;text-underline-offset:2px}
+
+/* ===== 12/2026 b: čtení pod lampou (tmavý režim), stužka záložky řízená scrollem, view transitions ===== */
+:root{color-scheme:light dark;--bar-bg:rgba(246,241,230,.97);--sheet:#fbf8f0}
+@view-transition{navigation:auto}
+.bar{background:var(--bar-bg)}
+.pg,.leaf__front,.rcpt{background:var(--sheet)}
+@media (prefers-color-scheme:dark){
+  /* večer pod lampou: teplý tmavý papír, krémový text, barvy edic ztlumené (ne inverze) */
+  :root{--paper:#1d1a16;--paper-2:#26221c;--paper-3:#302a22;--ink:#ebe3d2;--ink-2:#b8ad99;--rule:#4a4135;
+    --red:#dc8a6d;--green:#93b8a1;--blue:#a3a8db;--bar-bg:rgba(29,26,22,.96);--sheet:#2a251f}
+  .titul__name{mix-blend-mode:normal}
+  .titul__img{background:#2a251f}
+  .titul__img img{filter:brightness(.9) contrast(1.02)}
+  .book svg,.bag .thumb svg{border-color:rgba(235,227,210,.16)}
+  .taska{background:rgba(0,0,0,.5)}
+}
+/* stužka záložky jako ve vázané knize: visí z lišty a s přečtenou částí čísla se prodlužuje */
+@keyframes stuzka{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .bar::after{content:"";position:absolute;top:100%;right:max(3px,calc(var(--gut) / 2 - 5px));width:10px;height:clamp(64px,14vh,140px);background:var(--red);
+      clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transform-origin:top;pointer-events:none;
+      animation:stuzka linear both;animation-timeline:scroll(root block)}
+  }
+}
+/* katalog: knihy se při filtrování/řazení přesunou na nové místo v regálu */
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.65,.12,1)}
+::view-transition-group(root){animation-duration:.3s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+#taskaCount{display:inline-block;view-transition-name:taska-n}

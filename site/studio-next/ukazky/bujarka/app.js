@@ -12,36 +12,36 @@
   /* ---------- data ---------- */
   var P = [
     { id: 'kulicka', ill: 'tomato', druh: 'Rajče keříčkové', name: 'Hanácká kulička', cat: 'zelenina', balkon: true, price: 59, col: 'red', semen: 25,
-      txt: 'Cherry rajčátka velká jako kulička na hraní. Keřík do 60 cm, nepotřebuje vyštipovat. Na balkoně ti dá kýbl rajčat do září.', lat: 'Solanum lycopersicum', pre: [3, 4], sow: [5, 5], har: [7, 9], tip: 'Kolíček stačí. Hlavně nezalévej na listy.' },
+      txt: 'Cherry rajčátka velká jako kulička na hraní. Keřík do 60 cm, nepotřebuje vyštipovat. Na balkoně ti dá kýbl rajčat do září.', lat: 'Solanum lycopersicum', pre: [3, 4], sow: [5, 5], har: [7, 9], tip: 'Kolíček stačí. Hlavně nezalévej na listy.' },
     { id: 'srdce', ill: 'heart', druh: 'Rajče tyčkové', name: 'Prababiččino srdce', cat: 'zelenina', balkon: false, price: 69, col: 'purple', semen: 15,
-      txt: 'Masité rajče ve tvaru srdce, jeden plod klidně 400 g. Na chleba s máslem a solí. Babička Ludmila ho pěstovala v Kostelci od roku 1958.', lat: 'Solanum lycopersicum', pre: [2, 3], sow: [5, 5], har: [8, 9], tip: 'Tyč aspoň 1,8 m. A trpělivost.' },
+      txt: 'Masité rajče ve tvaru srdce, jeden plod klidně 400 g. Na chleba s máslem a solí. Babička Ludmila ho pěstovala v Kostelci od roku 1958.', lat: 'Solanum lycopersicum', pre: [2, 3], sow: [5, 5], har: [8, 9], tip: 'Tyč aspoň 1,8 m. A trpělivost.' },
     { id: 'olga', ill: 'kohlrabi', druh: 'Kedluben', name: 'Fialová Olga', cat: 'zelenina', balkon: true, price: 49, col: 'red', semen: 120,
-      txt: 'Fialová, sladká a ani v srpnu nezdřevnatí. Olga se dá sít třikrát za sezónu, takže máš kedlubny od června do října.', lat: 'Brassica oleracea var. gongylodes', pre: [3, 3], sow: [4, 7], har: [5, 10], tip: 'Sklízej, když je velká jako tenisák.' },
+      txt: 'Fialová, sladká a ani v srpnu nezdřevnatí. Olga se dá sít třikrát za sezónu, takže máš kedlubny od června do října.', lat: 'Brassica oleracea var. gongylodes', pre: [3, 3], sow: [4, 7], har: [5, 10], tip: 'Sklízej, když je velká jako tenisák.' },
     { id: 'mrkev', ill: 'carrot', druh: 'Mrkev', name: 'Kroměřížská tlustá', cat: 'zelenina', balkon: false, price: 49, col: 'purple', semen: 400,
-      txt: 'Krátká, tlustá a sladká. Zvládne i těžší hanáckou hlínu, kde dlouhé mrkve končí jako vývrtka.', lat: 'Daucus carota', pre: null, sow: [3, 6], har: [7, 10], tip: 'Sej s ředkvičkou – ta ti ukáže řádek.' },
+      txt: 'Krátká, tlustá a sladká. Zvládne i těžší hanáckou hlínu, kde dlouhé mrkve končí jako vývrtka.', lat: 'Daucus carota', pre: null, sow: [3, 6], har: [7, 10], tip: 'Sej s ředkvičkou – ta ti ukáže řádek.' },
     { id: 'kuba', ill: 'pea', druh: 'Hrách cukrový', name: 'Cukrový Kuba', cat: 'zelenina', balkon: true, price: 55, col: 'cream', semen: 40,
-      txt: 'Lusky se jedí celé, rovnou ze záhonu. Děti je sní dřív, než dojdeš do kuchyně. Pnoucí, do 1,2 m.', lat: 'Pisum sativum var. saccharatum', pre: null, sow: [3, 5], har: [6, 7], tip: 'Mřížka nebo plot. Na balkoně stačí provázek.' },
+      txt: 'Lusky se jedí celé, rovnou ze záhonu. Děti je sní dřív, než dojdeš do kuchyně. Pnoucí, do 1,2 m.', lat: 'Pisum sativum var. saccharatum', pre: null, sow: [3, 5], har: [6, 7], tip: 'Mřížka nebo plot. Na balkoně stačí provázek.' },
     { id: 'bara', ill: 'pepper', druh: 'Paprika chilli', name: 'Ostrá Bára', cat: 'zelenina', balkon: true, price: 65, col: 'purple', semen: 20,
-      txt: 'Malé rudé lusky, pálivost tak akorát na guláš – ne na hasiče. Krásná i v květináči na okně.', lat: 'Capsicum annuum', pre: [2, 3], sow: [5, 5], har: [8, 10], tip: 'Klíčí pomalu. Teplo a 14 dní klidu.' },
+      txt: 'Malé rudé lusky, pálivost tak akorát na guláš – ne na hasiče. Krásná i v květináči na okně.', lat: 'Capsicum annuum', pre: [2, 3], sow: [5, 5], har: [8, 10], tip: 'Klíčí pomalu. Teplo a 14 dní klidu.' },
     { id: 'honza', ill: 'pumpkin', druh: 'Dýně hokaido', name: 'Hloupý Honza', cat: 'zelenina', balkon: false, price: 89, col: 'red', semen: 8,
-      txt: 'Oranžová hokaido, sladká jako kaštan. Roste, kam ji necháš – a pak ještě o kus dál. Vydrží ve sklepě do března.', lat: 'Cucurbita maxima', pre: [4, 4], sow: [5, 5], har: [9, 10], tip: 'Dej jí kompost a metr prostoru. Nebo dva.' },
+      txt: 'Oranžová hokaido, sladká jako kaštan. Roste, kam ji necháš – a pak ještě o kus dál. Vydrží ve sklepě do března.', lat: 'Cucurbita maxima', pre: [4, 4], sow: [5, 5], har: [9, 10], tip: 'Dej jí kompost a metr prostoru. Nebo dva.' },
     { id: 'citronka', ill: 'basil', druh: 'Bazalka citronová', name: 'Prostějovská citronka', cat: 'bylinky', balkon: true, price: 52, col: 'cream', semen: 150,
-      txt: 'Bazalka, co voní po citronu. Do limonády, k rybě a na rajčata. Na parapetu vydrží do prvních mrazíků.', lat: 'Ocimum × citriodorum', pre: [3, 4], sow: [5, 6], har: [6, 9], tip: 'Štípej vršky, ať se větví.' },
+      txt: 'Bazalka, co voní po citronu. Do limonády, k rybě a na rajčata. Na parapetu vydrží do prvních mrazíků.', lat: 'Ocimum × citriodorum', pre: [3, 4], sow: [5, 6], har: [6, 9], tip: 'Štípej vršky, ať se větví.' },
     { id: 'mata', ill: 'mint', druh: 'Máta peprná', name: 'Dědova čajová', cat: 'bylinky', balkon: true, price: 59, col: 'red', semen: 200,
-      txt: 'Děda Alois ji měl za stodolou čtyřicet let. Silná, svěží, na čaj i do mojita. Vytrvalá – zasadíš jednou.', lat: 'Mentha × piperita', pre: [3, 3], sow: [4, 5], har: [6, 9], tip: 'Do květináče. Jinak ti sežere záhon.' },
+      txt: 'Děda Alois ji měl za stodolou čtyřicet let. Silná, svěží, na čaj i do mojita. Vytrvalá – zasadíš jednou.', lat: 'Mentha × piperita', pre: [3, 3], sow: [4, 5], har: [6, 9], tip: 'Do květináče. Jinak ti sežere záhon.' },
     { id: 'vasek', ill: 'dill', druh: 'Kopr', name: 'Okurkový Vašek', cat: 'bylinky', balkon: true, price: 49, col: 'purple', semen: 300,
-      txt: 'Vysoký kopr s velkými okolíky – přesně ten, co patří do sklenice k okurkám. A do koprovky, samozřejmě.', lat: 'Anethum graveolens', pre: null, sow: [4, 7], har: [6, 9], tip: 'Sej každé tři týdny, ať ho máš pořád.' },
+      txt: 'Vysoký kopr s velkými okolíky – přesně ten, co patří do sklenice k okurkám. A do koprovky, samozřejmě.', lat: 'Anethum graveolens', pre: null, sow: [4, 7], har: [6, 9], tip: 'Sej každé tři týdny, ať ho máš pořád.' },
     { id: 'slunko', ill: 'calendula', druh: 'Měsíček lékařský', name: 'Hanácké slunko', cat: 'kvetiny', balkon: true, price: 49, col: 'cream', semen: 60,
-      txt: 'Oranžovožluté květy od června do mrazů. Na mast, do čaje i jen tak do vázy. Vysemení se samo a příští rok je tu zas.', lat: 'Calendula officinalis', pre: null, sow: [3, 5], har: [6, 10], tip: 'Otrhávej odkvetlé – pokvete víc.' },
-    { id: 'dlouhan', ill: 'sunflower', druh: 'Slunečnice', name: 'Dlouhán z Dub', cat: 'kvetiny', balkon: false, price: 79, col: 'red', semen: 12,
-      txt: 'Obří slunečnice, rekord 3,4 m. Semínka na jaře pro tebe, na podzim pro sýkorky. Děti ji milujou.', lat: 'Helianthus annuus', pre: null, sow: [4, 5], har: [7, 9], tip: 'Ke zdi nebo plotu, ať ji vítr neshodí.' }
+      txt: 'Oranžovožluté květy od června do mrazů. Na mast, do čaje i jen tak do vázy. Vysemení se samo a příští rok je tu zas.', lat: 'Calendula officinalis', pre: null, sow: [3, 5], har: [6, 10], tip: 'Otrhávej odkvetlé – pokvete víc.' },
+    { id: 'dlouhan', ill: 'sunflower', druh: 'Slunečnice', name: 'Dlouhán z Dub', cat: 'kvetiny', balkon: false, price: 79, col: 'red', semen: 12,
+      txt: 'Obří slunečnice, rekord 3,4 m. Semínka na jaře pro tebe, na podzim pro sýkorky. Děti ji milujou.', lat: 'Helianthus annuus', pre: null, sow: [4, 5], har: [7, 9], tip: 'Ke zdi nebo plotu, ať ji vítr neshodí.' }
   ];
   var byId = {}; P.forEach(function (p, i) { p.order = i; byId[p.id] = p; });
 
   var SETS = [
-    { id: 'set-balkon', name: 'Balkonová', price: 249, ill: ['tomato', 'pepper', 'basil'], items: ['kulicka', 'bara', 'citronka', 'slunko', 'vasek'], note: '5 sáčků, které zvládnou 2 m² betonu na sídlišti. + rozpis, kam co dát.', save: 25 },
-    { id: 'set-deti', name: 'Pro děti', price: 229, ill: ['pea', 'pumpkin', 'sunflower'], items: ['kuba', 'honza', 'dlouhan', 'mrkev'], note: '4 odrůdy, co rostou rychle nebo hodně. Navíc papírový metr na slunečnici a samolepky na cedulky.', save: 43 },
-    { id: 'set-caj', name: 'Čajová zahrádka', price: 189, ill: ['mint', 'calendula', 'chamomile'], items: ['mata', 'slunko', 'citronka'], note: 'Máta, měsíček, citronová bazalka – a heřmánek Babka Anča, který jinde nekoupíš.', save: 0, bonus: 'heřmánek Babka Anča' }
+    { id: 'set-balkon', name: 'Balkonová', price: 249, ill: ['tomato', 'pepper', 'basil'], items: ['kulicka', 'bara', 'citronka', 'slunko', 'vasek'], note: '5 sáčků, které zvládnou 2 m² betonu na sídlišti. + rozpis, kam co dát.', save: 25 },
+    { id: 'set-deti', name: 'Pro děti', price: 229, ill: ['pea', 'pumpkin', 'sunflower'], items: ['kuba', 'honza', 'dlouhan', 'mrkev'], note: '4 odrůdy, co rostou rychle nebo hodně. Navíc papírový metr na slunečnici a samolepky na cedulky.', save: 43 },
+    { id: 'set-caj', name: 'Čajová zahrádka', price: 189, ill: ['mint', 'calendula', 'chamomile'], items: ['mata', 'slunko', 'citronka'], note: 'Máta, měsíček, citronová bazalka – a heřmánek Babka Anča, který jinde nekoupíš.', save: 0, bonus: 'heřmánek Babka Anča' }
   ];
   var setById = {}; SETS.forEach(function (s) { setById[s.id] = s; });
 
@@ -102,6 +102,13 @@
   var listEl = $('#packets');
   var ROT = [-3, 2, -1.5, 3, -2.5, 1, 2.5, -1, 1.5, -3.5, 3.5, -2];
 
+  // změna filtru/řazení/kalendáře jako View Transition – sáčky se přeskládají na nová místa
+  var vt = function (fn) {
+    if (!document.startViewTransition || RM || document.hidden) { fn(); return; }
+    listEl.classList.add('vt');
+    var done = function () { listEl.classList.toggle('vt', false); };
+    document.startViewTransition(fn).finished.then(done, done);
+  };
   function firstMonth(p) { return Math.min(p.pre ? p.pre[0] : 13, p.sow[0]); }
   function renderPackets() {
     var items = P.filter(function (p) {
@@ -116,10 +123,10 @@
       return a.order - b.order;
     });
     $('#count').textContent = items.length
-      ? 'Ukazuju ' + items.length + ' z 12 odrůd'
+      ? 'Ukazuju ' + items.length + ' z 12 odrůd'
       : 'Tohle kombo nemáme. Zkus jiný filtr – nebo si pořiď zahradu.';
     listEl.innerHTML = items.map(function (p, i) {
-      return '<li class="pkt pkt-' + p.col + '" style="--r:' + ROT[(p.order) % ROT.length] + 'deg;--i:' + i + '">' +
+      return '<li class="pkt pkt-' + p.col + '" style="--r:' + ROT[(p.order) % ROT.length] + 'deg;--i:' + i + ';view-transition-name:pkt-' + p.id + '">' +
         '<button type="button" class="pkt-open" data-open="' + p.id + '">' +
         '<span class="pkt-crimp" aria-hidden="true"></span>' +
         '<span class="pkt-brand" aria-hidden="true">Bujarka · ' + String(p.order + 1).padStart(2, '0') + '</span>' +
@@ -136,12 +143,11 @@
   $$('.chip').forEach(function (b) {
     b.addEventListener('click', function () {
       state.cat = b.getAttribute('data-cat');
-      $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
-      renderPackets();
+      vt(function () { $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); }); renderPackets(); });
     });
   });
-  $('#f-balkon').addEventListener('change', function (e) { state.balkon = e.target.checked; renderPackets(); });
-  $('#f-sort').addEventListener('change', function (e) { state.sort = e.target.value; renderPackets(); });
+  $('#f-balkon').addEventListener('change', function (e) { state.balkon = e.target.checked; vt(renderPackets); });
+  $('#f-sort').addEventListener('change', function (e) { state.sort = e.target.value; vt(renderPackets); });
 
   /* ---------- detail ---------- */
   var detail = $('#detail'), detailIn = $('#detail-in');
@@ -206,11 +212,11 @@
     var body = $('#cart-body'), ids = Object.keys(cart).filter(itemOf);
     var sub = subtotal(), left = Math.max(0, FREE - sub);
     if (!ids.length) {
-      body.innerHTML = '<div class="empty">' + I.svg('carrot', null, 'empty-ill') + '<p>Prázdno jak na záhoně v lednu.</p><button type="button" class="btn-stamp" data-close data-goto="#seminka">Jdu vybírat</button></div>';
+      body.innerHTML = '<div class="empty">' + I.svg('carrot', null, 'empty-ill') + '<p>Prázdno jak na záhoně v lednu.</p><button type="button" class="btn-stamp" data-close data-goto="#seminka">Jdu vybírat</button></div>';
       return;
     }
     var shipCost = ship === 'osobne' ? 0 : (sub >= FREE ? 0 : SHIP);
-    var bar = '<div class="free"><p>' + (left ? 'Přihoď ještě <b>' + kc(left) + '</b> a dopis pošleme zdarma.' : '<b>Dopis máš zdarma.</b> Pošťák už si mne ruce.') + '</p>' +
+    var bar = '<div class="free"><p>' + (left ? 'Přihoď ještě <b>' + kc(left) + '</b> a dopis pošleme zdarma.' : '<b>Dopis máš zdarma.</b> Pošťák už si mne ruce.') + '</p>' +
       '<div class="free-bar" role="progressbar" aria-label="Do dopravy zdarma" aria-valuemin="0" aria-valuemax="' + FREE + '" aria-valuenow="' + Math.min(sub, FREE) + '"><span style="width:' + Math.min(100, sub / FREE * 100) + '%"></span></div></div>';
     var lines = '<ul class="lines">' + ids.map(function (id) {
       var it = itemOf(id), isSet = !!setById[id];
@@ -218,7 +224,7 @@
         '<span class="line-name"><b>' + (isSet ? 'Sada ' + it.name : it.name) + '</b><small>' + (isSet ? it.items.length + (it.bonus ? ' + 1' : '') + ' sáčky' : it.druh) + ' · ' + kc(it.price) + '</small></span>' +
         '<span class="qty"><button type="button" data-dec="' + id + '" aria-label="Ubrat kus: ' + it.name + '">−</button><output aria-label="Počet kusů">' + cart[id] + '</output><button type="button" data-inc="' + id + '" aria-label="Přidat kus: ' + it.name + '">+</button></span>' +
         '<span class="line-sum">' + kc(it.price * cart[id]) + '</span>' +
-        '<button type="button" class="rm" data-rm="' + id + '" aria-label="Odebrat z košíku: ' + it.name + '">odebrat</button></li>';
+        '<button type="button" class="rm" data-rm="' + id + '" aria-label="Odebrat z košíku: ' + it.name + '">odebrat</button></li>';
     }).join('') + '</ul>';
     var sums = '<dl class="sums"><div><dt>Semínka</dt><dd>' + kc(sub) + '</dd></div><div><dt>Doprava ' + (ship === 'osobne' ? '(osobně)' : 'dopisem') + '</dt><dd>' + (shipCost ? kc(shipCost) : 'zdarma') + '</dd></div><div class="tot"><dt>Celkem</dt><dd>' + kc(sub + shipCost) + '</dd></div></dl>';
     if (!checkout) {
@@ -228,18 +234,18 @@
     body.innerHTML = '<button type="button" class="back" id="to-cart">← zpátky do košíku</button>' + bar +
       '<form class="co" id="co-form" novalidate>' +
       '<fieldset><legend>Doprava</legend>' +
-      '<label class="radio"><input type="radio" name="ship" value="dopis"' + (ship === 'dopis' ? ' checked' : '') + '> Dopisem do schránky – ' + (sub >= FREE ? 'zdarma' : '39 Kč') + ' <small>2–4 dny, sáčky jsou ploché</small></label>' +
-      '<label class="radio"><input type="radio" name="ship" value="osobne"' + (ship === 'osobne' ? ' checked' : '') + '> Osobně ve Slatinicích – 0 Kč <small>středa 15–18 h</small></label>' +
+      '<label class="radio"><input type="radio" name="ship" value="dopis"' + (ship === 'dopis' ? ' checked' : '') + '> Dopisem do schránky – ' + (sub >= FREE ? 'zdarma' : '39 Kč') + ' <small>2–4 dny, sáčky jsou ploché</small></label>' +
+      '<label class="radio"><input type="radio" name="ship" value="osobne"' + (ship === 'osobne' ? ' checked' : '') + '> Osobně ve Slatinicích – 0 Kč <small>středa 15–18 h</small></label>' +
       '</fieldset>' +
-      '<div class="fld"><label for="co-name">Jméno a příjmení</label><input id="co-name" name="name" autocomplete="name" required></div>' +
+      '<div class="fld"><label for="co-name">Jméno a příjmení</label><input id="co-name" name="name" autocomplete="name" required></div>' +
       '<div class="fld"><label for="co-mail">E-mail</label><input id="co-mail" name="email" type="email" autocomplete="email" required></div>' +
-      (ship === 'dopis' ? '<div class="fld"><label for="co-addr">Ulice a číslo</label><input id="co-addr" name="addr" autocomplete="street-address" required></div>' +
+      (ship === 'dopis' ? '<div class="fld"><label for="co-addr">Ulice a číslo</label><input id="co-addr" name="addr" autocomplete="street-address" required></div>' +
         '<div class="fld two"><div><label for="co-psc">PSČ</label><input id="co-psc" name="psc" autocomplete="postal-code" inputmode="numeric" required></div><div><label for="co-city">Obec</label><input id="co-city" name="city" autocomplete="address-level2" required></div></div>' : '') +
       '<fieldset><legend>Platba</legend><label class="radio"><input type="radio" name="pay" value="qr" checked> QR platba po objednání</label><label class="radio"><input type="radio" name="pay" value="karta"> Kartou online</label></fieldset>' +
       sums +
       '<p class="co-err" id="co-err" role="alert"></p>' +
       '<button type="submit" class="btn-stamp wide">Objednat za ' + kc(sub + shipCost) + '</button>' +
-      '<p class="co-note">Jde o ukázku – nic se neodešle ani nezaplatí.</p>' +
+      '<p class="co-note">Jde o ukázku – nic se neodešle ani nezaplatí.</p>' +
       '</form>';
   }
   function setQty(id, n) {
@@ -256,7 +262,7 @@
     else if (t.hasAttribute('data-rm')) { var nm = itemOf(t.getAttribute('data-rm')).name; setQty(t.getAttribute('data-rm'), 0); say('Odebráno: ' + nm); var fb = $('#cart-body button'); if (fb) fb.focus(); }
     else if (t.id === 'to-checkout') { checkout = true; renderCart(); var f = $('#co-name'); if (f) f.focus(); }
     else if (t.id === 'to-cart') { checkout = false; renderCart(); }
-    else if (t.hasAttribute('data-goto')) { setTimeout(function () { location.hash = t.getAttribute('data-goto'); }, 240); }
+    else if (t.hasAttribute('data-goto')) { setTimeout(function () { var g = $(t.getAttribute('data-goto')); if (g) g.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }, 240); }
   });
   $('#cart-body').addEventListener('change', function (e) {
     if (e.target.name === 'ship') {
@@ -276,7 +282,7 @@
       bad[0].focus(); return;
     }
     $('#cart-body').innerHTML = '<div class="done">' + I.svg('kohlrabi', null, 'empty-ill') +
-      '<h3 class="h3">Díky! Teda… skoro.</h3><p>Tohle je jen ukázkový e-shop. Objednávka se nikam neodeslala a nic jsi neplatil(a). Košík ti necháváme, kdyby sis chtěl(a) hrát dál.</p>' +
+      '<h3 class="h3">Díky! Teda… skoro.</h3><p>Tohle je jen ukázkový e-shop. Objednávka se nikam neodeslala a nic jsi neplatil(a). Košík ti necháváme, kdyby sis chtěl(a) hrát dál.</p>' +
       '<button type="button" class="btn-stamp" id="to-cart">Zpátky do košíku</button></div>';
     checkout = false;
     var b = $('#to-cart'); if (b) b.focus();
@@ -289,7 +295,7 @@
   function add(id, from) {
     var it = itemOf(id); if (!it) return;
     cart[id] = (cart[id] || 0) + 1; save();
-    say('Přidáno do košíku: ' + (setById[id] ? 'sada ' : '') + it.name + '. V košíku ' + (countAll()) + ' ks.');
+    say('Přidáno do košíku: ' + (setById[id] ? 'sada ' : '') + it.name + '. V košíku ' + (countAll()) + ' ks.');
     var btn = $('#cart-btn');
     if (from) { from.classList.add('added'); setTimeout(function () { from.classList.remove('added'); }, 1300); }
     if (RM || !from || !btn.animate) { updateBadge(); return; }
@@ -324,7 +330,7 @@
       '<div class="set-art" aria-hidden="true">' + s.ill.map(function (n, k) { return '<span class="set-ill s' + k + '">' + I.svg(n) + '</span>'; }).join('') + '</div>' +
       '<div class="set-txt"><p class="set-no">Sada č. ' + (i + 1) + '</p><h3 class="set-name">' + s.name + '</h3>' +
       '<p class="set-note">' + s.note + '</p>' +
-      '<ul class="set-items">' + s.items.map(function (id) { return '<li><button type="button" class="linkish" data-open="' + id + '">' + byId[id].name + '</button></li>'; }).join('') + (s.bonus ? '<li>' + s.bonus + ' <small>(jen v sadě)</small></li>' : '') + '</ul>' +
+      '<ul class="set-items">' + s.items.map(function (id) { return '<li><button type="button" class="linkish" data-open="' + id + '">' + byId[id].name + '</button></li>'; }).join('') + (s.bonus ? '<li>' + s.bonus + ' <small>(jen v sadě)</small></li>' : '') + '</ul>' +
       '<div class="set-buy"><span class="price big">' + kc(s.price) + '</span>' + (s.save ? '<span class="set-save">o ' + kc(full - s.price) + ' levněji než zvlášť</span>' : '<span class="set-save">heřmánek navíc</span>') +
       '<button type="button" class="add big" data-add="' + s.id + '">Chci sadu<span class="sr-only">: ' + s.name + '</span></button></div></div></li>';
   }).join('');
@@ -335,7 +341,7 @@
   function inR(r, m) { return r && m >= r[0] && m <= r[1]; }
   function renderCal() {
     var t = $('#cal-table');
-    var h = '<caption class="sr-only">Kalendář výsevu: odrůdy v řádcích, měsíce ve sloupcích</caption><thead><tr><th scope="col" class="c-name">Odrůda</th>';
+    var h = '<caption class="sr-only">Kalendář výsevu: odrůdy v řádcích, měsíce ve sloupcích</caption><thead><tr><th scope="col" class="c-name">Odrůda</th>';
     for (var m = 1; m <= 12; m++) {
       h += '<th scope="col" class="c-m' + (m === selMonth ? ' sel' : '') + (m === now ? ' now' : '') + '"><button type="button" data-month="' + m + '" aria-pressed="' + (m === selMonth) + '"><span aria-hidden="true">' + MESK[m - 1] + '</span><span class="sr-only">' + MES[m - 1] + '</span></button></th>';
     }
@@ -366,21 +372,32 @@
     var out = '<p class="now-m">' + MES[m - 1] + (m === now ? ' <span class="now-tag">teď</span>' : '') + '</p>';
     var any = false;
     if (g.pre.length && layers.pre) { any = true; out += '<h3 class="now-h"><i class="mk mk-pre"></i>Na okno předpěstuj</h3><ul>' + li(g.pre) + '</ul>'; }
-    if (g.sow.length && layers.sow) { any = true; out += '<h3 class="now-h"><i class="mk mk-sow"></i>Ven sej a sázej</h3><ul>' + li(g.sow) + '</ul>'; }
-    if (g.har.length && layers.har) { any = true; out += '<h3 class="now-h"><i class="mk mk-har"></i>Sklízej a kochej se</h3><ul>' + li(g.har) + '</ul>'; }
-    if (!any) out += '<p class="now-empty">V ' + MES6[m - 1] + ' se na zahradě nic nedělá. Uvař si čaj z Dědovy čajové a naplánuj jaro. Semínka můžeš objednat klidně už teď – vydrží tři roky.</p>';
+    if (g.sow.length && layers.sow) { any = true; out += '<h3 class="now-h"><i class="mk mk-sow"></i>Ven sej a sázej</h3><ul>' + li(g.sow) + '</ul>'; }
+    if (g.har.length && layers.har) { any = true; out += '<h3 class="now-h"><i class="mk mk-har"></i>Sklízej a kochej se</h3><ul>' + li(g.har) + '</ul>'; }
+    if (!any) out += '<p class="now-empty">V ' + MES6[m - 1] + ' se na zahradě nic nedělá. Uvař si čaj z Dědovy čajové a naplánuj jaro. Semínka můžeš objednat klidně už teď – vydrží tři roky.</p>';
     $('#cal-now').innerHTML = out;
   }
   $('#cal-table').addEventListener('click', function (e) {
     var b = e.target.closest('[data-month]'); if (!b) return;
-    selMonth = +b.getAttribute('data-month'); renderCal();
+    selMonth = +b.getAttribute('data-month'); vt(renderCal);
     var nb = $('#cal-table [data-month="' + selMonth + '"]'); if (nb) nb.focus();
   });
   $$('.lg').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-layer'); layers[k] = !layers[k];
-      b.setAttribute('aria-pressed', String(layers[k])); renderCal();
+      vt(function () { b.setAttribute('aria-pressed', String(layers[k])); renderCal(); });
     });
+  });
+
+  /* kotvy plynule bez CSS scroll-behavior – programové scrollTo zůstane okamžité */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
   });
 
   /* start */
