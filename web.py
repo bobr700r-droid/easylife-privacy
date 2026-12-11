@@ -328,7 +328,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.15.15"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.15.16"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -1982,6 +1982,9 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
             shutil.copytree(nu, DIST / "nahled" / "ukazky", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.md", ".DS_Store"))
             (DIST / "nahled" / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
             routes["hosts"][studio.PREVIEW_HOST] = ["nahled", "cz"]
+        # staré vzorové weby (zamítnuté 11. 12. 2026) → 301 na /ukazky/
+        routes["redirects"] += [{"host": "easyforlife.cz", "prefix": f"/ukazky/{d}", "to": "/ukazky/", "exact": True}
+                                for d in ("kavarna", "architekt", "kadernictvi", "truhlar", "eshop-caj", "eshop-svicky")]
         if EU_LIVE:  # staré adresy jazyků na .cz → .eu
             routes["redirects"] += [{"host": "easyforlife.cz", "prefix": f"/{l}/", "to": EU + prefix(l) + "/"} for l in LANGS if l != "cs"]
         else:  # .eu zatím bez vlastního webu → anglická verze na .cz

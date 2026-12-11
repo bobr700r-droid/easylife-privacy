@@ -283,8 +283,9 @@ http.createServer((req, res) => {
   for (const r of routes.redirects) {
     if (r.host === host && url.pathname.startsWith(r.prefix)) {
       const rest = url.pathname.slice(r.prefix.length);
-      const to = r.files_to && path.extname(rest) ? r.files_to + rest : r.to + rest;
-      return redirect(res, to + url.search, r.files_to ? 302 : 301);
+      if (r.exact && rest && !rest.startsWith("/")) continue; // /ukazky/kavarna-x není /ukazky/kavarna
+      const to = r.exact ? r.to : r.files_to && path.extname(rest) ? r.files_to + rest : r.to + rest;
+      return redirect(res, r.exact ? to : to + url.search, r.files_to ? 302 : 301);
     }
   }
   // hosts: složka, nebo seznam složek (náhled nad ostrým webem: první, která soubor má)

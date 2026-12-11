@@ -44,7 +44,8 @@ def nav_cta(lang, url):
 def copy_assets(root):
     """site/studio → /s/ (styly, skripty, fonty, obrázky), vzorové weby → /ukazky/<slug>/."""
     shutil.copytree(SRC, root / "s", dirs_exist_ok=True, ignore=shutil.ignore_patterns("ukazky", "*.sh", ".DS_Store"))
-    shutil.copytree(SRC / "ukazky", root / "ukazky", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
+    if (SRC / "ukazky").is_dir():  # staré vzorové weby odebrány 11. 12. 2026 (301 na /ukazky/)
+        shutil.copytree(SRC / "ukazky", root / "ukazky", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
 
 ICO = {
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>', "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
