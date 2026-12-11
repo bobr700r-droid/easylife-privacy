@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="cs" data-lenis="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odraz Vlna 01 – běžecká bota | ukázka EasyForLife</title>
+<meta name="description" content="Odraz Vlna 01, smyšlená běžecká bota v pěti barvách. 360° pohled, výběr velikosti podle skladu, košík a bota rozložená na vrstvy. Vzorový e-shop studia EasyForLife.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://easyforlife.cz/ukazky/odraz/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0D0B10">
+<meta property="og:type" content="product">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Odraz Vlna 01 – běžecká bota">
+<meta property="og:description" content="Pět barev, 360° pohled a košík. Vzorový e-shop studia EasyForLife.">
+<meta property="og:url" content="https://easyforlife.cz/ukazky/odraz/">
+<meta property="og:image" content="https://easyforlife.cz/s/img/demo-odraz.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/ukazky/odraz/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ukazky/odraz/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ukazky/odraz/img/seq/lava/00.avif" as="image" type="image/avif" media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" href="/ukazky/odraz/img/seq-s/lava/00.avif" as="image" type="image/avif" media="(max-width: 699px)" fetchpriority="high">
+<link rel="stylesheet" href="/ukazky/odraz/style.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231E1726'/%3E%3Cpath d='M7 24c6-9 10 5 16-3s8-3 10-2' stroke='%23FFD23F' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Odraz Vlna 01","brand":{"@type":"Brand","name":"Odraz"},"description":"Smyšlená běžecká bota – ukázka e-shopu studia EasyForLife.","image":"https://easyforlife.cz/ukazky/odraz/img/seq/lava/00.webp","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"126"},"offers":{"@type":"AggregateOffer","priceCurrency":"CZK","lowPrice":"3290","highPrice":"3590","availability":"https://schema.org/InStock"}}</script>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("mo")</script>
+<script src="/ukazky/_lib/gsap.min.js" defer></script>
+<script src="/ukazky/_lib/ScrollTrigger.min.js" defer></script>
+<script src="/ukazky/_lib/SplitText.min.js" defer></script>
+<script src="/ukazky/_lib/motion.js" defer></script>
+<script src="/ukazky/odraz/app.js?v=6" defer></script>
+</head>
+<body>
+<div class="studio" role="note">
+  <span>Ukázka studia EasyForLife · smyšlená značka</span>
+  <a href="/ukazky/">← Všechny ukázky</a>
+  <a href="/poptavka/?sluzba=webdesign&amp;styl=odraz">Chci podobný e-shop</a>
+</div>
+<a class="skip" href="#koupit">Přeskočit na výběr velikosti</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero" aria-label="Odraz – na začátek">
+    <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M3 15c6-10 11 6 17-3s10-4 17-3" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <span>ODRAZ</span>
+  </a>
+  <nav class="nav" aria-label="Hlavní navigace">
+    <a href="#koupit">Vlna 01</a>
+    <a href="#tech">Technologie</a>
+    <a href="#recenze">Recenze</a>
+    <a href="#kolekce">Barvy</a>
+  </nav>
+  <button class="cart-btn" id="cart-btn" type="button" aria-controls="cart" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.4l2.2 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.5" fill="currentColor"/><circle cx="17" cy="20.5" r="1.5" fill="currentColor"/></svg>
+    <span class="sr-only">Košík, položek: </span><b id="cart-n">0</b>
+  </button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="word" id="word" aria-hidden="true">VLNA</div>
+    <div class="viewer" id="viewer">
+      <div class="floor" aria-hidden="true"></div>
+      <canvas id="cv" width="1200" height="800" role="img" aria-label="Bota Odraz Vlna 01 v barvě Láva, otočný pohled 360°"></canvas>
+      <picture><source id="poster-avif" type="image/avif" srcset="/ukazky/odraz/img/seq-s/lava/00.avif 720w, /ukazky/odraz/img/seq/lava/00.avif 1200w" sizes="(max-width: 699px) 100vw, 70vw"><img class="poster" id="poster" src="/ukazky/odraz/img/seq/lava/00.webp" srcset="/ukazky/odraz/img/seq-s/lava/00.webp 720w, /ukazky/odraz/img/seq/lava/00.webp 1200w" sizes="(max-width: 699px) 100vw, 70vw" width="1200" height="800" alt="" fetchpriority="high"></picture>
+      <div class="load" id="load" aria-hidden="true"><i></i></div>
+    </div>
+
+    <div class="hero-info">
+      <p class="kicker"><span class="badge" id="badge">Novinka</span> Běžecká bota na každý den</p>
+      <h1 id="h1" data-split>Odraz <span style="white-space:nowrap">Vlna&nbsp;01</span></h1>
+      <p class="hero-price"><span id="hprice">3 290 Kč</span><a class="btn btn-a" href="#koupit">Vybrat velikost</a></p>
+    </div>
+    <div class="hero-colors">
+      <p class="lbl">Barva <b id="hname">Láva</b></p>
+      <div class="swatches" id="hsw" role="group" aria-label="Barevné provedení"></div>
+    </div>
+    <p class="hint" id="hint" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M4 12h40M10 6l-6 6 6 6M38 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Táhněte botou · 360°</span></p>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </section>
+
+  <section class="specs" aria-label="Parametry boty">
+    <ul class="wrap specs-in">
+      <li data-rv><b><span class="cnt" data-to="248">248</span>&nbsp;g</b><span>váha ve velikosti 42</span></li>
+      <li data-rv><b><span class="cnt" data-to="8">8</span>&nbsp;mm</b><span>drop pata–špička</span></li>
+      <li data-rv><b><span class="cnt" data-to="78">78</span>&nbsp;%</b><span>energie vrátí pěna Pružina</span></li>
+      <li data-rv><b><span class="cnt" data-to="30">30</span>&nbsp;dní</b><span>na vrácení, i vyběhané</span></li>
+    </ul>
+  </section>
+
+  <!-- PRODUKT -->
+  <section class="pdp" id="koupit" aria-labelledby="h-pdp">
+    <div class="wrap pdp-in">
+      <div class="gallery">
+        <div class="g-main" id="gmain">
+          <img id="gimg" src="/ukazky/odraz/img/seq/lava/06.webp" width="1200" height="800" alt="Odraz Vlna 01, Láva – pohled z boku" loading="lazy" decoding="async" draggable="false">
+          <span class="g-360" aria-hidden="true">↔ 360°</span>
+        </div>
+        <div class="g-thumbs" id="gthumbs" role="group" aria-label="Pohledy na botu"></div>
+      </div>
+      <div class="buy">
+        <p class="crumbs"><a href="#hero">Běh</a> / <a href="#hero">Silnice</a> / Vlna 01</p>
+        <h2 id="h-pdp">Vlna 01 <span id="pname">Láva</span></h2>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><a href="#recenze">4,8 · 126 recenzí</a></p>
+        <p class="price"><b id="price">3 290 Kč</b><small>vč. DPH · doprava zdarma</small></p>
+        <p class="lead">Mezipodešev Pružina vrací při každém kroku tři čtvrtiny energie. Svršek z dýchající pleteniny, pata z pevného TPU a váha 248&nbsp;g.</p>
+
+        <div class="opt">
+          <p class="lbl">Barva: <b id="cname">Láva</b></p>
+          <div class="swatches big" id="sw" role="group" aria-label="Barevné provedení"></div>
+        </div>
+        <div class="opt">
+          <p class="lbl">Velikost (EU) <button class="link" type="button" id="size-help">Tabulka velikostí</button></p>
+          <div class="sizes" id="sizes" role="group" aria-label="Velikost"></div>
+          <p class="size-msg" id="size-msg" role="alert"></p>
+        </div>
+        <button class="btn btn-a add" id="add" type="button"><span>Přidat do košíku</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="perks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></svg>Doprava zdarma, doma do 2 dnů</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Vrácení do 30 dnů, i vyběhané</li></ul>
+
+        <div class="acc">
+          <details open><summary>Popis</summary><p>Vlna 01 je bota na každodenní běh po silnici i lehkém terénu. Pletený svršek se přizpůsobí noze, polstrovaný límec drží patu a vystouplá vlna na boku odráží světlo aut ve tmě.</p></details>
+          <details><summary>Materiály a péče</summary><ul><li>Svršek: 62 % recyklovaný polyester</li><li>Mezipodešev: pěna Pružina (EVA + TPE)</li><li>Podešev: guma s 4mm vzorkem</li><li>Perte ručně do 30 °C, nesušte na topení.</li></ul></details>
+          <details><summary>Doprava a vrácení</summary><p>Objednávky do 14 h posíláme ještě ten den. Vrátit můžete do 30 dnů, i když jste v botách už běželi – zkušební kilometry jsou v ceně.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGIE: rozložená bota -->
+  <section class="tech" id="tech" aria-labelledby="h-tech">
+    <div class="tech-stage">
+      <header class="tech-h wrap">
+        <p class="eyebrow">Technologie</p>
+        <h2 id="h-tech" data-split>Čtyři vrstvy, <em>jeden odraz</em></h2>
+      </header>
+      <div class="ex" id="ex" aria-hidden="true">
+        <img data-l="out" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <img data-l="mid" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <img data-l="upper" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <img data-l="laces" alt="" width="1200" height="800" loading="lazy" decoding="async">
+      </div>
+      <ol class="ex-list" id="ex-list">
+        <li data-l="laces"><b>Tkaničky</b><span>Ploché, z recyklovaných PET lahví. Samy se nerozvazují.</span></li>
+        <li data-l="upper"><b>Svršek</b><span>Pletenina s perforací na špičce, pevná pata z TPU a reflexní vlna.</span></li>
+        <li data-l="mid"><b>Mezipodešev Pružina</b><span>Lehká pěna s pružným jádrem v patě. Vrací 78 % energie.</span></li>
+        <li data-l="out"><b>Podešev</b><span>Guma s hlubokým vzorkem na asfalt i šotolinu.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ČÍSLA -->
+  <section class="stats" aria-labelledby="h-stats">
+    <div class="wrap">
+      <h2 id="h-stats" class="sr-only">Vlna 01 v číslech</h2>
+      <ul class="cards">
+        <li class="rv"><b><span data-count="248">248</span><small> g</small></b><span>váží jedna bota ve velikosti 42</span></li>
+        <li class="rv"><b><span data-count="8">8</span><small> mm</small></b><span>rozdíl paty a špičky, přirozený došlap</span></li>
+        <li class="rv"><b><span data-count="78">78</span><small> %</small></b><span>energie vrátí mezipodešev Pružina</span></li>
+        <li class="rv"><b><span data-count="62">62</span><small> %</small></b><span>materiálů z recyklace</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RECENZE -->
+  <section class="reviews" id="recenze" aria-labelledby="h-rev">
+    <div class="wrap rev-in">
+      <div class="rev-sum rv">
+        <p class="eyebrow">Recenze</p>
+        <h2 id="h-rev">4,8 <small>z 5</small></h2>
+        <p class="stars big" aria-label="Průměr 4,8 hvězdy">★★★★★</p>
+        <p class="muted">126 ověřených nákupů</p>
+        <dl class="bars"><div><dt>5 ★</dt><dd><i style="--w:84%"></i></dd><dd>106</dd></div><div><dt>4 ★</dt><dd><i style="--w:12%"></i></dd><dd>15</dd></div><div><dt>3 ★</dt><dd><i style="--w:3%"></i></dd><dd>4</dd></div><div><dt>2 ★</dt><dd><i style="--w:1%"></i></dd><dd>1</dd></div><div><dt>1 ★</dt><dd><i style="--w:0%"></i></dd><dd>0</dd></div></dl>
+        <p class="fit"><b>Velikost:</b> sedí spíš těsně <span class="fitbar" aria-hidden="true"><i></i></span></p>
+      </div>
+      <div class="rev-list">
+        <figure class="rev rv"><p class="stars" aria-label="5 z 5">★★★★★</p><blockquote><p>„Uběhl jsem v nich první půlmaraton a nohy druhý den nebolely. Pružina v patě je opravdu znát.“</p></blockquote><figcaption><b>Tomáš, Brno</b> · Láva, vel. 43 · ověřený nákup</figcaption></figure>
+        <figure class="rev rv"><p class="stars" aria-label="5 z 5">★★★★★</p><blockquote><p>„Nejlehčí boty, co jsem měla. Barva Led vypadá naživo ještě líp než na webu.“</p></blockquote><figcaption><b>Petra, Praha</b> · Led, vel. 39 · ověřený nákup</figcaption></figure>
+        <figure class="rev rv"><p class="stars" aria-label="4 z 5">★★★★☆</p><blockquote><p>„Na asfalt skvělé, v blátě podešev trochu klouže. Vzal bych o půl čísla větší.“</p></blockquote><figcaption><b>Jakub, Olomouc</b> · Mech, vel. 45 · ověřený nákup</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOLEKCE -->
+  <section class="coll" id="kolekce" aria-labelledby="h-coll">
+    <div class="wrap">
+      <header class="sec-h"><p class="eyebrow">Pět barev</p><h2 id="h-coll">Vyberte si <em>svou vlnu</em></h2></header>
+      <ul class="coll-grid" id="coll"></ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="h-faq">
+    <div class="wrap faq-in">
+      <h2 id="h-faq">Časté otázky</h2>
+      <div class="acc">
+        <details><summary>Jak poznám správnou velikost?</summary><p>Změřte chodidlo od paty po nejdelší prst a podívejte se do tabulky velikostí. Vlna sedí spíš těsně, mezi dvěma velikostmi vezměte větší.</p></details>
+        <details><summary>Na kolik kilometrů bota vydrží?</summary><p>Mezipodešev Pružina drží tvar zhruba 700–900 km. Podle opotřebení vzorku na podešvi poznáte, kdy je čas na nové.</p></details>
+        <details><summary>Můžu boty vrátit, když v nich už běžím?</summary><p>Ano. Do 30 dnů je vrátíte i vyběhané, peníze pošleme do tří dnů od převzetí.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-logo">ODRAZ</p>
+    <div class="foot-row"><nav aria-label="Patička"><a href="#koupit">Vlna 01</a><a href="#tech">Technologie</a><a href="#recenze">Recenze</a><a href="#kolekce">Barvy</a></nav><p>Odraz s.r.o. · Brno · <a href="mailto:ahoj@odraz.example">ahoj@odraz.example</a></p></div>
+    <p class="foot-small">Odraz a Vlna 01 jsou smyšlené. Značka, bota, ceny i recenze jsou vymyšlené pro ukázku studia EasyForLife. Bota je 3D model z Blenderu, žádné cizí fotky ani značky.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Košík" hidden>
+  <div class="cart-h"><h2>Košík</h2><button class="x" id="cart-x" type="button" aria-label="Zavřít košík">×</button></div>
+  <ul class="cart-list" id="cart-list"></ul>
+  <p class="cart-empty" id="cart-empty">Košík je prázdný.</p>
+  <div class="cart-f"><p>Celkem <b id="cart-sum">0 Kč</b></p><p class="cart-note">Doprava zdarma · vrácení do 30 dnů</p><button class="btn btn-a" id="checkout" type="button" disabled>K pokladně</button></div>
+</aside>
+
+<dialog class="sizes-dlg" id="size-dlg" aria-labelledby="sd-h">
+  <div class="cart-h"><h2 id="sd-h">Tabulka velikostí</h2><button class="x" type="button" id="sd-x" aria-label="Zavřít">×</button></div>
+  <table><thead><tr><th>EU</th><th>Délka chodidla</th></tr></thead><tbody id="sd-body"></tbody></table>
+  <p class="note">Mezi dvěma velikostmi? Vezměte větší, Vlna sedí spíš těsně.</p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><style>canvas,.load,.hint{display:none}.poster{opacity:1!important}</style></noscript>
+</body>
+</html>
