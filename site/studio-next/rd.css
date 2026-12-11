@@ -580,3 +580,41 @@ footer p a{white-space:nowrap}
 .rd-b.done .rd-dev a.rd-im:hover,.rd-b.done .rd-dev a.rd-im:focus-visible{scale:1.07;z-index:10;filter:drop-shadow(0 18px 30px rgb(0 0 0/.22))}
 .rd-dev a.rd-im:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
 .rd-b:not(.done) .rd-dev a.rd-im{pointer-events:none}
+
+/* výzva Poptávka, kolo 3 (11. 12.): tmavá karta, vlevo nadpis a jistoty, vpravo výběr služby a tlačítko */
+.rd-ask{padding:clamp(56px,8vw,120px) 0}
+.ra-card{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);
+  padding:clamp(32px,5.5vw,80px);border-radius:clamp(24px,3vw,40px);background:var(--ink);color:var(--paper)}
+.ra-card::before{content:"";position:absolute;z-index:-1;width:60%;aspect-ratio:1;right:-18%;top:-35%;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent),transparent 65%);filter:blur(10px)}
+@media (prefers-reduced-motion:no-preference){.ra-card::before{animation:ra-glow 9s ease-in-out infinite alternate}}
+@keyframes ra-glow{to{transform:translate(-12%,22%) scale(1.15)}}
+.ra-card .x-k{color:color-mix(in srgb,var(--paper) 60%,transparent)}
+.ra-card h2{font:800 clamp(2.4rem,5.2vw,4.6rem)/.92 var(--disp);letter-spacing:-.045em;margin:.25em 0 0;text-wrap:balance}
+.ra-p{font-size:clamp(1.05rem,1.4vw,1.2rem);margin:clamp(18px,2vw,26px) 0 0;max-width:38ch;color:color-mix(in srgb,var(--paper) 82%,transparent)}
+.ra-facts{list-style:none;padding:0;margin:clamp(22px,2.6vw,34px) 0 0;display:grid;gap:12px}
+.ra-facts li{display:flex;align-items:center;gap:12px;font-weight:600}
+.ra-facts svg{flex:none;width:26px;height:26px;padding:4px;border-radius:50%;background:var(--acc);stroke:var(--on-acc);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ra-r{display:flex;flex-direction:column;justify-content:center}
+.ra-ph{margin:0 0 14px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 60%,transparent)}
+.ra-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ra-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-radius:14px;text-decoration:none;color:inherit;font-weight:600;
+  border:1px solid color-mix(in srgb,var(--paper) 18%,transparent);background:color-mix(in srgb,var(--paper) 4%,transparent);
+  transition:background .25s,border-color .25s,color .25s,transform .25s var(--ease-out)}
+.ra-pick .si{width:18px;height:18px;opacity:.45;transition:transform .3s var(--ease-out),opacity .25s}
+.ra-pick:hover,.ra-pick:focus-visible{background:var(--paper);color:var(--ink);border-color:var(--paper);transform:translateY(-2px)}
+.ra-pick:hover .si,.ra-pick:focus-visible .si{opacity:1;transform:translateX(3px)}
+.ra-go{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 28px;border-radius:999px;background:var(--acc);color:var(--on-acc);
+  font:700 1.12rem/1 var(--disp);text-decoration:none;box-shadow:0 18px 50px -14px color-mix(in srgb,var(--acc) 80%,transparent);transition:transform .25s var(--ease-out),box-shadow .25s}
+.ra-go .si{width:22px;height:22px;transition:transform .35s var(--ease-out)}
+.ra-go:hover{transform:translateY(-2px);box-shadow:0 24px 60px -12px color-mix(in srgb,var(--acc) 90%,transparent)}
+.ra-go:hover .si{transform:translateX(5px)}
+.ra-go:active{transform:translateY(0) scale(.98)}
+.ra-mail{margin:16px 0 0;text-align:center}
+.ra-mail a{color:color-mix(in srgb,var(--paper) 75%,transparent);text-decoration:underline;text-underline-offset:4px}
+.ra-mail a:hover{color:var(--paper)}
+@media (prefers-reduced-motion:no-preference){.js .ra-card.rv .ra-pick{opacity:0;transform:translateY(10px)}
+  .js .ra-card.rv.in .ra-pick{opacity:1;transform:none;transition:opacity .5s calc(var(--k)*45ms + .15s),transform .5s calc(var(--k)*45ms + .15s) var(--ease-out),background .25s,border-color .25s,color .25s}}
+.js .ra-card.rv.in .ra-pick:hover,.js .ra-card.rv.in .ra-pick:focus-visible{transform:translateY(-2px)}
+@media (max-width:860px){.ra-card{grid-template-columns:1fr}}
+@media (max-width:420px){.ra-picks{grid-template-columns:1fr}}

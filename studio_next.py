@@ -693,11 +693,24 @@ def showcase(lang):
     return f'<ol class="rd-show3">{out}</ol>'
 
 def cta_sec(lang="cs", num="", sid=""):
-    """Závěrečná výzva „Máte rozpracovaný nápad?“ (úvod, /pro/, /pro/<obor>/)."""
+    """Závěrečná výzva (úvod, /pro/, /pro/<obor>/). 11. 12. předěláno: tmavá karta, vlevo text a jistoty, vpravo výběr služby."""
     T = lambda k: tl(k, lang)
-    return (f'<section class="rd-cta"><div class="wrap"><p class="x-k">{num}{esc(T("cta"))}</p><h2>{esc(T("band_h"))}</h2>'
-            f'<div class="rd-cta-b"><p>{esc(T("band_p"))}</p><a class="rd-ball rd-mag" href="{ask_url(lang, sid)}"><span>{esc(T("cta_long"))}</span>{AR}</a></div>'
-            f'<p class="rd-mail"><a class="x-link" href="mailto:{MAIL}">{MAIL}</a></p></div></section>')
+    cs = lang == "cs"
+    h2 = "Co pro vás postavíme?" if cs else T("band_h")
+    facts = ""
+    picks = ""
+    if cs:
+        facts = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{esc(t)}</li>'
+                        for t in ("Nabídka do 2 pracovních dnů", "Pevná cena a termín předem", "Osobně v Kutné Hoře a okolí"))
+        facts = f'<ul class="ra-facts">{facts}</ul>'
+        opts = [("Web", "webdesign"), ("E-shop", "webdesign"), ("Aplikace", "aplikace"), ("Animace", "animace"),
+                ("3D z půdorysu", "3d"), ("Firemní data", "data"), ("Automatizace", "automatizace"), ("Něco jiného", "")]
+        picks = "".join(f'<a class="ra-pick" style="--k:{k}" href="{ask_url(lang, sl)}">{esc(n)}{AR}</a>' for k, (n, sl) in enumerate(opts))
+        picks = f'<p class="ra-ph">O co jde?</p><div class="ra-picks">{picks}</div>'
+    return (f'<section class="rd-ask"><div class="wrap"><div class="ra-card rv">'
+            f'<div class="ra-l"><p class="x-k">{num}{esc(T("cta"))}</p><h2>{esc(h2)}</h2><p class="ra-p">{esc(T("band_p"))}</p>{facts}</div>'
+            f'<div class="ra-r">{picks}<a class="ra-go" href="{ask_url(lang, sid)}"><span>{esc(T("cta_long"))}</span>{AR}</a>'
+            f'<p class="ra-mail"><a href="mailto:{MAIL}">{MAIL}</a></p></div></div></div></section>')
 
 def apps_block(site, lang):
     """Úvod mimo češtinu: krátký blok s ikonami a odkazem na katalog (dřív tu byl celý katalog, ~16 000 px)."""
