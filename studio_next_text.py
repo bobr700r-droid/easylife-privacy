@@ -193,7 +193,7 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
 PAGES = [
     dict(id="webdesign", slug="webdesign", name="Weby a e-shopy", title="Tvorba webových stránek a e-shopů na míru – EasyForLife Kutná Hora",
          desc="Weby a e-shopy s vlastní grafikou. Web z krabice od 3 990 Kč, prezentace od 7 900 Kč, firemní web od 14 900 Kč, vlastní e-shop na míru od 39 000 Kč. Pevná cena a termín předem."),
-    dict(id="kutnahora", slug="tvorba-webu-kutna-hora", name="Tvorba webů Kutná Hora", title="Tvorba webových stránek Kutná Hora, Kolín a Čáslav – EasyForLife",
+    dict(id="kutnahora", slug="tvorba-webovych-stranek-kutna-hora", name="Tvorba webů Kutná Hora", title="Tvorba webových stránek Kutná Hora, Kolín a Čáslav – EasyForLife",
          desc="Webové stránky a e-shopy pro firmy a živnostníky z Kutné Hory a okolí. Osobní schůzka, vlastní grafika, rychlý web, péče o Google. Web od 3 990 Kč, pevná cena předem."),
     dict(id="aplikace", slug="aplikace", name="Aplikace", title="Vývoj aplikací pro iPhone, iPad, Mac a Android – EasyForLife",
          desc="Aplikace pro iPhone, iPad, Mac a Android. První verze (MVP) od 19 900 Kč, plnohodnotná aplikace od 49 000 Kč. Ukázky z našich vlastních aplikací."),

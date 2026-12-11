@@ -746,7 +746,7 @@ def home(site, lang, rest, page):
     cta = cta_sec(lang, "05 / " if cs else "")
     body = (f'<div class="studio nx rd-home">' + build_hero(T, lang)
             + f'<section class="x-sec rd-svc" id="sluzby"><div class="wrap">{head(("01 / " + esc(T("nav")) + " a ceny") if cs else esc(T("nav")), esc(T("svc_h")), f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} {X.VAT}" if cs else "")}<ol class="x-idx">{rows}</ol>'
-            + (f'<p class="x-more pro-home"><a class="x-link" href="/pro/">Hotové weby pro řemeslníky a živnostníky {AR}</a> <a class="x-link" href="/tvorba-webu-kutna-hora/">Tvorba webů v Kutné Hoře a okolí {AR}</a></p>' if cs else "")
+            + (f'<p class="x-more pro-home"><a class="x-link" href="/pro/">Hotové weby pro řemeslníky a živnostníky {AR}</a> <a class="x-link" href="/tvorba-webovych-stranek-kutna-hora/">Tvorba webů v Kutné Hoře a okolí {AR}</a></p>' if cs else "")
             + (f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p>' if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
             + gallery
             + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + f'<div class="studio nx">{apps}</div>'
