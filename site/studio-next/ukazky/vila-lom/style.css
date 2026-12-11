@@ -303,3 +303,33 @@ figcaption{font:400 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:upp
 }
 .menu__foot a,.contact a[href^="tel"],a[href^="tel"]{display:inline-block;padding:6px 0}
 .bar{transition:background-color .35s var(--ease-soft),color .35s var(--ease-soft)}
+
+/* ===== 12/2026 b: večer v lomu (tmavý režim), vrstvy historie a hloubkoměr řízené scrollem, view transitions ===== */
+:root{color-scheme:light dark}
+@view-transition{navigation:auto}
+html.lenis{scroll-behavior:auto;scroll-padding-top:0} /* Lenis a CSS smooth se perou (stránka se dotahovala doprostřed) */
+.btn--light,.btn--light:hover{color:#2E2B26}
+@media (prefers-color-scheme:dark){
+  /* pískovec po setmění: teplá šeď kamene, světlé písmo jako vápno, mech ztlumený a zesvětlený (ne inverze) */
+  :root{--sand:#1e1c19;--sand-2:#282520;--stone:#e8e0d1;--stone-2:#b4aa96;--moss:#a7b592;--line:#4b4539;
+    --night:#131210;--night-2:#1a1915;--pale:#e8e0d1;--pale-2:#aea590}
+  .depth{mix-blend-mode:normal}
+  .sum__err{color:#e39a80}
+  #contourLines path.major{stroke:#8f826b}
+  .btn:hover{color:#1e1c19}
+  .clip img{filter:brightness(.92)}
+}
+/* vrstvy lomu: letopočty se odkrývají jedna po druhé, jak stránka klesá; hloubkoměr jede čistě v CSS */
+@keyframes vrstva{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes hloubka{from{transform:translateY(0)}to{transform:translateY(119px)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .timeline li{animation:vrstva linear both;animation-timeline:view();animation-range:entry 30% cover 50%}
+    .depth__mark{animation:hloubka linear both;animation-timeline:scroll(root block)}
+  }
+}
+/* rezervace: změna apartmánu přepočítá souhrn přechodem */
+#sTotal{view-transition-name:vl-celkem}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:var(--ease)}
+::view-transition-group(root){animation-duration:.3s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

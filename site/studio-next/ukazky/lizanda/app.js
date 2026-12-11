@@ -9,15 +9,15 @@
 
   // id, název, barva kopečku, barva karty, text na kartě, štítky, popis
   var FL = [
-    ['malina', 'Malina s bazalkou', '#E8316F', '#FFD23F', '', ['ovoce', 'vegan'], 'Maliny z Hostýnských vrchů a lístky bazalky z našeho okna. Svěží, trošku pepřivá.'],
-    ['karamel', 'Slaný karamel', '#D98A3D', '#3B6CFF', '#fff', ['smetana'], 'Karamel pálíme v měděném kotlíku a solíme vločkovou solí. Nejprodávanější kopeček.'],
-    ['pistacie', 'Pistácie', '#9BCB5A', '#FF5FA2', '', ['smetana'], 'Celé pražené pistácie, žádná zelená barva. Proto je spíš do hněda, a tak to má být.'],
-    ['mango', 'Mango s chilli', '#FFB020', '#2FD3A5', '', ['ovoce', 'vegan'], 'Zralé mango a špetka chilli, které se ozve až na konci. Sorbet bez mléka.'],
-    ['citron', 'Citron s mátou', '#F4F18A', '#FF7A3D', '', ['ovoce', 'vegan'], 'Šťáva i kůra z citronů a čerstvá máta. Nejlepší, když je venku přes třicet.'],
-    ['cokolada', 'Hořká čokoláda', '#6B3A2A', '#FFF', '', ['vegan'], 'Sedmdesátiprocentní čokoláda, voda a třtinový cukr. Hutná jako dort, a přitom bez mléka.'],
-    ['vanilka', 'Vanilka z lusku', '#FFF1C9', '#3B6CFF', '#fff', ['smetana'], 'Vanilkové lusky louhujeme celou noc ve smetaně. Ty černé tečky jsou semínka.'],
-    ['boruvka', 'Borůvkový tvaroh', '#7B6CF0', '#FFD23F', '', ['smetana', 'ovoce'], 'Jako borůvkové knedlíky od babičky, jen studené. Tvaroh z farmy za kopcem.'],
-    ['orisek', 'Lískový oříšek', '#B98552', '#FF5FA2', '', ['smetana'], 'Lískové ořechy pražíme sami a melem nahrubo, ať je cítit každý kousek.']
+    ['malina', 'Malina s bazalkou', '#E8316F', '#FFD23F', '', ['ovoce', 'vegan'], 'Maliny z Hostýnských vrchů a lístky bazalky z našeho okna. Svěží, trošku pepřivá.'],
+    ['karamel', 'Slaný karamel', '#D98A3D', '#3B6CFF', '#fff', ['smetana'], 'Karamel pálíme v měděném kotlíku a solíme vločkovou solí. Nejprodávanější kopeček.'],
+    ['pistacie', 'Pistácie', '#9BCB5A', '#FF5FA2', '', ['smetana'], 'Celé pražené pistácie, žádná zelená barva. Proto je spíš do hněda, a tak to má být.'],
+    ['mango', 'Mango s chilli', '#FFB020', '#2FD3A5', '', ['ovoce', 'vegan'], 'Zralé mango a špetka chilli, které se ozve až na konci. Sorbet bez mléka.'],
+    ['citron', 'Citron s mátou', '#F4F18A', '#FF7A3D', '', ['ovoce', 'vegan'], 'Šťáva i kůra z citronů a čerstvá máta. Nejlepší, když je venku přes třicet.'],
+    ['cokolada', 'Hořká čokoláda', '#6B3A2A', '#FFF', '', ['vegan'], 'Sedmdesátiprocentní čokoláda, voda a třtinový cukr. Hutná jako dort, a přitom bez mléka.'],
+    ['vanilka', 'Vanilka z lusku', '#FFF1C9', '#3B6CFF', '#fff', ['smetana'], 'Vanilkové lusky louhujeme celou noc ve smetaně. Ty černé tečky jsou semínka.'],
+    ['boruvka', 'Borůvkový tvaroh', '#7B6CF0', '#FFD23F', '', ['smetana', 'ovoce'], 'Jako borůvkové knedlíky od babičky, jen studené. Tvaroh z farmy za kopcem.'],
+    ['orisek', 'Lískový oříšek', '#B98552', '#FF5FA2', '', ['smetana'], 'Lískové ořechy pražíme sami a melem nahrubo, ať je cítit každý kousek.']
   ];
   var TAGN = { ovoce: 'ovocná', smetana: 'smetanová', vegan: 'veganská' };
   var BASES = [['vafle', 'Vafle', 0], ['coko', 'Čoko vafle', 12], ['kelimek', 'Kelímek', 0]];
@@ -43,17 +43,17 @@
   (function () {
     var n = new Date(), m = n.getMonth(), h = n.getHours() + n.getMinutes() / 60, pill = $('#open-pill'), txt = $('#now-text');
     var span = m >= 3 && m <= 5 ? [11, 19] : m >= 6 && m <= 7 ? [10, 21] : m >= 8 && m <= 9 ? [12, 18] : null;
-    if (!span) { pill.lastChild.textContent = 'Zimní pauza'; txt.textContent = 'Teď zimujeme a vymýšlíme nové příchutě. Otevíráme zase 1. dubna.'; return; }
+    if (!span) { pill.lastChild.textContent = 'Zimní pauza'; txt.textContent = 'Teď zimujeme a vymýšlíme nové příchutě. Otevíráme zase 1. dubna.'; return; }
     var on = h >= span[0] && h < span[1];
     pill.classList.toggle('on', on);
     pill.lastChild.textContent = on ? 'Otevřeno do ' + span[1] + ' h' : 'Dnes od ' + span[0] + ' h';
-    txt.textContent = on ? 'Právě máme otevřeno, do ' + span[1] + ' hodin.' : 'Teď je zavřeno. Dnes otevíráme v ' + span[0] + ' hodin.';
+    txt.textContent = on ? 'Právě máme otevřeno, do ' + span[1] + ' hodin.' : 'Teď je zavřeno. Dnes otevíráme v ' + span[0] + ' hodin.';
   })();
 
   // ---------- karty příchutí + filtr ----------
   var grid = $('#fl-grid');
   grid.innerHTML = FL.map(function (f, i) {
-    return '<li class="fl" data-tags="' + f[5].join(' ') + '" style="--bg:' + f[3] + ';--sc:' + f[2] + (f[4] ? ';--fg:' + f[4] : '') + ';--tilt:' + (i % 2 ? 1.5 : -1.5) + 'deg;--k:' + i + '">'
+    return '<li class="fl" data-tags="' + f[5].join(' ') + '" style="view-transition-name:fl-' + f[0] + ';--bg:' + f[3] + ';--sc:' + f[2] + (f[4] ? ';--fg:' + f[4] : '') + ';--tilt:' + (i % 2 ? 1.5 : -1.5) + 'deg;--k:' + i + '">'
       + '<button type="button" aria-expanded="false" aria-controls="fl-' + f[0] + '"><span class="blob" aria-hidden="true"></span><h3>' + esc(f[1]) + '</h3>'
       + '<span class="tags">' + f[5].map(function (t) { return '<i>' + TAGN[t] + '</i>'; }).join('') + '</span>'
       + '<p class="more" id="fl-' + f[0] + '">' + esc(f[6]) + '</p></button></li>';
@@ -61,7 +61,8 @@
   grid.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var li = b.parentNode, op = !li.classList.contains('is-open');
-    li.classList.toggle('is-open', op); b.setAttribute('aria-expanded', op ? 'true' : 'false');
+    var go = function () { li.classList.toggle('is-open', op); b.setAttribute('aria-expanded', op ? 'true' : 'false'); };
+    if (document.startViewTransition && !RM && !document.hidden) document.startViewTransition(go); else go();
   });
   $('.chips').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-f]'); if (!b) return;
@@ -176,9 +177,9 @@
     var n = st.sc.length, b = $('#b-order'), msg = $('#b-msg');
     b.disabled = true; b.textContent = 'Připravujeme…';
     setTimeout(function () {
-      b.textContent = 'Připravit k vyzvednutí'; b.disabled = !st.sc.length;
-      msg.textContent = 'Hotovo: ' + (n === 1 ? '1 kopeček' : n + ' kopečky') + ' za ' + kc(total()) + '. Vyzvedni si ho do 15 minut u okénka.';
-      var t = $('#toast'); t.hidden = false; t.textContent = 'Tvůj kornout je v přípravě. Tohle je jen ukázka, nic se neodesílá.';
+      b.textContent = 'Připravit k vyzvednutí'; b.disabled = !st.sc.length;
+      msg.textContent = 'Hotovo: ' + (n === 1 ? '1 kopeček' : n + ' kopečky') + ' za ' + kc(total()) + '. Vyzvedni si ho do 15 minut u okénka.';
+      var t = $('#toast'); t.hidden = false; t.textContent = 'Tvůj kornout je v přípravě. Tohle je jen ukázka, nic se neodesílá.';
       t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
       clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 4200);
     }, 700);
@@ -202,16 +203,23 @@
 /* Redesign 12/2026 – barva dne: celé úvodní pole se přebarví z místa kliknutí */
 (function () {
   var hero = document.querySelector('.hero'), name = document.getElementById('sw-name');
-  var SW = [['Malina s bazalkou', '#FF5FA2', '#E8316F', '#FF9EC6', '#FFD23F', '#FF5FA2'],
+  var SW = [['Malina s bazalkou', '#FF5FA2', '#E8316F', '#FF9EC6', '#FFD23F', '#FF5FA2'],
             ['Pistácie', '#B7E07A', '#9BCB5A', '#2FD3A5', '#FFF1C9', '#B7E07A'],
-            ['Mango s chilli', '#FFB020', '#FF7A3D', '#FFD23F', '#FF5FA2', '#FFB020'],
+            ['Mango s chilli', '#FFB020', '#FF7A3D', '#FFD23F', '#FF5FA2', '#FFB020'],
             ['Borůvkový tvaroh', '#A99CFF', '#7B6CF0', '#3B6CFF', '#FFF1C9', '#A99CFF']];
-  var meta = document.querySelector('meta[name=theme-color]');
+  // tmavý režim: stejné příchutě, jen jako večerní vitrína (tlumené, tmavší)
+  var SWD = [['', '#8E2F5C', '#C23A73', '#E48AB0', '#E8C24A', '#8E2F5C'],
+             ['', '#4E6B2E', '#7FA34A', '#2BAE8A', '#EFE2B8', '#4E6B2E'],
+             ['', '#8A5414', '#D0662F', '#E8C24A', '#E06A9A', '#8A5414'],
+             ['', '#4A3F8F', '#6F62D6', '#3C64D8', '#EFE2B8', '#4A3F8F']];
+  var DARK = matchMedia('(prefers-color-scheme: dark)'), curSw = 0;
+  var metas = document.querySelectorAll('meta[name=theme-color]');
   function apply(i) {
-    var c = SW[i];
+    curSw = i;
+    var c = (DARK.matches ? SWD : SW)[i];
     hero.style.setProperty('--hb', c[1]); hero.style.setProperty('--s1', c[2]); hero.style.setProperty('--s2', c[3]); hero.style.setProperty('--s3', c[4]);
-    if (meta) meta.content = c[5];
-    name.textContent = c[0];
+    [].forEach.call(metas, function (m) { m.content = /dark/.test(m.media) ? SWD[i][5] : SW[i][5]; });
+    name.textContent = SW[i][0];
     document.querySelectorAll('[data-sw]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.sw === i)); });
   }
   document.querySelectorAll('[data-sw]').forEach(function (b) {
@@ -219,10 +227,29 @@
       var i = +b.dataset.sw, r = b.getBoundingClientRect();
       document.documentElement.style.setProperty('--vx', (r.left + r.width / 2) + 'px');
       document.documentElement.style.setProperty('--vy', (r.top + r.height / 2) + 'px');
-      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(function () { apply(i); });
-      else apply(i);
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
+        var h = document.documentElement; h.classList.add('vt-pour');
+        var off = function () { h.classList.remove('vt-pour'); };
+        document.startViewTransition(function () { apply(i); }).finished.then(off, off);
+      } else apply(i);
     });
   });
+  var onScheme = function () { apply(curSw); };
+  if (DARK.addEventListener) DARK.addEventListener('change', onScheme); else if (DARK.addListener) DARK.addListener(onScheme);
+  if (DARK.matches) apply(0);
+
+  // kotvy: s Lenisem je řeší Lenis, jinak plynulý posun z JS (CSS scroll-behavior by brzdil i programové scrollTo)
+  var RMq = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || (window.M && window.M.lenis)) return;
+    var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: RMq ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+  });
+
   var M = window.M; if (!M) return;
   M.gsap.to('.hero-cone', { yPercent: 14, rotate: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   M.gsap.from('.price-blob', { scale: 0, rotate: -40, duration: .9, ease: 'back.out(2.4)', delay: .7 });

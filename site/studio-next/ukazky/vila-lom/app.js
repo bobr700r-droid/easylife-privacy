@@ -1,3 +1,18 @@
+/* Programové scrollování (12/2026): číselné scrollTo/scroll skočí hned (i přes CSS smooth) a s Lenisem se srovná i jeho cíl,
+   jinak Lenis stránku dotáhne zpět doprostřed. Vnitřní volání Lenisu ({behavior:'instant'}) jdou rovnou do prohlížeče. */
+(function () {
+  var nat = window.scrollTo.bind(window);
+  function go(a, b) {
+    var o = a && typeof a === 'object' ? a : { left: a, top: b };
+    var x = o.left != null ? +o.left : scrollX, y = o.top != null ? +o.top : scrollY;
+    if (o.behavior === 'instant') return nat({ left: x, top: y, behavior: 'instant' });
+    var L = window.M && window.M.lenis;
+    if (L && o.behavior === 'smooth') return L.scrollTo(y);
+    nat({ left: x, top: y, behavior: o.behavior === 'smooth' ? 'smooth' : 'instant' });
+    if (L) L.scrollTo(y, { immediate: true, force: true });
+  }
+  window.scrollTo = window.scroll = go;
+})();
 (() => {
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -99,7 +114,8 @@
       e.preventDefault();
       closeMenu(true);
       history.pushState(null, "", a.getAttribute("href"));
-      t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      const L = window.M && window.M.lenis;
+      if (L) L.scrollTo(t, { offset: -72, immediate: reduce }) /* stejně jako kotvy Lenisu v motion.js */; else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
       t.focus({ preventScroll: true });
     });
@@ -163,7 +179,7 @@
     return { err, apt, n, total: stay + brk + fee };
   }
   $("#bookForm").addEventListener("input", calc);
-  $("#bookForm").addEventListener("change", calc);
+  $("#bookForm").addEventListener("change", e => (e.target.name === "apt" && !reduce && document.startViewTransition) ? document.startViewTransition(calc) : calc());
   gMinus.addEventListener("click", () => { guests--; calc(); });
   gPlus.addEventListener("click", () => { guests++; calc(); });
   $("#bookForm").addEventListener("submit", e => {

@@ -185,7 +185,7 @@
   function endDrag(e) { if (!drag || e.pointerId !== drag.id) return; drag = null; kick(); setTimeout(function () { if (!drag && !RM) { autoSpin = true; kick(); } }, 4000); }
   addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
   viewer.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); autoSpin = false; base += e.key === 'ArrowRight' ? -4 : 4; kick(); } });
-  viewer.tabIndex = 0; viewer.setAttribute('aria-label', 'Otočný pohled na botu, šipkami doleva a doprava otáčíte');
+  viewer.tabIndex = 0; viewer.setAttribute('aria-label', 'Otočný pohled na botu, šipkami doleva a doprava otáčíte');
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { live = en[0].isIntersecting; if (live) { lastT = 0; kick(); } }).observe($('#hero'));
   d.addEventListener('visibilitychange', function () { live = !d.hidden; if (live) { lastT = 0; kick(); } });
 
@@ -212,9 +212,9 @@
   $('#hsw').innerHTML = CW.map(function (c, i) { return swBtn(c, i); }).join('');
   $('#sw').innerHTML = CW.map(function (c, i) { return swBtn(c, i); }).join('');
   $('#coll').innerHTML = CW.map(function (c, i) {
-    return '<li class="rv" style="transition-delay:' + i * 60 + 'ms"><button type="button" data-i="' + i + '" aria-pressed="false" style="--c:' + c.v.bg + ';--i:' + c.v.ink + '"><img src="' + frameUrl(c.id, 4, true) + '" width="720" height="480" alt="" loading="lazy" decoding="async"><b>' + esc(c.name) + '</b><span>' + kc(c.price) + ' · ' + esc(c.badge) + '</span></button></li>';
+    return '<li class="rv" style="transition-delay:' + i * 60 + 'ms"><button type="button" data-i="' + i + '" aria-pressed="false" style="--c:' + c.v.bg + ';--i:' + c.v.ink + '"><picture><source type="image/avif" srcset="' + frameUrl(c.id, 4, true).replace(/\.webp$/, '.avif') + '"><img src="' + frameUrl(c.id, 4, true) + '" width="720" height="480" alt="" loading="lazy" decoding="async"></picture><b>' + esc(c.name) + '</b><span>' + kc(c.price) + ' · ' + esc(c.badge) + '</span></button></li>';
   }).join('');
-  function applyVars(v) { for (var k in v) root.style.setProperty('--' + k, v[k]); var m = $('meta[name="theme-color"]'); if (m) m.content = v.bg; }
+  function applyVars(v) { for (var k in v) root.style.setProperty('--' + k, v[k]); }
   function renderSizes() {
     var c = CW[cur];
     if (size && c.out.indexOf(size) >= 0) { size = null; }
@@ -237,7 +237,7 @@
     applyVars(c.v);
     ['#hname', '#cname', '#pname'].forEach(function (s) { $(s).textContent = c.name; });
     $('#hprice').textContent = $('#price').textContent = kc(c.price); $('#badge').textContent = c.badge;
-    cv.setAttribute('aria-label', 'Bota Odraz Vlna 01 v barvě ' + c.name + ', otočný pohled 360°');
+    cv.setAttribute('aria-label', 'Bota Odraz Vlna 01 v barvě ' + c.name + ', otočný pohled 360°');
     $$('.sw').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.i === i ? 'true' : 'false'); });
     $$('#coll button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.i === i ? 'true' : 'false'); });
     var ns = Seq(c.id);
@@ -253,6 +253,7 @@
       try { performance.clearMarks('odraz:color-first'); performance.clearMarks('odraz:color-sharp'); } catch (e) {}
       prefetchOthers();
       poster.src = frameUrl(c.id, 0, SMALL); poster.removeAttribute('srcset');
+      var pav = $('#poster-avif'); if (pav) { pav.srcset = frameUrl(c.id, 0, SMALL).replace(/\.webp$/, '.avif'); pav.removeAttribute('sizes'); }
       if (!RM) viewer.animate([{ transform: 'scale(.975)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.45,.5,1)' });
     }
     kick();
@@ -286,6 +287,7 @@
     $$('.sz').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
   });
   var cart = [], cartEl = $('#cart'), cartBtn = $('#cart-btn'), scrim = $('#scrim');
+  var vt = function (fn) { if (d.startViewTransition && !RM && !d.hidden) d.startViewTransition(fn); else fn(); };
   function renderCart() {
     var sum = 0;
     $('#cart-list').innerHTML = cart.map(function (it, i) {
@@ -298,15 +300,15 @@
   cartBtn.addEventListener('click', function () { openCart(cartEl.hidden); });
   $('#cart-x').addEventListener('click', function () { openCart(false); cartBtn.focus(); });
   scrim.addEventListener('click', function () { openCart(false); });
-  $('#cart-list').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) { cart.splice(+b.dataset.i, 1); renderCart(); } });
+  $('#cart-list').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) { var k = +b.dataset.i; vt(function () { cart.splice(k, 1); renderCart(); var n = $('#cart-list .rm') || $('#cart-x'); if (n) n.focus(); }); } });
   $('#add').addEventListener('click', function () {
     var b = this;
     if (!size) { $('#size-msg').textContent = 'Vyberte prosím velikost.'; var s = $('#sizes'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); var f = $('.sz:not(:disabled)', s); if (f) f.focus(); return; }
-    cart.push({ c: cur, s: size }); renderCart();
+    var it = { c: cur, s: size }; vt(function () { cart.push(it); renderCart(); });
     cartBtn.classList.remove('pop'); void cartBtn.offsetWidth; cartBtn.classList.add('pop');
     b.classList.add('ok'); $('span', b).textContent = 'Přidáno ✓';
     setTimeout(function () { b.classList.remove('ok'); $('span', b).textContent = 'Přidat do košíku'; }, 1500);
-    toast('Vlna 01 ' + CW[cur].name + ', velikost ' + size + ' je v košíku');
+    toast('Vlna 01 ' + CW[cur].name + ', velikost ' + size + ' je v košíku');
   });
   $('#checkout').addEventListener('click', function () {
     var b = this; b.disabled = true; b.textContent = 'Chvilku…';
@@ -379,6 +381,17 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['koupit', 'tech', 'recenze', 'kolekce'].forEach(function (id) { so.observe($('#' + id)); });
   } else $$('.rv').forEach(function (el) { el.classList.add('vis'); });
+
+  // kotvy plynule bez CSS scroll-behavior – programové scrollTo zůstane okamžité
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    var id = a.getAttribute('href').slice(1), t = id && d.getElementById(id); if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+  });
 
   setColor(0, true); renderCart(); measure(); kick();
 })();

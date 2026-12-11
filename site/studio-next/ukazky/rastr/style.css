@@ -245,3 +245,44 @@ main{border-top:0}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 .btn{transition:transform .12s steps(2),box-shadow .12s steps(2)}
+
+/* ===== 12/2026 b: noční směna (tmavý režim), soutisk řízený scrollem, view transitions ===== */
+:root{color-scheme:light dark;--on-pink:#0a0a0a;--print:#f4f1ea}
+@view-transition{navigation:auto}
+@media (prefers-color-scheme:dark){
+  /* tma v dílně po zavíračce: teplá černá, papír svítí, fluo barvy tlumené (ne inverze) */
+  :root{--paper:#1c1a17;--ink:#ebe5d8;--mute:#b4ab9c;--pink:#e2689f;--blue:#5a95c4;--on-pink:#1c1a17;--print:#ece5d6}
+  .hero__stage::after{mix-blend-mode:screen;opacity:.22}
+  .reg::after{mix-blend-mode:screen;opacity:.85}
+  .count,.manifest .lbl,.dates .free,.btn--pink,.calc__out,.rail a.on,
+  .studio a:hover,.menu-btn--close:hover,.index__list a:hover,.index__list a:focus-visible,
+  .price tbody tr:hover td,.price tbody tr:hover th,.price tbody tr:hover small,.price tbody tr:hover .lbl{color:var(--on-pink)}
+  .btn--pink:hover{color:var(--paper)}
+  ::selection{color:var(--on-pink)}
+  /* vzorník barev = výtisk na papíře, ne tečky do tmy (černá by zmizela) */
+  .sw{-webkit-mask:none;mask:none;background:radial-gradient(circle,var(--ink-c) 2.6px,transparent 2.8px) 0 0/8px 8px,var(--print)}
+  .inks li:hover .sw{background:var(--ink-c)}
+  .inks li.extra{background:var(--pink);color:var(--on-pink)}
+  .poster__art{background:var(--print)}
+  .map path[stroke="#fff"]{stroke:var(--paper)}
+  .map circle[fill="#fff"]{fill:var(--paper)}
+  .studio{background:#11100e;color:var(--ink)}
+}
+/* soutisk: nadpis sekce přijede rozjetý a při scrollu se po krocích „dotáhne“ na registr – jako druhý průchod strojem */
+@keyframes soutisk-a{from{translate:.15em -.07em}to{translate:0 0}}
+@keyframes soutisk-b{from{translate:-.12em .06em}to{translate:0 0}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .big.reg{view-timeline:--soutisk block}
+    .big.reg::before,.big.reg.hit::before{animation:soutisk-a steps(7,end) both;animation-timeline:--soutisk;animation-range:entry 0% cover 42%}
+    .big.reg::after{animation:soutisk-b steps(7,end) both;animation-timeline:--soutisk;animation-range:entry 0% cover 42%}
+  }
+}
+.calc__sum{view-transition-name:rastr-sum}
+::view-transition-old(rastr-sum){animation:vt-tisk-out .16s steps(2,end) both}
+::view-transition-new(rastr-sum){animation:vt-tisk-in .28s steps(3,end) both}
+::view-transition-group(root){animation-duration:.2s}
+@keyframes vt-tisk-out{to{opacity:0;translate:0 -.15em}}
+@keyframes vt-tisk-in{from{opacity:0;translate:.1em .1em}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.sec{overflow-x:clip} /* rozjetý soutisk nesmí rozšířit stránku */

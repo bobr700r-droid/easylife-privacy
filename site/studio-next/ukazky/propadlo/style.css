@@ -284,3 +284,27 @@ main{position:relative;z-index:2}
   .cave img,.cave__gl{object-position:62% 50%}
   .cave::after{background:linear-gradient(0deg,#0a1013 0%,rgba(10,16,19,.78) 48%,rgba(10,16,19,.15) 80%)}
 }
+
+/* ===== 12/2026 b: režim, kužel lampy řízený scrollem, view transitions =====
+   Propadlo je sestup do tmy: světlý režim by koncept popřel (jeskyně nemá den), proto jen color-scheme:dark
+   i při systémově světlém režimu – kontrast textu je navržený pro tmavé pozadí (mist #d5dfe4 na #0a1013 ≈ 14:1). */
+:root{color-scheme:dark}
+@view-transition{navigation:auto}
+/* čím hlouběji, tím víc se tma sevře kolem kuželu lampy (jen opacity překryvu scény) */
+@keyframes houstne{from{opacity:0}to{opacity:1}}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .scene::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse 62% 58% at 50% 56%,transparent 0 38%,rgba(5,8,10,.55) 70%,rgba(4,6,8,.92) 100%);
+      animation:houstne linear both;animation-timeline:scroll(root block)}
+  }
+}
+/* rezervace: při změně prohlídky se časy odchodů a cena vymění přechodem, ne skokem */
+#b-times{view-transition-name:pd-casy}
+#b-total{view-transition-name:pd-cena;display:inline-block}
+::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(pd-casy){animation:pd-ven .2s ease-in both}
+::view-transition-new(pd-casy){animation:pd-dovnitr .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pd-ven{to{opacity:0;transform:translateY(-6px)}}
+@keyframes pd-dovnitr{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

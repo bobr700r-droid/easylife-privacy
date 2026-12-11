@@ -1,9 +1,25 @@
+/* Programové scrollování (12/2026): číselné scrollTo/scroll skočí hned (i přes CSS smooth) a s Lenisem se srovná i jeho cíl,
+   jinak Lenis stránku dotáhne zpět doprostřed. Vnitřní volání Lenisu ({behavior:'instant'}) jdou rovnou do prohlížeče. */
+(function () {
+  var nat = window.scrollTo.bind(window);
+  function go(a, b) {
+    var o = a && typeof a === 'object' ? a : { left: a, top: b };
+    var x = o.left != null ? +o.left : scrollX, y = o.top != null ? +o.top : scrollY;
+    if (o.behavior === 'instant') return nat({ left: x, top: y, behavior: 'instant' });
+    var L = window.M && window.M.lenis;
+    if (L && o.behavior === 'smooth') return L.scrollTo(y);
+    nat({ left: x, top: y, behavior: o.behavior === 'smooth' ? 'smooth' : 'instant' });
+    if (L) L.scrollTo(y, { immediate: true, force: true });
+  }
+  window.scrollTo = window.scroll = go;
+})();
 /* Nakladatelství Pomalu — katalog, obálky, taška, listování. Smyšlená značka. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const kc = n => n.toLocaleString('cs-CZ') + ' Kč';
+const vt = fn => (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.startViewTransition) ? document.startViewTransition(fn) : (fn(), null);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ED = { eseje: ['Eseje', '#a3381c'], proza: ['Próza', '#2c4a3b'], poezie: ['Poezie', '#383d76'] };
@@ -135,7 +151,12 @@ function apply(anim = true){
     list.forEach(b => { const li = shelf.querySelector(`[data-id="${b.id}"]`); li.hidden = false; shelf.appendChild(li); });
     if (anim && !reduce) { items.forEach(li => li.classList.add('is-hidden')); requestAnimationFrame(() => requestAnimationFrame(() => list.forEach((b, i) => { const li = shelf.querySelector(`[data-id="${b.id}"]`); li.style.transitionDelay = i * 60 + 'ms'; li.classList.remove('is-hidden'); }))); }
   };
-  if (anim && !reduce) { items.forEach(li => { li.style.transitionDelay = '0ms'; li.classList.add('is-hidden'); }); setTimeout(go, 450); } else go();
+  if (anim && !reduce && document.startViewTransition) {
+    // View Transitions: každá kniha má vlastní jméno, prohlížeč ji přesune na nové místo (FLIP); jinak původní prolnutí
+    items.forEach(li => { li.style.viewTransitionName = 'kn-' + li.dataset.id; li.style.transitionDelay = '0ms'; });
+    const t = document.startViewTransition(() => { anim = false; go(); });
+    t.finished.finally(() => items.forEach(li => (li.style.viewTransitionName = '')));
+  } else if (anim && !reduce) { items.forEach(li => { li.style.transitionDelay = '0ms'; li.classList.add('is-hidden'); }); setTimeout(go, 450); } else go();
   const n = list.length; $('#count').textContent = `${n} ${n === 1 ? 'svazek' : n < 5 ? 'svazky' : 'svazků'}`;
 }
 function setEd(ed){ curEd = ed; $$('#filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ed === ed))); apply(); }
@@ -168,7 +189,7 @@ function renderBag(){
   renderRcpt();
 }
 function add(id){
-  bag[id] = (bag[id] || 0) + 1; save(); renderBag();
+  bag[id] = (bag[id] || 0) + 1; save(); vt(renderBag);
   const btn = $('#taskaBtn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
   toast(`${byId(id).title} je v tašce.`);
 }
