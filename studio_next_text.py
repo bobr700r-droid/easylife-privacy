@@ -23,7 +23,7 @@ PRICES = {
              extra="Texty, fotky, další jazyky. Provoz od 490 Kč/měs."),
     ],
     "eshop": [
-        dict(name="E-shop na míru", price="od 39 000 Kč", term="obvykle 3–5 týdnů",
+        dict(name="E-shop na míru", price="od 18 900 Kč", term="obvykle 3–5 týdnů",
              inc=["vlastní e-shop, který stavíme sami: bez tarifu platformy a bez procent z obratu", "katalog s filtry podle parametrů", "import produktů z feedu dodavatele", "napojení platební brány a dopravců podle vaší volby", "fakturace a údaje firem z ARES", "správa objednávek i z iPhonu", "2 kola připomínek"],
              extra="Grafika na míru, texty a fotky produktů podle nabídky. Provoz od 1 990 Kč/měs. (server, zálohy, aktualizace, podpora)."),
         dict(name="E-shop s napojeními", price="individuálně, od 69 000 Kč", term="podle nabídky",
@@ -192,7 +192,7 @@ DEMOS = [  # style = přístup, ref = oceněný web, který byl inspirací (prin
 # ---------- stránky ----------
 PAGES = [
     dict(id="webdesign", slug="webdesign", name="Weby a e-shopy", title="Tvorba webových stránek a e-shopů na míru – EasyForLife",
-         desc="Weby a e-shopy s vlastní grafikou. Web z krabice od 3 990 Kč, prezentace od 7 900 Kč, firemní web od 14 900 Kč, vlastní e-shop na míru od 39 000 Kč. Pevná cena a termín předem."),
+         desc="Weby a e-shopy s vlastní grafikou. Web z krabice od 3 990 Kč, prezentace od 7 900 Kč, firemní web od 14 900 Kč, vlastní e-shop na míru od 18 900 Kč. Pevná cena a termín předem."),
     dict(id="kutnahora", slug="tvorba-webovych-stranek-kutna-hora", name="Tvorba webů Kutná Hora", title="Tvorba webových stránek Kutná Hora, Kolín a Čáslav – EasyForLife",
          desc="Webové stránky a e-shopy pro firmy a živnostníky z Kutné Hory a okolí. Osobní schůzka, vlastní grafika, rychlý web, péče o Google. Web od 3 990 Kč, pevná cena předem."),
     dict(id="aplikace", slug="aplikace", name="Aplikace", title="Vývoj aplikací pro iPhone, iPad, Mac a Android – EasyForLife",
@@ -208,7 +208,7 @@ PAGES = [
     dict(id="ukazky", slug="ukazky", name="Ukázky", title="Ukázky: weby, aplikace, animace, 3D, data a automatizace – EasyForLife",
          desc="Ukázky všeho, co děláme: osm vzorových webů, obrazovky aplikací, animace textu, 3D z půdorysu, firemní přehled a automatizace. Většinu si vyzkoušíte v prohlížeči."),
     dict(id="cenik", slug="cenik", name="Ceník", title="Ceník a jak spolupracujeme – EasyForLife",
-         desc="Všechny ceny na jednom místě: weby od 3 990 Kč, e-shopy od 39 000 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
+         desc="Všechny ceny na jednom místě: weby od 3 990 Kč, e-shopy od 18 900 Kč, aplikace od 19 900 Kč, animace, 3D, data a automatizace. Co znamená pevná cena."),
     dict(id="appky", slug="appky", name="Appky", title="Aplikace EasyForLife pro iPhone, iPad a Mac",
          desc="Vlastní aplikace EasyForLife pro každý den: rozpočet, cesty, recepty, léky, garáž a další. Pro iPhone, iPad, Mac a Apple Watch."),
     dict(id="testovani", slug="testovani", name="Testování", title="Přihláška k testování aplikací – EasyForLife",
