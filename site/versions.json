@@ -42,13 +42,13 @@
     },
     "cz.lukasochrana.navigace": {
       "appStoreId": "6820935391",
-      "build": "202611121336",
-      "date": "2026-11-12",
+      "build": "202612111527",
+      "date": "2026-12-11",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "2.14.1"
+      "version": "2.14.3"
     },
     "cz.ochrana.FotoVyber": {
       "build": "18",
@@ -118,13 +118,13 @@
       "version": "1.4.1"
     },
     "cz.ochrana.dosah": {
-      "build": "202611121351",
-      "date": "2026-11-12",
+      "build": "202612111536",
+      "date": "2026-12-11",
       "notes": {
-        "cs": "Obrázky a soubory přes schránku, mikrofon a zvuk na iPhonu a iPadu, okno na každý monitor, suchý běh a oprava receptů, začernění citlivých údajů, ukazatel příčiny špatného obrazu, angličtina, Zkratky",
-        "en": "Images and files through the clipboard, microphone and sound on iPhone and iPad, a window per monitor, recipe dry run and repair, sensitive data blackout, picture quality diagnosis, English, Shortcuts"
+        "cs": "Klik na ikonu Dosahu v liště vždy přenese hlavní okno nahoru a dá mu fokus – i když leží za okny jiné aplikace, na jiné ploše nebo nad aplikací přes celou obrazovku.",
+        "en": "Clicking the Dosah menu bar icon always brings the main window to the front with focus – even when it is behind other apps, on another Space or over a full-screen app."
       },
-      "version": "0.7.3"
+      "version": "0.10.16"
     },
     "cz.ochrana.dumazahrada": {
       "appStoreId": "6821607906",
@@ -148,13 +148,13 @@
     },
     "cz.ochrana.fakturant": {
       "appStoreId": "6821429421",
-      "build": "202611112050",
-      "date": "2026-11-11",
+      "build": "202612111530",
+      "date": "2026-12-11",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.20.0"
+      "version": "1.24.0"
     },
     "cz.ochrana.fotodesk": {
       "appStoreId": "6821438909",
@@ -348,13 +348,13 @@
     },
     "cz.ochrana.mailer": {
       "appStoreId": "6821431755",
-      "build": "202611112149",
-      "date": "2026-11-11",
+      "build": "202612111539",
+      "date": "2026-12-11",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.19.0"
+      "version": "1.24.1"
     },
     "cz.ochrana.mazlicek": {
       "appStoreId": "6821436878",
