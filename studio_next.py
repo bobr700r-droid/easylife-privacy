@@ -702,7 +702,9 @@ def cta_sec(lang="cs", num="", sid=""):
     if cs:
         facts = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{esc(t)}</li>'
                         for t in ("Nabídka do 2 pracovních dnů", "Pevná cena a termín předem", "Osobně v Kutné Hoře a okolí"))
-        facts = f'<ul class="ra-facts">{facts}</ul>'
+        facts = (f'<ul class="ra-facts">{facts}</ul>'
+                 '<p class="ra-who"><img src="/s/img/lukas-portret-680.webp" alt="" width="44" height="44" loading="lazy" decoding="async">'
+                 '<span>Odpovídá Lukáš Ochrana, <a href="tel:+420776883331">+420 776 883 331</a></span></p>')
         opts = [("Web", "webdesign"), ("E-shop", "webdesign"), ("Aplikace", "aplikace"), ("Animace", "animace"),
                 ("3D z půdorysu", "3d"), ("Firemní data", "data"), ("Automatizace", "automatizace"), ("Něco jiného", "")]
         picks = "".join(f'<a class="ra-pick" style="--k:{k}" href="{ask_url(lang, sl)}">{esc(n)}{AR}</a>' for k, (n, sl) in enumerate(opts))
@@ -723,6 +725,22 @@ def apps_block(site, lang):
     return (f'<section class="x-sec x-apps" id="apps"><div class="wrap x-split">{head(esc(T("apps_k").format(n=n)), esc(T("apps_h")), esc(T("apps_p")))}'
             f'<div class="x-icons rd-icons rv">{ic}</div><p class="x-more">{btn(APPS_ALL[lang], u)}</p></div></section>')
 
+
+# ---------- kdo za tím je (11. 12. 2026: skutečný člověk a skutečné projekty místo vatových čísel; texty z lukasochrana.cz) ----------
+_WHO_PROJ = [("motobaterie.cz", "https://motobaterie.cz/", "Vlastní e-shop s autobateriemi a motobateriemi. Baterii najdete podle kódu, kapacity nebo rozměrů, fakturace a sklad jsou v něm."),
+             ("motokoutek.cz", "https://motokoutek.cz/", "Díly na motorku: vyberete značku, objem, rok a model a uvidíte jen to, co pasuje. Přes 290 tisíc položek."),
+             ("luksafoto.cz", "https://luksafoto.cz/", "Můj web svatebního fotografa. Fotky jsou hlavní, na Googlu 5,0 ze 75 recenzí."),
+             ("fotodesk.cz", "https://fotodesk.cz/", "Systém pro fotografy: zakázky, galerie, smlouvy, faktury a web na jednom místě.")]
+WHO = ('<section class="x-sec rd-who" id="kdo"><div class="wrap rd-who-g">'
+       '<figure class="rd-who-f rv"><picture><source type="image/avif" srcset="/s/img/lukas-portret-680.avif">'
+       '<img src="/s/img/lukas-portret-680.webp" alt="Lukáš Ochrana" width="680" height="680" loading="lazy" decoding="async"></picture>'
+       '<figcaption>Lukáš Ochrana, Kutná Hora</figcaption></figure>'
+       '<div class="rd-who-t">' + head("Kdo za tím je", "Za EasyForLife stojí jeden člověk.") +
+       '<p>Jsem Lukáš Ochrana. Podnikám pod svým jménem od roku 2009, většinu té doby v obchodě s auty a autodíly. Od roku 2022 fotím svatby jako luksafoto.cz.</p>'
+       '<p>Weby a aplikace přišly samy: štvalo mě dělat pořád dokola stejnou práci ručně. Objednávky, faktury, e-maily a reporty jsem nechal běžet samy. Pod značkou EasyForLife teď totéž stavím pro další firmy. Na poptávku odpovídám já, ne obchodník.</p>'
+       '<ul class="rd-who-p">' + "".join(f'<li><a href="{u}" rel="noopener"><b>{esc(t)}</b><span>{esc(d)}</span></a></li>' for t, u, d in _WHO_PROJ) + '</ul>'
+       '<p class="x-more"><a class="x-link" href="https://www.lukasochrana.cz/" rel="noopener">Víc o mně na lukasochrana.cz ' + AR + '</a></p></div></div></section>')
+
 def home(site, lang, rest, page):
     T = lambda k: tl(k, lang)
     i, cs = LANGS.index(lang), lang == "cs"
@@ -733,8 +751,8 @@ def home(site, lang, rest, page):
         f'<span class="x-p">{esc(svc_price(s["id"])).replace(" · ", "<br>").replace("e-shop", "e\u2011shop") if cs else ""}</span>{AR}</a></li>' for k, s in enumerate(X.SERVICES))
     nums = ""
     if cs:
-        stats = [(str(n), "vlastních aplikací v provozu"), (str(len(X.DEMOS)), "vzorových webů, každý jiný"),
-                 (str(len(X.SERVICES)), "služeb pod jednou střechou"), ("2", "pracovní dny na pevnou nabídku")]
+        stats = [("2009", "podnikám pod svým jménem"), (str(n), "vlastních aplikací v provozu"),
+                 ("2", "vlastní e-shopy v ostrém provozu"), ("2", "pracovní dny na pevnou nabídku")]
         st = "".join(f'<li><b data-count>{v}</b><span>{esc(t)}</span></li>' for v, t in stats)
         nums = f'<ul class="rd-stats">{st}</ul>'
     more = (f'<p class="rd-all"><a class="x-btn sm" href="/ukazky/"{"" if cs else " hreflang=cs"}>{esc(rd("all", lang))} {AR}</a></p>')
@@ -762,7 +780,7 @@ def home(site, lang, rest, page):
             + (f'<p class="x-more pro-home"><a class="x-link" href="/pro/">Hotové weby pro řemeslníky a živnostníky {AR}</a> <a class="x-link" href="/tvorba-webovych-stranek-kutna-hora/">Tvorba webů v Kutné Hoře a okolí {AR}</a></p>' if cs else "")
             + (f'<p class="x-act">{btn(esc(T("cta_long")), ask_url(lang), "rd-acc")}<a class="x-link" href="/cenik/">Celý ceník</a></p>' if cs else f'<p class="x-note">{esc(T("cs_only"))}</p>') + "</div></section>"
             + gallery
-            + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + f'<div class="studio nx">{apps}</div>'
+            + (WHO if cs else "") + how + (faq(faqs).replace('<section class="x-sec">', '<section class="x-sec rd-faq">', 1).replace('<p class="x-k">Otázky</p>', '<p class="x-k">04 / Otázky</p>', 1) if faqs else "") + "</div>" + f'<div class="studio nx">{apps}</div>'
             + f'<div class="studio nx">{cta}</div>')
     cat = {"@type": "OfferCatalog", "name": "Služby EasyForLife", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": X.SVC_T[s["id"]][0][0], "url": f'{CZ}/{s["slug"]}/'}} for s in X.SERVICES]}

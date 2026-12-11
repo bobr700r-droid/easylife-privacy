@@ -395,8 +395,6 @@ footer{border-top:1px solid var(--rule)}
 .x-cats-in{position:relative}
 /* 1.15.0: přihláška k testování (/testovani/) a výzva na /appky/ */
 .t-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin:8px 0 26px;padding:clamp(22px,4vw,40px);border:1px solid var(--rule);border-radius:28px;background:var(--surface);position:relative;overflow:hidden}
-.t-cta::before{content:"";position:absolute;inset:auto -90px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 22%,transparent),transparent);transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.t-cta:hover::before{transform:scale(1.35)}
 .t-cta>div{max-width:620px;position:relative}.t-cta h2{font:800 clamp(1.6rem,3.6vw,2.4rem)/1.05 var(--disp);margin:6px 0 10px;letter-spacing:-.02em}.t-cta p{margin:0;color:var(--mute)}
 .t-cta .x-btn.t-big{padding:18px 26px;font-size:1.05rem;position:relative}
 .t-cta .x-btn.t-big:active,.t-form .s-btn:active{transform:scale(.97)}

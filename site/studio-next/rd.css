@@ -300,7 +300,6 @@ html:not(.js) .theme-sw{display:none}
 
 /* ---------- výzva ---------- */
 .rd-cta{padding:clamp(90px,14vw,200px) 0 clamp(70px,9vw,130px);border-top:1px solid var(--rule);position:relative;overflow:hidden;isolation:isolate}
-.rd-cta::before{content:"";position:absolute;width:70vw;height:70vw;right:-20vw;top:-10vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 22%,transparent),transparent 65%);pointer-events:none;z-index:-1}
 .rd-cta h2{font:800 clamp(3.2rem,11vw,12rem)/.85 var(--disp);letter-spacing:-.06em;margin:0;max-width:12ch}
 .rd-cta-b{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:clamp(30px,5vw,60px);flex-wrap:wrap}
 .rd-cta-b p{font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:36ch;margin:0}
@@ -400,7 +399,6 @@ footer .f-legal a{font-weight:500;color:var(--mute)}
   .rd-cta .rd-ball:hover::before,.rd-cta .rd-ball:hover::after{animation-play-state:paused;opacity:0}
 }
 @keyframes rd-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
-.rd-cta::before{right:auto;left:30vw;top:0}
 @media (max-width:640px){.rd-cta-b{flex-direction:column;align-items:flex-start}}
 @media (max-width:640px){
   .rd-cta .rd-ball{width:100%;aspect-ratio:auto;border-radius:999px;flex-direction:row;gap:12px;padding:20px 28px;font-size:1.1rem;margin:4px 0 8px}
@@ -414,10 +412,7 @@ footer .f-legal a{font-weight:500;color:var(--mute)}
 .rd-cta-b{flex-direction:column;align-items:center;justify-content:center;gap:clamp(36px,4.5vw,56px)}
 .rd-cta-b p{margin-inline:auto;text-wrap:balance}
 .rd-cta .rd-mail{margin-top:clamp(28px,3vw,40px)}
-.rd-cta::before{width:min(80vw,900px);height:min(80vw,900px);left:50%;right:auto;top:auto;bottom:-28%;translate:-50% 0}
 @media (max-width:640px){.rd-cta .wrap{align-items:stretch}.rd-cta-b{align-items:stretch}}
-/* Poptávka: záře celá uvnitř sekce, žádná ostrá hrana dole */
-.rd-cta::before{inset:0;width:auto;height:auto;left:0;right:0;top:0;bottom:0;translate:none;border-radius:0;background:radial-gradient(ellipse 42% 46% at 50% 62%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 100%)}
 /* Menu: aktuální sekce */
 .nav a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--acc)}
 .x-apps .t-cta{margin-top:clamp(28px,4vw,48px)}
@@ -459,10 +454,6 @@ footer .f-legal a{font-weight:500;color:var(--mute)}
 /* ===== Kontrola detailů 9. 12. (kolo 2): konflikty se starým site.css a drobnosti ===== */
 /* úvod: globální section{padding:20px 0 70px} dělal nad živým pozadím pruh papíru s ostrou hranou a 70 px prázdna pod ním */
 .rd-b{padding:0}
-/* záře se vždy dotáhne do nuly uvnitř svého boxu – žádná ostrá hrana na okraji sekce nebo karty */
-.rd-cta::before{background:radial-gradient(ellipse 44% 40% at 50% 54%,color-mix(in srgb,var(--acc) 20%,transparent),color-mix(in srgb,var(--acc) 6%,transparent) 60%,transparent 100%)}
-.t-cta::before{inset:0 0 0 auto;width:min(480px,62%);height:auto;border-radius:0;background:radial-gradient(closest-side at 62% 55%,color-mix(in srgb,var(--acc) 20%,transparent),transparent);transform:none!important;opacity:.85;transition:opacity .5s}
-.t-cta:hover::before{opacity:1}
 /* nadpisy bez osamoceného slova na posledním řádku */
 .nx h1,.nx h2,.nx h3,.t-cta h2,.x-head h2,.page-top h1,.app-top h1{text-wrap:balance}
 .nx p,.nx li,.nx dd{text-wrap:pretty}
@@ -585,10 +576,6 @@ footer p a{white-space:nowrap}
 .rd-ask{padding:clamp(56px,8vw,120px) 0}
 .ra-card{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);
   padding:clamp(32px,5.5vw,80px);border-radius:clamp(24px,3vw,40px);background:var(--ink);color:var(--paper)}
-.ra-card::before{content:"";position:absolute;z-index:-1;width:60%;aspect-ratio:1;right:-18%;top:-35%;border-radius:50%;
-  background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent),transparent 65%);filter:blur(10px)}
-@media (prefers-reduced-motion:no-preference){.ra-card::before{animation:ra-glow 9s ease-in-out infinite alternate}}
-@keyframes ra-glow{to{transform:translate(-12%,22%) scale(1.15)}}
 .ra-card .x-k{color:color-mix(in srgb,var(--paper) 60%,transparent)}
 .ra-card h2{font:800 clamp(2.4rem,5.2vw,4.6rem)/.92 var(--disp);letter-spacing:-.045em;margin:.25em 0 0;text-wrap:balance}
 .ra-p{font-size:clamp(1.05rem,1.4vw,1.2rem);margin:clamp(18px,2vw,26px) 0 0;max-width:38ch;color:color-mix(in srgb,var(--paper) 82%,transparent)}
@@ -618,3 +605,20 @@ footer p a{white-space:nowrap}
 .js .ra-card.rv.in .ra-pick:hover,.js .ra-card.rv.in .ra-pick:focus-visible{transform:translateY(-2px)}
 @media (max-width:860px){.ra-card{grid-template-columns:1fr}}
 @media (max-width:420px){.ra-picks{grid-template-columns:1fr}}
+
+/* kdo za tím je (11. 12. 2026) */
+.rd-who-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.rd-who-f{margin:0;position:sticky;top:96px}
+.rd-who-f img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;filter:grayscale(.15)}
+.rd-who-f figcaption{margin-top:10px;font:600 .78rem/1.3 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rd-who-t>p{max-width:62ch;font-size:1.08rem;line-height:1.6}
+.rd-who-p{list-style:none;margin:28px 0 8px;padding:0;border-top:1px solid var(--rule)}
+.rd-who-p li{border-bottom:1px solid var(--rule)}
+.rd-who-p a{display:grid;grid-template-columns:minmax(150px,2fr) 5fr;gap:6px 24px;padding:16px 0;color:inherit;text-decoration:none;transition:padding .25s cubic-bezier(.2,.8,.2,1)}
+.rd-who-p a:hover{padding-left:10px}.rd-who-p a:active{opacity:.7}
+.rd-who-p b{font:800 1.15rem/1.2 var(--disp);letter-spacing:-.01em}.rd-who-p span{color:var(--mute);line-height:1.5}
+@media (max-width:760px){.rd-who-g{grid-template-columns:1fr}.rd-who-f{position:static;max-width:320px}.rd-who-p a{grid-template-columns:1fr}}
+.ra-who{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-size:.95rem;color:color-mix(in srgb,var(--paper) 78%,transparent)}
+.ra-who img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.ra-who a{color:var(--paper);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--paper) 40%,transparent)}
+.ra-who a:hover{border-color:var(--paper)}
