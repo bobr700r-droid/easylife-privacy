@@ -454,7 +454,7 @@ def p_ukazky(site, s):
                  f'<a class="x-link" href="/cenik/#{sid}">Ceny {nb(X.START[sid] if X.START[sid].startswith("od") else "od " + X.START[sid])}</a></p></div></section>')
     body = (uk_hero()
             + f'<nav class="x-cats" aria-label="Kategorie ukázek"><div class="wrap"><div class="x-cats-in">{tabs}</div></div></nav>'
-            + f'<div class="x-catwrap">{secs}</div>' + band()
+            + f'<div class="x-catwrap" id="vse">{secs}</div>' + band()
             + f'<script src="/s/ukazky.js?v={_v(S.SRC / "ukazky.js")}" defer></script>')
     return body, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": s["title"], "url": f"{CZ}/ukazky/", "publisher": ORG}]
 
