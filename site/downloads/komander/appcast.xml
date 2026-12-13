@@ -6,16 +6,13 @@
     <description>Aktualizace Komandéru</description>
     <language>cs</language>
     <item>
-      <title>Komandér 0.19.4</title>
-      <pubDate>Wed, 09 Dec 2026 15:01:35 +0100</pubDate>
-      <sparkle:version>202612091453</sparkle:version>
-      <sparkle:shortVersionString>0.19.4</sparkle:shortVersionString>
+      <title>Komandér 0.19.5</title>
+      <pubDate>Sun, 13 Dec 2026 09:04:17 +0100</pubDate>
+      <sparkle:version>202612130900</sparkle:version>
+      <sparkle:shortVersionString>0.19.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>Komandér 0.19.4</h3>
-<ul>
-<li><b>Obdélník výběru je teď vidět:</b> při tažení myší se kreslí nad soubory (dřív ho řádky překrývaly a byl vidět jen náznak okraje) – výraznější výplň a okraj v barvě zvýraznění, ve světlém i tmavém vzhledu, i při posouvání u okraje.</li>
-</ul>]]></description>
-      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.4.zip" sparkle:edSignature="Lwi+xMR+AWxuCi5Ryrm7KBfC6ascS1VBuJJGRWaHY+MUz/96gzAP8eSmcQEJgWDRPEaFgop2IfjA0knIhALjDA==" length="10482206" type="application/zip"/>
+      <description><![CDATA[<p>Pole formulářů: text zleva, viditelný rámeček a výplň ve světlém i tmavém vzhledu.</p>]]></description>
+      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.5.zip" sparkle:edSignature="dp5v72VkwJqMj4VdNbnnJHVzs7KSh7flNc6uXkaT4O0fnsFbIUE9ACQzd0gKI2/Kvp3NzjtqgmzYoA3grBfECw==" length="10483616" type="application/zip"/>
     </item>
   </channel>
 </rss>
