@@ -201,11 +201,12 @@ async function cgSync(transId) {
     if (s.status === "PAID") {
       rec.paidAt = rec.updated;
       if (process.env.HUB_SSO_SECRET && process.env.HUB_USER_EMAIL) hubQueue({ notify: { event: "payment_received", priority: "normal", dedupeKey: `platba-${rec.refId}`,
-        title: `Platba kartou: ${rec.price / 100} Kč${rec.test ? " (test)" : ""}`, body: `Podpora vývoje · ${rec.email} · ${rec.refId}` } });
+        title: `Platba kartou: ${rec.price / 100} Kč${rec.test ? " (test)" : ""}`, body: `${rec.kind === "licence" ? `Licence ${rec.productName}` : "Podpora vývoje"} · ${rec.email} · ${rec.refId}` } });
     }
     platbySave();
     console.log("platba", JSON.stringify({ refId: rec.refId, transId, status: rec.status, price: rec.price, test: rec.test }));
   }
+  if (rec.kind === "licence" && rec.status === "PAID") await licence.onPaid(rec);
   return rec;
 }
 function platbaZalozit(req, res) {
@@ -262,6 +263,9 @@ async function platbaStav(req, res, url) {
   }
   json(res, 200, { ok: true, status: rec.status, price: rec.price / 100, test: rec.test });
 }
+// Licence appek ke stažení (server/licence.js): objednávka přes stejnou bránu a úložiště, klíč po zaplacení.
+const licence = require("./licence");
+licence.init({ cg, platby, save: platbySave, json, CG_ON, CG_TEST, PUBLIC_URL, sync: cgSync });
 const redirect = (res, to, code = 301) => { res.writeHead(code, { location: to, "cache-control": "public, max-age=3600" }); res.end(); };
 
 http.createServer((req, res) => {
@@ -274,6 +278,8 @@ http.createServer((req, res) => {
   if (url.pathname === "/api/platba" && req.method === "POST") return platbaZalozit(req, res);
   if (url.pathname === "/api/platba/stav" && req.method === "GET") return platbaStav(req, res, url);
   if (url.pathname === "/platba/comgate" && req.method === "POST") return platbaPush(req, res);
+  if (url.pathname === "/api/licence" && req.method === "POST") return licence.create(req, res);
+  if (url.pathname === "/api/licence/stav" && req.method === "GET") return licence.stav(req, res, url);
   // motokoutek.cz: dočasná stránka „Připravujeme“ (rozhodnutí z revize 12. 11. 2026), dokud e-shop neběží
   if (host === "motokoutek.cz" || host === "www.motokoutek.cz") return send(req, res, path.join(__dirname, "motokoutek.html"));
   if (host.startsWith("www.")) return redirect(res, `https://${host.slice(4)}${req.url}`);

@@ -1,0 +1,26 @@
+{
+ "_info": "Licence appek ke stažení (rozhodnutí 14. 12. 2026): 14 dní zdarma, pak jednorázová trvalá licence, až 3 zařízení, aktualizace v rámci verze licence zdarma. Ceny v Kč, konečné (neplátce DPH). id = id produktu v klíči (EFL1), apps = id položek ze site/downloads.json, které licence pokrývá. verze = generace licence: appka ji má jako konstantu; zvýší se jen u placené nové verze. Balíček „vse“ pokrývá všechny produkty v jejich aktuální verzi. Server (server/licence.js) bere ceny odsud, web.py z nich kreslí ceny na Ke stažení.",
+ "products": [
+  {"id": "apppad", "name": "AppPad", "price": 149, "verze": 1, "apps": ["apppad"]},
+  {"id": "smesovac", "name": "Směšovač", "price": 149, "verze": 1, "apps": ["smesovac"]},
+  {"id": "spoust", "name": "Spoušť", "price": 149, "verze": 1, "apps": ["spoust"]},
+  {"id": "okenar", "name": "Okenář", "price": 149, "verze": 1, "apps": ["okenar"]},
+  {"id": "pruzkumnik", "name": "Průzkumník", "price": 149, "verze": 1, "apps": ["pruzkumnik"]},
+  {"id": "kalendarhub", "name": "Kalendář Hub", "price": 149, "verze": 1, "apps": ["kalendarhub"]},
+  {"id": "navodnik", "name": "Návodník", "price": 149, "verze": 1, "apps": ["navodnik"]},
+  {"id": "naskino", "name": "NAS Kino", "price": 149, "verze": 1, "apps": ["naskino"]},
+  {"id": "hudebnicek", "name": "Hudebníček", "price": 149, "verze": 1, "apps": ["hudebnicek"]},
+  {"id": "cifernikar", "name": "Ciferníkář", "price": 149, "verze": 1, "apps": ["cifernikar", "cifernikar-win"]},
+  {"id": "casomira", "name": "Časomíra", "price": 299, "verze": 1, "apps": ["casomira"]},
+  {"id": "komander", "name": "Komandér", "price": 299, "verze": 1, "apps": ["komander"]},
+  {"id": "navidesk", "name": "NaviDesk", "price": 299, "verze": 1, "apps": ["navidesk"]},
+  {"id": "dosah", "name": "Dosah (Mac i Windows, s hostitelem)", "price": 299, "verze": 1, "apps": ["dosahwindows", "dosahhostitel"]},
+  {"id": "herna", "name": "Herna", "price": 299, "verze": 1, "apps": ["herna"]},
+  {"id": "fotovyber", "name": "FotoVýběr", "price": 990, "verze": 1, "apps": ["fotovyber"]},
+  {"id": "strizna", "name": "Střižna", "price": 990, "verze": 1, "apps": ["strizna"]},
+  {"id": "prostor", "name": "Prostor", "price": 990, "verze": 1, "apps": ["prostor"]}
+ ],
+ "bundle": {"id": "vse", "name": "Balíček všech appek", "price": 1990},
+ "trialDays": 14,
+ "devices": 3
+}

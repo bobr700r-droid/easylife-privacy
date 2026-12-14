@@ -243,18 +243,21 @@ T = {
   "open_web": ['Otevřít web', 'Open web app', 'Otvoriť web', 'Web-App öffnen', 'Abrir la web', 'Otwórz w przeglądarce'],
   "platforms": ['Platformy', 'Platforms', 'Platformy', 'Plattformen', 'Plataformas', 'Platformy'],
   "dl_title": ["Ke stažení", "Download", "Na stiahnutie", "Download", "Descargas", "Do pobrania"],
-  "dl_lead": ["Aplikace pro Windows a Mac, které nejsou v App Storu ani v TestFlightu. Stáhnete je přímo odsud – zdarma, s kontrolním součtem SHA-256 a automatickými aktualizacemi.",
-              "Apps for Windows and Mac that aren’t on the App Store or TestFlight. Download them right here – free, with a SHA-256 checksum and automatic updates.",
-              "Aplikácie pre Windows a Mac, ktoré nie sú v App Store ani v TestFlighte. Stiahnete ich priamo odtiaľto – zadarmo, s kontrolným súčtom SHA-256 a automatickými aktualizáciami.",
-              "Apps für Windows und Mac, die es nicht im App Store oder bei TestFlight gibt. Lade sie direkt hier – kostenlos, mit SHA-256-Prüfsumme und automatischen Updates.",
-              "Apps para Windows y Mac que no están en la App Store ni en TestFlight. Descárgalas aquí mismo: gratis, con suma SHA-256 y actualizaciones automáticas.",
-              "Aplikacje na Windows i Maca, których nie ma w App Store ani w TestFlight. Pobierzesz je tutaj – za darmo, z sumą SHA-256 i automatycznymi aktualizacjami."],
+  "dl_lead": ["Aplikace pro Windows a Mac, které nejsou v App Storu ani v TestFlightu. Stáhnete je přímo odsud a 14 dní zkoušíte zdarma, pak si koupíte trvalou licenci. S kontrolním součtem SHA-256 a automatickými aktualizacemi.",
+              "Apps for Windows and Mac that aren’t on the App Store or TestFlight. Download them right here and try them free for 14 days, then buy a lifetime licence. With a SHA-256 checksum and automatic updates.",
+              "Aplikácie pre Windows a Mac, ktoré nie sú v App Store ani v TestFlighte. Stiahnete ich priamo odtiaľto a 14 dní skúšate zadarmo, potom si kúpite trvalú licenciu. S kontrolným súčtom SHA-256 a automatickými aktualizáciami.",
+              "Apps für Windows und Mac, die es nicht im App Store oder bei TestFlight gibt. Lade sie direkt hier und teste sie 14 Tage kostenlos, danach kaufst du eine dauerhafte Lizenz. Mit SHA-256-Prüfsumme und automatischen Updates.",
+              "Apps para Windows y Mac que no están en la App Store ni en TestFlight. Descárgalas aquí mismo y pruébalas gratis 14 días; después compras una licencia permanente. Con suma SHA-256 y actualizaciones automáticas.",
+              "Aplikacje na Windows i Maca, których nie ma w App Store ani w TestFlight. Pobierzesz je tutaj i przez 14 dni testujesz za darmo, potem kupujesz licencję bezterminową. Z sumą SHA-256 i automatycznymi aktualizacjami."],
   "dl_count": ["Staženo {n}×", "Downloaded {n}×", "Stiahnuté {n}×", "{n}× heruntergeladen", "Descargada {n} veces", "Pobrano {n}×"],
   "mac_get": ["Stáhnout pro Mac", "Download for Mac", "Stiahnuť pre Mac", "Für den Mac laden", "Descargar para Mac", "Pobierz na Maca"],
   "mac_busy": ["Stahování začalo…", "Download started…", "Sťahovanie začalo…", "Download gestartet…", "Descarga iniciada…", "Pobieranie rozpoczęte…"],
   "mac_full": ["Plná verze se všemi funkcemi, podepsaná a ověřená Applem", "Full version with every feature, signed and notarized by Apple",
                "Plná verzia so všetkými funkciami, podpísaná a overená Applom", "Vollversion mit allen Funktionen, signiert und von Apple beglaubigt",
                "Versión completa con todas las funciones, firmada y verificada por Apple", "Pełna wersja ze wszystkimi funkcjami, podpisana i poświadczona przez Apple"],
+  "lic_note": ["· 14 dní zdarma, pak trvalá licence pro 3 zařízení", "· free for 14 days, then a lifetime licence for 3 devices", "· 14 dní zadarmo, potom trvalá licencia pre 3 zariadenia",
+               "· 14 Tage kostenlos, dann dauerhafte Lizenz für 3 Geräte", "· 14 días gratis, luego licencia permanente para 3 dispositivos", "· 14 dni za darmo, potem licencja bezterminowa na 3 urządzenia"],
+  "lic_buy": ["Koupit licenci", "Buy a licence (in Czech)", "Kúpiť licenciu (v češtine)", "Lizenz kaufen (auf Tschechisch)", "Comprar licencia (en checo)", "Kup licencję (po czesku)"],
   "dl_btn": ["Stáhnout", "Download", "Stiahnuť", "Laden", "Descargar", "Pobierz"],
   "dl_more": ["Více o appce", "About the app", "Viac o aplikácii", "Mehr zur App", "Más sobre la app", "Więcej o aplikacji"],
   "dl_win_soon": ["Windows – připravujeme", "Windows – coming soon", "Windows – pripravujeme", "Windows – in Vorbereitung", "Windows – en preparación", "Windows – w przygotowaniu"],
@@ -307,12 +310,12 @@ T = {
             "Instalatory na Maca są podpisane (Developer ID) i notaryzowane przez Apple, macOS otworzy je bez ostrzeżeń. Jeśli Gatekeeper mimo to zablokuje, otwórz Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to."],
   "sup_k": ["Podpora", "Support", "Podpora", "Unterstützung", "Apoyo", "Wsparcie"],
   "sup_t": ["Podpořte vývoj", "Support development", "Podporte vývoj", "Entwicklung unterstützen", "Apoya el desarrollo", "Wesprzyj rozwój"],
-  "sup_p": ["Appky ke stažení jsou zdarma a dělám je ve volném čase. Jestli vám pomáhají, budu moc rád za jakoukoli podporu – naskenujte QR kód v aplikaci své banky (QR Platba), účet se vyplní sám a částku si zvolíte.",
-            "The downloadable apps are free and I build them in my spare time. If they help you, any support is very welcome – scan the QR code in your Czech banking app (QR Platba) or send a transfer to the IBAN below.",
-            "Aplikácie na stiahnutie sú zadarmo a robím ich vo voľnom čase. Ak vám pomáhajú, budem rád za akúkoľvek podporu – naskenujte QR kód v aplikácii svojej banky alebo pošlite platbu na IBAN nižšie.",
-            "Die Apps zum Herunterladen sind kostenlos und entstehen in meiner Freizeit. Wenn sie dir helfen, freue ich mich über jede Unterstützung – per QR-Code in einer tschechischen Banking-App oder per Überweisung an die IBAN unten.",
-            "Las apps descargables son gratuitas y las hago en mi tiempo libre. Si te ayudan, cualquier apoyo es bienvenido: escanea el código QR en una app bancaria checa o haz una transferencia al IBAN de abajo.",
-            "Aplikacje do pobrania są darmowe i tworzę je w wolnym czasie. Jeśli ci pomagają, każde wsparcie mile widziane – zeskanuj kod QR w czeskiej aplikacji bankowej lub wyślij przelew na IBAN poniżej."],
+  "sup_p": ["Appky dělám ve volném čase. Jestli vám pomáhají, budu moc rád i za podporu nad rámec licence – naskenujte QR kód v aplikaci své banky (QR Platba), účet se vyplní sám a částku si zvolíte.",
+            "I build the apps in my spare time. If they help you, support beyond the licence is very welcome – scan the QR code in your Czech banking app (QR Platba) or send a transfer to the IBAN below.",
+            "Aplikácie robím vo voľnom čase. Ak vám pomáhajú, budem rád aj za podporu nad rámec licencie – naskenujte QR kód v aplikácii svojej banky alebo pošlite platbu na IBAN nižšie.",
+            "Die Apps entstehen in meiner Freizeit. Wenn sie dir helfen, freue ich mich über Unterstützung über die Lizenz hinaus – per QR-Code in einer tschechischen Banking-App oder per Überweisung an die IBAN unten.",
+            "Hago las apps en mi tiempo libre. Si te ayudan, cualquier apoyo además de la licencia es bienvenido: escanea el código QR en una app bancaria checa o haz una transferencia al IBAN de abajo.",
+            "Tworzę aplikacje w wolnym czasie. Jeśli ci pomagają, każde wsparcie poza licencją mile widziane – zeskanuj kod QR w czeskiej aplikacji bankowej lub wyślij przelew na IBAN poniżej."],
   "sup_acc": ["Účet (IBAN)", "Account (IBAN)", "Účet (IBAN)", "Konto (IBAN)", "Cuenta (IBAN)", "Konto (IBAN)"],
   "sup_to": ["Příjemce", "Recipient", "Príjemca", "Empfänger", "Beneficiario", "Odbiorca"],
   "sup_thx": ["Díky!", "Thank you!", "Ďakujem!", "Danke!", "¡Gracias!", "Dziękuję!"],
@@ -1617,12 +1620,18 @@ class Site:
             ap = a.get("apple") or ""
             alt = f'<a class="x-link" href="{esc(ap)}" rel="noopener">{"TestFlight" if "testflight" in ap else "App Store"}</a>' if ap else ""
             steps = T["dl_win_steps"][LANGS.index(lang)] if a["platform"] == "windows" else T["dl_steps"][LANGS.index(lang)][:3 if a.get("updates") else 2]
+            lic = platby.licence_for(a["id"])
+            buy = ""
+            if lic:
+                href = "#koupit" if lang == "cs" else full("cs", dl_slug("cs")) + "#koupit"
+                buy = (f'<p class="x-price"><b>{lic["price"]} Kč</b> {esc(T["lic_note"][LANGS.index(lang)])}</p>'
+                       f'<p class="x-act"><a class="x-link x-buy" href="{href}" data-licence="{lic["id"]}">{esc(T["lic_buy"][LANGS.index(lang)])}</a></p>')
             return (f'<article class="x-get rv" style="--rd:{k * 50}ms" id="{a["id"]}"><img class="x-get-i" src="{self.on_cz(a["icon"], lang)}{"" if "?" in a["icon"] else "?v=2"}" alt="" width="88" height="88" loading="lazy">'
                     f'<div class="x-get-b"><p class="x-k">{"Windows" if a["platform"] == "windows" else "macOS"}{" · " + cnt if cnt else ""}</p><h3>{esc(a["name"])}</h3>'
                     f'<p class="x-get-d">{esc(tx(a["desc"]))}</p><dl class="x-get-f">{dl}</dl>'
                     f'<p class="x-act"><a class="x-btn" href="{esc(self.on_cz(a["href"], lang))}" download data-busy="{esc(t("mac_busy", lang))}">'
                     f'<small>{t("dl_btn", lang)} {esc(a["version"])}</small> <span aria-hidden="true">↓</span></a>{alt}{more}</p>'
-                    f'<details class="x-how"><summary>{t("dl_how", lang)}</summary>{ol(steps)}</details></div></article>')
+                    f'{buy}<details class="x-how"><summary>{t("dl_how", lang)}</summary>{ol(steps)}</details></div></article>')
         apps = [a for a in self.dl_apps() if a["ok"] and not a.get("hidden")]
         grp = lambda h, xs: (f'<div class="x-grp"><div class="x-grp-h"><h2>{h}</h2></div><div class="x-gets">{"".join(card(a, k) for k, a in enumerate(xs))}</div></div>') if xs else ""
         win, mac = [a for a in apps if a["platform"] == "windows"], [a for a in apps if a["platform"] == "mac"]
@@ -1630,9 +1639,10 @@ class Site:
         body = (f'<div class="nx">'
                 f'<section class="x-top"><div class="wrap"><p class="x-k">{t("dl_k", lang)}</p><h1>{t("dl_title", lang)}</h1><p class="x-lead">{t("dl_lead", lang)}</p>'
                 f'<p class="x-act">{'<a class="x-btn" href="/testovani/">Přihlásit se k testování <span aria-hidden="true">→</span></a>' if lang == "cs" else ""}{"".join(f"""<a class="x-link" href="#{x[0]["id"]}">{h}</a>""" for h, x in (("Windows", win), ("Mac", mac)) if x)}'
-                f'<a class="x-link" href="#podpora">{t("sup_t", lang)}</a>{'<a class="x-link" href="#karta">Podpořit kartou</a>' if lang == "cs" else ""}</p></div></section>'
+                f'{'<a class="x-link" href="#koupit">Koupit licenci</a>' if lang == "cs" else ""}<a class="x-link" href="#podpora">{t("sup_t", lang)}</a>{'<a class="x-link" href="#karta">Podpořit kartou</a>' if lang == "cs" else ""}</p></div></section>'
                 + f'<section class="x-sec x-tight"><div class="wrap">{grp("Windows", win)}{grp("Mac", mac)}'
                 f'<p class="x-note">{t("dl_gk", lang)}</p></div></section>'
+                + (platby.licence_block() if lang == "cs" else "")
                 + self.support_block(lang)
                 + ("" if lang == "cs" else f'<section class="x-sec"><div class="wrap x-split"><div class="x-head"><h2>{t("dl_beta_t", lang)}</h2></div><div><p class="x-lead">{t("dl_beta", lang)}</p>'
                   f'<p class="x-act"><a class="x-btn" href="{mail}">{t("dl_beta_btn", lang)} <span aria-hidden="true">→</span></a><a class="x-link" href="{mail}">{CONTACT}</a></p></div></div></section>')
@@ -1672,10 +1682,11 @@ class Site:
             "Statistiky hraní a zálohy uložených pozic",
             "Obchod se srovnáním cen napříč obchody, hlídání slev a seznam „Chci koupit“",
             "U her ukáže češtinu – oficiální i komunitní",
-            "Zdarma a sama se aktualizuje"))
+            "14 dní zdarma, pak trvalá licence za 299 Kč; sama se aktualizuje"))
         body = (f'{top}<p><img src="{a["icon"]}" alt="" width="112" height="112" style="border-radius:22%;filter:drop-shadow(0 12px 22px rgb(0 0 0/.25))"></p>'
                 f'<h1>Herna</h1><p class="lead">{esc(a["desc"]["cs"])}</p>'
                 f'<p class="actions"><a class="btn big" href="{esc(a["href"])}" download>Stáhnout Hernu {esc(a["version"])} <span>↓</span></a>'
+                f'<a class="ghost" href="/ke-stazeni/?licence=herna#koupit">Koupit licenci – 299 Kč</a>'
                 f'<a class="ghost" href="https://github.com/bobr700r-droid/{a["repo"]}/releases/latest">Stránka vydání</a></p>'
                 f'<p class="note">{icon("shield")}<span>{facts}{" · verze " + esc(a["version"]) + " (" + date + ")" if date else ""}'
                 f'{" · " + self.dl_count(a, lang) if a.get("downloads") is not None else ""}</span></p>'
@@ -1683,7 +1694,7 @@ class Site:
                 f'<div class="wrap"><div class="detail"><p class="lead">Herna udělá z počítače u televize herní konzoli. Hry ze Steamu, Epic Games, Xboxu a Game Passu najdeš '
                 f'na jedné obrazovce. Ovládáš ji ovladačem Xbox nebo PlayStation a spouštíš jedním tlačítkem. Umí oblíbené hry, profily pro celou rodinu s rodičovským zámkem, '
                 f'klidový režim, statistiky hraní a zálohy uložených pozic. Má obchod se srovnáním cen napříč obchody, hlídáním slev a seznamem „Chci koupit“. U her ukáže '
-                f'češtinu, oficiální i komunitní. Je zdarma a sama se aktualizuje.</p>'
+                f'češtinu, oficiální i komunitní. 14 dní ji zkoušíš zdarma, pak si koupíš trvalou licenci za 299 Kč. Sama se aktualizuje.</p>'
                 f'<ul class="ticks">{feats}</ul>'
                 f'<h2 class="sub">Požadavky</h2><ul><li>Windows 10 nebo 11, 64bit</li><li>Doporučený ovladač Xbox nebo PlayStation</li></ul>'
                 f'<h2 class="sub">Instalace</h2><ol><li>Stáhni Herna-setup.exe a spusť ho.</li><li>{esc(a["smartscreen"]["cs"])}</li>'
@@ -1891,6 +1902,8 @@ var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||""
                     urls[site_of(lang)].append((lang, slug, ["cs"]))
                 self.write("platba/index.html", page(lang, "platba", "Stav platby | EasyForLife", "Výsledek platby kartou.", platby.thanks_body(),
                                                      self.operator, langs=["cs"], head='<meta name="robots" content="noindex">'), root)
+                self.write("licence/index.html", page(lang, "licence", "Licenční klíč | EasyForLife", "Stav objednávky licence a licenční klíč.", platby.licence_thanks_body(),
+                                                      self.operator, langs=["cs"], head='<meta name="robots" content="noindex">'), root)
                 self.write("komander/index.html", self.komander(), root)
                 urls[site_of(lang)].append((lang, "komander", ["cs"]))
                 for sub in (None, "podminky", "soukromi"):  # Herna (Windows): /herna/, /herna/podminky/, /herna/soukromi/

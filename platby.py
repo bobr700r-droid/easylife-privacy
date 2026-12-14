@@ -4,8 +4,10 @@ Platební blok „Podpořit kartou“ (jen česky, easyforlife.cz), děkovná st
 /obchodni-podminky/, /reklamacni-rad/, /dodaci-a-platebni-podminky/ (podmínky užití appek zůstávají na /podminky/).
 Server: POST /api/platba, GET /api/platba/stav, push POST /platba/comgate (server/server.js).
 """
+import json
 import re
 from html import escape as esc
+from pathlib import Path
 
 SELLER = "Lukáš Ochrana"
 ICO = "76420515"
@@ -13,7 +15,7 @@ ADDRESS = "Rápošov 9, 284 01 Zbraslavice"
 EMAIL = "info@easyforlife.eu"
 PHONE = "+420 776 883 331"
 CZ = "https://easyforlife.cz"
-EFFECTIVE = "Účinné od 3. 12. 2026"
+EFFECTIVE = "Účinné od 14. 12. 2026"
 COMGATE_TEXT = ("Online platby pro nás zajišťuje platební brána Comgate. "
                 "Comgate, a.s. je licencovaná platební instituce pod dohledem České národní banky.")
 AMOUNTS = (100, 250, 500)
@@ -64,7 +66,7 @@ def card_block():
     return (f'<section class="x-sec x-pay" id="karta"><div class="wrap"><div class="pay-box rv">'
             f'<p class="x-k">Platba kartou</p><h2>Podpořit kartou</h2>'
             f'<p class="x-lead">Jednorázový nákup digitální služby <b>Podpora vývoje aplikací EasyForLife</b> – příspěvek na vývoj, provoz serverů '
-            f'a nové funkce bezplatných aplikací. Cena je konečná, nejsem plátce DPH. Služba je poskytnuta ihned po zaplacení, '
+            f'a nové funkce aplikací. Cena je konečná, nejsem plátce DPH. Služba je poskytnuta ihned po zaplacení, '
             f'potvrzení přijde na zadaný e-mail od platební brány.</p>'
             f'<form id="pay-form" class="pay-form" novalidate><fieldset><legend>Částka</legend><div class="pay-amts">{radios}'
             f'<label class="pay-amt pay-own"><input type="radio" name="amount" value="own"><span>Vlastní</span></label>'
@@ -100,6 +102,88 @@ def thanks_body():
             f'<a href="/reklamacni-rad/">Reklamační řád</a></span></p></div></div></section>' + THANKS_SCRIPT)
 
 
+# ---------- Licence appek ke stažení (14. 12. 2026): 14 dní zdarma, pak trvalá licence; server/licence.js ----------
+LICENCE = json.loads((Path(__file__).parent / "site" / "licence.json").read_text(encoding="utf-8"))
+
+
+def licence_for(app_id):
+    """Produkt licence pro položku ze site/downloads.json (Dosah hostitel a Dosah pro Windows = jeden produkt), jinak None."""
+    return next((p for p in LICENCE["products"] if app_id in p["apps"]), None)
+
+
+LIC_SCRIPT = """<script>(function(){var f=document.getElementById('lic-form');if(!f)return;var box=document.getElementById('koupit'),msg=f.querySelector('.pay-msg'),
+btn=f.querySelector('button[type=submit]'),sel=f.product,sum=document.getElementById('lic-sum'),ts=Date.now();
+function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad)}
+function upd(){var o=sel.options[sel.selectedIndex];sum.textContent=o.value?o.dataset.name+' – '+o.dataset.price+' Kč':'Vyberte appku.'}
+function pick(id){if(!id)return;for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===id){sel.selectedIndex=i;upd()}}
+pick(new URLSearchParams(location.search).get('licence'));upd();sel.addEventListener('change',upd);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-licence]');if(a&&a.getAttribute('href')==='#koupit')pick(a.dataset.licence)});
+fetch('/api/licence/stav',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){if(!s.enabled){box.classList.add('off');btn.disabled=true;
+say('Nákup licence spustíme brzy. Do té doby appky běží ve zkušební době.');return}if(s.test)f.querySelector('.pay-test').hidden=false})
+.catch(function(){btn.disabled=true;say('Nákup se nepodařilo načíst, zkuste to prosím později.',1)});
+f.addEventListener('submit',function(e){e.preventDefault();if(!sel.value){say('Vyberte appku.',1);sel.focus();return}
+if(!f.email.checkValidity()||!f.email.value){say('Vyplňte prosím platný e-mail, klíč pošleme na něj.',1);f.email.focus();return}
+if(!f.agree.checked){say('Pro nákup je potřeba souhlas s obchodními podmínkami.',1);return}
+if(!f.consent.checked){say('Klíč dodáváme hned po zaplacení – potvrďte prosím souhlas s okamžitým dodáním.',1);return}
+btn.disabled=true;btn.classList.add('busy');say('Přesměrovávám na platební bránu…');
+fetch('/api/licence',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({product:sel.value,email:f.email.value,agree:true,consent:true,website:f.website.value,ts:ts})})
+.then(function(r){return r.json()}).then(function(d){if(d.ok&&d.redirect){location.href=d.redirect}else{say(d.error||'Objednávku se nepodařilo založit.',1);btn.disabled=false;btn.classList.remove('busy')}})
+.catch(function(){say('Spojení selhalo, zkuste to prosím znovu.',1);btn.disabled=false;btn.classList.remove('busy')})})})();</script>"""
+
+
+def licence_block():
+    """Nákup licence (jen česky): výběr appky nebo balíčku, e-mail, souhlasy (§ 1837 písm. l) OZ), tlačítko podle § 1826a OZ."""
+    opt = lambda p: f'<option value="{p["id"]}" data-name="{esc(p["name"])}" data-price="{p["price"]:,}">{esc(p["name"])} – {p["price"]:,} Kč</option>'.replace(",", " ")
+    groups = "".join(f'<optgroup label="{price} Kč">{"".join(opt(p) for p in LICENCE["products"] if p["price"] == price)}</optgroup>'
+                     for price in sorted({p["price"] for p in LICENCE["products"]}))
+    b = LICENCE["bundle"]
+    return (f'<section class="x-sec x-pay" id="koupit"><div class="wrap"><div class="pay-box rv">'
+            f'<p class="x-k">Licence</p><h2>Koupit licenci</h2>'
+            f'<p class="x-lead">Každou appku ke stažení můžete 14 dní používat zdarma a bez omezení. Potom si koupíte jednorázovou trvalou licenci: '
+            f'platí až pro 3 zařízení a aktualizace v rámci zakoupené verze dostáváte zdarma. Licenční klíč se ukáže hned po zaplacení a přijde i e-mailem. '
+            f'Po zkušební době appka bez klíče ukáže jen nabídku licence – vaše data zůstanou, jak byla. Ceny jsou konečné, nejsem plátce DPH.</p>'
+            f'<form id="lic-form" class="pay-form" novalidate>'
+            f'<label class="pay-field">Appka<select name="product" required><option value="">Vyberte appku</option>{groups}'
+            f'<optgroup label="Balíček"><option value="{b["id"]}" data-name="{esc(b["name"])}" data-price="{b["price"]:,}">{esc(b["name"])} – {b["price"]:,} Kč</option></optgroup></select></label>'
+            .replace(f'{b["price"]:,}', f'{b["price"]:,}'.replace(",", " "))
+            + f'<label class="pay-field">E-mail, na který pošleme klíč<input type="email" name="email" required autocomplete="email" maxlength="120"></label>'
+            f'<label class="pay-hp" aria-hidden="true">Web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
+            f'<label class="pay-agree"><input type="checkbox" name="agree" required><span>Souhlasím s <a href="/obchodni-podminky/" target="_blank">obchodními podmínkami</a> '
+            f'a s <a href="/dodaci-a-platebni-podminky/" target="_blank">dodacími a platebními podmínkami</a> a beru na vědomí '
+            f'<a href="/soukromi.html#platby" target="_blank">zpracování osobních údajů</a>.</span></label>'
+            f'<label class="pay-agree"><input type="checkbox" name="consent" required><span>Výslovně žádám o dodání licenčního klíče ihned po zaplacení, '
+            f'tedy před uplynutím lhůty 14 dnů pro odstoupení od smlouvy, a beru na vědomí, že dodáním klíče právo na odstoupení od smlouvy '
+            f'zaniká (§ 1837 písm. l) občanského zákoníku).</span></label>'
+            f'<p class="lic-sum">Objednávka: <b id="lic-sum">Vyberte appku.</b></p>'
+            f'<p class="pay-test" hidden>Testovací režim – platba se skutečně neprovede.</p>'
+            f'<p class="x-act"><button type="submit" class="x-btn">Objednávka zavazující k platbě <span aria-hidden="true">→</span></button></p>'
+            f'<p class="pay-msg" role="status" aria-live="polite"></p></form>'
+            f'{logos()}<p class="x-note">Prodávající: {SELLER}, IČ {ICO}, není plátcem DPH. {COMGATE_TEXT}</p></div></div></section>' + LIC_SCRIPT)
+
+
+LIC_THANKS_SCRIPT = """<script>(function(){var q=new URLSearchParams(location.search),ref=q.get('refId'),tk=q.get('t'),st=q.get('stav'),h=document.getElementById('pay-h'),p=document.getElementById('pay-p'),
+kb=document.getElementById('lic-key'),kv=kb.querySelector('code'),cp=kb.querySelector('button'),n=0;
+var T={PAID:['Děkuji, licence je zaplacená','Tady je váš licenční klíč. V appce zvolte Licence, vložte celý klíč a potvrďte. Klíč vám přišel i e-mailem.'],
+CANCELLED:['Platba byla zrušena','Platba se neprovedla a nic vám nebylo strženo. Můžete to zkusit znovu.'],
+PENDING:['Čekám na potvrzení platby','Platební brána ještě nepotvrdila výsledek. Stránka se sama obnoví, jakmile bude platba dokončená.']};
+function show(s,x,key,mail){var t=T[s]||T.PENDING;h.textContent=t[0]+(x?' (test)':'');p.textContent=key&&mail!=='sent'?t[1].replace('Klíč vám přišel i e-mailem.','E-mail s klíčem se ještě odesílá, klíč si zatím zkopírujte.'):t[1];document.getElementById('pay-again').hidden=s!=='CANCELLED';
+if(key){kv.textContent=key;kb.hidden=false}}
+cp.addEventListener('click',function(){navigator.clipboard.writeText(kv.textContent).then(function(){cp.textContent='Zkopírováno'},function(){cp.textContent='Označte klíč a zkopírujte ho ručně'})});
+if(!ref||!tk){show(st==='zruseno'?'CANCELLED':'PENDING');return}
+(function check(){fetch('/api/licence/stav?refId='+encodeURIComponent(ref)+'&t='+encodeURIComponent(tk),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+if(!d.ok){show(st==='zruseno'?'CANCELLED':'PENDING');return}show(d.status,d.test,d.key,d.mail);if((d.status!=='PAID'||!d.key||d.mail!=='sent')&&d.status!=='CANCELLED'&&n++<30)setTimeout(check,4000)})
+.catch(function(){show('PENDING')})})()})();</script>"""
+
+
+def licence_thanks_body():
+    return (f'<section class="page-top"><div class="blobs"><i></i><i></i><i></i></div><div class="wrap"><div class="detail">'
+            f'<h1 id="pay-h">Ověřuji stav platby…</h1><p class="lead" id="pay-p">Chvilku strpení, zjišťuji výsledek u platební brány.</p>'
+            f'<div class="lic-key" id="lic-key" hidden><code></code><p class="x-act"><button type="button" class="x-btn">Zkopírovat klíč</button></p></div>'
+            f'<p class="actions" id="pay-again" hidden><a class="btn big" href="/ke-stazeni/#koupit">Zkusit znovu <span>→</span></a></p>'
+            f'<p class="note"><span>Dotazy k licenci: <a href="mailto:{EMAIL}">{EMAIL}</a> · {PHONE}. '
+            f'<a href="/obchodni-podminky/">Obchodní podmínky</a> · <a href="/reklamacni-rad/">Reklamační řád</a></span></p></div></div></section>' + LIC_THANKS_SCRIPT)
+
+
 SELLER_LINE = f"{SELLER}, IČ {ICO}, se sídlem {ADDRESS}, fyzická osoba podnikající podle živnostenského zákona, není plátcem DPH"
 CONTACT_LINE = f"e-mail {EMAIL}, telefon {PHONE}"
 
@@ -109,11 +193,15 @@ LEGAL = {
          "Tyto obchodní podmínky upravují prodej služeb a digitálního obsahu přes web easyforlife.cz. Podmínky užití samotných aplikací "
          "jsou zvlášť na stránce Podmínky užití (/podminky/)."),
         ("2. Nabízené služby", "a) Podpora vývoje aplikací EasyForLife – jednorázová digitální služba placená kartou na webu (příspěvek na vývoj, "
-         "provoz serverů a nové funkce bezplatných aplikací); nejde o dar ani o charitativní sbírku. "
+         "provoz serverů a nové funkce aplikací); nejde o dar ani o charitativní sbírku. "
          "b) Služby studia na zakázku (weby, aplikace, animace, 3D, firemní data, automatizace) podle individuální nabídky; orientační ceny jsou "
-         "na stránce Ceník (/cenik/). c) Případné placené verze aplikací mimo App Store, pokud jsou na webu nabízeny."),
+         "na stránce Ceník (/cenik/). c) Licence k aplikacím ke stažení na stránce Ke stažení (/ke-stazeni/) – jednorázová trvalá licence k jedné aplikaci, nebo balíček všech aplikací; "
+         "cena každé licence je uvedena u aplikace a ve formuláři nákupu. Před koupí lze každou aplikaci 14 dní zdarma vyzkoušet. "
+         "Aplikace v App Storu se prodávají zvlášť přes Apple za podmínek App Storu; na ty se tyto podmínky nevztahují."),
         ("3. Objednávka a uzavření smlouvy", "U Podpory vývoje kupující zvolí částku (100, 250, 500 Kč nebo vlastní, nejméně 50 Kč), zadá e-mail, "
-         "potvrdí souhlas s těmito podmínkami a zaplatí kartou. Smlouva je uzavřena okamžikem úspěšného zaplacení. U služeb na zakázku je smlouva "
+         "potvrdí souhlas s těmito podmínkami a zaplatí kartou. Smlouva je uzavřena okamžikem úspěšného zaplacení. U licence kupující vybere aplikaci nebo balíček, zadá e-mail, potvrdí souhlas s těmito podmínkami a souhlas s dodáním klíče "
+         "před uplynutím lhůty pro odstoupení, odešle objednávku tlačítkem „Objednávka zavazující k platbě“ a zaplatí na platební bráně. "
+         "Před odesláním vidí název licence a cenu; do té doby může údaje měnit. U služeb na zakázku je smlouva "
          "uzavřena přijetím písemné (i e-mailové) nabídky prodávajícího, která obsahuje rozsah, cenu a termín. Smlouva se uzavírá v českém jazyce; "
          "prodávající ji archivuje v elektronické podobě (záznam o platbě nebo e-mailová korespondence)."),
         ("4. Cena", "Všechny ceny jsou uvedeny v korunách českých (Kč) a jsou konečné. Prodávající není plátcem DPH, DPH se proto neúčtuje. "
@@ -122,22 +210,31 @@ LEGAL = {
          f"bankovní převod). {COMGATE_TEXT} Údaje o kartě zadáváte přímo na zabezpečené stránce brány, prodávající k nim nemá přístup. "
          "Služby na zakázku lze uhradit také převodem na účet podle faktury."),
         ("6. Dodání a poskytnutí", "Podpora vývoje je poskytnuta okamžikem úspěšného zaplacení; potvrzení přijde e-mailem a zobrazí se na děkovné stránce. "
+         "Licenční klíč se zobrazí ihned po zaplacení na stránce objednávky a zároveň přijde na zadaný e-mail spolu s potvrzením objednávky "
+         "a potvrzením souhlasu s okamžitým dodáním. "
          "Služby na zakázku jsou dodány v termínu a způsobem podle nabídky (předání souborů, zveřejnění webu, zpřístupnění aplikace). "
          "Digitální obsah je dodán elektronicky (stažením nebo zpřístupněním). Podrobnosti uvádějí Dodací a platební podmínky."),
         ("7. Odstoupení od smlouvy", "Spotřebitel může od smlouvy uzavřené distančním způsobem odstoupit do 14 dnů od jejího uzavření bez udání důvodu. "
-         "U dodání digitálního obsahu nebo služby, které nejsou dodány na hmotném nosiči a jejichž plnění začalo s předchozím výslovným souhlasem "
-         "spotřebitele před uplynutím lhůty pro odstoupení, spotřebitel podle § 1837 písm. l) a § 1837 písm. a) občanského zákoníku od smlouvy odstoupit nemůže. "
-         "Tento souhlas kupující uděluje zaškrtnutím políčka před platbou. U služeb na zakázku, jejichž plnění začalo na žádost spotřebitele "
+         "U digitálního obsahu, který není dodán na hmotném nosiči (licenční klíč, Podpora vývoje), spotřebitel podle § 1837 písm. l) občanského zákoníku "
+         "od smlouvy odstoupit nemůže poté, co bylo s plněním započato s jeho předchozím výslovným souhlasem před uplynutím lhůty pro odstoupení, "
+         "byl poučen, že tím právo odstoupit od smlouvy zaniká, a prodávající mu poskytl potvrzení (e-mail s klíčem a potvrzením souhlasu). "
+         "U služby poskytnuté v plném rozsahu platí obdobně § 1837 písm. a). Souhlas a poučení kupující potvrzuje zaškrtnutím políčka před odesláním objednávky. "
+         "Kdo souhlas nechce udělit, může aplikaci zatím zdarma používat ve zkušební době. U služeb na zakázku, jejichž plnění začalo na žádost spotřebitele "
          "během lhůty, uhradí spotřebitel poměrnou část ceny za již poskytnuté plnění (§ 1834 OZ). Odstoupení lze poslat e-mailem na "
          f"{EMAIL}; peníze vrátíme do 14 dnů stejným způsobem, jakým byly přijaty."),
-        ("8. Licence", "Zaplacením nevzniká kupujícímu žádné vlastnické právo k aplikacím EasyForLife. U digitálního obsahu a placených verzí aplikací "
+        ("8. Licence", "Zaplacením nevzniká kupujícímu žádné vlastnické právo k aplikacím EasyForLife. Licence k aplikaci ke stažení je nevýhradní, "
+         "nepřenosná, časově neomezená a platí až pro 3 zařízení kupujícího. Aktualizace v rámci zakoupené verze licence jsou zdarma; verze licence je "
+         "uvedena v klíči (např. Směšovač 1). Případná budoucí nová verze aplikace s novou verzí licence se kupuje zvlášť, dosavadní verze zůstává "
+         "plně funkční. Po 14 dnech zkušební doby aplikace bez platného klíče ukáže jen nabídku licence a pole pro zadání klíče; data uživatele "
+         "se nemažou a po zadání klíče jsou opět k dispozici. Balíček zahrnuje licence ke všem aplikacím ke stažení nabízeným v den nákupu. "
+         "Klíč je určen jen kupujícímu, jeho zveřejnění nebo předání dalším osobám není dovoleno. U ostatního digitálního obsahu "
          "získává kupující nevýhradní, nepřenosnou licenci k osobnímu užití v rozsahu podle Podmínek užití. U děl na zakázku přechází licence "
          "v rozsahu sjednaném v nabídce po úplném zaplacení ceny."),
         ("9. Odpovědnost za vady a reklamace", "Práva z vadného plnění a postup reklamace upravuje Reklamační řád (/reklamacni-rad/)."),
         ("10. Ochrana osobních údajů", "Osobní údaje kupujících zpracováváme jen v rozsahu nutném pro uzavření a plnění smlouvy a vedení účetnictví, "
          "podrobně v Zásadách ochrany soukromí (/soukromi.html#platby)."),
         ("11. Mimosoudní řešení sporů", "K mimosoudnímu řešení spotřebitelských sporů je příslušná Česká obchodní inspekce, Štěpánská 567/15, "
-         "120 00 Praha 2, IČ 00020869, https://adr.coi.cz. Spotřebitel může využít i platformu pro řešení sporů online https://ec.europa.eu/consumers/odr. "
+         "120 00 Praha 2, IČ 00020869, https://adr.coi.cz. "
          "Dozor nad dodržováním povinností prodávajícího vykonává Česká obchodní inspekce a v oblasti živnostenského podnikání příslušný živnostenský úřad."),
         ("12. Závěrečná ustanovení", "Vztahy neupravené těmito podmínkami se řídí právem České republiky, zejména občanským zákoníkem (zákon č. 89/2012 Sb.) "
          "a zákonem o ochraně spotřebitele (zákon č. 634/1992 Sb.). Prodávající může podmínky změnit; pro smlouvu platí znění účinné v den jejího uzavření."),
@@ -164,8 +261,8 @@ LEGAL = {
          "u služeb na zakázku také bankovní převod podle faktury. Platba kartou je okamžitá, bez dalších poplatků."),
         ("Platební brána", f"{COMGATE_TEXT} Platba probíhá na zabezpečené stránce brány (3-D Secure), údaje o kartě prodávající nevidí ani neukládá."),
         ("Měna a cena", "Ceny jsou v korunách českých (Kč), konečné; prodávající není plátcem DPH."),
-        ("Dodání", "Podpora vývoje aplikací EasyForLife: poskytnuta ihned po zaplacení, potvrzení e-mailem. Digitální obsah a placené verze aplikací: "
-         "elektronicky (odkaz ke stažení nebo zpřístupnění) ihned po zaplacení, nejpozději do 2 pracovních dnů. Služby na zakázku: v termínu podle nabídky. "
+        ("Dodání", "Podpora vývoje aplikací EasyForLife: poskytnuta ihned po zaplacení, potvrzení e-mailem. Licence k aplikacím: licenční klíč ihned po zaplacení na stránce objednávky a e-mailem; aplikace se stahují zdarma ze stránky Ke stažení. "
+         "Ostatní digitální obsah: elektronicky (odkaz ke stažení nebo zpřístupnění) ihned po zaplacení, nejpozději do 2 pracovních dnů. Služby na zakázku: v termínu podle nabídky. "
          "Nic se nedoručuje fyzicky, poštovné ani dopravné se neúčtuje."),
         ("Doklad", "Potvrzení o platbě zasílá e-mailem platební brána. Na požádání vystavíme doklad (nejsme plátci DPH, nejde o daňový doklad s DPH)."),
         ("Kontakt", f"{SELLER_LINE}. {CONTACT_LINE[0].upper() + CONTACT_LINE[1:]}."),
@@ -207,4 +304,9 @@ CSS = """
 .x-pay.off .pay-form fieldset,.x-pay.off .pay-field,.x-pay.off .pay-agree{opacity:.5;pointer-events:none}
 .x-btn.busy{opacity:.7;cursor:progress}.x-btn:disabled{opacity:.55;cursor:not-allowed}
 footer .pay-logos{margin-top:8px}
+.pay-field select{padding:11px 13px;border:1.5px solid var(--line,#ccc);border-radius:10px;font:inherit;font-weight:400;background:transparent;color:inherit}
+.pay-field select option,.pay-field select optgroup{color:#111;background:#fff}
+.lic-sum{margin:12px 0 4px}.x-pay.off .lic-sum{opacity:.5}
+.x-price{margin:10px 0 0}.x-price b{font-size:1.1rem}
+.lic-key{margin:18px 0}.lic-key code{display:block;padding:14px;border-radius:10px;background:var(--soft,rgb(127 127 127/.12));font:14px/1.45 ui-monospace,Menlo,monospace;word-break:break-all;user-select:all}
 """
