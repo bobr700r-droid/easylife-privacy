@@ -175,8 +175,8 @@
    "repo": "kalendar-hub-releases",
    "file": "KalendarHub",
    "updates": "sparkle",
-   "version": "1.7.2",
-   "size": 5263791,
+   "version": "1.7.4",
+   "size": 5264321,
    "min": "15.0",
    "arch": "arm64",
    "desc": {
@@ -207,8 +207,8 @@
    "repo": "pruzkumnik-releases",
    "file": "Pruzkumnik",
    "updates": "sparkle",
-   "version": "0.2.8",
-   "size": 5109486,
+   "version": "0.2.12",
+   "size": 5141565,
    "min": "15.0",
    "arch": "universal",
    "desc": {
