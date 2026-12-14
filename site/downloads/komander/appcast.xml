@@ -6,13 +6,14 @@
     <description>Aktualizace Komandéru</description>
     <language>cs</language>
     <item>
-      <title>Komandér 0.19.6</title>
-      <pubDate>Sun, 13 Dec 2026 21:12:48 +0100</pubDate>
-      <sparkle:version>202612132109</sparkle:version>
-      <sparkle:shortVersionString>0.19.6</sparkle:shortVersionString>
+      <title>Komandér 0.19.8</title>
+      <pubDate>Mon, 14 Dec 2026 18:11:03 +0100</pubDate>
+      <sparkle:version>202612141806</sparkle:version>
+      <sparkle:shortVersionString>0.19.8</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p>Opravy a vylepšení.</p>]]></description>
-      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.6.zip" sparkle:edSignature="1eJzkCYOPlLtOPRYPK/cFT1m8cB7NoW4ujf0XLskzDSUConvdVoAGH1BSMG91awlOYoR5BMzqsHrD7nzErnMBA==" length="10482183" type="application/zip"/>
+      <description><![CDATA[<h3>Komandér 0.19.8</h3>
+<ul><li>Zkušební doba 14 dní pro verzi z webu (zatím vypnutá, appka funguje bez omezení).</li></ul>]]></description>
+      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.8.zip" sparkle:edSignature="cid/bTOYooeI5sgJAPr6DdVMYpgnGZMHJV9B86/l4UmO53i+mAgum6gV/wIIwKfJcXlzzLKIpOvvI+o9ewvdAA==" length="10566117" type="application/zip"/>
     </item>
   </channel>
 </rss>
