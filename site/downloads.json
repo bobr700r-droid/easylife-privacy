@@ -28,9 +28,9 @@
     "cs"
    ],
    "updates": "vlastni",
-   "version": "1.12.0",
-   "date": "2026-11-12",
-   "size": 83207576,
+   "version": "1.12.1",
+   "date": "2026-12-14",
+   "size": 83172063,
    "min": "10",
    "arch": "x64",
    "desc": {
@@ -42,8 +42,8 @@
     "en": "Windows 10/11 64-bit, an Xbox or PlayStation controller recommended"
    },
    "smartscreen": {
-    "cs": "Pokud Windows zobrazí upozornění, klikni na Další informace → Přesto spustit.",
-    "en": "If Windows shows a warning, click More info → Run anyway."
+    "cs": "Windows může při instalaci ukázat varování SmartScreen, pokračuj volbou Další informace → Přesto spustit.",
+    "en": "Windows may show a SmartScreen warning during installation; continue with More info → Run anyway."
    }
   },
   {
