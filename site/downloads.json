@@ -125,8 +125,8 @@
     "cs"
    ],
    "updates": "sparkle",
-   "version": "0.6.7",
-   "size": 42108801,
+   "version": "0.6.10",
+   "size": 50521387,
    "min": "14.0",
    "arch": "universal",
    "desc": {
@@ -191,8 +191,8 @@
    "repo": "casomira-releases",
    "file": "Casomira",
    "updates": "sparkle",
-   "version": "2.0.0",
-   "size": 8353813,
+   "version": "2.0.3",
+   "size": 8362516,
    "min": "15.0",
    "arch": "universal",
    "desc": {
@@ -245,8 +245,8 @@
    "repo": "fotovyber-releases",
    "file": "FotoVyber",
    "updates": "sparkle",
-   "version": "0.38.0",
-   "size": 65670727,
+   "version": "0.38.3",
+   "size": 65666024,
    "min": "15.0",
    "arch": "universal",
    "desc": {
@@ -302,8 +302,8 @@
    "repo": "spoust-releases",
    "file": "Spoust",
    "updates": "sparkle",
-   "version": "0.7.1",
-   "size": 6317810,
+   "version": "0.7.4",
+   "size": 6323788,
    "min": "15.0",
    "arch": "universal",
    "desc": {
@@ -318,8 +318,8 @@
    "repo": "hudebnicek-releases",
    "file": "Hudebnicek",
    "updates": "sparkle",
-   "version": "0.4.2",
-   "size": 10049803,
+   "version": "0.4.5",
+   "size": 10064994,
    "min": "15.0",
    "arch": "universal",
    "desc": {
@@ -338,8 +338,8 @@
    "repo": "navodnik-releases",
    "file": "Navodnik",
    "updates": "sparkle",
-   "version": "0.4.0",
-   "size": 7661143,
+   "version": "0.4.3",
+   "size": 7671165,
    "min": "15.0",
    "arch": "universal",
    "desc": {
