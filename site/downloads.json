@@ -207,8 +207,8 @@
    "repo": "pruzkumnik-releases",
    "file": "Pruzkumnik",
    "updates": "sparkle",
-   "version": "0.2.12",
-   "size": 5141565,
+   "version": "0.3.0",
+   "size": 5237330,
    "min": "15.0",
    "arch": "universal",
    "desc": {
