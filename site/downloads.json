@@ -399,6 +399,26 @@
     "cs": "TourBox Neo nebo Elite (USB)",
     "en": "TourBox Neo or Elite (USB)"
    }
+  },
+  {
+   "id": "pultik",
+   "name": "Pultík",
+   "platform": "mac",
+   "repo": "pultik-releases",
+   "file": "Pultik",
+   "updates": "sparkle",
+   "version": "0.2.1",
+   "size": 3325763,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Ovládání Loupedecku Live S bez Loupedeck softwaru: profil pro každou appku, přepíná se sám, klávesy s ikonami appek na displeji.",
+    "en": "Control your Loupedeck Live S without Loupedeck software: a profile per app that switches automatically, app icons on the keys."
+   },
+   "req": {
+    "cs": "Loupedeck Live S (USB)",
+    "en": "Loupedeck Live S (USB)"
+   }
   }
  ]
 }
