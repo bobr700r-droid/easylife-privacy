@@ -379,6 +379,26 @@
     "cs": "Plná verze pro Mac (mimo TestFlight). Plánovač motorkářských tras na velký monitor – offline mapy, noclehy, roadbook a odeslání trasy do Navigace v iPhonu.",
     "en": "Full Mac version (outside TestFlight). A motorbike route planner for the big screen – offline maps, overnight stops, a roadbook and sending the route to Navigace on iPhone."
    }
+  },
+  {
+   "id": "tocitko",
+   "name": "Točítko",
+   "platform": "mac",
+   "repo": "tocitko-releases",
+   "file": "Tocitko",
+   "updates": "sparkle",
+   "version": "0.3.1",
+   "size": 3229401,
+   "min": "15.0",
+   "arch": "universal",
+   "desc": {
+    "cs": "Ovládání TourBoxu bez TourBox Console: vlastní profil pro každou appku, přepíná se sám, import presetů z Console.",
+    "en": "Control your TourBox without TourBox Console: a profile per app that switches automatically, imports Console presets."
+   },
+   "req": {
+    "cs": "TourBox Neo nebo Elite (USB)",
+    "en": "TourBox Neo or Elite (USB)"
+   }
   }
  ]
 }
