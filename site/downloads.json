@@ -387,8 +387,8 @@
    "repo": "tocitko-releases",
    "file": "Tocitko",
    "updates": "sparkle",
-   "version": "0.3.1",
-   "size": 3229401,
+   "version": "0.3.2",
+   "size": 3224063,
    "min": "15.0",
    "arch": "universal",
    "desc": {
