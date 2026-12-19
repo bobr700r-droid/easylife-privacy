@@ -109,13 +109,13 @@
     },
     "cz.ochrana.domov": {
       "appStoreId": "6829034657",
-      "build": "202611120157",
-      "date": "2026-11-12",
+      "build": "202612200049",
+      "date": "2026-12-20",
       "notes": {
-        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
-        "en": "Settings → Updates: new version overview and release notes"
+        "cs": "Tlačítko Den / Noc v Topení, widget Topení s hlavicemi a ventilem, difuzér Siguro",
+        "en": "Day / Night button in Heating, Heating widget with radiator valves, Siguro diffuser"
       },
-      "version": "1.4.1"
+      "version": "1.13.1"
     },
     "cz.ochrana.dosah": {
       "build": "202612111536",
