@@ -1573,8 +1573,9 @@ class Site:
                     f'<p class="actions"><a class="btn" href="{esc(win["href"])}" download>Stáhnout pro Windows (x64) <span>↓</span></a>'
                     f'<a class="ghost" href="{esc(arm)}" download>Windows na ARM (arm64)</a></p>'
                     f'<p class="note">{icon("shield")}<span>{esc(win["smartscreen"]["cs"])}</span></p>')
-        faces = "".join(f'<figure class="rv" style="margin:0;text-align:center;--rd:{k * 40}ms"><img src="/cifernikar/nahledy/{i}.jpg" alt="Ciferník {esc(n)}" width="180" height="180" '
-                        f'loading="lazy" style="width:100%;height:auto;border-radius:50%;box-shadow:0 10px 24px rgb(0 0 0/.25)"><figcaption><b>{esc(n)}</b><br>'
+        faces = "".join(f'<figure class="rv" style="margin:0;text-align:center;--rd:{k * 40}ms"><picture><source srcset="/cifernikar/nahledy/ruka/{i}.avif" type="image/avif">'
+                        f'<img src="/cifernikar/nahledy/ruka/{i}.webp" alt="Ciferník {esc(n)} na hodinkách Garmin na zápěstí" width="480" height="480" '
+                        f'loading="lazy" style="width:100%;height:auto;border-radius:14px;box-shadow:0 10px 24px rgb(0 0 0/.25)"></picture><figcaption><b>{esc(n)}</b><br>'
                         f'<small>{esc(d)}</small></figcaption></figure>' for k, (i, n, d) in enumerate(self.CIF_FACES))
         zips = "".join(f'<li><a href="{gh}/garmin-ciferniky-releases/releases/latest/download/Ciferniky-{m}.zip" download><b>Ciferniky-{m}.zip</b></a> – {esc(lbl)}</li>'
                        for m, lbl in self.CIF_MODELS)
