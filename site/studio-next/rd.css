@@ -618,3 +618,16 @@ footer p a{white-space:nowrap}
 .js .ra-card.rv.in .ra-pick:hover,.js .ra-card.rv.in .ra-pick:focus-visible{transform:translateY(-2px)}
 @media (max-width:860px){.ra-card{grid-template-columns:1fr}}
 @media (max-width:420px){.ra-picks{grid-template-columns:1fr}}
+/* Fotorealistické rendery (19. 12.): hero, hlavičky služeb, ukázky appek, ukázky na úvodu */
+.x-foto{margin:0}
+.x-foto img,.rd-fr-f img{display:block;width:100%;height:auto;border-radius:14px;background:var(--surface2);box-shadow:0 34px 70px -44px rgb(0 0 0/.5)}
+.x-top-f .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.x-top-f h1{font-size:clamp(2.5rem,5.2vw,4.9rem);max-width:none}
+.x-arow-f .x-foto figcaption{margin-top:10px;text-align:center;font-size:.76rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rd-fr-f{padding:0}
+.rd-imgs.rd-fdev{display:block;position:relative}
+.rd-fdev .dv-foto{display:block;border-radius:14px}
+.rd-fdev .rd-im-m{aspect-ratio:1600/1376;border:0;border-radius:14px;clip-path:inset(0 round 14px)}
+.rd-fdev .rd-im-m img{object-fit:cover;object-position:50% 50%;border-radius:14px}
+@media (max-width:900px){.x-top-f .wrap{grid-template-columns:1fr}.x-top-f .x-foto{order:2}}
+@media (prefers-reduced-motion:reduce){.x-foto img{transition:none}}

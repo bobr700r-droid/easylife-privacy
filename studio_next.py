@@ -98,7 +98,7 @@ AR = ico("arrow", "si ar")
 def btn(label, href, cls=""):
     return f'<a class="x-btn {cls}" href="{href}">{label} {AR}</a>'
 
-PIC_W = (480, 640)  # menší varianty <name>-<w>.avif/.webp (náhledy ukázek) pro srcset
+PIC_W = (480, 640, 960, 1280)  # menší varianty <name>-<w>.avif/.webp (náhledy ukázek) pro srcset
 
 def _srcset(name, ext, w):
     """srcset z menších variant, které existují v site/studio-next/img, + originál."""
@@ -111,6 +111,26 @@ def pic(name, alt, w=960, h=675, lazy=True, sizes="(max-width: 760px) 92vw, 50vw
     sz = f' sizes="{sizes}"' if " " in a else ""
     ws = f' srcset="{wb}"' if " " in wb else ""
     return (f'<picture><source srcset="{a}"{sz} type="image/avif"><img src="/s/img/{name}.webp?v=2"{ws}{sz} alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
+
+# Fotorealistické rendery (Blender Cycles, scripts/render): site/studio-next/img/foto/<název>.avif/.webp + menší varianty
+FOTO_ALT = {
+    "hero-stul": "MacBook s aplikací Fakturant, iPhone s Časomírou a hodinky Garmin s ciferníkem z Ciferníkáře na dubovém stole",
+    "svc-webdesign": "Notebook a telefon s e-shopem Odraz, vedle skicák a tužka",
+    "svc-aplikace": "iPad a iPhone s aplikací Fakturant na stole",
+    "svc-animace": "Notebook s animovaným logem EasyForLife",
+    "svc-3d": "iPad s 3D modelem bytu z aplikace Prostor na vytištěném půdorysu",
+    "svc-data": "Notebook a telefon s přehledem obratu a zisku firmy",
+    "svc-automatizace": "Notebook s ukázkou automatického zpracování faktury",
+    "row-fakturant": "Fakturant na Macu, iPadu a iPhonu",
+    "row-plakatnik": "Plakátník na Macu, iPadu a iPhonu",
+    "row-komander": "Komandér na Macu, iPadu a iPhonu",
+}
+
+def has_foto(name):
+    return (SRC / "img" / "foto" / f"{name}.webp").exists()
+
+def foto(name, w=1600, h=1000, lazy=True, sizes="(max-width: 760px) 92vw, 50vw", alt=None):
+    return pic("foto/" + name, FOTO_ALT.get(name, "") if alt is None else alt, w, h, lazy, sizes)
 
 def mark(text, hl):
     """Nadpis s ručně podtrženou částí (SVG tah)."""
@@ -214,9 +234,13 @@ def band(sid=""):
     return (f'<section class="x-band"><div class="wrap"><h2>{esc(X.H["band_h"][0])}</h2><p>{esc(X.H["band_p"][0])}</p>'
             f'<p class="x-act">{btn(X.H["cta_long"][0], ask_url("cs", sid), "inv")}<a class="x-link inv" href="mailto:{MAIL}">{MAIL}</a></p></div></section>')
 
-def top(k, h1, lead, sid="", hl=""):
-    return (f'<section class="x-top"><div class="wrap"><p class="x-k">{k}</p><h1>{mark(h1, hl) if hl else esc(h1)}</h1><p class="x-lead">{esc(lead)}</p>'
-            + (f'<p class="x-act">{btn("Napsat poptávku", ask_url("cs", sid))}<a class="x-link" href="/cenik/#{sid}">Ceník</a></p>' if sid else "") + "</div></section>")
+def top(k, h1, lead, sid="", hl="", img=None):
+    txt = (f'<p class="x-k">{k}</p><h1>{mark(h1, hl) if hl else esc(h1)}</h1><p class="x-lead">{esc(lead)}</p>'
+           + (f'<p class="x-act">{btn("Napsat poptávku", ask_url("cs", sid))}<a class="x-link" href="/cenik/#{sid}">Ceník</a></p>' if sid else ""))
+    if img and has_foto(img):
+        return (f'<section class="x-top x-top-f"><div class="wrap"><div class="x-top-t">{txt}</div>'
+                f'<figure class="x-foto">{foto(img, lazy=False, sizes="(max-width: 900px) 92vw, 46vw")}</figure></div></section>')
+    return f'<section class="x-top"><div class="wrap">{txt}</div></section>' 
 
 # ---------- interaktivní ukázky (převzaté z 1.11) ----------
 def _toy(kind):
@@ -328,7 +352,7 @@ def p_service(site, s):
         shots = "".join(f'<figure class="rv"><img src="/shots/{a}/{m}.webp" alt="{esc(alt)}" width="460" height="996" loading="lazy" decoding="async"><figcaption>{esc(alt)}</figcaption></figure>'
                         for a, m, alt in S.X.APP_SHOTS)
         extra = f'<section class="x-sec x-alt"><div class="wrap">{head("Z naší dílny", "Obrazovky z našich aplikací", "Stejné díly použijeme i ve vaší aplikaci.")}<div class="x-shots" tabindex="0" role="region" aria-label="Obrazovky z našich aplikací">{shots}</div><p class="x-more x-act"><a class="x-link" href="/appky/">Všechny naše appky</a><a class="x-link" href="/ukazky/#aplikace">Další ukázky: Aplikace {AR}</a></p></div></section>'
-    body = (top(f"{n:02d} / 06 · {s['name']}", h1, lead, sid)
+    body = (top(f"{n:02d} / 06 · {s['name']}", h1, lead, sid, img=f"svc-{sid}")
             + f'<section class="x-sec"><div class="wrap x-split">{head("V ceně", "Co dostanete")}<dl class="x-dl">{dl}</dl></div></section>'
             + (tool(sid)[:-len("</div></section>")] + more + "</div></section>" if tool(sid) and sid not in ("webdesign", "aplikace") else tool(sid)) + extra
             + f'<section class="x-sec" id="cenik"><div class="wrap">{head("Ceník", "Kolik to stojí", f"Ceny jsou spodní hranice balíčků. {X.AI_NOTE} Přesnou pevnou cenu dostanete v nabídce. {X.VAT}")}'
@@ -398,8 +422,10 @@ def gallery():
                        f'<figcaption>{"iPhone" if d == "iphone" else "iPad" if d == "ipad" else "Mac"}</figcaption></figure>'
                        for i, (d, w, h, cap) in enumerate(r["shots"]))
         tag = '<em>pro firmy</em>' if r["biz"] else '<em>pro každý den</em>'
+        if has_foto("row-" + r["id"]):
+            devs = f'<figure class="x-foto">{foto("row-" + r["id"], sizes="(max-width: 900px) 92vw, 60vw")}<figcaption>iPhone, iPad a Mac</figcaption></figure>'
         out += (f'<article class="x-arow rv" style="--c:{r["c"]}"><header><h3>{esc(r["app"])}</h3>{tag}<p>{esc(r["lead"])}</p></header>'
-                f'<div class="x-trio">{devs}</div></article>')
+                f'<div class="{"x-trio" if "x-foto" not in devs else "x-arow-f"}">{devs}</div></article>')
     return f'<div class="x-arows">{out}</div><p class="x-note">Snímky jsou z našich aplikací s ukázkovými daty.</p>'
 
 def uk_hero():
@@ -576,7 +602,8 @@ def write_pages(site, lang, root, pre, page):
         body, schema = PAGES.get(s["id"], p_service)(site, s)
         schema.append(crumbs((s["name"], f'/{s["slug"]}/')))
         c = next((x["c"] for x in X.SERVICES if x["id"] == s["id"]), "#e4572e")
-        doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"],
+        og = f'og-{s["id"]}' if (SRC / "img" / "foto" / f'og-{s["id"]}.jpg').exists() else None
+        doc = page(lang, s["slug"], s["title"], s["desc"], f'<div class="studio nx" style="--c:{c}">{body}</div>', site.operator, langs=["cs"], og=f"s/img/foto/{og}.jpg" if og else None,
                    head=ld(*schema) + tool_css(TOOL_CSS.get(s["id"], [])) + (f'<link rel="stylesheet" href="/s/pro.css?v={_v(SRC / "pro.css")}">' if s["id"] in ("webdesign", "kutnahora") else ""))
         site.write(f'{s["slug"]}/index.html', doc, root)
         out.append((lang, s["slug"], ["cs"]))
@@ -647,11 +674,14 @@ def build_hero(T, lang):
                   + ('<span class="rd-bar" aria-hidden="true"><i></i><i></i><i></i></span>' if t == "web" else "")
                   + f'<span class="rd-im-m" style="aspect-ratio:{r}">{pic(d, "", sizes="(max-width: 760px) 40vw, 24vw")}</span>'
                   + ('<span class="rd-stand" aria-hidden="true"></span>' if t == "mon" else "") + '</a>' for k, (d, t, b, r, u, n) in enumerate(BUILD_IMGS))
+    if has_foto("hero-stul"):
+        ims = (f'<a class="rd-blk rd-im i0 dv-foto" style="--k:0" data-spec="Fotka · Mac, iPhone, hodinky" href="{"/appky/" if lang == "cs" else f"/{lang}/{apps_slug(lang)}/"}" aria-label="{"Naše appky" if lang == "cs" else "Apps"}">'
+               f'<span class="rd-x" aria-hidden="true"></span><span class="rd-im-m">{foto("hero-stul", 1600, 1376, False, "(max-width: 760px) 92vw, 46vw")}</span></a>')
     cols = "".join(f'<i style="--k:{k}"></i>' for k in range(12))
     steps = "".join(f'<li data-n="{k + 1:02d}" data-l="{esc(s)}"></li>' for k, s in enumerate(rd("steps", lang)))
     return (f'<section class="rd-b" data-build data-replay="{esc(rd('replay', lang))}" aria-labelledby="rd-h1"><div class="rd-b-stick"><div class="rd-sheet">'
             f'<div class="rd-grid" aria-hidden="true">{cols}</div>'
-            f'<div class="rd-comp"><div class="rd-txt">{txt}</div><div class="rd-imgs rd-dev">{ims}</div></div>'
+            f'<div class="rd-comp"><div class="rd-txt">{txt}</div><div class="rd-imgs {"rd-fdev" if "dv-foto" in ims else "rd-dev"}">{ims}</div></div>'
             f'<ol class="rd-steps" aria-hidden="true">{steps}</ol></div></div></section>')
 
 def showcase(lang):
@@ -679,13 +709,16 @@ def showcase(lang):
                    text="A fictional coffee roastery with three channels. Filter the period, channel and category, switch metrics, drill into a month or product and compare with last year.")]
         for it, tr in zip(items, en):
             it.update(tr)
+    for it, f in zip(items, ("svc-webdesign", "row-fakturant", "svc-data")):
+        it["foto"] = f if has_foto(f) else None
     out = ""
     for k, it in enumerate(items):
         ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic(it["ph"], "", 390, 844, sizes="(max-width: 760px) 24vw, 110px")}</span></span>'
               if (SRC / "img" / f'{it["ph"]}.webp').exists() else "")
-        out += (f'<li class="rd-si" style="--c:{it["c"]}">'
+        fr = (f'<figure class="rd-fr rd-fr-f">{foto(it["foto"], alt="", sizes="(max-width: 760px) 92vw, 30vw")}</figure>' if it.get("foto") else "")
+        out += (f'<li class="rd-si" style="--c:{it["c"]}">' + fr + ("" if fr else
                 f'<figure class="rd-fr" aria-hidden="true"><span class="rd-win"><span class="rd-bar"><i></i><i></i><i></i><em>{esc(it["bar"])}</em></span>'
-                f'<span class="rd-win-m">{pic(it["img"], "", sizes="(max-width: 760px) 80vw, 28vw")}</span></span>{ph}</figure>'
+                f'<span class="rd-win-m">{pic(it["img"], "", sizes="(max-width: 760px) 80vw, 28vw")}</span></span>{ph}</figure>') +
                 f'<div class="rd-si-t"><p class="x-wt-k"><span>{k + 1:02d}</span>{esc(it["k"])}</p>'
                 f'<h3><a href="{it["href"]}">{esc(it["name"])}</a></h3><p class="x-wt-o">{esc(it["sub"])}</p>'
                 f'<p class="x-wt-d">{vl(it["text"])}</p>'
@@ -770,4 +803,5 @@ def home(site, lang, rest, page):
               {"@context": "https://schema.org", "@type": "WebSite", "name": "EasyForLife", "url": CZ + "/", "inLanguage": LANGS, "publisher": {"@id": CZ + "/#org"}}]
     if faqs:
         schema.append(faq_ld(faqs))
-    return page(lang, None, T("title"), T("desc"), body, site.operator, head=ld(*schema) if cs else "")
+    return page(lang, None, T("title"), T("desc"), body, site.operator, head=ld(*schema) if cs else "",
+                og="s/img/foto/og-home.jpg" if (SRC / "img" / "foto" / "og-home.jpg").exists() else None)
