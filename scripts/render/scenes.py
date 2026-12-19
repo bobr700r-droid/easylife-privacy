@@ -232,6 +232,8 @@ def zapesti(K, face="kokpit"):
     sl.data.materials.append(_knit_mat())
     light_room(K, power=12, sun=2.2)
     K["camera"]((0.045, -0.16, 0.25), (0.0, 0.006, 0.060), lens=80, fstop=11, focus=(0.0, 0.0, 0.068), res=RES)
+    if os.environ.get("POHLED") == "celni":
+        K["camera"]((0.0, -0.004, 0.30), (0.0, 0.0, 0.068), lens=110, fstop=8, focus=(0.0, 0.0, 0.068), res=RES)
     return f"{OUT}/zapesti-{face}.png"
 
 SCENES = {"hero": hero, "og_home": og_home, "svc_webdesign": svc_webdesign, "svc_aplikace": svc_aplikace, "svc_animace": svc_animace,
