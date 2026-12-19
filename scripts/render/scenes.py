@@ -149,6 +149,91 @@ def lo_dily(K):
     K["camera"]((0.06, -0.50, 0.38), (0.05, 0.02, 0.02), lens=50, fstop=5.6, focus=(0.0, 0.0, 0.03), res=(1400, 1000))
     return f"{OUT}/lo-dily.png"
 
+
+# ---------- ciferníky na zápěstí ----------
+def _skin_mat(K):
+    import bpy
+    m = bpy.data.materials.new("skin"); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.50, 0.36, 0.28, 1)
+    b.inputs["Subsurface Weight"].default_value = 1.0
+    b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+    b.inputs["Subsurface Scale"].default_value = 0.0018
+    b.inputs["Roughness"].default_value = 0.58
+    b.inputs["Specular IOR Level"].default_value = 0.4
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 2600; n1.inputs["Detail"].default_value = 4
+    v = nt.nodes.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 1400
+    mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MULTIPLY_ADD"; mx.inputs[1].default_value = 0.35
+    nt.links.new(tc.outputs["Object"], n1.inputs["Vector"]); nt.links.new(tc.outputs["Object"], v.inputs["Vector"])
+    nt.links.new(v.outputs["Distance"], mx.inputs[0]); nt.links.new(n1.outputs["Fac"], mx.inputs[2])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.12; bp.inputs["Distance"].default_value = 0.0004
+    nt.links.new(mx.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    # jemná nerovnoměrnost barvy (žilky, tón)
+    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 60
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.40, 0.28, 0.22, 1); cr.color_ramp.elements[1].color = (0.52, 0.38, 0.30, 1)
+    nt.links.new(tc.outputs["Object"], n2.inputs["Vector"]); nt.links.new(n2.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+def _knit_mat():
+    import bpy
+    m = bpy.data.materials.new("knit"); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.045, 0.06, 0.09, 1); b.inputs["Roughness"].default_value = 0.95
+    b.inputs["Sheen Weight"].default_value = 0.6
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    w = nt.nodes.new("ShaderNodeTexWave"); w.wave_type = "BANDS"; w.bands_direction = "Y"; w.inputs["Scale"].default_value = 260; w.inputs["Distortion"].default_value = 2
+    nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5
+    nt.links.new(w.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+def _limb(name, prof, seg=48, flat=0.82):
+    """Trubka podél X; prof = [(x, ry, rz)], spodek zploštělý, leží na stole (z>=0.003)."""
+    import bpy, bmesh, math
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); rings = []
+    for x, ry, rz in prof:
+        zc = rz * (1 + flat) / 2 + 0.003
+        r = []
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            z = math.sin(a) * rz * (1 if math.sin(a) > 0 else flat)
+            r.append(bm.verts.new((x, math.cos(a) * ry, zc + z)))
+        rings.append(r)
+    for r1, r2 in zip(rings, rings[1:]):
+        for i in range(seg):
+            bm.faces.new((r1[i], r1[(i + 1) % seg], r2[(i + 1) % seg], r2[i]))
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    for pl in me.polygons: pl.use_smooth = True
+    o.modifiers.new("sub", "SUBSURF").levels = 2
+    return o
+
+def zapesti(K, face="kokpit"):
+    K["desk"]("oak")
+    K["watch"](f"{FACES}/{face}.jpg", (0, 0, 0), (0, 0, 0), strength=1.0)
+    arm = _limb("arm", [(-0.32, 0.040, 0.034), (-0.20, 0.038, 0.032), (-0.10, 0.034, 0.030), (-0.03, 0.0305, 0.0285),
+                        (0.0, 0.0300, 0.0283), (0.03, 0.0310, 0.0270), (0.07, 0.0400, 0.0215), (0.12, 0.0440, 0.0185), (0.20, 0.0450, 0.0170)])
+    arm.data.materials.append(_skin_mat(K))
+    import bpy
+    ps = arm.modifiers.new("hair", "PARTICLE_SYSTEM").particle_system.settings
+    ps.type = "HAIR"; ps.count = 6500; ps.hair_length = 0.0035; ps.use_advanced_hair = True
+    ps.use_rotations = True; ps.rotation_mode = "NOR_TAN"; ps.phase_factor = 0
+    ps.normal_factor = 0.0006; ps.tangent_factor = 0.0032; ps.factor_random = 0.0012; ps.brownian_factor = 0.0002
+    ps.root_radius = 0.00004; ps.tip_radius = 0.0; ps.radius_scale = 1.0; ps.display_step = 3; ps.render_step = 3
+    hm = bpy.data.materials.new("hair"); hm.use_nodes = True
+    nt = hm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+    hb = nt.nodes.new("ShaderNodeBsdfHairPrincipled"); hb.parametrization = "MELANIN"
+    hb.inputs["Melanin"].default_value = 0.55; hb.inputs["Roughness"].default_value = 0.35
+    nt.links.new(hb.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    arm.data.materials.append(hm); ps.material = 2
+    sl = _limb("sleeve", [(-0.40, 0.050, 0.044), (-0.20, 0.047, 0.041), (-0.115, 0.044, 0.039), (-0.105, 0.041, 0.036)], flat=0.9)
+    sl.data.materials.append(_knit_mat())
+    light_room(K, power=12, sun=2.2)
+    K["camera"]((0.045, -0.16, 0.25), (0.0, 0.006, 0.060), lens=80, fstop=11, focus=(0.0, 0.0, 0.068), res=RES)
+    return f"{OUT}/zapesti-{face}.png"
+
 SCENES = {"hero": hero, "og_home": og_home, "svc_webdesign": svc_webdesign, "svc_aplikace": svc_aplikace, "svc_animace": svc_animace,
           "svc_3d": svc_3d, "svc_data": svc_data, "svc_automatizace": svc_automatizace, "lo_weby": lo_weby, "lo_dily": lo_dily}
 
@@ -165,4 +250,6 @@ def build(name, K):
         for k, r in enumerate(A.APP_ROWS):
             if r["id"] == name[4:]:
                 return app_row(K, r["id"], k)
+    if name.startswith("zapesti-"):
+        return zapesti(K, name[8:])
     return SCENES[name](K)
