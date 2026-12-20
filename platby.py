@@ -90,7 +90,7 @@ PENDING:['Čekám na potvrzení platby','Platební brána ještě nepotvrdila v�
 function show(s,x){var t=T[s]||T.PENDING;h.textContent=t[0]+(x?' (test)':'');p.textContent=t[1];document.getElementById('pay-again').hidden=s!=='CANCELLED'}
 if(!ref){show(st==='ok'?'PENDING':st==='zruseno'?'CANCELLED':'PENDING');return}
 (function check(){fetch('/api/platba/stav?refId='+encodeURIComponent(ref),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-if(!d.ok){show(st==='zruseno'?'CANCELLED':'PENDING');return}show(d.status,d.test);if(d.status!=='PAID'&&d.status!=='CANCELLED'&&n++<30)setTimeout(check,4000)})
+if(!d.ok){show(st==='zruseno'?'CANCELLED':'PENDING');return}pid=d.productId||'';show(d.status,d.test);if(d.status!=='PAID'&&d.status!=='CANCELLED'&&n++<30)setTimeout(check,4000)})
 .catch(function(){show('PENDING')})})()})();</script>"""
 
 
@@ -137,14 +137,17 @@ def licence_block():
     groups = "".join(f'<optgroup label="{price} Kč">{"".join(opt(p) for p in LICENCE["products"] if p["price"] == price)}</optgroup>'
                      for price in sorted({p["price"] for p in LICENCE["products"]}))
     b = LICENCE["bundle"]
+    faces = "".join(opt(p) for p in LICENCE.get("ciferniky", []))
     return (f'<section class="x-sec x-pay" id="koupit"><div class="wrap"><div class="pay-box rv">'
             f'<p class="x-k">Licence</p><h2>Koupit licenci</h2>'
             f'<p class="x-lead">Každou appku ke stažení můžete 14 dní používat zdarma a bez omezení. Potom si koupíte jednorázovou trvalou licenci: '
             f'platí až pro 3 zařízení a aktualizace v rámci zakoupené verze dostáváte zdarma. Licenční klíč se ukáže hned po zaplacení a přijde i e-mailem. '
-            f'Po zkušební době appka bez klíče ukáže jen nabídku licence – vaše data zůstanou, jak byla. Ceny jsou konečné, nejsem plátce DPH.</p>'
+            f'Po zkušební době appka bez klíče ukáže jen nabídku licence – vaše data zůstanou, jak byla. Ciferníkář je zdarma; hotové ciferníky do něj '
+            f'se kupují po jednom a klíč je v aplikaci rovnou odemkne. Ceny jsou konečné, nejsem plátce DPH.</p>'
             f'<form id="lic-form" class="pay-form" novalidate>'
             f'<label class="pay-field">Appka<select name="product" required><option value="">Vyberte appku</option>{groups}'
-            f'<optgroup label="Balíček"><option value="{b["id"]}" data-name="{esc(b["name"])}" data-price="{b["price"]:,}">{esc(b["name"])} – {b["price"]:,} Kč</option></optgroup></select></label>'
+            + (f'<optgroup label="Ciferníky pro Garmin (Ciferníkář)">{faces}</optgroup>' if faces else '')
+            + f'<optgroup label="Balíček"><option value="{b["id"]}" data-name="{esc(b["name"])}" data-price="{b["price"]:,}">{esc(b["name"])} – {b["price"]:,} Kč</option></optgroup></select></label>'
             .replace(f'{b["price"]:,}', f'{b["price"]:,}'.replace(",", " "))
             + f'<label class="pay-field">E-mail, na který pošleme klíč<input type="email" name="email" required autocomplete="email" maxlength="120"></label>'
             f'<label class="pay-hp" aria-hidden="true">Web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
@@ -166,8 +169,8 @@ kb=document.getElementById('lic-key'),kv=kb.querySelector('code'),cp=kb.querySel
 var T={PAID:['Děkuji, licence je zaplacená','Tady je váš licenční klíč. V appce zvolte Licence, vložte celý klíč a potvrďte. Klíč vám přišel i e-mailem.'],
 CANCELLED:['Platba byla zrušena','Platba se neprovedla a nic vám nebylo strženo. Můžete to zkusit znovu.'],
 PENDING:['Čekám na potvrzení platby','Platební brána ještě nepotvrdila výsledek. Stránka se sama obnoví, jakmile bude platba dokončená.']};
-function show(s,x,key,mail){var t=T[s]||T.PENDING;h.textContent=t[0]+(x?' (test)':'');p.textContent=key&&mail!=='sent'?t[1].replace('Klíč vám přišel i e-mailem.','E-mail s klíčem se ještě odesílá, klíč si zatím zkopírujte.'):t[1];document.getElementById('pay-again').hidden=s!=='CANCELLED';
-if(key){kv.textContent=key;kb.hidden=false}}
+var pid='';function show(s,x,key,mail){var t=T[s]||T.PENDING;h.textContent=t[0]+(x?' (test)':'');p.textContent=key&&mail!=='sent'?t[1].replace('Klíč vám přišel i e-mailem.','E-mail s klíčem se ještě odesílá, klíč si zatím zkopírujte.'):t[1];document.getElementById('pay-again').hidden=s!=='CANCELLED';
+if(key){kv.textContent=key;kb.hidden=false;var ap=document.getElementById('lic-app');if(ap&&pid&&pid.indexOf('cifernik-')===0){ap.href='cifernikar://licence?klic='+encodeURIComponent(key);ap.style.display=''}}}
 cp.addEventListener('click',function(){navigator.clipboard.writeText(kv.textContent).then(function(){cp.textContent='Zkopírováno'},function(){cp.textContent='Označte klíč a zkopírujte ho ručně'})});
 if(!ref||!tk){show(st==='zruseno'?'CANCELLED':'PENDING');return}
 (function check(){fetch('/api/licence/stav?refId='+encodeURIComponent(ref)+'&t='+encodeURIComponent(tk),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
@@ -178,7 +181,7 @@ if(!d.ok){show(st==='zruseno'?'CANCELLED':'PENDING');return}show(d.status,d.test
 def licence_thanks_body():
     return (f'<section class="page-top"><div class="blobs"><i></i><i></i><i></i></div><div class="wrap"><div class="detail">'
             f'<h1 id="pay-h">Ověřuji stav platby…</h1><p class="lead" id="pay-p">Chvilku strpení, zjišťuji výsledek u platební brány.</p>'
-            f'<div class="lic-key" id="lic-key" hidden><code></code><p class="x-act"><button type="button" class="x-btn">Zkopírovat klíč</button></p></div>'
+            f'<div class="lic-key" id="lic-key" hidden><code></code><p class="x-act"><button type="button" class="x-btn">Zkopírovat klíč</button> <a class="x-btn" id="lic-app" style="display:none">Odemknout v Ciferníkáři</a></p></div>'
             f'<p class="actions" id="pay-again" hidden><a class="btn big" href="/ke-stazeni/#koupit">Zkusit znovu <span>→</span></a></p>'
             f'<p class="note"><span>Dotazy k licenci: <a href="mailto:{EMAIL}">{EMAIL}</a> · {PHONE}. '
             f'<a href="/obchodni-podminky/">Obchodní podmínky</a> · <a href="/reklamacni-rad/">Reklamační řád</a></span></p></div></div></section>' + LIC_THANKS_SCRIPT)
@@ -195,7 +198,8 @@ LEGAL = {
         ("2. Nabízené služby", "a) Podpora vývoje aplikací EasyForLife – jednorázová digitální služba placená kartou na webu (příspěvek na vývoj, "
          "provoz serverů a nové funkce aplikací); nejde o dar ani o charitativní sbírku. "
          "b) Služby studia na zakázku (weby, aplikace, animace, 3D, firemní data, automatizace) podle individuální nabídky; orientační ceny jsou "
-         "na stránce Ceník (/cenik/). c) Licence k aplikacím ke stažení na stránce Ke stažení (/ke-stazeni/) – jednorázová trvalá licence k jedné aplikaci, nebo balíček všech aplikací; "
+         "na stránce Ceník (/cenik/). c) Licence k aplikacím ke stažení na stránce Ke stažení (/ke-stazeni/) – jednorázová trvalá licence k jedné aplikaci, nebo balíček všech aplikací, a hotové ciferníky do aplikace Ciferníkář "
+         "(licence k jednomu ciferníku, nahrání nejvýš do 2 hodinek; aplikace Ciferníkář sama je zdarma a ciferník si v ní lze před koupí prohlédnout ve všech motivech); "
          "cena každé licence je uvedena u aplikace a ve formuláři nákupu. Před koupí lze každou aplikaci 14 dní zdarma vyzkoušet. "
          "Aplikace v App Storu se prodávají zvlášť přes Apple za podmínek App Storu; na ty se tyto podmínky nevztahují."),
         ("3. Objednávka a uzavření smlouvy", "U Podpory vývoje kupující zvolí částku (100, 250, 500 Kč nebo vlastní, nejméně 50 Kč), zadá e-mail, "

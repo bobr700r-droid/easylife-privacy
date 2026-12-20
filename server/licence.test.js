@@ -22,15 +22,28 @@ test("podvržený nebo cizí klíč neprojde", () => {
   assert.strictEqual(L.verifyKey(head, PUB), null);
 });
 
-test("ceník: 18 produktů, balíček 1 990 Kč pokrývá všechny", () => {
+test("ceník: 17 produktů (Ciferníkář zdarma), balíček 1 990 Kč pokrývá všechny", () => {
   const prices = Object.fromEntries(L.CATALOG.products.map((p) => [p.id, p.price]));
-  assert.strictEqual(L.CATALOG.products.length, 18);
-  for (const id of ["apppad", "smesovac", "spoust", "okenar", "pruzkumnik", "kalendarhub", "navodnik", "naskino", "hudebnicek", "cifernikar"]) assert.strictEqual(prices[id], 149, id);
+  assert.strictEqual(L.CATALOG.products.length, 17);
+  assert.strictEqual(prices.cifernikar, undefined, "Ciferníkář je od 20. 12. zdarma");
+  for (const id of ["apppad", "smesovac", "spoust", "okenar", "pruzkumnik", "kalendarhub", "navodnik", "naskino", "hudebnicek"]) assert.strictEqual(prices[id], 149, id);
   for (const id of ["casomira", "komander", "navidesk", "dosah", "herna"]) assert.strictEqual(prices[id], 299, id);
   for (const id of ["fotovyber", "strizna", "prostor"]) assert.strictEqual(prices[id], 990, id);
   const v = L.offer("vse");
   assert.strictEqual(v.price, 1990);
-  assert.strictEqual(Object.keys(v.a).length, 18);
+  assert.strictEqual(Object.keys(v.a).length, 17);
+  assert.ok(!Object.keys(v.a).some((id) => id.startsWith("cifernik-")), "ciferníky nejsou v balíčku");
+});
+
+test("ciferník z galerie: samostatný produkt 79 Kč, e-mail s odkazem do Ciferníkáře", () => {
+  assert.strictEqual(L.CATALOG.ciferniky.length, 22);
+  const o = L.offer("cifernik-tachymetr");
+  assert.deepStrictEqual([o.price, o.a], [79, { "cifernik-tachymetr": 1 }]);
+  const key = L.makeKey({ a: o.a, email: "a@b.cz", order: "EFL1" });
+  const text = L.mailText({ key, product: o.id, productName: o.name, price: 7900, refId: "EFL1", token: "t", paidAt: new Date().toISOString() }, "https://easyforlife.cz");
+  assert.ok(text.includes(L.appLink(key)) && text.includes("nejvýš do 2 hodinek"));
+  assert.ok(!text.includes("3 zařízení"));
+  assert.strictEqual(decodeURIComponent(new URL(L.appLink(key)).searchParams.get("klic")), key);
 });
 
 test("objednávka → brána → zaplaceno → klíč a e-mail (napodobený Comgate a Mailer)", async () => {
