@@ -125,13 +125,13 @@
     "cs"
    ],
    "updates": "sparkle",
-   "version": "0.7.0",
-   "size": 52097101,
+   "version": "0.7.1",
+   "size": 52106270,
    "min": "14.0",
    "arch": "universal",
    "desc": {
-    "cs": "Vizuální editor ciferníků pro hodinky Garmin, zdarma. Export .prg a nahrání do hodinek kabelem (i přes MTP bez dalších nástrojů). K tomu 22 hotových prémiových ciferníků ke koupi po jednom.",
-    "en": "A free visual watch face editor for Garmin watches. .prg export and upload to the watch over USB (MTP included). Plus 22 ready-made premium faces, sold individually."
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin, zdarma. Export .prg a nahrání do hodinek kabelem (i přes MTP bez dalších nástrojů). K tomu 22 hotových prémiových ciferníků, zatím také zdarma.",
+    "en": "A free visual watch face editor for Garmin watches. .prg export and upload to the watch over USB (MTP included). Plus 22 ready-made premium faces, also free for now."
    },
    "req": {
     "cs": "Pro export: Garmin Connect IQ SDK a Java",
@@ -150,13 +150,13 @@
    "pageLangs": [
     "cs"
    ],
-   "version": "0.7.0",
-   "size": 166728256,
+   "version": "0.7.1",
+   "size": 166728495,
    "min": "10",
    "arch": "x64",
    "desc": {
-    "cs": "Vizuální editor ciferníků pro hodinky Garmin, zdarma. Export .prg a nahrání do hodinek kabelem (i přes MTP bez dalších nástrojů). K tomu 22 hotových prémiových ciferníků ke koupi po jednom.",
-    "en": "A free visual watch face editor for Garmin watches. .prg export and upload to the watch over USB (MTP included). Plus 22 ready-made premium faces, sold individually."
+    "cs": "Vizuální editor ciferníků pro hodinky Garmin, zdarma. Export .prg a nahrání do hodinek kabelem (i přes MTP bez dalších nástrojů). K tomu 22 hotových prémiových ciferníků, zatím také zdarma.",
+    "en": "A free visual watch face editor for Garmin watches. .prg export and upload to the watch over USB (MTP included). Plus 22 ready-made premium faces, also free for now."
    },
    "req": {
     "cs": "Pro export: Garmin Connect IQ SDK a Java",

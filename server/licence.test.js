@@ -35,16 +35,6 @@ test("ceník: 17 produktů (Ciferníkář zdarma), balíček 1 990 Kč pokrývá
   assert.ok(!Object.keys(v.a).some((id) => id.startsWith("cifernik-")), "ciferníky nejsou v balíčku");
 });
 
-test("ciferník z galerie: samostatný produkt 79 Kč, e-mail s odkazem do Ciferníkáře", () => {
-  assert.strictEqual(L.CATALOG.ciferniky.length, 22);
-  const o = L.offer("cifernik-tachymetr");
-  assert.deepStrictEqual([o.price, o.a], [79, { "cifernik-tachymetr": 1 }]);
-  const key = L.makeKey({ a: o.a, email: "a@b.cz", order: "EFL1" });
-  const text = L.mailText({ key, product: o.id, productName: o.name, price: 7900, refId: "EFL1", token: "t", paidAt: new Date().toISOString() }, "https://easyforlife.cz");
-  assert.ok(text.includes(L.appLink(key)) && text.includes("nejvýš do 2 hodinek"));
-  assert.ok(!text.includes("3 zařízení"));
-  assert.strictEqual(decodeURIComponent(new URL(L.appLink(key)).searchParams.get("klic")), key);
-});
 
 test("objednávka → brána → zaplaceno → klíč a e-mail (napodobený Comgate a Mailer)", async () => {
   const platby = {}, sent = [];

@@ -331,7 +331,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.16.8"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.16.9"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -1577,23 +1577,20 @@ class Site:
                         f'<img src="/cifernikar/nahledy/ruka/{i}.webp" alt="Ciferník {esc(n)} na hodinkách na zápěstí" width="480" height="480" '
                         f'loading="lazy" style="width:100%;height:auto;border-radius:14px;box-shadow:0 10px 24px rgb(0 0 0/.25)"></picture><figcaption><b>{esc(n)}</b><br>'
                         f'<small>{esc(d)}</small></figcaption></figure>' for k, (i, n, d) in enumerate(self.CIF_FACES))
-        # 20. 12. 2026: Ciferníkář je zdarma, hotové ciferníky se kupují po jednom (79 Kč, klíč EFL1 cifernik-<id>, site/licence.json → ciferniky)
+        zips = "".join(f'<li><a href="{gh}/garmin-ciferniky-releases/releases/latest/download/Ciferniky-{m}.zip" download><b>Ciferniky-{m}.zip</b></a> – {esc(lbl)}</li>'
+                       for m, lbl in self.CIF_MODELS)
         out += ('<h2 class="sub rv">Hotové ciferníky pro fēnix 8 a fēnix 9 Pro</h2>'
-                f'<p>Ciferníkář je zdarma – editor i vlastní ciferníky bez omezení. K tomu {len(platby.LICENCE.get("ciferniky", [])) or len(self.CIF_FACES)} ručně navržených prémiových ciferníků pro AMOLED hodinky Garmin, '
-                'každý v šesti barevných motivech. Náhled, motiv i datová pole si vyzkoušíte v aplikaci (Soubor → Hotové ciferníky) a ciferník, který se vám líbí, '
-                'koupíte zvlášť za 79 Kč. Klíč přijde e-mailem a odkaz Odemknout v Ciferníkáři ho vloží do aplikace sám. Koupený ciferník jde nahrát nejvýš do 2 hodinek.</p>'
+                '<p>Ciferníkář je zdarma, včetně hotových ciferníků. 20 prémiových ciferníků pro AMOLED hodinky Garmin. Stáhněte balíček pro svůj model – ciferníky (.prg) rovnou nahrajete do hodinek, '
+                'Ciferníkář k tomu není potřeba. V aplikaci je najdete v Soubor → Hotové ciferníky, kde si vyberete barevný motiv a v sekci Přizpůsobit i datová pole a další volby.</p>'
                 f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin:18px 0 26px">{faces}</div>'
-                '<p class="actions"><a class="btn" href="/ke-stazeni/?licence=cifernik-tachymetr#koupit">Koupit ciferník – 79 Kč <span>→</span></a></p>'
-                '<h2 class="sub rv">Jak ciferník nahrát do hodinek</h2>'
-                '<p>Připojte odemčené hodinky kabelem a v aplikaci klikněte na Nahrát do hodinek. Novější modely (fēnix 8, fēnix 9 Pro) se nepřipojují jako disk, '
-                'ale přes MTP – nástroje pro MTP má Ciferníkář v sobě, nic dalšího se neinstaluje. Když se hodinky zeptají na režim USB, zvolte MTP.</p>'
-                '<p>Když přímé nahrání selže, aplikace ukáže soubor .prg a postup:</p><ol>'
-                '<li>Zavřete Garmin Express a jiné aplikace, které s hodinkami pracují.</li>'
-                '<li>Windows: hodinky se ukážou v Průzkumníku souborů. Mac: použijte zdarma OpenMTP.</li>'
-                '<li>Soubor .prg zkopírujte do složky GARMIN/APPS a hodinky odpojte.</li>'
-                '<li>V hodinkách podržte MENU → Ciferník a vyberte nový. Motiv a volby nastavíte dlouhým stiskem → Ciferník → Přizpůsobit.</li></ol>'
+                f'<ul>{zips}</ul>'
+                '<h2 class="sub rv">Jak ciferník nahrát do hodinek</h2><ol>'
+                '<li>Rozbalte ZIP pro svůj model a připojte hodinky kabelem USB.</li>'
+                '<li>Windows: hodinky se ukážou v Průzkumníku souborů. Mac: fēnix 8/9 se připojují přes MTP – použijte OpenMTP nebo Android File Transfer (Garmin Express zavřete).</li>'
+                '<li>Soubory .prg zkopírujte do složky GARMIN/APPS a hodinky odpojte.</li>'
+                '<li>V hodinkách podržte MENU (nebo ciferník) → Ciferník a vyberte nový. Motiv a volby nastavíte přímo v hodinkách: dlouhým stiskem → Ciferník → Přizpůsobit.</li></ol>'
                 f'<p class="note">{icon("check")}<span>Ciferníky nahrané kabelem nemají nastavení v aplikaci Garmin Connect – to mají jen ciferníky z obchodu Connect IQ. '
-                'Dotazy: <a href="mailto:info@easyforlife.eu">info@easyforlife.eu</a>.</span></p>'
+                'Návod je i v každém ZIPu (NAVOD.txt).</span></p>'
                 '<h2 class="sub rv">Požadavky</h2><ul>'
                 '<li>Mac s macOS 14 nebo novějším, nebo Windows 10/11.</li>'
                 '<li>Pro export .prg a nahrání do hodinek: Garmin Connect IQ SDK (instaluje se přes SDK Manager z developer.garmin.com) a Java (JDK 17 nebo novější).</li>'
