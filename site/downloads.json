@@ -125,8 +125,8 @@
     "cs"
    ],
    "updates": "sparkle",
-   "version": "0.7.1",
-   "size": 52106270,
+   "version": "0.7.2",
+   "size": 52186929,
    "min": "14.0",
    "arch": "universal",
    "desc": {
@@ -150,8 +150,8 @@
    "pageLangs": [
     "cs"
    ],
-   "version": "0.7.1",
-   "size": 166728495,
+   "version": "0.7.2",
+   "size": 166762865,
    "min": "10",
    "arch": "x64",
    "desc": {
