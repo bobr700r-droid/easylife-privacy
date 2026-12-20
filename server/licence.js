@@ -6,7 +6,11 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 
 const CATALOG = JSON.parse(fs.readFileSync([path.join(__dirname, "licence.json"), path.join(__dirname, "..", "site", "licence.json")].find((f) => fs.existsSync(f)), "utf8"));
-const PRODUCTS = Object.fromEntries(CATALOG.products.map((p) => [p.id, p]));
+// hotové ciferníky Ciferníkáře (cifernik-<id>) se prodávají jako samostatné produkty, mimo balíček
+const PRODUCTS = Object.fromEntries([...CATALOG.products, ...(CATALOG.ciferniky || [])].map((p) => [p.id, p]));
+const isFace = (id) => String(id || "").startsWith("cifernik-");
+/** Odkaz, který v Ciferníkáři klíč rovnou vloží. */
+const appLink = (key) => `cifernikar://licence?klic=${encodeURIComponent(key)}`;
 const b64u = (b) => Buffer.from(b).toString("base64url");
 
 /** Produkt nebo balíček → {id, name, price, a: {produkt: verze}} nebo null. */
@@ -54,8 +58,14 @@ function mailText(rec, publicUrl) {
   const kc = `${rec.price / 100} Kč`;
   const lines = [
     `Děkujeme za nákup. Tady je licenční klíč pro ${rec.productName}:`, "", rec.key, "",
-    "Jak ho zadat: otevři appku, zvol Licence (v Nastavení nebo na obrazovce po zkušební době), vlož celý klíč a potvrď.",
-    "Klíč platí trvale, až pro 3 zařízení. Aktualizace v rámci zakoupené verze jsou zdarma.", "",
+    ...(isFace(rec.product) ? [
+      `Odemknout v Ciferníkáři (otevře appku a klíč vloží sám): ${appLink(rec.key)}`,
+      "Nebo v Ciferníkáři otevři Hotové ciferníky, vyber ciferník a klíč vlož do pole pod náhledem.",
+      "Ciferník z jednoho klíče jde nahrát nejvýš do 2 hodinek.", "",
+    ] : [
+      "Jak ho zadat: otevři appku, zvol Licence (v Nastavení nebo na obrazovce po zkušební době), vlož celý klíč a potvrď.",
+      "Klíč platí trvale, až pro 3 zařízení. Aktualizace v rámci zakoupené verze jsou zdarma.", "",
+    ]),
     "Shrnutí objednávky",
     `Objednávka: ${rec.refId}`, `Licence: ${rec.productName}`, `Cena: ${kc} (konečná, prodávající není plátcem DPH)`,
     `Zaplaceno: ${new Date(rec.paidAt).toLocaleString("cs-CZ", { timeZone: "Europe/Prague" })}`, "",
@@ -74,7 +84,10 @@ async function sendMail(rec, publicUrl) {
   const text = mailText(rec, publicUrl);
   const html = `<div style="font:15px/1.5 -apple-system,Segoe UI,sans-serif;color:#1d1d1f">` + text.split("\n\n").map((p) => p === rec.key
     ? `<p style="font:14px/1.4 ui-monospace,Menlo,monospace;background:#f2f2f4;padding:12px;border-radius:8px;word-break:break-all">${escHtml(p)}</p>`
-    : `<p>${escHtml(p).replace(/\n/g, "<br>")}</p>`).join("") + "</div>";
+    : `<p>${escHtml(p).replace(/\n/g, "<br>")}</p>`).join("")
+    // odkaz cifernikar:// jako tlačítko (v čistém textu ho některé pošťáky neprolinkují)
+    .replace(escHtml(`Odemknout v Ciferníkáři (otevře appku a klíč vloží sám): ${appLink(rec.key)}`),
+      `<a href="${escHtml(appLink(rec.key))}" style="display:inline-block;background:#0a84ff;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Odemknout v Ciferníkáři</a>`) + "</div>";
   const r = await fetch(`${MAILER_URL()}/api/send`, { method: "POST", signal: AbortSignal.timeout(30000),
     headers: { authorization: `Bearer ${token}`, "x-mailer": "1", "content-type": "application/json", "idempotency-key": `licence-${rec.refId}` },
     body: JSON.stringify({ to: rec.email, subject: `Licenční klíč: ${rec.productName}`, text, html }) });
@@ -153,11 +166,11 @@ async function stav(req, res, url) {
     try { rec = (await S.sync(rec.transId)) || rec; } catch (e) { console.error("licence stav", refId, e.message); }
   }
   if (rec.status === "PAID" && !rec.key) await onPaid(rec);
-  json(res, 200, { ok: true, status: rec.status, product: rec.productName, price: rec.price / 100, test: rec.test, email: rec.email,
+  json(res, 200, { ok: true, status: rec.status, product: rec.productName, productId: rec.product, price: rec.price / 100, test: rec.test, email: rec.email,
     key: rec.status === "PAID" ? rec.key || null : null, mail: rec.mail || null });
 }
 
-module.exports = { CATALOG, offer, makeKey, verifyKey, mailText, init, onPaid, create, stav };
+module.exports = { CATALOG, appLink, offer, makeKey, verifyKey, mailText, init, onPaid, create, stav };
 
 if (require.main === module && process.argv[2] === "vydat") {
   const [, , , id, email, order] = process.argv, o = offer(id);
