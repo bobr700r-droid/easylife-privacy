@@ -196,6 +196,8 @@ async function cgSync(transId) {
   const rec = platby[s.refId];
   if (!rec || rec.transId !== transId) { console.log("platba neznámá", JSON.stringify({ transId, refId: s.refId, status: s.status })); return null; }
   if (String(rec.price) !== String(s.price) || s.curr !== "CZK") { console.error("platba nesedí částka", JSON.stringify({ refId: rec.refId, price: s.price, curr: s.curr })); return rec; }
+  // testovací platba (bez peněz) nesmí v ostrém režimu nic odemknout
+  if (s.test === "true" && !rec.test) { console.error("platba testovací v ostrém režimu", JSON.stringify({ refId: rec.refId, transId })); return rec; }
   if (rec.status !== s.status && rec.status !== "PAID") {
     rec.status = s.status; rec.updated = new Date().toISOString();
     if (s.status === "PAID") {
@@ -230,7 +232,7 @@ function platbaZalozit(req, res) {
     const back = (st) => `${PUBLIC_URL}/platba/?stav=${st}&refId=\${refId}&id=\${id}`;
     try {
       const r = await cg("create", { test: CG_TEST() ? "true" : "false", price: String(kc * 100), curr: "CZK", label: "Podpora vývoje", refId,
-        method: "ALL", email, lang: "cs", country: "CZ", prepareOnly: "true", url_paid: back("ok"), url_cancelled: back("zruseno"), url_pending: back("ceka") });
+        method: "ALL", email, fullName: email, lang: "cs", country: "CZ", prepareOnly: "true", url_paid: back("ok"), url_cancelled: back("zruseno"), url_pending: back("ceka") });
       if (r.code !== "0" || !r.transId || !r.redirect) { console.error("platba založení", r.code, r.message); return json(res, 502, { ok: false, error: "Platební bránu se nepodařilo spustit, zkuste to prosím později." }); }
       platby[refId] = { refId, transId: r.transId, price: kc * 100, email, status: "PENDING", test: CG_TEST(), created: new Date().toISOString() };
       platbySave();
@@ -245,8 +247,10 @@ function platbaPush(req, res) {
   req.on("data", (c) => { b += c; if (b.length > 20000) req.destroy(); });
   req.on("end", async () => {
     const ok = () => { if (!res.headersSent) { res.writeHead(200, { "content-type": "text/plain" }); res.end("code=0&message=OK"); } };
-    const p = new URLSearchParams(b), transId = String(p.get("transId") || "").slice(0, 40);
-    if (!transId || !CG_ON() || (p.get("merchant") && p.get("merchant") !== process.env.COMGATE_MERCHANT)) { console.log("platba push ignorován", transId || "-"); return ok(); }
+    // v1.0 posílá formulář, v2.0 JSON; tělu se nevěří, rozhoduje dotaz /status
+    let p; try { p = new Map(Object.entries(b.trim().startsWith("{") ? JSON.parse(b) : Object.fromEntries(new URLSearchParams(b)))); } catch { p = new Map(); }
+    const transId = String(p.get("transId") || "").slice(0, 40);
+    if (!transId || !CG_ON() || (p.get("merchant") && String(p.get("merchant")) !== process.env.COMGATE_MERCHANT)) { console.log("platba push ignorován", transId || "-"); return ok(); }
     try { await cgSync(transId); } catch (e) { console.error("platba push", transId, e.message); }
     ok();
   });

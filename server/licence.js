@@ -141,7 +141,7 @@ function create(req, res) {
     const back = (st) => `${S.PUBLIC_URL}/licence/?stav=${st}&refId=${refId}&t=${token}`;
     try {
       const r = await S.cg("create", { test: S.CG_TEST() ? "true" : "false", price: String(o.price * 100), curr: "CZK", label: (o.id === "vse" ? "Balíček appek" : `Licence ${o.name}`).slice(0, 16), refId,
-        method: "ALL", email, lang: "cs", country: "CZ", prepareOnly: "true", url_paid: back("ok"), url_cancelled: back("zruseno"), url_pending: back("ceka") });
+        method: "ALL", email, fullName: email, lang: "cs", country: "CZ", prepareOnly: "true", url_paid: back("ok"), url_cancelled: back("zruseno"), url_pending: back("ceka") });
       if (r.code !== "0" || !r.transId || !r.redirect) { console.error("licence založení", r.code, r.message); return json(res, 502, { ok: false, error: "Platební bránu se nepodařilo spustit, zkuste to prosím později." }); }
       S.platby[refId] = { refId, kind: "licence", product: o.id, productName: o.name, a: o.a, token, transId: r.transId, price: o.price * 100, email,
         status: "PENDING", test: S.CG_TEST(), consentAt: new Date().toISOString(), created: new Date().toISOString() };
