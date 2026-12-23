@@ -126,6 +126,9 @@ FOTO_ALT = {
     "row-komander": "Komandér na Macu, iPadu a iPhonu",
 }
 
+# 23. 12.: karty ukázek a /ukazky/ zpět s ostrými screenshoty v rámečcích (Blender zařízení na mobilu působila divně)
+RENDER_KARTY = False
+
 def has_foto(name):
     return (SRC / "img" / "foto" / f"{name}.webp").exists()
 
@@ -422,7 +425,7 @@ def gallery():
                        f'<figcaption>{"iPhone" if d == "iphone" else "iPad" if d == "ipad" else "Mac"}</figcaption></figure>'
                        for i, (d, w, h, cap) in enumerate(r["shots"]))
         tag = '<em>pro firmy</em>' if r["biz"] else '<em>pro každý den</em>'
-        if has_foto("row-" + r["id"]):
+        if RENDER_KARTY and has_foto("row-" + r["id"]):
             devs = f'<figure class="x-foto">{foto("row-" + r["id"], sizes="(max-width: 900px) 92vw, 60vw")}<figcaption>iPhone, iPad a Mac</figcaption></figure>'
         out += (f'<article class="x-arow rv" style="--c:{r["c"]}"><header><h3>{esc(r["app"])}</h3>{tag}<p>{esc(r["lead"])}</p></header>'
                 f'<div class="{"x-trio" if "x-foto" not in devs else "x-arow-f"}">{devs}</div></article>')
@@ -710,7 +713,7 @@ def showcase(lang):
         for it, tr in zip(items, en):
             it.update(tr)
     for it, f in zip(items, ("svc-webdesign", "row-fakturant", "svc-data")):
-        it["foto"] = f if has_foto(f) else None
+        it["foto"] = f if RENDER_KARTY and has_foto(f) else None
     out = ""
     for k, it in enumerate(items):
         ph = (f'<span class="rd-ph"><span class="rd-ph-m">{pic(it["ph"], "", 390, 844, sizes="(max-width: 760px) 24vw, 110px")}</span></span>'
