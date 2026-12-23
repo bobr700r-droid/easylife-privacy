@@ -6,13 +6,16 @@
     <description>Aktualizace Komandéru</description>
     <language>cs</language>
     <item>
-      <title>Komandér 0.19.9</title>
-      <pubDate>Mon, 21 Dec 2026 00:02:13 +0100</pubDate>
-      <sparkle:version>202612202359</sparkle:version>
-      <sparkle:shortVersionString>0.19.9</sparkle:shortVersionString>
+      <title>Komandér 0.19.10</title>
+      <pubDate>Wed, 23 Dec 2026 10:39:13 +0100</pubDate>
+      <sparkle:version>202612230944</sparkle:version>
+      <sparkle:shortVersionString>0.19.10</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p>Barevné názvy souborů podle druhu jdou vypnout v Nastavení → Vzhled.</p>]]></description>
-      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.9.zip" sparkle:edSignature="vdPZGLYqaVUPic1CgkePqmpIzWgnDQ5EzYeUf6ccbiMrLhXMEn3f8r0GfXVMdk8ALPD2pbHOYeERjrtJomv9Bw==" length="10581411" type="application/zip"/>
+      <description><![CDATA[<h3>Komandér 0.19.10</h3>
+<ul>
+<li><b>Oprava pádu:</b> Komandér mohl po delším běhu spadnout při návratu do okna. Opraveno.</li>
+</ul>]]></description>
+      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.10.zip" sparkle:edSignature="i8X4FWJKtZgT/EgCo3u8O/Om1Hv4sQ5dT1gbgzsT64QLe38LxChvLomajl/siBHYLidLvQ8r4oOjHc1ELzQ0CQ==" length="10583752" type="application/zip"/>
     </item>
   </channel>
 </rss>
