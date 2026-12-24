@@ -2,33 +2,33 @@
   "apps": {
     "cz.easylife.nasplayer.mobile": {
       "appStoreId": "6827549066",
-      "build": "202611112104",
-      "date": "2026-11-11",
+      "build": "202612141502",
+      "date": "2026-12-14",
       "notes": {
-        "cs": "Novinky ve verzi         CFBundleShortVersionString: $(MARKETING_VERSION)",
-        "en": "What's new in         CFBundleShortVersionString: $(MARKETING_VERSION)"
+        "cs": "Novinky ve verzi 1.13.18",
+        "en": "What's new in 1.13.18"
       },
-      "version": "1.7.0"
+      "version": "1.13.18"
     },
     "cz.lukasochrana.cestovnicek": {
       "appStoreId": "6821299911",
-      "build": "202611121447",
-      "date": "2026-11-12",
+      "build": "202611240909",
+      "date": "2026-11-24",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.36.0"
+      "version": "1.54.0"
     },
     "cz.lukasochrana.fitko": {
       "appStoreId": "6820175415",
-      "build": "202611121414",
-      "date": "2026-11-12",
+      "build": "202612240351",
+      "date": "2026-12-24",
       "notes": {
-        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
-        "en": "Settings → Updates: new version overview and release notes"
+        "cs": "Začátek plánu a posun plánu v Kalendáři, jídelníček podle celých balení, pole Co chci / Co nechci přímo u generování jídelníčku.",
+        "en": "Plan start date and plan shift in Calendar, meal plan based on whole packages, What I want / don't want right in meal plan generation."
       },
-      "version": "1.20.2"
+      "version": "1.26.0"
     },
     "cz.lukasochrana.navidesk": {
       "appStoreId": "6821114920",
@@ -61,120 +61,120 @@
     },
     "cz.ochrana.adimacrm": {
       "appStoreId": "6821430789",
-      "build": "202611041914",
-      "date": "2026-11-04",
+      "build": "202612142109",
+      "date": "2026-12-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.3.12"
+      "version": "1.10.0"
     },
     "cz.ochrana.animator": {
-      "build": "202611112055",
-      "date": "2026-11-11",
+      "build": "202612242234",
+      "date": "2026-12-24",
       "notes": {
         "cs": "Verze z TestFlightu",
         "en": "TestFlight build"
       },
-      "version": "0.3.0"
+      "version": "0.10.0"
     },
     "cz.ochrana.crmdesk": {
       "appStoreId": "6821431013",
-      "build": "202611041904",
-      "date": "2026-11-04",
+      "build": "202612021851",
+      "date": "2026-12-02",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.9.2"
+      "version": "1.9.3"
     },
     "cz.ochrana.dalkovac": {
-      "build": "202611032128",
-      "date": "2026-11-03",
+      "build": "202611141112",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "0.1.0"
+      "version": "0.5.0"
     },
     "cz.ochrana.darky": {
       "appStoreId": "6821437094",
-      "build": "202611121352",
-      "date": "2026-11-12",
+      "build": "202612020835",
+      "date": "2026-12-02",
       "notes": {
         "cs": "Nastavení → Aktualizace: nová verze a novinky.",
         "en": "Settings → Updates: new version and what's new."
       },
-      "version": "1.6.0"
+      "version": "1.8.1"
     },
     "cz.ochrana.domov": {
       "appStoreId": "6829034657",
-      "build": "202612200928",
-      "date": "2026-12-20",
+      "build": "202612221803",
+      "date": "2026-12-22",
       "notes": {
-        "cs": "Dlaždice difuzéru bez přetékání, čitelná při bílém světle, sekce Světla na Domů",
-        "en": "Diffuser tile fits the screen, readable with white light, Lights section on Home"
+        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
+        "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.13.2"
+      "version": "1.14.0"
     },
     "cz.ochrana.dosah": {
-      "build": "202612111536",
-      "date": "2026-12-11",
+      "build": "202612242220",
+      "date": "2026-12-24",
       "notes": {
-        "cs": "Klik na ikonu Dosahu v liště vždy přenese hlavní okno nahoru a dá mu fokus – i když leží za okny jiné aplikace, na jiné ploše nebo nad aplikací přes celou obrazovku.",
-        "en": "Clicking the Dosah menu bar icon always brings the main window to the front with focus – even when it is behind other apps, on another Space or over a full-screen app."
+        "cs": "Spolehlivější přenos souborů a schránky, připojení k Macu přes Tailscale a desítky drobných oprav.",
+        "en": "More reliable file and clipboard transfer, connecting to a Mac over Tailscale and dozens of small fixes."
       },
-      "version": "0.10.16"
+      "version": "0.10.29"
     },
     "cz.ochrana.dumazahrada": {
       "appStoreId": "6821607906",
-      "build": "202611032250",
-      "date": "2026-11-03",
+      "build": "202612020837",
+      "date": "2026-12-02",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.6.5"
+      "version": "1.10.1"
     },
     "cz.ochrana.easyforlife": {
       "appStoreId": "6821554539",
-      "build": "202611041814",
-      "date": "2026-11-04",
+      "build": "202611281702",
+      "date": "2026-11-28",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.11.0"
+      "version": "1.15.1"
     },
     "cz.ochrana.fakturant": {
       "appStoreId": "6821429421",
-      "build": "202612111530",
-      "date": "2026-12-11",
+      "build": "202612212336",
+      "date": "2026-12-21",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.24.0"
+      "version": "1.26.2"
     },
     "cz.ochrana.fotodesk": {
       "appStoreId": "6821438909",
-      "build": "202611121411",
-      "date": "2026-11-12",
+      "build": "202612221012",
+      "date": "2026-12-22",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.29.0"
+      "version": "1.47.0"
     },
     "cz.ochrana.fotoplan": {
       "appStoreId": "6821300346",
-      "build": "202611121409",
-      "date": "2026-11-12",
+      "build": "202612050747",
+      "date": "2026-12-05",
       "notes": {
-        "cs": "Novinky ve verzi 0.6.3",
-        "en": "What's new in 0.6.3"
+        "cs": "Novinky ve verzi 0.8.0",
+        "en": "What's new in 0.8.0"
       },
-      "version": "0.6.3"
+      "version": "0.8.0"
     },
     "cz.ochrana.fototip": {
       "appStoreId": "6821384871",
@@ -183,13 +183,13 @@
       "version": "1.7.1"
     },
     "cz.ochrana.fotouklid": {
-      "build": "202611051801",
-      "date": "2026-11-05",
+      "build": "202612141545",
+      "date": "2026-12-14",
       "notes": {
         "cs": "Verze z TestFlightu",
         "en": "TestFlight build"
       },
-      "version": "0.9.6"
+      "version": "0.10.3"
     },
     "cz.ochrana.fotouklid.ios": {
       "appStoreId": "6825670634",
@@ -207,13 +207,13 @@
       "version": "0.15.1"
     },
     "cz.ochrana.fotovyber.ios@mac": {
-      "build": "202611211728",
-      "date": "2026-11-21",
+      "build": "202612242051",
+      "date": "2026-12-24",
       "notes": {
         "cs": "Verze z TestFlightu",
         "en": "TestFlight build"
       },
-      "version": "0.37.1"
+      "version": "0.40.0"
     },
     "cz.ochrana.garaz": {
       "appStoreId": "6821429519",
@@ -223,108 +223,112 @@
     },
     "cz.ochrana.hudebnicek": {
       "appStoreId": "6828006835",
-      "build": "202611042007",
-      "date": "2026-11-04",
+      "build": "202612141459",
+      "date": "2026-12-14",
       "notes": {
         "cs": "Nastavení → Aktualizace",
         "en": "Settings → Updates"
       },
-      "version": "0.2.7"
+      "version": "0.4.5"
     },
     "cz.ochrana.jidelnik": {
       "appStoreId": "6821346197",
-      "build": "202611121349",
-      "date": "2026-11-12",
+      "build": "202612020833",
+      "date": "2026-12-02",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled verzí a novinek",
         "en": "Settings → Updates: version overview and release notes"
       },
-      "version": "1.7.0"
+      "version": "1.11.0"
     },
     "cz.ochrana.jizdy": {
       "appStoreId": "6830166369",
-      "build": "202611040038",
-      "date": "2026-11-04",
+      "build": "202611141110",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.2.1"
+      "version": "1.3.1"
     },
     "cz.ochrana.jmautodily": {
       "appStoreId": "6822237417",
-      "build": "202611051537",
-      "date": "2026-11-05",
+      "build": "202612191324",
+      "date": "2026-12-19",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.17.0"
+      "version": "1.44.5"
     },
     "cz.ochrana.kancl": {
       "appStoreId": "6830253782",
-      "build": "202611051506",
-      "date": "2026-11-05",
+      "build": "202612242215",
+      "date": "2026-12-24",
       "notes": {
-        "cs": "190+ funkcí Excelu (LET/LAMBDA, datum, text), ODT/ODS, průvodce CSV, komentáře a zámek listu, obtékání obrázků, šablony faktura/životopis, tvary a tabulky ve snímcích, druhý displej, PDF heslo/vodoznak/čísla/razítka, AI režim a Claude Code (MCP) na Macu",
-        "en": "190+ Excel functions (LET/LAMBDA, dates, text), ODT/ODS, CSV import wizard, cell comments and sheet lock, image wrapping, invoice/CV templates, shapes and tables in slides, external display, PDF password/watermark/numbering/stamps, AI mode and Claude Code (MCP) on Mac"
+        "cs": "Tabulky: lepší kompatibilita XLSX a ODS s Excelem a LibreOffice, správná data a časy v ODS, přesnější statistické funkce, opravené ovládací prvky v buňkách a varování o ztrátě dat při ukládání. Opravy v prezentacích.",
+        "en": "Spreadsheets: better XLSX and ODS compatibility with Excel and LibreOffice, correct dates and times in ODS, more accurate statistical functions, fixed in-cell controls and a data loss warning when saving. Presentation fixes."
       },
-      "version": "0.8.5"
+      "version": "0.14.0"
     },
     "cz.ochrana.kariera": {
       "appStoreId": "6822213735",
-      "build": "202611040031",
-      "date": "2026-11-04",
+      "build": "202611141009",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.6.1"
+      "version": "1.9.0"
     },
     "cz.ochrana.karticky": {
       "appStoreId": "6821604077",
-      "build": "202611121342",
-      "date": "2026-11-12",
+      "build": "202612161706",
+      "date": "2026-12-16",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.11.0"
+      "version": "1.12.6"
     },
     "cz.ochrana.komander": {
-      "build": "202611190040",
-      "date": "2026-11-19",
+      "build": "202612041608",
+      "date": "2026-12-04",
       "notes": {
         "cs": "Verze z TestFlightu",
         "en": "TestFlight build"
       },
-      "version": "0.19.0"
+      "version": "1.0.1"
     },
     "cz.ochrana.kucharka": {
       "appStoreId": "6821606709",
-      "build": "202611121403",
-      "date": "2026-11-12",
+      "build": "202611140856",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.11.5"
+      "version": "1.14.0"
     },
     "cz.ochrana.kulturnik": {
       "appStoreId": "6821297019",
-      "build": "202611121327",
-      "date": "2026-11-12",
+      "build": "202612020836",
+      "date": "2026-12-02",
       "notes": {
         "cs": "Nastavení → Aktualizace: nová verze a novinky.",
         "en": "Settings → Updates: new version and what's new."
       },
-      "version": "0.10.7"
+      "version": "0.11.0"
     },
     "cz.ochrana.lekarnicka": {
       "appStoreId": "6821431697",
-      "build": "202611032204",
-      "date": "2026-11-03",
-      "version": "1.4.5"
+      "build": "202612142006",
+      "date": "2026-12-14",
+      "notes": {
+        "cs": "Místo první pomoci obrazovka V nouzi s tísňovými čísly podle země a oficiálními odkazy; seznam věcí do lékárničky bez léků a rad.",
+        "en": "Emergency screen with numbers for your country and official links instead of first aid; first aid kit list without medicines or advice."
+      },
+      "version": "1.11.1"
     },
     "cz.ochrana.letopis": {
       "appStoreId": "6830208056",
@@ -338,165 +342,169 @@
     },
     "cz.ochrana.lumen": {
       "appStoreId": "6828617296",
-      "build": "202611121241",
-      "date": "2026-11-12",
+      "build": "202612180626",
+      "date": "2026-12-18",
       "notes": {
-        "cs": "Novinky ve verzi 1.2.0",
-        "en": "What's new in 1.2.0"
+        "cs": "Přes 300 oprav po důkladné kontrole: hra už nepadá ve Věži, truhly a obchody nejdou po zavření hry vybrat znovu, bezpečnější záloha v iCloudu, celé texty příběhu a čitelné hlášky o odměnách.",
+        "en": "Over 300 fixes after a thorough review: no more crashes in the Tower, chests and shops can't be reused after closing the game, safer iCloud backup, full story texts and readable reward messages."
       },
-      "version": "1.2.0"
+      "version": "3.1.1"
     },
     "cz.ochrana.mailer": {
       "appStoreId": "6821431755",
-      "build": "202612111539",
-      "date": "2026-12-11",
+      "build": "202612191205",
+      "date": "2026-12-19",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.24.1"
+      "version": "1.24.3"
     },
     "cz.ochrana.mazlicek": {
       "appStoreId": "6821436878",
-      "build": "202611032213",
+      "build": "202612141919",
       "date": "2026-11-03",
-      "version": "1.6.2"
+      "version": "1.8.1"
     },
     "cz.ochrana.motobaterie": {
       "appStoreId": "6822590550",
-      "build": "202610281245",
-      "date": "2026-11-04",
+      "build": "202611131800",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.2.3"
+      "version": "1.4.0"
     },
     "cz.ochrana.nakupy": {
       "appStoreId": "6821549871",
-      "build": "202611121346",
-      "date": "2026-11-12",
+      "build": "202611141100",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.9.0"
+      "version": "1.10.1"
     },
     "cz.ochrana.obkreslovatko": {
       "appStoreId": "6825055594",
-      "build": "202611032117",
-      "date": "2026-11-12",
+      "build": "202612141711",
+      "date": "2026-12-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: nová verze a novinky.",
         "en": "Settings → Updates: new version and what's new."
       },
-      "version": "1.1.4"
+      "version": "1.4.1"
     },
     "cz.ochrana.oblacno": {
       "appStoreId": "6830166530",
-      "build": "202611032139",
-      "date": "2026-11-03",
+      "build": "202611140607",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     "cz.ochrana.odecty": {
       "appStoreId": "6821433429",
-      "build": "202611032208",
-      "date": "2026-11-03",
+      "build": "202612212133",
+      "date": "2026-12-21",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.2.4"
+      "version": "1.7.2"
     },
     "cz.ochrana.plakatnik": {
       "appStoreId": "6830210279",
-      "build": "202611051541",
-      "date": "2026-11-05",
+      "build": "202612242221",
+      "date": "2026-12-24",
       "notes": {
-        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
-        "en": "Settings → Updates: new version overview and release notes"
+        "cs": "Opravy z auditu a srovnání s InDesignem.",
+        "en": "Audit fixes and InDesign comparison."
       },
-      "version": "0.10.0"
+      "version": "0.18.0"
     },
     "cz.ochrana.podkres": {
       "appStoreId": "6830241754",
-      "build": "202611051513",
-      "date": "2026-11-05",
+      "build": "202611190244",
+      "date": "2026-11-19",
       "notes": {
         "cs": "Jednoduchý režim, bubeník, import audia, master jedním klepnutím",
         "en": "Simple mode, drummer, audio import, one-tap mastering"
       },
-      "version": "0.9.1"
+      "version": "0.14.0"
     },
     "cz.ochrana.pohoda": {
       "appStoreId": "6822215039",
-      "build": "202611032236",
-      "date": "2026-11-03",
+      "build": "202612021800",
+      "date": "2026-12-02",
       "notes": {
-        "cs": "Novinky ve verzi 1.6.2",
-        "en": "What's new in 1.6.2"
+        "cs": "Novinky ve verzi 1.9.0",
+        "en": "What's new in 1.9.0"
       },
-      "version": "1.6.2"
+      "version": "1.9.0"
     },
     "cz.ochrana.postacek": {
       "appStoreId": "6822732297",
-      "build": "202611112130",
-      "date": "2026-11-11",
+      "build": "202612141510",
+      "date": "2026-12-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "0.9.0"
+      "version": "0.13.3"
     },
     "cz.ochrana.predplatne": {
       "appStoreId": "6821430897",
-      "build": "202611032151",
-      "date": "2026-11-03",
+      "build": "202612212136",
+      "date": "2026-12-21",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled verzí a novinek.",
         "en": "Settings → Updates: version overview and release notes."
       },
-      "version": "1.5.6"
+      "version": "1.9.1"
     },
     "cz.ochrana.prehled": {
       "appStoreId": "6825461912",
-      "build": "202610301621",
-      "date": "2026-11-04",
+      "build": "202612141600",
+      "date": "2026-12-14",
       "notes": {
-        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
-        "en": "Settings → Updates: new version overview and release notes"
+        "cs": "Tělo dnes: spánek, Body Battery a váha z Pohodičky (Garmin) na Dnes a v liště Macu",
+        "en": "Body today: sleep, Body Battery and weight from Pohodička (Garmin) on Today and in the Mac menu bar"
       },
-      "version": "0.3.2"
+      "version": "0.7.3"
     },
     "cz.ochrana.rodinka": {
       "appStoreId": "6822158489",
-      "build": "202611121358",
-      "date": "2026-11-12",
+      "build": "202612020840",
+      "date": "2026-12-02",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.7.0"
+      "version": "1.11.1"
     },
     "cz.ochrana.rozpocet": {
       "appStoreId": "6821604332",
-      "build": "202611032307",
-      "date": "2026-11-03",
-      "version": "1.7.1"
+      "build": "202612172020",
+      "date": "2026-12-17",
+      "notes": {
+        "cs": "Nastavení → Aktualizace: přehled verzí a novinek.",
+        "en": "Settings → Updates: version overview and release notes."
+      },
+      "version": "1.11.1"
     },
     "cz.ochrana.salonky": {
       "appStoreId": "6821289089",
-      "build": "202611131300",
-      "date": "2026-11-12",
+      "build": "202612131633",
+      "date": "2026-12-13",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled verzí a novinek",
         "en": "Settings → Updates: version overview and release notes"
       },
-      "version": "1.7.8"
+      "version": "1.9.1"
     },
     "cz.ochrana.smenarna": {
       "appStoreId": "6821283336",
@@ -506,111 +514,265 @@
     },
     "cz.ochrana.socialnik": {
       "appStoreId": "6828887283",
-      "build": "202611041812",
-      "date": "2026-11-04",
+      "build": "202612141522",
+      "date": "2026-12-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "0.3.4"
+      "version": "0.8.4"
     },
     "cz.ochrana.spoust": {
-      "build": "202611032112",
-      "date": "2026-11-03",
+      "build": "202612141528",
+      "date": "2026-12-14",
       "notes": {
-        "cs": "Dálkové ovládání a tethering Sony A7 IV, A7R V a FX3",
-        "en": "Remote control and tethering for Sony A7 IV, A7R V and FX3"
+        "cs": "Dálkové ovládání a tethering Sony A7 IV, A7R V a FX3: spoušť, záznam, zoom, USB tethering, Apple Watch",
+        "en": "Remote control and tethering for Sony A7 IV, A7R V and FX3: shutter, recording, zoom, USB tethering, Apple Watch"
       },
-      "version": "0.1.0"
+      "version": "0.7.4"
     },
     "cz.ochrana.strizna": {
-      "build": "202611121222",
-      "date": "2026-11-12",
+      "build": "202612242225",
+      "date": "2026-12-24",
       "notes": {
-        "cs": "AI přechody (morph, Auto přechody), titulky jako CapCut s překladem, šablony, beat sync, reframe 9:16, odstranění pozadí, efekty, rampy, stabilizace, hlas, text na řeč, složené klipy, J/L střih; oprava HDR exportu",
-        "en": "AI transitions (morph, auto), CapCut-style captions with translation, templates, beat sync, 9:16 reframe, background removal, effects, ramps, stabilization, voice, text to speech, compound clips, J/L cuts; HDR export fix"
+        "cs": "Mezery proti Final Cutu a Resolve, srovnání s Gyroflow, Compressorem a Fairlightem, opravy z auditu.",
+        "en": "Gaps vs Final Cut and Resolve closed, Gyroflow, Compressor and Fairlight comparison, audit fixes."
       },
-      "version": "0.10.0"
+      "version": "0.19.13"
     },
     "cz.ochrana.studium": {
       "appStoreId": "6822229751",
-      "build": "202611121405",
-      "date": "2026-11-12",
+      "build": "202611141104",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.12.4"
+      "version": "1.13.2"
     },
     "cz.ochrana.svatebnicek": {
       "appStoreId": "6822193720",
-      "build": "202611121323",
-      "date": "2026-11-12",
+      "build": "202611141108",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.9.0"
+      "version": "1.11.1"
     },
     "cz.ochrana.tiskarnik": {
       "appStoreId": "6830241594",
-      "build": "202611051531",
-      "date": "2026-11-05",
+      "build": "202611172323",
+      "date": "2026-11-17",
+      "notes": {
+        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
+        "en": "Settings → Updates: new version overview and release notes"
+      },
+      "version": "0.8.1"
+    },
+    "cz.ochrana.vizitkar": {
+      "appStoreId": "6828887001",
+      "build": "202611141106",
+      "date": "2026-11-14",
+      "notes": {
+        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
+        "en": "Settings → Updates: new version overview and release notes"
+      },
+      "version": "0.3.0"
+    },
+    "cz.ochrana.vyrovnano": {
+      "appStoreId": "6821300069",
+      "build": "202612142009",
+      "date": "2026-12-14",
+      "notes": {
+        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
+        "en": "Settings → Updates: new version overview and release notes"
+      },
+      "version": "1.16.4"
+    },
+    "cz.ochrana.zapisnik": {
+      "appStoreId": "6825419715",
+      "build": "202612161034",
+      "date": "2026-12-16",
+      "notes": {
+        "cs": "Nonstop nahrávání: celý den na pozadí (ručně, plán, kalendář), úseky na NAS, přepis a recepty (shrnutí, úkoly, deník)",
+        "en": "Nonstop recording: all day in the background (manual, schedule, calendar), chunks to your NAS, transcription and recipes"
+      },
+      "version": "0.8.3"
+    },
+    "cz.ochrana.zaruky": {
+      "appStoreId": "6821429264",
+      "build": "202612020834",
+      "date": "2026-12-02",
+      "notes": {
+        "cs": "Nastavení → Aktualizace: přehled verzí a novinek.",
+        "en": "Settings → Updates: version overview and release notes."
+      },
+      "version": "1.9.1"
+    },
+    "cz.ochrana.zkratkar": {
+      "appStoreId": "6830177139",
+      "build": "202611141114",
+      "date": "2026-11-14",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
       "version": "0.5.0"
     },
-    "cz.ochrana.vizitkar": {
-      "appStoreId": "6828887001",
-      "build": "202611041826",
-      "date": "2026-11-04",
+    "cz.ochrana.apppad": {
+      "build": "202612060949",
+      "date": "2026-12-06",
+      "notes": {
+        "cs": "Složka EasyLife se všemi appkami EasyLife, verze pro TestFlight",
+        "en": "EasyLife folder with all EasyLife apps, TestFlight version"
+      },
+      "version": "1.7.5"
+    },
+    "cz.ochrana.casomira": {
+      "build": "202612141447",
+      "date": "2026-12-14",
+      "notes": {
+        "cs": "Verze z TestFlightu",
+        "en": "TestFlight build"
+      },
+      "version": "2.0.3"
+    },
+    "cz.ochrana.karticky@mac": {
+      "build": "202612212123",
+      "date": "2026-12-21",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "0.1.2"
+      "version": "1.12.7"
     },
-    "cz.ochrana.vyrovnano": {
-      "appStoreId": "6821300069",
-      "build": "202611120112",
-      "date": "2026-11-12",
+    "cz.ochrana.lekarnicka@mac": {
+      "appStoreId": "6821431697",
+      "build": "202612212117",
+      "date": "2026-12-21",
       "notes": {
-        "cs": "Nastavení → Aktualizace: přehled verzí a novinek",
-        "en": "Settings → Updates: version overview and release notes"
+        "cs": "Místo první pomoci obrazovka V nouzi s tísňovými čísly podle země a oficiálními odkazy; seznam věcí do lékárničky bez léků a rad.",
+        "en": "Emergency screen with numbers for your country and official links instead of first aid; first aid kit list without medicines or advice."
       },
-      "version": "1.7.6"
+      "version": "1.11.3"
     },
-    "cz.ochrana.zapisnik": {
-      "appStoreId": "6825419715",
-      "build": "202610301913",
-      "date": "2026-11-04",
-      "notes": {
-        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
-        "en": "Settings → Updates: new version overview and release notes"
-      },
-      "version": "0.2.3"
-    },
-    "cz.ochrana.zaruky": {
-      "appStoreId": "6821429264",
-      "build": "202611032145",
-      "date": "2026-11-03",
-      "notes": {
-        "cs": "Nastavení → Aktualizace: přehled verzí a novinek.",
-        "en": "Settings → Updates: version overview and release notes."
-      },
-      "version": "1.6.1"
-    },
-    "cz.ochrana.zkratkar": {
-      "appStoreId": "6830177139",
-      "build": "202611041845",
-      "date": "2026-11-04",
+    "cz.ochrana.mazlicek@mac": {
+      "build": "202612212113",
+      "date": "2026-12-21",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "0.2.1"
+      "version": "1.8.3"
+    },
+    "cz.ochrana.motokoutek": {
+      "build": "202611172250",
+      "date": "2026-11-17",
+      "notes": {
+        "cs": "První verze: přehled, objednávky, katalog, dodavatel a díly podle motorky",
+        "en": "First version: dashboard, orders, catalog, supplier and parts by motorcycle"
+      },
+      "version": "0.1.1"
+    },
+    "cz.ochrana.pixelar": {
+      "build": "202612131604",
+      "date": "2026-12-13",
+      "notes": {
+        "cs": "Verze z TestFlightu",
+        "en": "TestFlight build"
+      },
+      "version": "0.7.2"
+    },
+    "cz.ochrana.plocha": {
+      "build": "202611191715",
+      "date": "2026-11-19",
+      "notes": {
+        "cs": "První verze: návrhář plochy, widgety navazující na tapetu, generátor pozadí, výrobce tlačítek.",
+        "en": "First version: Home Screen designer, widgets that join the wallpaper, background generator, button maker."
+      },
+      "version": "0.1.0"
+    },
+    "cz.ochrana.projektnik": {
+      "build": "202612141518",
+      "date": "2026-12-14",
+      "notes": {
+        "cs": "Novinky ve verzi Projektníku",
+        "en": "What's new in Projektník"
+      },
+      "version": "0.5.4"
+    },
+    "cz.ochrana.prostor": {
+      "build": "202612091402",
+      "date": "2026-12-09",
+      "notes": {
+        "cs": "První verze: půdorys → 3D, editor, rendery 4K, odkaz na prohlídku",
+        "en": "First version: floor plan → 3D, editor, 4K renders, tour link"
+      },
+      "version": "0.2.0"
+    },
+    "cz.ochrana.pruzkumnik": {
+      "build": "202612161957",
+      "date": "2026-12-16",
+      "notes": {
+        "cs": "Verze z TestFlightu",
+        "en": "TestFlight build"
+      },
+      "version": "0.4.1"
+    },
+    "cz.ochrana.schuzky": {
+      "build": "202612061327",
+      "date": "2026-12-06",
+      "notes": {
+        "cs": "První verze: okamžité a naplánované schůzky, odkaz pro druhou stranu (QR, Zprávy, WhatsApp, e-mail), hovor v appce, volný čas z Kalendáře, propojení s Mainhubem",
+        "en": "First version: instant and scheduled meetings, a link for the other side (QR, Messages, WhatsApp, email), calls in the app, free time from Calendar, Mainhub sync"
+      },
+      "version": "0.1.0"
+    },
+    "cz.ochrana.schuzky@mac": {
+      "build": "202612141520",
+      "date": "2026-12-14",
+      "notes": {
+        "cs": "První verze: okamžité a naplánované schůzky, odkaz pro druhou stranu (QR, Zprávy, WhatsApp, e-mail), hovor v appce, volný čas z Kalendáře, propojení s Mainhubem",
+        "en": "First version: instant and scheduled meetings, a link for the other side (QR, Messages, WhatsApp, email), calls in the app, free time from Calendar, Mainhub sync"
+      },
+      "version": "0.1.3"
+    },
+    "cz.ochrana.skolnik": {
+      "build": "202612021802",
+      "date": "2026-12-02",
+      "notes": {
+        "cs": "Školník: hledání, úpravy a historie školicích návodů J+M",
+        "en": "Skolnik: search, edit and history of J+M training guides"
+      },
+      "version": "0.1.0"
+    },
+    "cz.ochrana.stitkovac": {
+      "build": "202612201529",
+      "date": "2026-12-20",
+      "notes": {
+        "cs": "Verze z TestFlightu",
+        "en": "TestFlight build"
+      },
+      "version": "0.6.2"
+    },
+    "cz.ochrana.vyrovnano@mac": {
+      "build": "202612212120",
+      "date": "2026-12-21",
+      "notes": {
+        "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
+        "en": "Settings → Updates: new version overview and release notes"
+      },
+      "version": "1.16.6"
+    },
+    "cz.ochrana.zalesak": {
+      "build": "202612140915",
+      "date": "2026-12-14",
+      "notes": {
+        "cs": "Místo první pomoci karta V nouzi s tísňovými čísly podle země a oficiálními odkazy, návody bez zdravotních rad.",
+        "en": "Emergency card with numbers for your country and official links instead of first aid; guides without health advice."
+      },
+      "version": "0.5.0"
     }
   },
   "cz.ochrana.schuzky": {
