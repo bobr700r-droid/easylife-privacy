@@ -22,13 +22,13 @@
     },
     "cz.lukasochrana.fitko": {
       "appStoreId": "6820175415",
-      "build": "202612240351",
+      "build": "202612242244",
       "date": "2026-12-24",
       "notes": {
-        "cs": "Začátek plánu a posun plánu v Kalendáři, jídelníček podle celých balení, pole Co chci / Co nechci přímo u generování jídelníčku.",
-        "en": "Plan start date and plan shift in Calendar, meal plan based on whole packages, What I want / don't want right in meal plan generation."
+        "cs": "Nová oranžová ikona; nová grafika (černá, šedá, oranžová), karta Všechna data ze Zdraví, Garminu a Fitka, pravidlo 80/20 z tepových zón, nové rozhraní trenér a klient",
+        "en": "New orange icon; new look (black, grey, orange), All data card from Health, Garmin and Fitko, 80/20 rule from heart rate zones, redesigned coach and client screens"
       },
-      "version": "1.26.0"
+      "version": "1.26.1"
     },
     "cz.lukasochrana.navidesk": {
       "appStoreId": "6821114920",
@@ -292,13 +292,13 @@
       "version": "1.12.6"
     },
     "cz.ochrana.komander": {
-      "build": "202612041608",
-      "date": "2026-12-04",
+      "build": "202612242240",
+      "date": "2026-12-24",
       "notes": {
         "cs": "Verze z TestFlightu",
         "en": "TestFlight build"
       },
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     "cz.ochrana.kucharka": {
       "appStoreId": "6821606709",
@@ -352,13 +352,13 @@
     },
     "cz.ochrana.mailer": {
       "appStoreId": "6821431755",
-      "build": "202612191205",
-      "date": "2026-12-19",
+      "build": "202612242244",
+      "date": "2026-12-24",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.24.3"
+      "version": "1.25.0"
     },
     "cz.ochrana.mazlicek": {
       "appStoreId": "6821436878",
@@ -428,13 +428,13 @@
     },
     "cz.ochrana.podkres": {
       "appStoreId": "6830241754",
-      "build": "202611190244",
-      "date": "2026-11-19",
+      "build": "202612242255",
+      "date": "2026-12-24",
       "notes": {
         "cs": "Jednoduchý režim, bubeník, import audia, master jedním klepnutím",
         "en": "Simple mode, drummer, audio import, one-tap mastering"
       },
-      "version": "0.14.0"
+      "version": "0.16.0"
     },
     "cz.ochrana.pohoda": {
       "appStoreId": "6822215039",
@@ -676,13 +676,13 @@
       "version": "0.1.1"
     },
     "cz.ochrana.pixelar": {
-      "build": "202612131604",
-      "date": "2026-12-13",
+      "build": "202612242308",
+      "date": "2026-12-24",
       "notes": {
         "cs": "Verze z TestFlightu",
         "en": "TestFlight build"
       },
-      "version": "0.7.2"
+      "version": "0.9.1"
     },
     "cz.ochrana.plocha": {
       "build": "202611191715",
