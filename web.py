@@ -331,7 +331,7 @@ var tp=a&&a.checked?a.dataset.android:f.topic.value;if(tp)d.topic=tp;b.disabled=
 fetch(f.action,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
 .catch(function(){return false}).then(function(ok){m.hidden=false;m.textContent=ok?f.dataset.ok:f.dataset.err;if(ok)f.querySelector(".nl-row").hidden=true;else b.disabled=false})})})</script>"""
 COPYRIGHT = "© 2026 Lukáš Ochrana"
-VERSION = "1.17.8"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
+VERSION = "1.17.9"  # verze webu – zvýšit při každém nasazení (TOKENY.md, Verze)
 # Podmínky užití – licence (13. 10. 2026), ve všech 6 jazycích (sk/de/es/pl a zdravotní sekce doplněny při auditu Lékárničky).
 TERMS = {
   "cs": ("Podmínky užití", "Souhlas, licence, odpovědnost a autorská práva k aplikacím EasyForLife.", [
@@ -1620,7 +1620,7 @@ class Site:
                 more = f'<a class="x-link" href="{url(lang, self.mac_slug(a)[lang])}">{t("dl_more", lang)}</a>'
             ap = a.get("apple") or ""
             alt = f'<a class="x-link" href="{esc(ap)}" rel="noopener">{"TestFlight" if "testflight" in ap else "App Store"}</a>' if ap else ""
-            steps = T["dl_win_steps"][LANGS.index(lang)] if a["platform"] == "windows" else T["dl_steps"][LANGS.index(lang)][:3 if a.get("updates") else 2]
+            steps = T["dl_win_steps"][LANGS.index(lang)][:2 if a.get("noUpdates") else 3] if a["platform"] == "windows" else T["dl_steps"][LANGS.index(lang)][:3 if a.get("updates") else 2]
             lic = platby.licence_for(a["id"])
             buy = ""
             if lic:

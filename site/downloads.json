@@ -1,5 +1,5 @@
 {
- "_info": "Stránka Ke stažení (/ke-stazeni/, /en/download/): appky mimo App Store a TestFlight. Soubory jsou v GitHub Releases veřejných rep bobr700r-droid/<repo> (stálý odkaz releases/latest/download/<file>.dmg); version/size/min/arch zapisuje tools/mac-instalacka/sparkle-vydani.sh (repo easylife-vedeni). Komandér má vlastní stránku /komander/ a appcast na webu (Komander/tools/release.sh). platform: mac | windows; updates: sparkle | vlastni; ext: přípona souboru (výchozí dmg, pro Windows např. exe nebo zip); u Windows min = verze Windows (\"10\"), arch x64 | arm64. Počítadlo stažení a aktuální verzi/velikost bere build z GitHub API (releases repa; installer = <file>.<ext>, aktualizace = updatePrefix nebo <file>.zip); pageLangs = jazyky, ve kterých existuje stránka page (jinak odkaz na českou). waitRelease: true = appka se na webu ukáže, až bude <file>.<ext> v posledním vydání repa (scripts/vydat-mac-dmg.py). apple: veřejný odkaz na App Store nebo TestFlight (druhé tlačítko u Mac appky; bez něj se neukáže). privacy: slug zásad z build.py, když se liší od id. Mac appka bez page dostane stránku /ke-stazeni/<id>/.",
+ "_info": "Stránka Ke stažení (/ke-stazeni/, /en/download/): appky mimo App Store a TestFlight. Soubory jsou v GitHub Releases veřejných rep bobr700r-droid/<repo> (stálý odkaz releases/latest/download/<file>.dmg); version/size/min/arch zapisuje tools/mac-instalacka/sparkle-vydani.sh (repo easylife-vedeni). Komandér má vlastní stránku /komander/ a appcast na webu (Komander/tools/release.sh). platform: mac | windows; updates: sparkle | vlastni; ext: přípona souboru (výchozí dmg, pro Windows např. exe nebo zip); u Windows min = verze Windows (\"10\"), arch x64 | arm64. Počítadlo stažení a aktuální verzi/velikost bere build z GitHub API (releases repa; installer = <file>.<ext>, aktualizace = updatePrefix nebo <file>.zip); pageLangs = jazyky, ve kterých existuje stránka page (jinak odkaz na českou). noUpdates: true = Windows appka bez vlastních aktualizací (v návodu chybí krok „nové verze si appka stáhne sama“). waitRelease: true = appka se na webu ukáže, až bude <file>.<ext> v posledním vydání repa (scripts/vydat-mac-dmg.py). apple: veřejný odkaz na App Store nebo TestFlight (druhé tlačítko u Mac appky; bez něj se neukáže). privacy: slug zásad z build.py, když se liší od id. Mac appka bez page dostane stránku /ke-stazeni/<id>/.",
  "apps": [
   {
    "id": "komander",
@@ -237,6 +237,58 @@
    },
    "privacy": "prostor",
    "ownVersion": true
+  },
+  {
+   "id": "fotobudka-win",
+   "name": "Fotobudka",
+   "platform": "windows",
+   "repo": "fotobudka-releases",
+   "file": "Fotobudka-Setup-x64",
+   "ext": "exe",
+   "version": "0.7.0",
+   "date": "2026-12-25",
+   "min": "10",
+   "arch": "x64",
+   "desc": {
+    "cs": "Zkušební verze. Fotobudka na akce: fotí foťákem Sony, Canon nebo Nikon přes USB nebo Wi-Fi, skládá fotky do stejných šablon jako verze pro iPad a tiskne na fototiskárnu. Foťáky a tiskárny zatím nejsou vyzkoušené se skutečnými zařízeními.",
+    "en": "Trial version. A photo booth for events: shoots with a Sony, Canon or Nikon camera over USB or Wi-Fi, lays photos out in the same templates as the iPad version and prints to a photo printer. Cameras and printers have not been tested with real devices yet."
+   },
+   "req": {
+    "cs": "Foťák Sony, Canon nebo Nikon (USB kabel nebo Wi-Fi), tiskárna s ovladačem pro Windows",
+    "en": "A Sony, Canon or Nikon camera (USB cable or Wi-Fi), a printer with a Windows driver"
+   },
+   "smartscreen": {
+    "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
+    "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
+   },
+   "noUpdates": true,
+   "waitRelease": true
+  },
+  {
+   "id": "fotobudka-win-arm64",
+   "name": "Fotobudka (ARM64)",
+   "platform": "windows",
+   "repo": "fotobudka-releases",
+   "file": "Fotobudka-Setup-arm64",
+   "ext": "exe",
+   "version": "0.7.0",
+   "date": "2026-12-25",
+   "min": "10",
+   "arch": "arm64",
+   "desc": {
+    "cs": "Zkušební verze. Fotobudka na akce: fotí foťákem Sony, Canon nebo Nikon přes USB nebo Wi-Fi, skládá fotky do stejných šablon jako verze pro iPad a tiskne na fototiskárnu. Foťáky a tiskárny zatím nejsou vyzkoušené se skutečnými zařízeními.",
+    "en": "Trial version. A photo booth for events: shoots with a Sony, Canon or Nikon camera over USB or Wi-Fi, lays photos out in the same templates as the iPad version and prints to a photo printer. Cameras and printers have not been tested with real devices yet."
+   },
+   "req": {
+    "cs": "Foťák Sony, Canon nebo Nikon (USB kabel nebo Wi-Fi), tiskárna s ovladačem pro Windows",
+    "en": "A Sony, Canon or Nikon camera (USB cable or Wi-Fi), a printer with a Windows driver"
+   },
+   "smartscreen": {
+    "cs": "Pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace → Přesto spustit.",
+    "en": "If Windows SmartScreen shows a warning, click More info → Run anyway."
+   },
+   "noUpdates": true,
+   "waitRelease": true
   },
   {
    "id": "fotovyber",
