@@ -71,8 +71,8 @@
    "repo": "dosah-releases",
    "file": "DosahHostitel",
    "updates": "sparkle",
-   "version": "0.9.16",
-   "size": 5907742,
+   "version": "0.9.17",
+   "size": 5946091,
    "min": "14.0",
    "arch": "universal",
    "desc": {
