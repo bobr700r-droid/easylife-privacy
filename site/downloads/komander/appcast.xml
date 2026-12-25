@@ -6,13 +6,19 @@
     <description>Aktualizace Komandéru</description>
     <language>cs</language>
     <item>
-      <title>Komandér 0.19.11</title>
-      <pubDate>Thu, 24 Dec 2026 22:10:45 +0100</pubDate>
-      <sparkle:version>202612242206</sparkle:version>
-      <sparkle:shortVersionString>0.19.11</sparkle:shortVersionString>
+      <title>Komandér 0.19.12</title>
+      <pubDate>Fri, 25 Dec 2026 07:56:46 +0100</pubDate>
+      <sparkle:version>202612250753</sparkle:version>
+      <sparkle:shortVersionString>0.19.12</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<h3>Komandér 0.19.11</h3><ul><li>Přes 60 oprav z auditu (7 kol) s testy.</li></ul>]]></description>
-      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.11.zip" sparkle:edSignature="PW0AcibW4ObTnS8SABnap7VqDClffJXPMCe1eA3m3W/EAM6x8X7eSI7F1geMHW+h33OxkP3NIJFJ1WYyUtnnBQ==" length="10769356" type="application/zip"/>
+      <description><![CDATA[<ul>
+<li>Telefon a hodinky přes USB: když se přepis nepovede, záloha původního souboru zůstane ve Stažených.</li>
+<li>Terminál: automatické odpovědi se už nevkládají doprostřed velkého vložení.</li>
+<li>Server: přejmenování jen velikostí písmen funguje, do odkazu na složku se nic nenahraje, navazování přenosu je bezpečnější.</li>
+<li>Archivy: pevný odkaz v kořeni archivu se rozbalí.</li>
+<li>Porovnání souborů ukazuje vždy ikonu a velikost správného souboru.</li>
+</ul>]]></description>
+      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.12.zip" sparkle:edSignature="o01mCHab4CwlDcglKD9W8psrdrGdZJKRln6MzqdOc8YxvhyTQL7ycmku277vWgkXwWAsmnhNDP3QbJdAF46FAQ==" length="10803822" type="application/zip"/>
     </item>
   </channel>
 </rss>
