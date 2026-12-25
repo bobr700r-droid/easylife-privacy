@@ -71,8 +71,8 @@
    "repo": "dosah-releases",
    "file": "DosahHostitel",
    "updates": "sparkle",
-   "version": "0.9.14",
-   "size": 5901233,
+   "version": "0.9.16",
+   "size": 5907742,
    "min": "14.0",
    "arch": "universal",
    "desc": {
@@ -387,8 +387,8 @@
    "repo": "tocitko-releases",
    "file": "Tocitko",
    "updates": "sparkle",
-   "version": "0.4.5",
-   "size": 3440770,
+   "version": "0.4.6",
+   "size": 3444326,
    "min": "15.0",
    "arch": "universal",
    "desc": {
@@ -407,8 +407,8 @@
    "repo": "pultik-releases",
    "file": "Pultik",
    "updates": "sparkle",
-   "version": "0.3.10",
-   "size": 3826173,
+   "version": "0.3.11",
+   "size": 3826114,
    "min": "15.0",
    "arch": "universal",
    "desc": {
