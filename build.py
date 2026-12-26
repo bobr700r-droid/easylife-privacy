@@ -1439,14 +1439,17 @@ APPS = [
         "Delete photos in the app, and everything else by removing the app. Presets in iCloud can be removed in Settings → iCloud → Manage Storage.")),
     ]),
   dict(slug="zalesak", name="Zálesák", mark="⌘", color="#2E7D4F",
+    common_share=(("Sdílení dat", "Data sharing"),
+      ("Data neprodáváme ani nesdílíme pro reklamu nebo sledování. Oblíbené a seznamy z aplikace nikam neodcházejí.",
+       "We never sell data or share it for advertising or tracking. Favourites and lists never leave the app.")),
     tagline=("Uzly, oheň, přístřešky, voda a orientace v přírodě.",
              "Knots, fire, shelters, water and navigation in the wild."),
     summary=("Zálesák funguje celý offline. Nemá účty, reklamy ani analytiku. Oblíbené položky a nastavení zůstávají jen v tvém zařízení; ven jde jen anonymní hlášení pádu.",
              "Zálesák works entirely offline. It has no accounts, ads or analytics. Favourites and settings stay on your device only; the only thing sent out is an anonymous crash report."),
     sections=[
       (("Co aplikace ukládá", "What the app stores"),
-       ("Obsah (uzly, návody, kontrolní seznamy) je součástí aplikace. Oblíbené položky, odškrtnuté body seznamů a nastavení se ukládají jen v zařízení (a ve sdíleném úložišti widgetu a hodinek v tomtéž zařízení). Aplikace nepoužívá kameru, polohu, mikrofon, Zdraví ani kontakty.",
-        "The content (knots, guides, checklists) is bundled in the app. Favourites, ticked checklist items and settings are stored on the device only (and in the storage shared with the widget and watch on the same device). The app does not use the camera, location, microphone, Health or contacts.")),
+       ("Obsah (uzly, návody, kontrolní seznamy) je součástí aplikace. Oblíbené položky, odškrtnuté body seznamů a nastavení se ukládají jen v zařízení. Aplikace nepoužívá kameru, polohu, mikrofon, Zdraví ani kontakty.",
+        "The content (knots, guides, checklists) is bundled in the app. Favourites, ticked checklist items and settings are stored on the device only. The app does not use the camera, location, microphone, Health or contacts.")),
       (("Žádné osobní údaje", "No personal data"),
        ("Aplikace neodesílá žádné osobní údaje ani údaje o používání a neobsahuje žádný nástroj třetí strany pro analytiku nebo reklamu.",
         "The app sends no personal or usage data and contains no third-party analytics or advertising tool.")),
@@ -1664,6 +1667,8 @@ def app_page(app):
         upd = ("Platné od ", "Effective ")[i] + app.get("updated", UPDATED)[i]
         body = "".join(f"<h2>{t[i]}</h2><p>{x[i]}</p>" for t, x in app["sections"])
         common = [app["common_rights"] if t[0] == "Tvoje práva a kontakt" and "common_rights" in app else (t, x) for t, x in COMMON]
+        if "common_share" in app:
+            common = [app["common_share"] if t[0] == "Sdílení dat" else (t, x) for t, x in common]
         if "common_crash" in app:
             common = [app["common_crash"] if t[0] == "Hlášení o pádech" else (t, x) for t, x in common]
         body += "".join(f"<h2>{t[i]}</h2><p>{x[i].format(op=OPERATOR[i])}</p>" for t, x in common)
