@@ -1563,6 +1563,7 @@ APPS = [
         "Connecting to Mainhub is optional and goes only to your own server; the access token is kept in the device Keychain. The guest link contains only a random room name – you share it yourself (Messages, email, WhatsApp, QR). Reminders are local notifications, with no server involved.")),
     ]),
   dict(slug="tahak", name="Tahák", mark="▤", color="#5C4DF0",
+    crash=False,
     tagline=("Taháky pro prezentace, přednášky a proslovy, teleprompter a tisk malých lístečků.",
              "Speaker notes for presentations, talks and speeches, a teleprompter and printing tiny cue slips."),
     summary=("Tahák nemá vlastní server, účty, reklamy ani analytiku. Taháky jsou v tvém zařízení a v tvém soukromém iCloudu. Nic neprodáváme a k tvým tahákům nemáme přístup.",
@@ -1671,6 +1672,8 @@ def app_page(app):
             common = [app["common_share"] if t[0] == "Sdílení dat" else (t, x) for t, x in common]
         if "common_crash" in app:
             common = [app["common_crash"] if t[0] == "Hlášení o pádech" else (t, x) for t, x in common]
+        if not app.get("crash", True):  # appka pády sama neposílá (nemá síť) → oddíl vynechat
+            common = [(t, x) for t, x in common if t[0] != "Hlášení o pádech"]
         body += "".join(f"<h2>{t[i]}</h2><p>{x[i].format(op=OPERATOR[i])}</p>" for t, x in common)
         parts.append(f'<article data-lang="{lang}"{" hidden" if lang=="en" else ""}><h1>{h1}</h1><p class="meta">{app["name"]} · {upd}</p>'
                      f'<div class="summary">{app["summary"][i]}</div>{body}</article>')
