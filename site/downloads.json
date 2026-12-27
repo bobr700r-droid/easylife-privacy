@@ -297,8 +297,8 @@
    "repo": "fotovyber-releases",
    "file": "FotoVyber",
    "updates": "sparkle",
-   "version": "0.38.3",
-   "size": 65666024,
+   "version": "0.40.2",
+   "size": 55644263,
    "min": "15.0",
    "arch": "universal",
    "desc": {
