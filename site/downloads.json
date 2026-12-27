@@ -317,8 +317,8 @@
    "repo": "strizna-releases",
    "file": "Strizna",
    "updates": "sparkle",
-   "version": "0.19.14",
-   "size": 40292199,
+   "version": "0.19.15",
+   "size": 40292095,
    "min": "15.0",
    "arch": "universal",
    "desc": {
