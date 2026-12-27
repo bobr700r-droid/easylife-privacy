@@ -245,8 +245,8 @@
    "repo": "fotobudka-releases",
    "file": "Fotobudka-Setup-x64",
    "ext": "exe",
-   "version": "0.10.0",
-   "date": "2026-12-25",
+   "version": "0.10.1",
+   "date": "2026-12-27",
    "min": "10",
    "arch": "x64",
    "desc": {
@@ -271,8 +271,8 @@
    "repo": "fotobudka-releases",
    "file": "Fotobudka-Setup-arm64",
    "ext": "exe",
-   "version": "0.10.0",
-   "date": "2026-12-25",
+   "version": "0.10.1",
+   "date": "2026-12-27",
    "min": "10",
    "arch": "arm64",
    "desc": {
