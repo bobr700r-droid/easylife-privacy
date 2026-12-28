@@ -26,7 +26,7 @@ def hero(K):
     K["pencil"]((-0.23, -0.18), rot_z=20)
     light_room(K)
     if RES[1] > RES[0] * 0.75:  # vyšší formát pro úvod (1600×1376)
-        K["camera"]((0.0, -0.76, 0.30), (0.0, 0.0, 0.05), lens=46, fstop=5.6, focus=(0.02, 0.0, 0.06), res=RES)
+        K["camera"]((0.0, -0.60, 0.62), (0.01, 0.045, 0.06), lens=40, fstop=5.6, focus=(0.02, 0.0, 0.06), res=RES)
     else:
         K["camera"]((0.0, -0.80, 0.24), (0.0, 0.04, 0.08), lens=44, fstop=5.6, focus=(0.02, 0.0, 0.06), res=RES)
     return f"{OUT}/hero.png"
