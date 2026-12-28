@@ -32,13 +32,13 @@
     },
     "cz.lukasochrana.navidesk": {
       "appStoreId": "6821114920",
-      "build": "202611041912",
-      "date": "2026-11-04",
+      "build": "202612282016",
+      "date": "2026-12-28",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.3.1"
+      "version": "1.3.3"
     },
     "cz.lukasochrana.navigace": {
       "appStoreId": "6820935391",
@@ -223,23 +223,23 @@
     },
     "cz.ochrana.hudebnicek": {
       "appStoreId": "6828006835",
-      "build": "202612141459",
-      "date": "2026-12-14",
+      "build": "202612282013",
+      "date": "2026-12-28",
       "notes": {
         "cs": "Nastavení → Aktualizace",
         "en": "Settings → Updates"
       },
-      "version": "0.4.5"
+      "version": "0.4.7"
     },
     "cz.ochrana.jidelnik": {
       "appStoreId": "6821346197",
-      "build": "202612020833",
-      "date": "2026-12-02",
+      "build": "202612282048",
+      "date": "2026-12-28",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled verzí a novinek",
         "en": "Settings → Updates: version overview and release notes"
       },
-      "version": "1.11.0"
+      "version": "1.11.2"
     },
     "cz.ochrana.jizdy": {
       "appStoreId": "6830166369",
@@ -523,13 +523,13 @@
       "version": "0.8.4"
     },
     "cz.ochrana.spoust": {
-      "build": "202612141528",
-      "date": "2026-12-14",
+      "build": "202612282034",
+      "date": "2026-12-28",
       "notes": {
         "cs": "Dálkové ovládání a tethering Sony A7 IV, A7R V a FX3: spoušť, záznam, zoom, USB tethering, Apple Watch",
         "en": "Remote control and tethering for Sony A7 IV, A7R V and FX3: shutter, recording, zoom, USB tethering, Apple Watch"
       },
-      "version": "0.7.4"
+      "version": "0.7.6"
     },
     "cz.ochrana.strizna": {
       "build": "202612242225",
@@ -721,22 +721,22 @@
       "version": "0.4.1"
     },
     "cz.ochrana.schuzky": {
-      "build": "202612061327",
-      "date": "2026-12-06",
+      "build": "202612282051",
+      "date": "2026-12-28",
       "notes": {
-        "cs": "První verze: okamžité a naplánované schůzky, odkaz pro druhou stranu (QR, Zprávy, WhatsApp, e-mail), hovor v appce, volný čas z Kalendáře, propojení s Mainhubem",
-        "en": "First version: instant and scheduled meetings, a link for the other side (QR, Messages, WhatsApp, email), calls in the app, free time from Calendar, Mainhub sync"
+        "cs": "Opravy z podrobné kontroly aplikace",
+        "en": "Fixes from a detailed review of the app"
       },
-      "version": "0.1.0"
+      "version": "0.1.4"
     },
     "cz.ochrana.schuzky@mac": {
-      "build": "202612141520",
-      "date": "2026-12-14",
+      "build": "202612282052",
+      "date": "2026-12-28",
       "notes": {
-        "cs": "První verze: okamžité a naplánované schůzky, odkaz pro druhou stranu (QR, Zprávy, WhatsApp, e-mail), hovor v appce, volný čas z Kalendáře, propojení s Mainhubem",
-        "en": "First version: instant and scheduled meetings, a link for the other side (QR, Messages, WhatsApp, email), calls in the app, free time from Calendar, Mainhub sync"
+        "cs": "Opravy z podrobné kontroly aplikace",
+        "en": "Fixes from a detailed review of the app"
       },
-      "version": "0.1.3"
+      "version": "0.1.4"
     },
     "cz.ochrana.skolnik": {
       "build": "202612021802",
@@ -773,6 +773,15 @@
         "en": "Emergency card with numbers for your country and official links instead of first aid; guides without health advice."
       },
       "version": "0.5.0"
+    },
+    "cz.ochrana.hledacek": {
+      "build": "202612282026",
+      "date": "2026-12-28",
+      "notes": {
+        "cs": "Opravy z podrobné kontroly aplikace",
+        "en": "Fixes from a detailed review of the app"
+      },
+      "version": "0.1.1"
     }
   },
   "cz.ochrana.schuzky": {
