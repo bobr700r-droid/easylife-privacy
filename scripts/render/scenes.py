@@ -17,17 +17,18 @@ def light_room(K, power=30, warm=(1.0, 0.97, 0.93), hdr="interior", hs=0.22, sid
 
 def hero(K):
     K["desk"]("oak")
-    K["laptop"](f"{IMG}/apps/fakturant-mac.webp", (-0.07, 0.07, 0), (0, 0, 8), angle=110, strength=1.1)
-    K["phone"](f"{IMG}/apps/casomira-iphone.webp", (0.215, -0.10, 0), (0, 0, -14), strength=1.1)
-    K["watch"](f"{FACES}/kokpit.jpg", (0.30, 0.11, 0.0), (0, -18, 90), strength=1.2)
-    K["mug"]((-0.36, 0.27))
-    K["notebook"]((-0.30, -0.13, 0), rot_z=-8)
-    K["pencil"]((-0.26, -0.20), rot_z=24)
+    # zařízení u sebe jako sada, čelní přímý pohled (28. 12. přání uživatele)
+    K["laptop"](f"{IMG}/apps/fakturant-mac.webp", (-0.05, 0.07, 0), (0, 0, 0), angle=108, strength=1.1)
+    K["phone"](f"{IMG}/apps/casomira-iphone.webp", (0.135, -0.085, 0), (0, 0, -5), strength=1.1)
+    K["watch"](f"{FACES}/kokpit.jpg", (0.165, 0.035, 0.0), (0, -18, 90), strength=1.2)
+    K["mug"]((-0.27, 0.17))
+    K["notebook"]((-0.27, -0.12, 0), rot_z=-6)
+    K["pencil"]((-0.23, -0.18), rot_z=20)
     light_room(K)
     if RES[1] > RES[0] * 0.75:  # vyšší formát pro úvod (1600×1376)
-        K["camera"]((0.04, -0.62, 0.44), (0.04, 0.05, 0.04), lens=38, fstop=5.6, focus=(0.05, 0.0, 0.05), res=RES)
+        K["camera"]((0.0, -0.76, 0.30), (0.0, 0.0, 0.05), lens=46, fstop=5.6, focus=(0.02, 0.0, 0.06), res=RES)
     else:
-        K["camera"]((0.07, -0.70, 0.33), (0.07, 0.06, 0.08), lens=42, fstop=5.6, focus=(0.05, 0.0, 0.05), res=RES)
+        K["camera"]((0.0, -0.80, 0.24), (0.0, 0.04, 0.08), lens=44, fstop=5.6, focus=(0.02, 0.0, 0.06), res=RES)
     return f"{OUT}/hero.png"
 
 def og_home(K):

@@ -102,15 +102,15 @@ PIC_W = (480, 640, 960, 1280)  # menší varianty <name>-<w>.avif/.webp (náhled
 
 def _srcset(name, ext, w):
     """srcset z menších variant, které existují v site/studio-next/img, + originál."""
-    vs = [f"/s/img/{name}-{x}.{ext}?v=2 {x}w" for x in PIC_W if x < w and (SRC / "img" / f"{name}-{x}.{ext}").exists()]
-    return ", ".join(vs + [f"/s/img/{name}.{ext}?v=2 {w}w"]) if vs else f"/s/img/{name}.{ext}?v=2"
+    vs = [f"/s/img/{name}-{x}.{ext}?v=3 {x}w" for x in PIC_W if x < w and (SRC / "img" / f"{name}-{x}.{ext}").exists()]
+    return ", ".join(vs + [f"/s/img/{name}.{ext}?v=3 {w}w"]) if vs else f"/s/img/{name}.{ext}?v=3"
 
 def pic(name, alt, w=960, h=675, lazy=True, sizes="(max-width: 760px) 92vw, 50vw"):
     l = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
     a, wb = _srcset(name, "avif", w), _srcset(name, "webp", w)
     sz = f' sizes="{sizes}"' if " " in a else ""
     ws = f' srcset="{wb}"' if " " in wb else ""
-    return (f'<picture><source srcset="{a}"{sz} type="image/avif"><img src="/s/img/{name}.webp?v=2"{ws}{sz} alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
+    return (f'<picture><source srcset="{a}"{sz} type="image/avif"><img src="/s/img/{name}.webp?v=3"{ws}{sz} alt="{esc(alt)}" width="{w}" height="{h}"{l}></picture>')
 
 # Fotorealistické rendery (Blender Cycles, scripts/render): site/studio-next/img/foto/<název>.avif/.webp + menší varianty
 FOTO_ALT = {
