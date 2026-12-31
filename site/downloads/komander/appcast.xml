@@ -6,17 +6,17 @@
     <description>Aktualizace Komandéru</description>
     <language>cs</language>
     <item>
-      <title>Komandér 0.19.13</title>
-      <pubDate>Thu, 31 Dec 2026 08:35:44 +0100</pubDate>
-      <sparkle:version>202612310832</sparkle:version>
-      <sparkle:shortVersionString>0.19.13</sparkle:shortVersionString>
+      <title>Komandér 0.19.14</title>
+      <pubDate>Thu, 31 Dec 2026 14:12:15 +0100</pubDate>
+      <sparkle:version>202612311409</sparkle:version>
+      <sparkle:shortVersionString>0.19.14</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
       <description><![CDATA[<ul>
-<li>Fronta: průběh kopírování a přesunu se mění plynule – procenta, zkopírovaná data, rychlost a zbývající čas se obnovují několikrát za sekundu, i když disk na chvíli zpomalí.</li>
-<li>Zbývající čas se počítá z průměru za delší dobu, takže neskáče. U velkých přenosů ukazují procenta i desetiny.</li>
-<li>„Zkusit znovu“ po chybách zopakuje jen soubory, které se nepovedly, ne celou operaci.</li>
+<li>Kopírování na flashdisk nebo SD kartu ve formátu FAT32: soubory nad 4 GB Komandér nahlásí hned na začátku, ostatní zkopíruje a u chyby napíše, proč vznikla a co s tím.</li>
+<li>Chyby ve frontě mají srozumitelný důvod i radu (disk jen pro čtení, nepovolené znaky v názvu, dlouhý název, disk neodpovídá, došlo místo).</li>
+<li>Nástroje → Naformátovat disk…: flashdisk, SD karta nebo externí disk do exFAT, FAT32, APFS nebo Mac OS Extended. Interní a systémový disk nabídnutý nikdy není, před smazáním se Komandér zeptá.</li>
 </ul>]]></description>
-      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.13.zip" sparkle:edSignature="xjaYuf8raA/cwSqFN9ktKPJO5xaimyqYH2UywaBkdNJKDNeBFgyaskZ7aI0cGcvhV4dwF4ncnmAUCBFcDODRAg==" length="10824717" type="application/zip"/>
+      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.14.zip" sparkle:edSignature="uUR0O09fDjuNb1UX8Lv/foNYF74z2afQ7OTGaOEoK30HF4ihFrS4a2Kyzgduz/0sMWjExA/yWoMe10mv1n+LDA==" length="10934126" type="application/zip"/>
     </item>
   </channel>
 </rss>
