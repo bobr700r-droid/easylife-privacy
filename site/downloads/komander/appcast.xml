@@ -6,19 +6,17 @@
     <description>Aktualizace Komandéru</description>
     <language>cs</language>
     <item>
-      <title>Komandér 0.19.12</title>
-      <pubDate>Fri, 25 Dec 2026 07:56:46 +0100</pubDate>
-      <sparkle:version>202612250753</sparkle:version>
-      <sparkle:shortVersionString>0.19.12</sparkle:shortVersionString>
+      <title>Komandér 0.19.13</title>
+      <pubDate>Thu, 31 Dec 2026 08:35:44 +0100</pubDate>
+      <sparkle:version>202612310832</sparkle:version>
+      <sparkle:shortVersionString>0.19.13</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
       <description><![CDATA[<ul>
-<li>Telefon a hodinky přes USB: když se přepis nepovede, záloha původního souboru zůstane ve Stažených.</li>
-<li>Terminál: automatické odpovědi se už nevkládají doprostřed velkého vložení.</li>
-<li>Server: přejmenování jen velikostí písmen funguje, do odkazu na složku se nic nenahraje, navazování přenosu je bezpečnější.</li>
-<li>Archivy: pevný odkaz v kořeni archivu se rozbalí.</li>
-<li>Porovnání souborů ukazuje vždy ikonu a velikost správného souboru.</li>
+<li>Fronta: průběh kopírování a přesunu se mění plynule – procenta, zkopírovaná data, rychlost a zbývající čas se obnovují několikrát za sekundu, i když disk na chvíli zpomalí.</li>
+<li>Zbývající čas se počítá z průměru za delší dobu, takže neskáče. U velkých přenosů ukazují procenta i desetiny.</li>
+<li>„Zkusit znovu“ po chybách zopakuje jen soubory, které se nepovedly, ne celou operaci.</li>
 </ul>]]></description>
-      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.12.zip" sparkle:edSignature="o01mCHab4CwlDcglKD9W8psrdrGdZJKRln6MzqdOc8YxvhyTQL7ycmku277vWgkXwWAsmnhNDP3QbJdAF46FAQ==" length="10803822" type="application/zip"/>
+      <enclosure url="https://easyforlife.cz/komander/Komander-0.19.13.zip" sparkle:edSignature="xjaYuf8raA/cwSqFN9ktKPJO5xaimyqYH2UywaBkdNJKDNeBFgyaskZ7aI0cGcvhV4dwF4ncnmAUCBFcDODRAg==" length="10824717" type="application/zip"/>
     </item>
   </channel>
 </rss>
