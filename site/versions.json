@@ -368,13 +368,13 @@
     },
     "cz.ochrana.motobaterie": {
       "appStoreId": "6822590550",
-      "build": "202611131800",
-      "date": "2026-11-14",
+      "build": "202701011045",
+      "date": "2027-01-01",
       "notes": {
         "cs": "Nastavení → Aktualizace: přehled nové verze a novinek",
         "en": "Settings → Updates: new version overview and release notes"
       },
-      "version": "1.4.0"
+      "version": "1.4.2"
     },
     "cz.ochrana.nakupy": {
       "appStoreId": "6821549871",
